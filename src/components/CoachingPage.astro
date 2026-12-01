@@ -4,8 +4,10 @@
 // view for confirming answer marks is said to be "being built with our first centres". No prices on the site: the price is
 // decided (app repo artefacts/decisions-2026-11-24.md, centres 9) but is talked through after the free 30-day pilot.
 // The pilot includes Plus for every student in the batch (centres 4). Students use the centre on the web today; the
-// Android student side is coming (centres 13), so the page says exactly that.
+// Android student side is in the Play app (0.6.0 on), so the page says so once lib/play.ts is switched on.
 // The form posts to /web/lead with details.centre, which sends the owner an email and the centre a short reply.
+import PlayLink from './PlayLink.astro';
+import { PLAY_LIVE, PLAY_TM } from '../lib/play';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '@fontsource/martel/latin-800.css';
 import '../styles/short.css';
@@ -85,8 +87,9 @@ const steps = hi ? [
         <p class="sh-ctas">
           <a class="sh-btn primary" href="#talk" data-cta="coaching-talk" data-where="hero">{T('Start a free 30-day pilot', '30 दिन का मुफ़्त पायलट शुरू कीजिए')}</a>
           <a class="sh-btn ghost" href={demo} data-cta="try" data-where="coaching-hero">{T('See what students see', 'देखिए छात्र क्या देखते हैं')}</a>
+          <PlayLink lang={lang} where="coaching-hero" base="sh-btn" />
         </p>
-        <ul class="sh-ticks">{(hi ? ['शुरू करना मुफ़्त', 'हिंदी और अंग्रेज़ी', 'छात्रों के लिए अभी वेब, Android जल्द'] : ['Free to start', 'Hindi and English', 'Students on the web now, Android coming soon']).map((t) => <li>{t}</li>)}</ul>
+        <ul class="sh-ticks">{(hi ? ['शुरू करना मुफ़्त', 'हिंदी और अंग्रेज़ी', PLAY_LIVE ? 'छात्रों के लिए वेब और Android' : 'छात्रों के लिए अभी वेब, Android जल्द'] : ['Free to start', 'Hindi and English', PLAY_LIVE ? 'Students on the web and Android' : 'Students on the web now, Android coming soon']).map((t) => <li>{t}</li>)}</ul>
       </header>
 
       <section class="sh-sec" aria-labelledby="gets-h">
@@ -132,7 +135,7 @@ const steps = hi ? [
     <footer class="sh-foot">
       <b>Aspiran</b>
       <nav aria-label="Footer"><a href={home}>{T('For aspirants', 'अभ्यर्थियों के लिए')}</a><a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a><a href="/terms">{T('Terms', 'शर्तें')}</a></nav>
-      <p>{T('Aspiran is made by SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC.', 'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। UPSC से संबद्ध नहीं।')}</p>
+      <p>{T('Aspiran is made by SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC.', 'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। UPSC से संबद्ध नहीं।')}{PLAY_LIVE && ` ${PLAY_TM}`} <PlayLink lang={lang} where="coaching-foot" kind="text" /></p>
     </footer>
   </div>
 

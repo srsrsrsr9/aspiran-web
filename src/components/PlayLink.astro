@@ -1,0 +1,11 @@
+---
+// The only way to Google Play on the site. Renders nothing until lib/play.ts is switched on.
+// kind "button": beside a Join free button, on Android phones only. kind "text": a small link on computers.
+import { PLAY_LIVE, playUrl } from '../lib/play';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; where: string; kind?: 'button' | 'text'; size?: '' | 'sm' | 'big'; base?: string; short?: boolean }
+const { lang, where, kind = 'button', size = '', base = 'btn', short = false } = Astro.props;
+const hi = lang === 'hi';
+---
+{PLAY_LIVE && kind === 'button' && <a class={`${base} play pl-and ${size}`} href={playUrl(where, lang)} data-cta="play" data-where={where}>{short ? (hi ? 'Android ऐप' : 'Android app') : (hi ? 'Android ऐप लीजिए' : 'Get the Android app')}</a>}
+{PLAY_LIVE && kind === 'text' && <a class="pl-desk pl-text" href={playUrl(where, lang)} data-cta="play" data-where={where}>{hi ? 'Android ऐप Google Play पर' : 'Android app on Google Play'}</a>}

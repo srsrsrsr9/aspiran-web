@@ -5,6 +5,7 @@
 // (scripts/quiz.ts sends a "chotu" event), and always carries Join free. Text only, never sound.
 // Chotu sleeps from 23:30 to 07:00 IST (standing rule): eyes shut and no lines; the bar keeps a plain Join free.
 // The cross shrinks it to Chotu alone for this visit; tapping Chotu opens it again. No "AI" label anywhere.
+import PlayLink from './PlayLink.astro';
 import ChotuFace from './ChotuFace.astro';
 import { joinUrl, tourUrl } from '../lib/links';
 import type { Lang } from '../lib/content';
@@ -24,6 +25,7 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
     <p class="dock-line" aria-live="polite">{first}</p>
     <div class="dock-acts">
       <a class="btn primary sm" href={joinUrl(`dock-${where}`, lang)} data-cta="join" data-where={`dock-${where}`}>{T('Join free', 'फ़्री में जुड़ें')}</a>
+      <PlayLink lang={lang} where={`dock-${where}`} size="sm" short />
       <a class="dock-tour" href={tourUrl(`dock-${where}`, lang)} data-cta="tour" data-where={`dock-${where}`}>▶ {T('6-min tour', '6 मिनट का टूर')}</a>
     </div>
   </div>

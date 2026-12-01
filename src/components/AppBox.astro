@@ -4,6 +4,7 @@
 // from the app, and asks for a free sign-up. `feature` picks the pitch; title/text can be overridden. The data-say line
 // is what Chotu (Dock.astro) says while the box is on screen.
 import { joinUrl, tourUrl, shot, type Shot } from '../lib/links';
+import PlayLink from './PlayLink.astro';
 import type { Lang } from '../lib/content';
 export type Feature = 'revise' | 'mark' | 'pyq' | 'ca' | 'play' | 'essay' | 'ethics' | 'pod';
 interface Props { lang: Lang; where: string; feature?: Feature; title?: string; text?: string; button?: string; compact?: boolean }
@@ -46,6 +47,7 @@ const [h, bullets, chotu] = f[lang];
     {text ? <p>{text}</p> : <ul class="ticks-list">{bullets.map((b) => <li>{b}</li>)}</ul>}
     <div class="ctas">
       <a class="btn primary" href={joinUrl(where, lang)} data-cta="join" data-where={where}>{button ?? (hi ? 'फ़्री में जुड़ें' : 'Join free')}</a>
+      <PlayLink lang={lang} where={where} />
       <a class="btn ghost" href={tourUrl(where, lang)} data-cta="tour" data-where={where}>▶ {hi ? 'पहले 6 मिनट का टूर' : 'Watch a 6-min tour first'}</a>
     </div>
     <p class="small" style="margin:10px 0 0">{hi ? 'हमेशा फ़्री वाला प्लान · कोई कार्ड नहीं · हिंदी और इंग्लिश' : 'Free forever plan · no card · English and हिंदी'}</p>

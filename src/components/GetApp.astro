@@ -1,0 +1,33 @@
+---
+// "On your phone": the home page's app section. Nothing until lib/play.ts is switched on. Join free first, always.
+import PlayLink from './PlayLink.astro';
+import { PLAY_LIVE } from '../lib/play';
+import { PLAY_QR } from '../data/play-qr';
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+const q = PLAY_QR[lang];
+---
+{PLAY_LIVE && (
+  <section class="sec" id="app" data-say={T('Join free here, then use the same account on your phone.', 'यहाँ फ़्री में जुड़िए, फिर फ़ोन पर इसी अकाउंट से चलाइए।')}>
+    <div class="wrap getapp">
+      <div>
+        <p class="kick">{T('On your phone', 'आपके फ़ोन पर')}</p>
+        <h2>{T('Take Aspiran with you', 'Aspiran हमेशा साथ')}</h2>
+        <p class="lede">{T('15 minutes on the bus, or the whole evening at your desk. One free account works on both.', 'बस में 15 मिनट, या शाम भर मेज़ पर। एक ही फ़्री अकाउंट दोनों जगह चलता है।')}</p>
+        <div class="ctas">
+          <a class="btn primary big" href={joinUrl('app', lang)} data-cta="join" data-where="app">{T('Join free', 'फ़्री में जुड़ें')}</a>
+          <PlayLink lang={lang} where="app" size="big" />
+        </div>
+        <div class="pl-desk"><PlayLink lang={lang} where="app-text" kind="text" /></div>
+        <div class="pl-other"><p class="small">{T('On iPhone, Aspiran runs in your browser. Nothing to install.', 'iPhone पर Aspiran ब्राउज़र में चलता है। कुछ इंस्टॉल नहीं करना।')}</p></div>
+      </div>
+      <figure class="pl-desk">
+        <svg viewBox={`-2 -2 ${q.n + 4} ${q.n + 4}`} role="img" aria-label={T('QR code for the Android app on Google Play', 'Google Play पर Android ऐप का QR कोड')} shape-rendering="crispEdges"><path d={q.d} fill="#1E1A16" /></svg>
+        <figcaption class="small">{T('Scan with an Android phone', 'Android फ़ोन से स्कैन कीजिए')}</figcaption>
+      </figure>
+    </div>
+  </section>
+)}

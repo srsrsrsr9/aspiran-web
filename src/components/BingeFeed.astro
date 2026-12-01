@@ -3,6 +3,7 @@
 // rides along as JSON. Nothing plays by itself: each short starts on a tap, with sound off until the viewer turns it on,
 // and captions on. Every few shorts a Join free card sits in the feed.
 import type { Lang } from '../lib/content';
+import { PLAY_LIVE, playUrl } from '../lib/play';
 import { joinUrl } from '../lib/links';
 interface Props { lang: Lang; items: unknown[] }
 const { lang, items } = Astro.props;
@@ -22,5 +23,6 @@ const words = {
   <button class="feed-x" type="button" data-feed-close aria-label={words.close}>✕</button>
   <div class="feed-list" tabindex="-1"></div>
 </div>
-<script type="application/json" id="feed-data" set:html={JSON.stringify({ items, words, join: joinUrl('binge-feed', lang) }).replace(/</g, '\\u003c')} />
+<script type="application/json" id="feed-data" set:html={JSON.stringify({ items, words, join: joinUrl('binge-feed', lang),
+  ...(PLAY_LIVE ? { play: { url: playUrl('binge-feed', lang), label: T('Get the Android app', 'Android ऐप लीजिए') } } : {}) }).replace(/</g, '\\u003c')} />
 <script>import '../scripts/binge.ts';</script>

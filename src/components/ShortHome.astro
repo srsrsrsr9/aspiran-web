@@ -7,6 +7,7 @@
 // - where it fits next to coaching and YouTube; price ₹3,999 a year, no founding offer (owner, 17 Nov 2026);
 // - no "AI" labels anywhere (owner, 17 Nov 2026), and never a claim that a person marked anything.
 // One action everywhere: "Try one topic free", the app's open demo (no account). English and Hindi side by side.
+import { PHONE_FAQ } from '../lib/play';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { waUrl } from '../i18n';
 import '@fontsource/martel/latin-800.css';
@@ -121,7 +122,7 @@ const faq = hi ? [
   ['यह Prelims के लिए है या Mains के लिए?', 'दोनों। Prelims: रोज़ का रिव्यू, असली PYQ, "कितने पक्के हैं?" से नेगेटिव मार्किंग की समझ, और मॉक। Mains: काग़ज़ पर उत्तर, ख़ुद जाँच, फिर Aspiran की जाँच, फिर दोबारा लिखना।'],
   ['क्या हिंदी में पूरा है?', 'ऐप, नोट्स, अभ्यास और उत्तर की जाँच हिंदी में हैं। वीडियो अभी अंग्रेज़ी में हैं।'],
   ['भुगतान कैसे करूँ?', 'ऐप में Plus खोलिए: UPI, कार्ड या नेट बैंकिंग। एक बार का भुगतान, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड।'],
-  ['फ़ोन पर चलेगा?', 'हाँ। वेब ऐप किसी भी फ़ोन या लैपटॉप के ब्राउज़र में चलता है। Android ऐप Google Play पर टेस्टिंग में है।'],
+  ['फ़ोन पर चलेगा?', PHONE_FAQ.hi],
 ] : [
   ['I already go to coaching, or watch YouTube. Why this too?', 'Coaching teaches it once. Aspiran makes it stay: a 10 to 20 minute review a day of what you have already studied, and answer writing that gets checked in minutes. It works alongside coaching, not instead of it.'],
   ['How are my answers marked?', 'By you first, part by part. Then Aspiran\'s marker compares it with a typical well-scoring UPSC answer and tells you, on five parts, whether you are below, at or above it, with one fix for each. It can be wrong, which is why you mark your own first.'],
@@ -129,7 +130,7 @@ const faq = hi ? [
   ['Is it for Prelims or Mains?', 'Both. Prelims: the daily review, real past questions, "how sure are you?" so negative marking stops surprising you, and mocks. Mains: answers on paper, marked by you first, then by Aspiran, then a rewrite.'],
   ['Is it really in Hindi?', 'The app, notes, practice and answer marking are in Hindi. The videos are in English for now.'],
   ['How do I pay?', 'Open Plus in the app: UPI, card or net banking. One payment, no auto-renewal, refund within 7 days.'],
-  ['Does it work on my phone?', 'Yes. The web app runs in the browser on any phone or laptop. The Android app is in testing on Google Play.'],
+  ['Does it work on my phone?', PHONE_FAQ.en],
 ];
 ---
 

@@ -7,7 +7,7 @@ type Item = { id: string; t: string; d: number; v: string; c: string; p: string;
 const raw = document.getElementById('feed-data')?.textContent;
 const feed = document.getElementById('feed');
 if (raw && feed) {
-  const { items, words: W, join } = JSON.parse(raw) as { items: Item[]; words: Record<string, string>; join: string };
+  const { items, words: W, join, play: store } = JSON.parse(raw) as { items: Item[]; words: Record<string, string>; join: string; play?: { url: string; label: string } };
   const list = feed.querySelector<HTMLElement>('.feed-list')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ph = (n: string, p: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(n, p);
@@ -30,7 +30,7 @@ if (raw && feed) {
     if ((i + 1) % 4 === 0 && i < items.length - 1) {
       const j = el('section', 'slide slide-join');
       j.innerHTML = `<div class="slide-join-in"><p class="kick">Aspiran</p><h2>${esc(W.joinH)}</h2><p>${esc(W.joinP)}</p>
-        <a class="btn primary" href="${esc(join)}" data-cta="join" data-where="binge-feed">${esc(W.joinB)}</a><p class="small">${esc(W.keep)}</p></div>`;
+        <a class="btn primary" href="${esc(join)}" data-cta="join" data-where="binge-feed">${esc(W.joinB)}</a>${store ? ` <a class="btn play pl-and" href="${esc(store.url)}" data-cta="play" data-where="binge-feed">${esc(store.label)}</a>` : ''}<p class="small">${esc(W.keep)}</p></div>`;
       list.append(j);
     }
   });
