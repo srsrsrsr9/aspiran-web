@@ -1,48 +1,48 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+const APP = 'https://app.aspiran.in/legal/privacy';
 ---
 
-<LegalLayout title="Privacy" description="What Aspiran collects on this website, why, and how to ask us to change or delete it." updated="November 2026">
+<LegalLayout title="Privacy" description="What Aspiran collects on this website, why, and how to ask us to see, change or delete it." updated="3 December 2026">
   <p>
-    This page covers the Aspiran website (aspiran.in). The Aspiran app will have its own privacy notice before it is released.
-    Aspiran is run by SnapSkill LLP, Mohali, Punjab.
+    This page covers the Aspiran website (aspiran.in). Once you sign in, in the Android app or the web app at app.aspiran.in,
+    the <a href={APP}>Aspiran app privacy policy</a> applies. It explains your account, pods, Chotu chats, payments and how to delete everything.
+    Aspiran is run by SnapSkill LLP, Mohali, Punjab, the data fiduciary under India's Digital Personal Data Protection Act, 2023.
   </p>
 
-  <h2>What we collect</h2>
+  <h2>What we collect on this website</h2>
   <ul>
-    <li><b>What you tell Chotu.</b> As you scroll the home page, Chotu (the chai cup that guides you down the page) asks a few questions: your name, which attempt this is, your medium, your optional, how many hours you study and similar. Your answers stay in your browser. They reach our server only when you press Save my seat with the box ticked, under a random ID your browser makes.</li>
-    <li><b>Your phone number or email, only if you tick the box.</b> We keep it only after you agree that we can message you about early access and the offer. Without the tick, it is not saved.</li>
-    <li><b>Chats with Chotu.</b> If you type a question to Chotu, the conversation and your answers above are sent to an outside text service that writes the reply. Today that is Groq, Google (Gemini) or NVIDIA. They process it to answer you; we do not ask them to keep it. We keep your message and Chotu's reply for 180 days, to see what people ask and to make Chotu better; messages that sound like someone is in distress are never saved. Please don't type passwords, Aadhaar numbers or payment details.</li>
-    <li><b>Daily limits.</b> To stop misuse, we count how many Chotu replies a device and a network get each day. For the network count we keep a scrambled code made from your internet address and the date, not the address itself, and it changes every day.</li>
-    <li><b>What you send us on WhatsApp.</b> If you choose the WhatsApp button, a summary of your answers is placed into a message that you choose to send. We receive that message and your phone number, as with any WhatsApp chat.</li>
-    <li><b>Visit statistics (only if switched on).</b> We may use PostHog, an analytics tool, set up here to work without cookies. It records page views, which buttons are tapped, how far a page is scrolled, and a replay of how the page was used (anything typed into a box is hidden in the replay). It does not know who you are unless you tell us.</li>
-    <li><b>On your device.</b> Your browser remembers the random ID, your answers to Chotu, and your language and light or dark choice, so a reload does not start over. You can clear this by clearing the site's data in your browser.</li>
+    <li><b>Visit statistics.</b> We use PostHog, an analytics service, set up to work without cookies and without an id that follows you between visits. It records page views, which buttons are tapped, how far a page is scrolled, and a replay of how the page was used (anything typed into a box is hidden). It does not know who you are.</li>
+    <li><b>Your email, only if you ask for the link.</b> If you type your email to have us send you the app link, we keep it and send you that email. By sending, you agree we can email you about Aspiran. Tell us to stop and we will.</li>
+    <li><b>Coaching centre enquiries.</b> If you fill in the form on the For coaching centres page, we keep what you type (your name, role, centre, city, number of students, and your phone or email) so we can reply, and we email it to our team.</li>
+    <li><b>Chats with Chotu.</b> On the How Aspiran teaches page you can answer Chotu's questions and type him a question. Your answers stay in your browser unless you leave your contact with the box ticked. A question you type is sent to a language-model provider (Groq, Google or NVIDIA) to write the reply, and we keep your message and the reply, under a random visitor id, for 180 days to improve Chotu and the site. Messages that look like distress are not saved. Please don't type passwords, Aadhaar numbers or payment details.</li>
+    <li><b>Daily limits.</b> To stop misuse, we count Chotu replies per device and per network each day. For the network we keep a scrambled code made from your internet address and the date, not the address itself.</li>
+    <li><b>WhatsApp.</b> If you choose a WhatsApp button, you send us a message from your own WhatsApp, so we receive that message and your phone number, as with any WhatsApp chat. WhatsApp has its own privacy policy.</li>
+    <li><b>Google Play links.</b> Our "Get the Android app" links tell Google Play which button you tapped (for example "home page, top"), so we can count installs by button. They carry nothing about you.</li>
+    <li><b>On your device.</b> Your browser remembers a random visitor id, your answers to Chotu and your language and light or dark choice. You can clear these by clearing this site's data in your browser.</li>
   </ul>
-  <p>Our server and database run on Cloudflare.</p>
-
-  <h2>Why we use it</h2>
-  <p>To answer your questions, to reply to you, to place you in a pod batch when the app opens, to tell you about early access and offers you asked about, and to understand which parts of the site help people.</p>
+  <p>The site is hosted on GitHub Pages. Our server and database run on Cloudflare.</p>
 
   <h2>What we do not do</h2>
   <ul>
-    <li>We do not sell your data.</li>
+    <li>We do not sell your data or share it for advertising.</li>
     <li>We do not run advertising trackers on this site.</li>
-    <li>Chotu is not a person. It does not predict ranks or results, and it never asks for passwords, Aadhaar or payment details.</li>
-    <li>This service is for people aged 18 and over.</li>
+    <li>Chotu is a computer program, not a person. He does not predict ranks or results.</li>
+    <li>Aspiran is for people aged 18 and over.</li>
   </ul>
 
   <h2>How long we keep it</h2>
-  <p>We keep what you tell Chotu, and your phone number or email if you ticked the box, to improve Aspiran and to reach you about early access. We keep them until you ask us to delete them. Tell us and we delete them, usually within 7 days.</p>
+  <p>Chotu chats on this site: 180 days. Your email or a centre enquiry: until you ask us to delete it. Visit statistics: as long as PostHog keeps them for our account, without your name.</p>
 
-  <h2>Your choices</h2>
+  <h2>Your rights</h2>
   <p>
-    You can ask us what we hold about you, ask us to correct it, or ask us to delete it (including what you told Chotu), by writing to hello@aspiran.in or messaging +91 98766 56573 on WhatsApp.
-    You can also stop us from contacting you by telling us to stop. These rights follow India's Digital Personal Data Protection Act, 2023.
+    You can ask us what we hold about you, ask us to correct it, or ask us to delete it, by writing to hello@aspiran.in. We reply within 7 days.
+    To delete an Aspiran account, follow <a href="https://app.aspiran.in/legal/delete">these steps</a>.
   </p>
 
-  <h2>WhatsApp</h2>
-  <p>WhatsApp is a separate service with its own privacy policy. Messages sent through it are handled under those terms as well as this page.</p>
+  <h2>Changes</h2>
+  <p>If we change this page in a way that matters, we update the date at the top.</p>
 
   <h2>Contact</h2>
-  <p>Questions or complaints: our Grievance Officer at hello@aspiran.in, or +91 98766 56573 on WhatsApp. We reply within 7 days.</p>
+  <p>Questions or complaints: our Grievance Officer at hello@aspiran.in. We reply within 7 days.</p>
 </LegalLayout>
