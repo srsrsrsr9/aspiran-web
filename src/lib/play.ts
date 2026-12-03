@@ -5,7 +5,7 @@
 // computers keep Join free first, with a QR code and a small link; iPhones and anything without JavaScript get the web
 // app only. Join free is never replaced.
 import type { Lang } from './content';
-const LIVE = false;
+const LIVE = true;
 const env = process.env.PLAY_LIVE;
 export const PLAY_LIVE: boolean = env === '1' ? true : env === '0' ? false : LIVE;
 
