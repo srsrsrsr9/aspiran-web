@@ -37,6 +37,8 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
     background: var(--card); border: 1.5px solid var(--line-2); border-radius: 18px; padding: 12px 10px 12px 12px; box-shadow: 0 18px 40px -18px rgba(30, 26, 22, .45);
     transform: translateY(140%); opacity: 0; transition: transform .35s ease, opacity .35s ease; }
   .dock[data-state="on"], .dock[data-state="min"] { transform: none; opacity: 1; }
+  /* Quiet when nothing new (owner, 4 Dec 2026): after 3 s on the same line it fades back; a new line, a hover or a tap brings it up. */
+  .dock.faded[data-state="on"]:not(:hover):not(:focus-within), .dock.faded[data-state="min"]:not(:hover):not(:focus-within) { opacity: .32; transition: opacity .8s ease, transform .35s ease; }
   .dock[data-state="min"] { width: auto; grid-template-columns: auto; padding: 6px; border-radius: 999px; }
   .dock[data-state="min"] .dock-body, .dock[data-state="min"] .dock-x { display: none; }
   .dock-chotu { background: var(--paper); border: 0; border-radius: 999px; width: 54px; height: 54px; display: grid; place-items: center; cursor: pointer; padding: 0; }
@@ -75,12 +77,14 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
   }
   let shown = false, said = '';
   const setState = (s: 'on' | 'min' | 'off') => { dock.dataset.state = s; document.documentElement.classList.toggle('dock-open', s === 'on'); dock.querySelector('.dock-chotu')!.setAttribute('aria-expanded', String(s === 'on')); };
+  let fadeT = 0;
+  const wake = () => { dock.classList.remove('faded'); clearTimeout(fadeT); fadeT = window.setTimeout(() => dock.classList.add('faded'), 3000); };
   const say = (text: string) => {
     if (night || !text || text === said) return;
-    said = text; lineEl.textContent = text;
+    said = text; lineEl.textContent = text; wake();
     dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk');
   };
-  const show = () => { if (shown) return; shown = true; setState(ss.get('dock-min') ? 'min' : 'on'); ph('dock_shown', { where: dock.dataset.where }); };
+  const show = () => { if (shown) return; shown = true; setState(ss.get('dock-min') ? 'min' : 'on'); wake(); ph('dock_shown', { where: dock.dataset.where }); };
   // Shows after the first screen (or straight away on short pages), and steps aside for any big Join section on screen.
   const onScroll = () => { if (scrollY > innerHeight * 0.6 || document.body.scrollHeight < innerHeight * 1.6) show(); };
   addEventListener('scroll', onScroll, { passive: true }); setTimeout(onScroll, 1200);
@@ -103,7 +107,7 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
   addEventListener('chotu', (e) => {
     show();
     const text = (e as CustomEvent).detail?.say ?? '';
-    if (dock.dataset.state === 'min') { if (!night) { lineEl.textContent = text; said = text; dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk'); } return; }
+    if (dock.dataset.state === 'min') { if (!night) { lineEl.textContent = text; said = text; wake(); dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk'); } return; }
     say(text);
   });
 </script>

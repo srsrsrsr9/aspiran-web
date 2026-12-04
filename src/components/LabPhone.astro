@@ -8,13 +8,15 @@ const { lab, cap } = Astro.props;
 <div>
   <div class="lab-phone">
     <button class="lab-cover" type="button" data-lab-src={labFile(lab)} aria-label={`Play the ${lab.title} lab here`}>
-      <img src={labShot(lab)} alt="" width="400" height="560" loading="lazy" decoding="async" /><span>▶ Play it here</span>
+      <img src={labShot(lab)} alt="" width="400" height="560" loading="lazy" decoding="async" /><span>▶ Tap to play</span>
     </button>
   </div>
   {cap && <p class="lab-phone-cap">{cap}</p>}
 </div>
 <script>
+  import { narrow, openLab } from '../scripts/labfull';
   document.querySelectorAll<HTMLButtonElement>('[data-lab-src]').forEach((b) => b.addEventListener('click', () => {
+    if (narrow()) { openLab(b.dataset.labSrc!, b.getAttribute('aria-label') ?? 'Lab'); return; }
     const f = document.createElement('iframe');
     f.src = b.dataset.labSrc!; f.title = b.getAttribute('aria-label') ?? 'Lab'; f.loading = 'eager';
     b.replaceWith(f);

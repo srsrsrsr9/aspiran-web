@@ -20,22 +20,31 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Labs', href: '/labs/' }, {
   <div class="wrap">
     <header class="lab-head">
       <div><p class="kick">Lab · {g.name} · {g.paper}</p><h1>{lab.title}</h1><p class="lede">{lab.hook}</p></div>
-      <a class={free ? 'btn ghost sm' : 'btn ghost sm locked-hide'} href={labFile(lab)} target="_blank" rel="noopener">Open full screen ↗</a>
+      <a class={free ? 'btn ghost sm lab-fs' : 'btn ghost sm lab-fs locked-hide'} href={labFile(lab)} target="_blank" rel="noopener">Open full screen ↗</a>
     </header>
-    {free
-      ? <iframe class="lab-frame" src={labFile(lab)} title={`${lab.title} Lab`} loading="eager"></iframe>
-      : <>
-          <div class="lab-locked gate-cover"><img src={labShot(lab)} alt="" width="400" height="560" loading="eager" decoding="async" /></div>
-          <JoinGate lang="en" where={`lab-${lab.slug}`} what="lab" />
-          <iframe class="lab-frame locked-hide" data-src={labFile(lab)} title={`${lab.title} Lab`} loading="eager"></iframe>
-          <script is:inline>
-            (function () {
-              var f = document.querySelector('iframe[data-src]'), c = document.querySelector('.gate-cover');
-              function go() { if (!document.documentElement.classList.contains('member')) return; f.src = f.dataset.src; if (c) c.remove(); }
-              go(); addEventListener('aspiran-member', go);
-            })();
-          </script>
-        </>}
+    <div class="lab-stage" data-src={labFile(lab)} data-title={`${lab.title} Lab`} data-locked={free ? undefined : ''}>
+      <button class="lab-poster" type="button" aria-label={`Play the ${lab.title} lab`}>
+        <img src={labShot(lab)} alt="" width="400" height="560" loading="eager" decoding="async" />
+        <span class="lab-poster-go">{free ? '▶ Tap to play, full screen' : '🔒 Join free to play'}</span>
+      </button>
+      <iframe class="lab-frame" title={`${lab.title} Lab`} loading="eager" hidden></iframe>
+    </div>
+    {!free && <JoinGate lang="en" where={`lab-${lab.slug}`} what="lab" />}
+    <script>
+      import { narrow, openLab } from '../scripts/labfull';
+      const st = document.querySelector<HTMLElement>('.lab-stage')!;
+      const f = st.querySelector('iframe')!, go = st.querySelector<HTMLElement>('.lab-poster-go')!;
+      const allowed = () => !('locked' in st.dataset) || document.documentElement.classList.contains('member');
+      const init = () => {
+        if (allowed()) go.textContent = narrow() ? '▶ Tap to play, full screen' : '▶ Play it here';
+        if (allowed() && !narrow() && !f.src) { f.src = st.dataset.src!; f.hidden = false; st.classList.add('inline'); }
+      };
+      st.querySelector('.lab-poster')!.addEventListener('click', () => {
+        if (!allowed()) { const g = document.querySelector<HTMLElement>('.gate'); g?.scrollIntoView({ behavior: 'smooth', block: 'center' }); g?.querySelector('input')?.focus({ preventScroll: true }); return; }
+        if (narrow()) openLab(st.dataset.src!, st.dataset.title!); else init();
+      });
+      init(); addEventListener('aspiran-member', init);
+    </script>
     <div class="lab-after">
       <div class="card">
         <p class="kick">Liked doing it?</p>
