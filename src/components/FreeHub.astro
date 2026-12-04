@@ -51,6 +51,13 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
           </a>
         ) : null;
       })}
+      <a class="card hub-card" href="/labs/">
+        <img src="/labs/shots/floor.webp" alt="" width="400" height="560" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
+        <p class="kick">{T('New · 108 labs', 'नया · 108 लैब')}</p>
+        <h3>{T('Interactive labs', 'इंटरैक्टिव लैब')}</h3>
+        <p class="mute">{T('Run a floor test, set the repo rate, drive the monsoon, crack CSAT puzzles. Play on any phone.', 'फ़्लोर टेस्ट करवाइए, रेपो रेट तय कीजिए, मानसून चलाइए, CSAT पहेलियाँ सुलझाइए। किसी भी फ़ोन पर। (लैब अभी इंग्लिश में हैं)')}</p>
+        <span class="more">{T('Play', 'खेलिए')} →</span>
+      </a>
       <a class="card hub-card" href={pyqHome(lang)}>
         <Art seed="hub-pyq" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T(`${pyqCount.toLocaleString('en-IN')} questions · UPSC's keys`, `${pyqCount.toLocaleString('en-IN')} सवाल · UPSC की आंसर-की`)}</p>

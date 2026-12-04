@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>President's Election Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an Aspiran concept lab: calm, exact, written for a UPSC aspirant
+   IDEA a returning officer's counting table: weigh each vote, then count preferences round by round
+   PICTURE a big live formula for one state's MLA vote, a balance of the two halves of the electoral college, and a round-by-round count
+   COLOUR white ground, ink; ballot ivory panel; candidate colours teal, indigo, ochre, plum; vermilion for the quota line
+   TYPE Inter Tight 800 + Inter, tabular numbers
+   LAYOUT laptop: vote value left, college balance right; count below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f6f3ea,#18181b);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.sec{padding-block:18px 28px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{min-height:40px;padding:6px 10px;font-size:14px}
+.formula{display:grid;grid-template-columns:auto auto auto auto auto;align-items:center;justify-content:start;gap:4px 14px;font-family:"Inter Tight",sans-serif}
+.frac{display:grid;text-align:center}
+.frac span{padding:2px 6px;font-weight:700;font-size:clamp(17px,2vw,22px)}
+.frac span:first-child{border-bottom:2px solid var(--ink)}
+.frac small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.op{font-size:24px;color:var(--mute)}
+.res{font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--acc);line-height:1}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.ro div{background:var(--bg);padding:10px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px}
+.ro b{font:800 20px/1.2 "Inter Tight",sans-serif}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.bal svg{width:100%;height:auto;display:block}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl label i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.count{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+.rounds{display:flex;flex-direction:column;gap:14px}
+.round h3{font-size:15px;margin-bottom:4px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.bar .tr{height:20px;background:var(--line);border-radius:4px;position:relative;overflow:visible}
+.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar .tr em{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.bar .q{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.bar.out{opacity:.45}
+.note{font-size:14px;margin-top:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.two,.count,.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.formula{grid-template-columns:auto auto auto;gap:6px 8px}.formula .eq{grid-column:2/-1}.ro{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:4.6em minmax(0,1fr) 4.8em}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">How India elects its President</h1>
+  <p>About 4,800 legislators vote, but their votes do not weigh the same. An MLA from Uttar Pradesh casts a vote worth 208; one from Sikkim, 7. Weigh the votes, balance the two halves of the electoral college, then run a count by single transferable vote.</p>
+</header>
+
+<section class="wrap sec">
+  <div class="two">
+    <div class="panel">
+      <h2>1. What is one MLA's vote worth?</h2>
+      <p class="cap" style="margin-top:4px">Article 55(2). Pick a state.</p>
+      <div class="chips" id="states"></div>
+      <div class="formula" id="formula"></div>
+      <div class="seg" id="census" style="margin-top:16px"><button data-k="1971">1971 census (used now)</button><button data-k="2011">What if the 2011 census were used?</button></div>
+      <div class="ro" id="ro1"></div>
+    </div>
+    <div class="panel bal">
+      <h2>2. Two halves that must balance</h2>
+      <p class="cap" style="margin-top:4px">Article 55(1): the MPs' votes together must equal the MLAs' votes together.</p>
+      <div id="balance" style="margin-top:10px"></div>
+      <div class="ro" id="ro2"></div>
+      <div class="seg" id="jk" style="margin-top:12px"><button data-k="2022">2022: J&K had no assembly</button><button data-k="2017">2017: J&K assembly in place</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" style="padding-top:0">
+  <div class="panel">
+    <h2>3. Count the ballots</h2>
+    <p class="cap" style="margin-top:4px">Each elector ranks the candidates. To win, a candidate needs a quota: half of the valid vote value, plus one.</p>
+    <div class="count" style="margin-top:14px">
+      <div>
+        <div id="fp"></div>
+        <div class="sl" style="margin-top:8px"><label for="tx">Second choices of the last-placed candidates' voters go to <span id="txN"></span></label><output id="oTx"></output><input type="range" id="tx" min="0" max="100" step="5"></div>
+        <p class="cap">The rest go to the other surviving candidate. A ballot with no further choice is exhausted.</p>
+        <div class="sl"><label for="ex">Ballots with no next preference</label><output id="oEx"></output><input type="range" id="ex" min="0" max="40" step="5"></div>
+        <div class="seg" id="pre" style="margin-top:10px"></div>
+      </div>
+      <div class="rounds" id="rounds" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>What the numbers show</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>Challenges <span id="chN" class="cap"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>Exam lens</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>Practice prompt</h3><p>Explain the principles of uniformity and parity in the election of the President of India.</p></div>
+      <div><h3>Practice prompt</h3><p>Why was the population base for vote values frozen at the 1971 census, and what would change if it were updated?</p></div>
+      <div><h3>Practice prompt</h3><p>Compare the electoral colleges for the President and the Vice-President of India.</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">Vote values follow Article 55 and the 1971 census figures used by the Election Commission; 2011 figures are shown only for comparison. The count uses invented candidates and shares. Electoral college totals are for 2022 (and 2017 where shown). Practice prompts were written for this lab and are not past UPSC papers.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+/* [name, MLAs, 1971 population, 2011 population] */
+const ST=[['Uttar Pradesh',403,83849905,199812341],['Maharashtra',288,50412235,112374333],['Bihar',243,42126236,104099452],['West Bengal',294,44312011,91276115],['Tamil Nadu',234,41199168,72147030],['Kerala',140,21347375,33406061],['Gujarat',182,26697475,60439692],['Rajasthan',200,25765806,68548437],['Punjab',117,13551060,27743338],['Delhi',70,4065698,16787941],['Goa',40,795120,1458545],['Arunachal Pradesh',60,467511,1383727],['Mizoram',40,332390,1097206],['Sikkim',32,209843,610577]];
+const COL={2022:{mla:543231,mps:776,lsrs:'543 Lok Sabha + 233 Rajya Sabha',mlas:4033},2017:{mla:549495,mps:776,lsrs:'543 Lok Sabha + 233 Rajya Sabha',mlas:4120}};
+const CAND=[['P','#0f8b8d'],['Q','#4054b2'],['R','#c98a12'],['S','#8e3b7a']];
+const PRE={clear:['Clear winner',[55,30,10,5],60,0],close:['No one has a quota',[44,40,10,6],50,10],flip:['Leader overtaken',[45,41,9,5],95,0]};
+const S={st:0,cen:'1971',yr:'2022',fp:[44,40,10,6],tx:50,ex:10,pre:'close',seen:new Set([0]),done:new Set()};
+function val(i,c){const s=ST[i];const pop=c==='2011'?s[3]:s[2];const q=pop/s[1]/1000;const f=Math.floor(q);return{raw:q,v:(q-f)>=0.5?f+1:f,pop};}
+function renderValue(){
+  const s=ST[S.st],r=val(S.st,S.cen);
+  $('formula').innerHTML='<div class="frac"><span class="num">'+fmt(r.pop)+'</span><small>population, '+S.cen+' census</small></div><div class="op">÷</div><div class="frac"><span class="num">'+s[1]+'</span><small>elected MLAs</small></div><div class="op">÷ 1000 =</div><div class="eq res num">'+r.v+'</div>';
+  const tot=r.v*s[1];const up=val(0,S.cen).v*ST[0][1];
+  $('ro1').innerHTML=[['Value of one MLA vote',r.v+(Math.abs(r.raw-r.v)>0.001?' <span class="cap">('+r.raw.toFixed(2)+' rounded)</span>':'')],['All '+s[1]+' MLAs together',fmt(tot)],['Weight compared with UP',(tot/up*100).toFixed(1)+'%']].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+  $('states').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.st));
+  $('census').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.cen));
+}
+function renderBalance(){
+  const c=COL[S.yr];const mp=Math.floor(c.mla/c.mps+0.5*0)+((c.mla/c.mps)%1>=0.5?1:0);const mpTot=mp*c.mps;const tot=c.mla+mpTot;
+  const W=400,H=180,cx=200;const tilt=(mpTot-c.mla)/c.mla*800;/* tiny */
+  const pan=(x,y,lbl,v,n,col)=>'<g><path d="M'+(x-70)+' '+y+'h140l-14 26h-112z" fill="'+col+'" opacity=".9"/><text x="'+x+'" y="'+(y+46)+'" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">'+lbl+'</text><text x="'+x+'" y="'+(y+64)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">'+n+'</text><text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">'+fmt(v)+'</text></g>';
+  $('balance').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balance of MLA and MP vote totals"><path d="M'+cx+' 40V160M150 170h100" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 '+(40-tilt)+'L360 '+(40+tilt)+'" stroke="currentColor" stroke-width="3"/><circle cx="'+cx+'" cy="40" r="6" fill="#e0532b"/>'+pan(95,62,'All MLAs',c.mla,c.mlas+' electors','#c98a12')+pan(305,62,'All MPs',mpTot,c.mps+' electors × '+mp,'#4054b2')+'</svg>';
+  $('ro2').innerHTML=[['Value of one MP vote',mp],['Electoral college total',fmt(tot)],['Quota to win',fmt(Math.floor(tot/2)+1)]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+  $('jk').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.yr));
+  S.mp=mp;
+}
+function stv(){
+  const tot=S.fp.reduce((a,b)=>a+b,0)||1;let v=S.fp.map(x=>x/tot*100);const q=50.0001;
+  const R=[],alive=[1,1,1,1];let exh=0,winner=-1,guard=0;
+  while(guard++<5){
+    const cont=alive.map((a,i)=>a?v[i]:0);const valid=cont.reduce((a,b)=>a+b,0);const quota=valid/2;
+    const lead=cont.indexOf(Math.max(...cont));
+    if(cont[lead]>quota||alive.filter(Boolean).length===1){R.push({v:cont.slice(),alive:alive.slice(),quota,valid,exh,elim:-1,win:lead});winner=lead;break;}
+    /* eliminate lowest alive */
+    let lo=-1;alive.forEach((a,i)=>{if(a&&(lo<0||v[i]<v[lo]))lo=i;});
+    R.push({v:cont.slice(),alive:alive.slice(),quota,valid,exh,elim:lo,win:-1});
+    const pool=v[lo];alive[lo]=0;v[lo]=0;
+    const surv=alive.map((a,i)=>a?i:-1).filter(i=>i>=0);
+    const gone=pool*S.ex/100;exh+=gone;const rest=pool-gone;
+    if(surv.length===1)v[surv[0]]+=rest;
+    else{
+      /* top two surviving by current votes: share tx to the second-placed, rest to leader, spread to others when 3 survive */
+      const ord=surv.slice().sort((a,b)=>v[b]-v[a]);
+      if(surv.length===2){v[ord[1]]+=rest*S.tx/100;v[ord[0]]+=rest*(1-S.tx/100);}
+      else{v[ord[1]]+=rest*S.tx/100*0.8;v[ord[0]]+=rest*(1-S.tx/100)*0.8;v[ord[2]]+=rest*0.2;}
+    }
+    R.at(-1).to=surv;
+  }
+  return{R,winner,fpLead:S.fp.indexOf(Math.max(...S.fp))};
+}
+function renderCount(){
+  $('fp').innerHTML='<h3>First preferences (share of vote value)</h3>'+CAND.map((c,i)=>'<div class="sl"><label for="fp'+i+'"><i style="background:'+c[1]+'"></i>Candidate '+c[0]+'</label><output id="ofp'+i+'"></output><input type="range" id="fp'+i+'" min="0" max="70" step="1" style="--c:'+c[1]+'"></div>').join('');
+  CAND.forEach((c,i)=>{$('fp'+i).value=S.fp[i];$('fp'+i).oninput=e=>{S.fp[i]=+e.target.value;S.pre='';update();};});
+}
+let RES=null;
+function update(){
+  const tot=S.fp.reduce((a,b)=>a+b,0)||1;
+  CAND.forEach((c,i)=>{$('ofp'+i).textContent=(S.fp[i]/tot*100).toFixed(0)+'%';});
+  $('tx').value=S.tx;$('ex').value=S.ex;$('oEx').textContent=S.ex+'%';
+  const r=stv();RES=r;
+  const run=r.R.length>1?r.R[0]:null;
+  /* name the second-placed survivor in the transfer label */
+  const ord=S.fp.map((v,i)=>i).sort((a,b)=>S.fp[b]-S.fp[a]);
+  $('txN').textContent='the runner-up ('+CAND[ord[1]][0]+')';$('oTx').textContent=S.tx+'%';
+  $('rounds').innerHTML=r.R.map((rd,k)=>{
+    const prev=k?r.R[k-1]:null;
+    return '<div class="round"><h3>Round '+(k+1)+(k?': after transferring '+CAND[prev.elim][0]+'\'s ballots':': first preferences')+'</h3><div class="bars">'+CAND.map((c,i)=>{const was=prev?prev.v[i]:rd.v[i];const out=!rd.alive[i];const w=Math.min(100,rd.v[i]);const gain=prev&&rd.alive[i]?Math.max(0,rd.v[i]-was):0;return '<div class="bar'+(out?' out':'')+'"><span>'+c[0]+(rd.win===i?' ✓':'')+'</span><div class="tr"><i style="width:'+(w-gain)+'%;background:'+c[1]+'"></i>'+(gain>0.05?'<em style="left:'+(w-gain)+'%;width:'+gain+'%;background-color:'+c[1]+'"></em>':'')+'<span class="q" style="left:'+Math.min(100,rd.quota)+'%"></span></div><b>'+(out?'out':rd.v[i].toFixed(1)+'%')+'</b></div>';}).join('')+'</div><p class="note">'+(rd.win>=0?'<b style="color:var(--acc)">'+CAND[rd.win][0]+' crosses the quota of '+rd.quota.toFixed(1)+'% and is elected.</b>':'No one has more than half of the '+rd.valid.toFixed(1)+'% still in play. '+CAND[rd.elim][0]+' has the fewest and is excluded.')+(rd.exh>0.05?' Exhausted so far: '+rd.exh.toFixed(1)+'%.':'')+'</p></div>';}).join('');
+  $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pre));
+  const w=r.winner;
+  $('title').textContent=r.R.length===1?'Candidate '+CAND[w][0]+' wins on first preferences':r.winner!==r.fpLead?'Candidate '+CAND[w][0]+' comes from behind on transfers':'Candidate '+CAND[w][0]+' wins after '+(r.R.length-1)+' round'+(r.R.length>2?'s':'')+' of transfers';
+  meta();
+}
+function meta(){
+  const L=[],s=ST[S.st],r=val(S.st,S.cen);
+  L.push('Uniformity: the value of an MLA\'s vote scales with the population each MLA represents, so a big state\'s MLAs carry more weight. '+s[0]+'\'s MLAs each cast '+r.v+(S.cen==='2011'?' under the 2011 census, against '+val(S.st,'1971').v+' today.':'.'));
+  if(S.cen==='2011'){const k=(val(5,'2011').v*140)/(val(0,'2011').v*403),k0=(val(5,'1971').v*140)/(val(0,'1971').v*403);L.push('States that slowed population growth would lose weight if the census were updated. Kerala\'s MLAs together weigh '+(k0*100).toFixed(0)+'% of Uttar Pradesh\'s today, but only '+(k*100).toFixed(0)+'% on 2011 figures. That is why the 1971 base was frozen, by the 42nd Amendment and again by the 84th, until the first census after 2026.');}
+  L.push('Parity: all MPs together carry the same weight as all MLAs together, so the Union and the states have an equal say. With '+fmt(COL[S.yr].mla)+' in MLA votes shared among 776 elected MPs, each MP\'s vote is worth '+S.mp+'.');
+  if(RES.R.length>1)L.push('No candidate had a majority of first preferences, so the lowest was excluded and their ballots moved to the next preference marked. This is the single transferable vote, used here to elect one person.');
+  if(RES.winner!==RES.fpLead)L.push('Candidate '+CAND[RES.fpLead][0]+' led on first preferences but lost: under first past the post they would have won.');
+  $('why').innerHTML=L.map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=S.done.size+' of '+CH.length+' done';
+}
+const CH=[
+ ['Find the lightest MLA vote','Which state\'s MLA vote is worth the least?',()=>S.st===13&&S.cen==='1971'],
+ ['Beat Maharashtra','Find the state whose MLA vote is worth just more than Maharashtra\'s 175.',()=>S.st===4&&S.cen==='1971'],
+ ['See what the census freeze protects','Switch to 2011 and look at Kerala.',()=>S.cen==='2011'&&S.st===5],
+ ['Force a second round','Leave everyone below the quota.',()=>RES.R.length>1],
+ ['Let the first-preference leader lose','Shape the transfers so the runner-up overtakes.',()=>RES.winner!==RES.fpLead]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const CARDS=[
+ ['Who votes, and who does not','Elected MPs of both Houses and elected MLAs of all states, Delhi and Puducherry (added by the 70th Amendment, 1992). Nominated members and Legislative Council members do not vote.',()=>{S.st=9;S.cen='1971';}],
+ ['Vice-President is different','Elected by all members of both Houses, nominated ones included, with no MLAs and every vote of equal value. Also by single transferable vote, by secret ballot.',()=>{S.yr='2022';}],
+ ['Nomination and deposit','A candidate needs 50 proposers and 50 seconders from the electoral college and a ₹15,000 deposit. Disputes go only to the Supreme Court (Article 71).',()=>{}],
+ ['The 2017 to 2022 change','With no Jammu and Kashmir assembly in 2022, the MLA total fell and each MP\'s vote dropped from 708 to 700.',()=>{S.yr='2017';}]];
+$('cards').innerHTML=CARDS.map((c,i)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(i===2?'':'<button data-i="'+i+'">Show me</button>')+'</div>').join('');
+$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();all();document.querySelector('.sec').scrollIntoView({behavior:'smooth'});});
+$('states').innerHTML=ST.map((s,i)=>'<button>'+s[0]+'</button>').join('');
+$('states').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.st=i;all();});
+$('census').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cen=b.dataset.k;all();});
+$('jk').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.yr=b.dataset.k;all();});
+$('pre').innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.k];S.fp=p[1].slice();S.tx=p[2];S.ex=p[3];S.pre=b.dataset.k;renderCount();update();});
+$('tx').oninput=e=>{S.tx=+e.target.value;S.pre='';update();};
+$('ex').oninput=e=>{S.ex=+e.target.value;S.pre='';update();};
+function all(){renderValue();renderBalance();update();}
+renderCount();all();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 "Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="About this lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="Resize panel"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:"President's Election Lab",
+ picture:['#balance','#ro2'],
+ tabs:[
+  {label:'MLA vote',icon:'scale',title:"What is one MLA's vote worth?",picture:['#formula','#ro1'],items:['#states','#census']},
+  {label:'Balance',icon:'sliders',title:'Two halves that must balance',items:['#jk']},
+  {label:'Count',icon:'chart',title:'Count the ballots',picture:'#rounds',items:['.count>div:first-child']},
+  {label:'Goals',icon:'target',items:['.row3>.card:last-child']},
+  {label:'Learn',icon:'book',title:'Learn',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>.pa-multi{justify-content:center;gap:12px;padding:14px 16px;overflow-y:auto}
+#pa .pa-stage>.pa-multi>*{flex:0 0 auto}
+#pa .pa-stage #balance svg{max-height:calc(100dvh - 520px);margin:auto}
+#pa .pa-stage>#rounds{padding:12px 16px;overflow-y:auto}
+#pa .pa-pane .chips{margin:0 0 10px}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

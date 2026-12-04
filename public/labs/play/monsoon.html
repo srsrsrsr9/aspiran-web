@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsoon Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, confident and exact, for UPSC aspirants
+   IDEA an IMD synoptic weather chart you can drive: season, ocean signals, terrain
+   PICTURE the subcontinent with live wind streams, trough, jets, monsoon front and a rainfall grid over India
+   COLOUR ocean blue #16496b leads, dry-earth sand for land, rainfall ramp sand to green to blue to violet, vermilion #e0532b accent for trough and choices
+   TYPE Inter Tight 800 for titles and figures + Inter for text
+   LAYOUT laptop: readout strip, map left 60% with season scrubber, control deck right; phone: title, sticky readout, map, scrubber, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a171e);--ink:light-dark(#0f1f28,#e6edf1);--mute:light-dark(#4f616b,#9fb2bc);--panel:light-dark(#f1f5f6,#10232c);--line:light-dark(#d5dfe3,#244452);--acc:#e0532b;--sea:#16496b;--seaink:light-dark(#16496b,#7cc0e4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(20px,2.4vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.ro .cat{color:var(--acc);font-weight:600}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:28px}
+.mapbox{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#0d3350;touch-action:manipulation}
+.mapbox svg,.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#over{cursor:crosshair}
+#over text{fill:#fff;paint-order:stroke;stroke:rgba(6,24,36,.82);stroke-width:var(--halo,3px);stroke-linejoin:round;font-family:Inter,sans-serif;font-weight:600}
+#over .sea{fill:#bfe0f2;font-style:italic;font-weight:500}
+#over .pin{cursor:pointer}
+#over .pin:hover circle+circle{fill:#ffb199}
+#over .selc{fill:#ffd2c2}
+#over .big{font:800 2em "Inter Tight",sans-serif}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:2px}
+.months span{text-align:center}
+.months .on{color:var(--ink);font-weight:700}
+button{font:600 15px/1.2 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--seaink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+#play{width:48px;height:48px;border-radius:50%;padding:0;background:var(--acc);border-color:var(--acc);color:#fff;display:grid;place-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.deck{display:flex;flex-direction:column;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ctl{margin-top:6px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.ctl output{font-weight:500;color:var(--mute);text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-6px}
+.whyc{margin-top:22px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:8px 36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:190px;align-items:end;margin-top:14px}
+.bar{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.bar i{display:block;background:var(--seaink);border-radius:3px 3px 0 0;min-height:2px}
+.bar.cur i{background:var(--acc)}
+.bar u{position:absolute;left:-2px;right:-2px;border-top:2px dashed var(--ink);opacity:.55}
+.blab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.cityrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cityrow button{min-height:36px;padding:6px 10px;font-size:14px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bcd9ea;max-width:70ch;margin:8px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.concept{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.concept p{font-size:15px;color:#d5e7f1;flex:1}
+.concept button{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.concept button:hover{background:rgba(255,255,255,.12)}
+.qs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px;color:#eaf4fa}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}header.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.ro{position:sticky;top:0;z-index:5}.lab>section{display:contents}.mapbox{order:1}.legend{order:2}.hint{order:2}.scrub{order:3}.deck{order:4}.whyc{order:5;margin-top:0}}
+@media(max-width:620px){.deck{display:flex}.row3{grid-template-columns:minmax(0,1fr)}.ro>div{padding:8px 10px}.ro b{font-size:19px}header.top{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* mobile pass: compact sticky readouts */
+@media(max-width:620px){.ro{box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.ro>div{padding:6px 8px}.ro span{font-size:12px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ro b{font-size:18px;margin:1px 0}.ro b~span:not(:has(.cat,.bad)){display:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>Monsoon Lab</h1>
+    <p>Move through the year, switch El Niño and the Indian Ocean Dipole, even flatten the Western Ghats or the Himalaya, and watch the winds, pressure and rainfall of India respond.</p>
+  </div>
+  <div class="ro" id="ro" aria-live="polite">
+    <div><span>Date</span><b id="rDate">20 Jul</b><span id="rPhase">Monsoon</span></div>
+    <div><span>Monsoon covers</span><b id="rCov">100%</b><span>of India</span></div>
+    <div><span>Jun–Sep rain</span><b id="rPct">100%</b><span><span id="rCat" class="cat">Normal</span> · of LPA</span></div>
+  </div>
+</header>
+
+<main class="lab wrap">
+  <section>
+    <div class="mapbox" id="mapbox">
+      <svg id="base" viewBox="0 0 550 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <canvas id="wind" aria-hidden="true"></canvas>
+      <svg id="over" viewBox="0 0 550 550" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of India and the Indian Ocean showing winds, pressure and rainfall. Tap a point to see its rainfall through the year."></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="sub hint" style="margin-top:6px">Tap a city pin or anywhere in India to see its rainfall through the year.</p>
+    <div class="scrub">
+      <button id="play" aria-label="Play the year"><svg width="20" height="20" viewBox="0 0 20 20" id="playIco"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div>
+        <input type="range" id="day" min="0" max="364" step="1" value="200" aria-label="Day of the year">
+        <div class="months" id="months"></div>
+      </div>
+    </div>
+    <div class="card whyc">
+      <h2>Why the map looks like this</h2>
+      <ul class="why" id="why"></ul>
+    </div>
+  </section>
+
+  <aside class="deck">
+    <div class="grp">
+      <h3>Show on the map</h3>
+      <div class="seg" id="mode">
+        <button data-m="month" aria-pressed="true">Rain this month</button>
+        <button data-m="season" aria-pressed="false">Jun–Sep total</button>
+        <button data-m="dep" aria-pressed="false">Departure from normal</button>
+      </div>
+      <div class="seg" id="layers" style="margin-top:8px">
+        <button data-l="wind" aria-pressed="true">Winds</button>
+        <button data-l="pres" aria-pressed="true">Pressure and trough</button>
+        <button data-l="jet" aria-pressed="false">Jet streams</button>
+        <button data-l="front" aria-pressed="true">Monsoon front</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Ocean signals</h3>
+      <div class="ctl"><label for="enso">Pacific (ENSO) <output id="oEnso">Neutral</output></label><input type="range" id="enso" min="-2" max="2" step="0.5" value="0"><div class="ends"><span>La Niña</span><span>El Niño</span></div></div>
+      <div class="ctl"><label for="iod">Indian Ocean Dipole <output id="oIod">Neutral</output></label><input type="range" id="iod" min="-2" max="2" step="0.5" value="0"><div class="ends"><span>Negative</span><span>Positive</span></div></div>
+    </div>
+    <div class="grp">
+      <h3>Land drivers</h3>
+      <div class="ctl"><label for="tib">Tibetan Plateau heating <output id="oTib">Normal</output></label><input type="range" id="tib" min="-1" max="1" step="0.5" value="0"><div class="ends"><span>Heavy Eurasian snow</span><span>Hot plateau</span></div></div>
+      <div class="seg" style="margin-top:8px">
+        <button id="tGhats" aria-pressed="true">Western Ghats on</button>
+        <button id="tHim" aria-pressed="true">Himalaya on</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>Within the season</h3>
+      <div class="seg"><button id="bActive" aria-pressed="true">Active spell</button><button id="bBreak" aria-pressed="false">Break in monsoon</button></div>
+      <h3 style="margin-top:14px">Real-world presets</h3>
+      <div class="seg" id="presets"></div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap row3">
+  <div class="card">
+    <h2 id="cTitle">Mumbai</h2>
+    <p class="sub" id="cSub">Tap a city pin or any point in India.</p>
+    <div class="bars" id="bars"></div>
+    <div class="blab" id="blab"></div>
+    <p class="sub" style="margin-top:8px">Bars show this scenario, dashes a normal year.</p>
+  </div>
+  <div class="card">
+    <h2>Challenges <span id="chN" class="sub"></span></h2>
+    <ul class="ch" id="ch"></ul>
+  </div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>Exam lens: ten ideas this lab lets you see</h2>
+    <p>Each one sets the lab to the moment the idea shows most clearly. Read the note, press the button, then watch the map.</p>
+    <div class="cgrid" id="concepts"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<p class="foot wrap">A teaching model, not a forecast. Patterns follow IMD normals (onset over Kerala about 1 June, whole country by 8 July, withdrawal from 17 September to 15 October, Long Period Average 87 cm for 1971–2020); amounts and effect sizes are simplified. Practice prompts were written for this lab and are not past UPSC papers.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const VB=550,W0=45,N0=40,SC=10;
+const X=l=>(l-W0)*SC,Y=p=>(N0-p)*SC;
+const MD=[0,31,59,90,120,151,181,212,243,273,304,334,365];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* geography, [lon,lat] */
+const NB=[[68.8,24.3],[70,24.5],[71,24.4],[70.5,25.7],[70,26.5],[70.7,28],[72.5,30],[74.5,31],[74.6,32.5],[73.7,34.4],[72.5,35.8],[73.8,36.9],[75,37],[77.8,35.5],[80.2,35.6],[79.8,34.4],[78.8,33.2],[79,32.4],[78.5,31.4],[79.1,31],[80.3,30.4],[81,30],[80.1,28.8],[81.2,28.3],[82.7,27.4],[84.1,27.4],[85.5,26.7],[87.1,26.4],[88.1,26.5],[88.1,27.5],[88.8,28],[88.9,27.1],[89.8,26.8],[92,26.8],[92,27.8],[94,29.2],[96,29.4],[97.4,28.2],[96.2,27.3],[95.2,26.6],[94.6,25.5],[94.2,23.9],[93.4,23],[93.2,22],[92.6,22],[92.3,23.7],[91.6,23],[91.2,23.5],[91.6,24.2],[92.4,24.9],[92,25.2],[89.9,25.3],[89.8,26],[88.6,26.4],[88.1,25.4],[88.5,24.3],[88.7,23.2]];
+const COAST=[[89,22],[88,21.6],[87,21.5],[86,20],[84.5,19],[83.3,17.7],[82.3,16.6],[81.3,16.3],[80.9,15.8],[80.2,15],[80.2,13],[79.8,11.5],[79.8,10.3],[79.2,10.2],[78.2,8.9],[77.5,8.1],[76.5,9.5],[75.8,11.5],[74.8,13],[74,15],[73.3,17.5],[72.8,19.5],[72.7,21],[72.6,22.2],[72.1,21.2],[70.9,20.7],[69.2,22.3],[70.3,22.9],[69,22.8],[68.4,23.6]];
+const INDIA=NB.concat(COAST);
+const OUTN=[[30,42],[110,42],[110,22],[108,21.5],[106.5,20],[106,18],[108.5,15],[109,12],[107,10.5],[105,8.7],[104.8,10.5],[103,11],[101,12.8],[100,13.4],[99.2,10.5],[100.3,8],[101.3,6.8],[103.3,4],[104,1.4],[103.4,1.3],[101,2.8],[100.3,5],[98.3,8],[98.6,10],[97.7,16],[97,16.8],[95.4,15.8],[94.3,16.2],[94.6,18],[93.6,19.8],[92.4,20.8],[92,21.6],[91.5,22.8],[90.6,22.2],[89.6,21.9]];
+const WEST=[[67.3,24.5],[66.6,25.4],[64,25.3],[61.6,25.2],[58.8,25.5],[57.3,25.8],[56.6,27.1],[55,26.8],[53,26.8],[51,28.5],[50,30],[48.5,29.9],[48,29],[48.5,28],[50,26.5],[50.6,24.8],[51.6,24.2],[54,24.1],[56,24.8],[56.4,26.2],[57,24],[58.6,23.6],[59.8,22.4],[58.5,20.4],[57.7,19],[56.6,18.2],[55,17],[52.2,15.6],[49,14.1],[45,12.8],[43.4,12.6],[43.2,11.6],[44.5,10.4],[47,11.1],[51.2,11.8],[51,10.4],[50.8,9.2],[49.5,6.5],[48,4.5],[46,2],[43.5,-0.6],[41.5,-1.8],[40,-3],[39,-20],[30,-20]];
+const LAND=OUTN.concat(COAST,WEST);
+const ISL=[[[79.9,9.7],[80.3,9.8],[81.4,8.4],[81.9,7.2],[81.6,6.4],[80.6,5.9],[80,6.4],[79.8,8]],[[95.3,5.6],[97.5,5.2],[100.4,2.2],[103.8,-1],[106,-3],[106,-6],[104.5,-6],[101,-3],[98.7,.5],[96.8,2.5]],[[105.2,-6.8],[110,-6.8],[110,-8.2],[106,-7.5]],[[49.3,-12],[50.4,-15.3],[50,-17],[49.5,-20],[44,-20],[44.3,-17],[46.5,-15.8],[48,-13.5]]];
+const TIB=[[74.5,35.8],[80.2,35.9],[90,36.2],[97,34.5],[100.5,32],[99,29],[96.5,28.8],[94,29.4],[92,28],[88.8,28.2],[85.5,28.4],[82,29.8],[80.4,30.6],[79.2,31.2],[78.7,32.6],[77,34.5]];
+const HIM=[[72.8,35.5],[74.5,34.6],[76.5,33.4],[78.2,31.8],[80,30.4],[82,29.3],[84.2,28.4],[86.5,27.9],[88.5,27.8],[90.5,27.9],[92.5,27.9],[94.5,28.9],[96.5,28.6]];
+const GHR=[[77.2,8.4],[76.9,10],[76.3,11.5],[75.4,13],[74.3,15],[73.7,17.5],[73.45,19.5],[73.6,21]];
+const GH=GHR.map(p=>[p[1],p[0]]);
+const EC=[[8.1,77.5],[8.9,78.2],[9.3,79.2],[10.3,79.8],[11.5,79.8],[13,80.2],[15,80.2],[16.3,81.3]];
+const CITIES=[['Thiruvananthapuram',76.95,8.5],['Mumbai',72.88,19.07],['Pune',73.86,18.52],['Bengaluru',77.59,12.97],['Chennai',80.27,13.08],['Kolkata',88.36,22.57],['Delhi',77.21,28.61],['Jaisalmer',70.91,26.91],['Mawsynram',91.58,25.3],['Leh',77.58,34.15]];
+const SHOWN=new Set(['Mumbai','Chennai','Kolkata','Delhi','Jaisalmer','Mawsynram','Thiruvananthapuram','Bengaluru','Leh']);
+const LOFF={Pune:[0.7,-1.3,'start'],Bengaluru:[-0.7,-0.35,'end'],Kolkata:[-0.7,-0.35,'end'],Mawsynram:[-0.7,-0.35,'end'],Mumbai:[-0.7,0.6,'end'],Jaisalmer:[-0.7,-0.35,'end']};
+
+function interp(a,x){if(x<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++){if(x<=a[i][0]){const t=(x-a[i-1][0])/(a[i][0]-a[i-1][0]);return a[i-1][1]+t*(a[i][1]-a[i-1][1]);}}return a[a.length-1][1];}
+function pip(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+const pth=p=>'M'+p.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')+'Z';
+const pl=p=>'M'+p.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L');
+function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,t=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(px-ax-t*dx,py-ay-t*dy);}
+const smooth=t=>t*t*(3-2*t);
+
+/* rainfall model */
+function seasonS(lon,lat,g,h){
+  const t=clamp((lat-19)/5,0,1);
+  let grad=1100*clamp(0.1+(lon-68)/20,0.12,1.1);
+  if(!h&&lat>23)grad*=0.72;
+  let s=900*(1-t)+grad*t;
+  if(lat<14&&lon>77.8)s*=0.35;
+  if(lat>32.5)s*=0.12;
+  if(lat<21.8){
+    const cr=interp(GH,lat),tp=lat>19?clamp((21.8-lat)/2.8,0,1):1;
+    if(lon<cr+0.05)s+=(g?2000:300)*tp;
+    else if(g&&lon<cr+3.5)s-=480*(1-(lon-cr-0.05)/3.45)*tp;
+    else if(!g&&lon<cr+5)s+=120*tp;
+  }
+  if(lat>23.3&&lon>89.6)s+=h?400:150;
+  s+=(h?4000:1500)*Math.exp(-((lon-91.6)**2+(lat-25.3)**2)/0.25);
+  if(h){const d=segD(lon,lat,76.5,31,88.5,26.9);s+=650*Math.exp(-(d*d)/0.8);}
+  return Math.max(s,60);
+}
+function neS(lon,lat){
+  if(lat>16.5||lat<7.5)return 0;
+  const d=Math.max(0,interp(EC,lat)-lon);
+  let v=700*Math.exp(-(d*d)/2.2);
+  if(lon<77.3&&lat<12.5)v=Math.max(v,300);
+  if(lat>14.5)v*=clamp((16.5-lat)/2,0,1);
+  return v;
+}
+const wsh=d=>0.55+0.45*Math.sin(Math.PI*clamp((d-150)/140,0,1));
+function makeCell(lon,lat,g,h){
+  const on0=Math.max(151,151+1.1*Math.max(0,Math.min(lat,20)-9)+1.6*Math.max(0,lat-20)+(lat>20?Math.max(0,78-lon)*1.2:0)-Math.max(0,lon-85)*1.2);
+  const wd0=259+Math.max(0,30-lat)*1.4+(lon-72)*0.3;
+  let Wn=0;for(let d=Math.ceil(on0);d<=wd0;d++)Wn+=wsh(d);
+  let pre=0;
+  if(lat<15.5&&lon<interp(GH,lat)+1.5)pre=2.5;
+  if(lat>12&&lat<14.5&&lon>75&&lon<76.6)pre=Math.max(pre,2);
+  if(lat>20&&lon>84.5)pre=4;
+  if(lat>23.3&&lon>89.6)pre=7;
+  const bk=(lat>26.3||(lat>23.3&&lon>88))?1.9:(lat<14&&lon>77.8)?1.3:0.25;
+  return {lon,lat,on0,wd0,Wn:Math.max(Wn,1),S:seasonS(lon,lat,g,h),pre,ne:neS(lon,lat),post:2.5*clamp((18-lat)/4,0,1),wdist:lat>32.5?0.4:lat>29?1.5:(lat>26&&lon<80?0.6:0),bk};
+}
+function derive(s){return {F:1-(s.enso>0?0.07:0.045)*s.enso+0.085*s.iod+0.06*s.tib,NEf:1+0.06*s.enso+0.08*s.iod,on:2*s.enso-5*s.tib,wd:-3*s.enso,brk:s.brk,b0:s.b0};}
+function rain(c,d,P){
+  let r=0.03;
+  const on=c.on0+P.on,wd=c.wd0+P.wd;
+  if(d>=on&&d<=wd){let v=c.S*P.F/c.Wn*wsh(d);if(P.brk&&d>=P.b0&&d<P.b0+15)v*=c.bk;r+=v;}
+  else if(d<on&&d>=90)r+=c.pre*Math.min(1,(d-90)/50);
+  if(d>=273&&d<319)r+=c.post*(1-(d-273)/46);
+  if(d>=282&&d<=354)r+=c.ne*P.NEf/36*(d<314?(d-282)/32:(354-d)/40);
+  if(d<80||d>=335)r+=c.wdist;
+  return r;
+}
+function win(c,day,P){let s=0;for(let k=-15;k<15;k++)s+=rain(c,(day+k+365)%365,P);return s;}
+function jjas(c,P){let s=0;for(let d=151;d<=272;d++)s+=rain(c,d,P);return s;}
+function months(c,P){return MN.map((_,m)=>{let s=0;for(let d=MD[m];d<MD[m+1];d++)s+=rain(c,d,P);return s;});}
+
+/* grid */
+const GRID=[];
+for(let lon=68.25;lon<97.6;lon+=0.5)for(let lat=6.75;lat<37.6;lat+=0.5){
+  const ins=pip(lon,lat,INDIA)||pip(lon-.25,lat-.25,INDIA)||pip(lon+.25,lat-.25,INDIA)||pip(lon-.25,lat+.25,INDIA)||pip(lon+.25,lat+.25,INDIA);
+  if(ins)GRID.push([+lon.toFixed(2),+lat.toFixed(2),pip(lon,lat,INDIA)]);
+}
+const BASE=GRID.map(p=>makeCell(p[0],p[1],true,true));
+const P0=derive({enso:0,iod:0,tib:0,brk:false,b0:200});
+const BJ=BASE.map(c=>jjas(c,P0));
+const CORE=GRID.map(p=>p[2]);
+const mean=a=>{let s=0,n=0;a.forEach((v,i)=>{if(CORE[i]){s+=v;n++;}});return s/n;};
+const LPA=mean(BJ);
+const MASK=new Uint8Array(110*110);
+for(let j=0;j<110;j++)for(let i=0;i<110;i++){const lon=45+i*0.5+.25,lat=40-j*0.5-.25;MASK[j*110+i]=(pip(lon,lat,LAND)||ISL.some(q=>pip(lon,lat,q)))?1:0;}
+const isLand=(lon,lat)=>{const i=Math.floor((lon-45)*2),j=Math.floor((40-lat)*2);return i>=0&&i<110&&j>=0&&j<110&&MASK[j*110+i]===1;};
+
+/* state */
+const S={day:200,enso:0,iod:0,tib:0,g:true,h:true,brk:false,b0:200,mode:'month',L:{wind:true,pres:true,jet:false,front:true},sel:{name:'Mumbai',lon:72.88,lat:19.07},done:new Set()};
+let CELLS=BASE,P=P0,CJ=BJ.slice(),PCT=100,TL=0,SW=1,terrKey='11';
+
+function refreshParams(){
+  const k=(S.g?1:0)+''+(S.h?1:0);
+  if(k!==terrKey){terrKey=k;CELLS=GRID.map(p=>makeCell(p[0],p[1],S.g,S.h));}
+  P=derive(S);
+  CJ=CELLS.map(c=>jjas(c,P));
+  PCT=mean(CJ)/LPA*100;
+}
+
+/* colour */
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const RAMP=[[0,'#ead9a6'],[20,'#d6dc96'],[60,'#a6cf80'],[120,'#5fb37a'],[250,'#2a9486'],[450,'#2b6fa8'],[800,'#3a4596'],[1500,'#4b2a78']].map(r=>[r[0],hx(r[1])]);
+function ramp(v,k){for(let i=1;i<RAMP.length;i++){const a=RAMP[i-1],b=RAMP[i];if(v<=b[0]*k){const t=(v-a[0]*k)/((b[0]-a[0])*k);return 'rgb('+a[1].map((x,j)=>Math.round(x+t*(b[1][j]-x))).join(',')+')';}}const l=RAMP[RAMP.length-1][1];return 'rgb('+l.join(',')+')';}
+const DEP=[[60,'#1f4e9c','Large excess'],[20,'#3aa0c8','Excess'],[-19,'#4caf6a','Normal'],[-59,'#e8a33d','Deficient'],[-100,'#c8452c','Large deficient']];
+const depCol=p=>(DEP.find(d=>p>=d[0])||DEP[4])[1];
+
+/* build base svg */
+const base=$('base'),over=$('over'),box=$('mapbox');
+{
+  let h='<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5a80"/><stop offset="1" stop-color="#0c2f4a"/></linearGradient><clipPath id="ind"><path d="'+pth(INDIA)+'"/></clipPath><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#b9a67c"/><path d="M0 0V6" stroke="#a48f63" stroke-width="2"/></pattern></defs>';
+  h+='<rect width="550" height="550" fill="url(#sea)"/>';
+  h+='<path d="M0 '+Y(0)+'H550" stroke="#8fc3e0" stroke-opacity=".35" stroke-dasharray="4 5"/><path d="M0 '+Y(23.44)+'H550" stroke="#8fc3e0" stroke-opacity=".35" stroke-dasharray="4 5"/>';
+  h+='<path d="'+pth(LAND)+'" fill="#c6b68d" stroke="#e7dcc0" stroke-width=".8"/>';
+  h+=ISL.map(q=>'<path d="'+pth(q)+'" fill="#c6b68d" stroke="#e7dcc0" stroke-width=".8"/>').join('');
+  h+='<path d="'+pth(TIB)+'" fill="url(#hat)" opacity=".9"/>';
+  h+='<g clip-path="url(#ind)" id="cells">'+GRID.map((p,i)=>'<rect x="'+X(p[0]-.25).toFixed(1)+'" y="'+Y(p[1]+.25).toFixed(1)+'" width="5.2" height="5.2"/>').join('')+'</g>';
+  h+='<path d="'+pth(INDIA)+'" fill="none" stroke="#2c2416" stroke-width="1.3" stroke-linejoin="round"/>';
+  h+='<path id="him" d="'+pl(HIM)+'" fill="none" stroke="#5b4630" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="round"/>';
+  h+='<path id="gh" d="'+pl(GHR)+'" fill="none" stroke="#3d5a2a" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="round"/>';
+  base.innerHTML=h;
+}
+const RECTS=[...base.querySelectorAll('#cells rect')];
+
+/* overlay */
+function troughLat(lon){
+  const n=TL+SW*(80-lon)*0.22;
+  if(S.brk&&SW>0.6){const k=clamp(Math.min(lon-70,96-lon)/3,0,1);return n*(1-k)+(28.2+(80-lon)*0.08)*k;}
+  return n;
+}
+let fs=13;
+function txt(lon,lat,t,cls,anc){return '<text x="'+X(lon).toFixed(1)+'" y="'+Y(lat).toFixed(1)+'"'+(cls?' class="'+cls+'"':'')+(anc?' text-anchor="'+anc+'"':'')+'>'+t+'</text>';}
+function arrowPath(pts,col,w,op){return '<path d="'+pl(pts)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-opacity="'+op+'" stroke-linecap="round" marker-end="url(#ah)"/>';}
+function drawOver(){
+  const d=S.day,small=CW<560;
+  let h='<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>';
+  h+=txt(62,14,'Arabian Sea','sea','middle')+txt(89,14.5,'Bay of Bengal','sea','middle')+txt(76,-3.5,'Indian Ocean','sea','middle');
+  h+=txt(99.6,.5,'Equator','sea','end')+(small?'':txt(99.6,24.1,'Tropic of Cancer','sea','end'));
+  h+=small?txt(92,34.6,'Tibet','','middle'):txt(89,33,'Tibetan Plateau','','middle');
+  if(S.L.pres){
+    const pts=[];for(let lon=45;lon<=100;lon+=1)pts.push([lon,troughLat(lon)]);
+    h+='<path d="'+pl(pts)+'" fill="none" stroke="#ff7a4d" stroke-width="'+(fs*.35).toFixed(1)+'" stroke-dasharray="'+(fs*.9)+' '+(fs*.5)+'" stroke-linecap="round"/>';
+    const lab=SW>0.6?(S.brk?'Trough at the foothills':'Monsoon trough'):'ITCZ';
+    h+=txt(47,troughLat(47)+0.9,lab,'','start');
+    if(SW>0.6){h+=txt(70.3,27.6,'L','big','middle')+(small?'':txt(70.3,25.4,'Heat low','','middle'));h+=txt(50,-11.5,'H','big','middle')+txt(46.5,-13.6,'Mascarene High (≈30°S)','','start');}
+    else if(SW<0.25){h+=txt(68,37.2,'H','big','middle')+txt(68,35.1,'Central Asian high','','middle');}
+  }
+  if(S.L.front){
+    const cols={};
+    CELLS.forEach((c,i)=>{if(!GRID[i][2])return;const a=d>=c.on0+P.on&&d<=c.wd0+P.wd;if(a){cols[c.lon]=Math.max(cols[c.lon]||-99,c.lat);}});
+    const ks=Object.keys(cols).map(Number).sort((a,b)=>a-b);
+    const cov=coverage();
+    if(ks.length&&cov<0.995){
+      const pts=ks.map(k=>[k,cols[k]+.25]);
+      h+='<path d="'+pl(pts)+'" fill="none" stroke="#fff" stroke-width="'+(fs*.28).toFixed(1)+'" stroke-dasharray="1 '+(fs*.5).toFixed(1)+'" stroke-linecap="round"/>';
+      const top=pts.reduce((a,b)=>b[1]>a[1]?b:a);
+      const lbl=d>230?'Withdrawal line':'Northern limit of monsoon';
+      const lp=pts[Math.floor(pts.length*0.15)];
+      h+=txt(Math.max(lp[0],64),lp[1]+1.1,lbl,'','start');
+    }
+  }
+  if(S.L.jet){
+    if(SW<0.6)h+=arrowPath([[45,31],[60,29.5],[70,27.6],[80,27],[90,27.2],[100,29.5]],'#ffffff',fs*.7,.55)+txt(52,31.6,'Subtropical westerly jet','','start');
+    else{h+=arrowPath([[45,39.3],[70,39.6],[100,39.2]],'#ffffff',fs*.7,.55)+txt(52,38.1,'Westerly jet moves north of Tibet','','start');
+      if(d>=148&&d<=275){const op=clamp(0.3+0.35*P.F,0.2,0.75);h+=arrowPath([[100,15.5],[85,14.5],[70,13.8],[55,13],[47,12.5]],'#ffd8c9',fs*(0.45+0.4*P.F),op)+txt(97,16.6,'Tropical easterly jet','','end');h+=txt(88,30.6,'High aloft','','middle');}}
+  }
+  if(SW>0.6&&S.L.wind)h+=txt(49.6,3,'Somali jet','','start');
+  CITIES.forEach((c,ci)=>{const sel=S.sel.name===c[0];const lo=LOFF[c[0]]||[0.7,-0.35,'start'];h+='<g class="pin" data-c="'+ci+'" tabindex="0" role="button" aria-label="'+c[0]+'"><circle cx="'+X(c[1]).toFixed(1)+'" cy="'+Y(c[2]).toFixed(1)+'" r="'+(fs*1.6).toFixed(1)+'" fill="transparent"/><circle cx="'+X(c[1]).toFixed(1)+'" cy="'+Y(c[2]).toFixed(1)+'" r="'+(fs*(sel?.42:.28)).toFixed(1)+'" fill="'+(sel?'#e0532b':'#fff')+'" stroke="#0b2232" stroke-width="'+(fs*.1).toFixed(1)+'"/>';if(!small||SHOWN.has(c[0])||sel){h+=txt(c[1]+lo[0],c[2]+lo[1],(small&&c[0]==='Thiruvananthapuram'&&!sel)?'Tvm':c[0],sel?'selc':'',lo[2]);}h+='</g>';});
+  if(!CITIES.some(c=>c[0]===S.sel.name))h+='<circle cx="'+X(S.sel.lon)+'" cy="'+Y(S.sel.lat)+'" r="'+(fs*.45)+'" fill="#e0532b" stroke="#fff" stroke-width="'+(fs*.12)+'"/>';
+  over.innerHTML=h;
+}
+function coverage(){let a=0,n=0;CELLS.forEach((c,i)=>{if(!GRID[i][2])return;n++;if(S.day>=c.on0+P.on&&S.day<=c.wd0+P.wd)a++;});return a/n;}
+
+/* cells + legend */
+let lastLegend='';
+function drawCells(){
+  if(S.mode==='month')CELLS.forEach((c,i)=>RECTS[i].setAttribute('fill',ramp(win(c,S.day,P),1)));
+  else if(S.mode==='season')CJ.forEach((v,i)=>RECTS[i].setAttribute('fill',ramp(v,4)));
+  else CJ.forEach((v,i)=>RECTS[i].setAttribute('fill',depCol((v/BJ[i]-1)*100)));
+  const k=S.mode;
+  if(k!==lastLegend){lastLegend=k;
+    let h;
+    if(k==='dep')h=DEP.map(d=>'<span><i style="background:'+d[1]+'"></i>'+d[2]+'</span>').join('')+'<span>Jun–Sep vs normal year</span>';
+    else{const m=k==='month'?1:4;h='<span>'+(k==='month'?'Rain in the 30 days around this date, mm':'Jun–Sep total, mm')+'</span>'+[0,60,120,250,450,800,1500].map(v=>'<span><i style="background:'+ramp(v*m,m)+'"></i>'+(v*m).toLocaleString('en-IN')+(v===1500?'+':'')+'</span>').join('');}
+    $('legend').innerHTML=h;}
+  $('gh').setAttribute('stroke-opacity',S.g?1:.25);$('him').setAttribute('stroke-opacity',S.h?1:.25);
+}
+
+/* phases */
+function phase(){
+  const d=S.day,kon=151+P.on,full=Math.max(...CELLS.map(c=>c.on0))+P.on,w1=Math.min(...CELLS.filter((c,i)=>GRID[i][2]).map(c=>c.wd0))+P.wd,w2=Math.max(...CELLS.filter((c,i)=>GRID[i][2]).map(c=>c.wd0))+P.wd;
+  if(d<59||d>=355)return 'cold';if(d<kon)return 'hot';if(d<full)return 'adv';if(d<w1)return 'peak';if(d<w2)return 'ret';return 'ne';
+}
+const PH={cold:['Cold weather season','A high over Central Asia sends dry north-easterly winds across India, blowing from land to sea, so most of the country is dry. The subtropical westerly jet runs just south of the Himalaya and steers western disturbances that bring winter rain and snow to the north-west, which the rabi wheat crop relies on.'],
+hot:['Hot weather season','The land heats faster than the sea, so a heat low deepens over the Thar and north-west India while the ITCZ creeps north. Local storms come before the monsoon: mango showers in Kerala and coastal Karnataka, blossom showers for coffee in Karnataka, and Kalbaisakhi (nor\'westers) in Bengal and Assam.'],
+adv:['Southwest monsoon advancing','South-east trades cross the equator and the Coriolis force turns them south-westerly, with the Somali jet off East Africa feeding them in. The Arabian Sea branch reaches Kerala first. The Bay of Bengal branch is turned west by the north-eastern hills and the Himalaya, so it moves up the Ganga plain.'],
+peak:['Monsoon over all of India','Rain is heaviest where moist winds are forced to rise: the windward Western Ghats and the hills of the north-east, around Mawsynram. East of the Ghats lies a rain shadow, and along the Ganga plain rain falls off from east to west as the Bay branch loses moisture.'],
+ret:['Monsoon retreating','The monsoon withdraws from west Rajasthan around 17 September and leaves the south by mid-October. Clear skies over wet ground give the humid "October heat", and the trough and the winds slide back south.'],
+ne:['Northeast monsoon','Retreating north-easterly winds pick up moisture over the Bay of Bengal and drop it on the Tamil Nadu coast, which gets most of its year\'s rain now, often with cyclones. Most of the rest of India is dry.']};
+function whyList(){
+  const p=phase(),L=[PH[p][1]];
+  if(S.enso>=1)L.push('El Niño: warm water in the east Pacific shifts the Walker circulation, so air sinks over India. The monsoon weakens and onset comes late.');
+  if(S.enso<=-1)L.push('La Niña: a strong Walker circulation lifts air over the warm west Pacific and Indian Ocean side, and the monsoon is usually above normal.');
+  if(S.iod>=1)L.push('Positive IOD: the western Indian Ocean is warmer than the east, sending more moisture towards India. It can cancel an El Niño, as in 1997.');
+  if(S.iod<=-1)L.push('Negative IOD: the warm water shifts east towards Indonesia and pulls convection away from India.');
+  if(S.tib>=0.5)L.push('Hot plateau: a strong Tibetan heat source builds the high aloft that drives the tropical easterly jet, so the monsoon comes early and strong.');
+  if(S.tib<=-0.5)L.push('Heavy Eurasian snow: spring heat goes into melting snow, the plateau warms late, and the monsoon is later and weaker.');
+  if(!S.g)L.push('No Western Ghats: the west coast loses its orographic rain and the Deccan rain shadow disappears.');
+  if(!S.h)L.push('No Himalaya: monsoon air is no longer trapped over India, so the north and north-east dry out. In winter, freezing Central Asian air would also sweep across the plains.');
+  if(S.brk)L.push('Break in the monsoon: the trough jumps to the Himalayan foothills. Rain falls along the foothills, in the north-east and in Tamil Nadu while central India and the west coast stay dry.');
+  return L;
+}
+
+/* challenges */
+const cellAt=(lon,lat)=>makeCell(lon,lat,S.g,S.h);
+const MUM=()=>win(cellAt(72.88,19.07),S.day,P),CHE=()=>win(cellAt(80.27,13.08),S.day,P);
+const CH=[
+ ['Bring the monsoon to Kerala','Drag the date to early June.',()=>S.day>=151+P.on&&S.day<=170+P.on],
+ ['Cover the whole country','Turn on "Monsoon front" and find the date it disappears.',()=>coverage()>=0.995],
+ ['Make Chennai wetter than Mumbai','Think about when Tamil Nadu gets its rain.',()=>{const c=CHE();return c>MUM()&&c>60;}],
+ ['Engineer a drought below 90% of LPA','Try the Pacific first.',()=>PCT<90],
+ ['Rescue an El Niño year to normal','Keep El Niño on and use the Indian Ocean.',()=>S.enso>=1&&PCT>=96],
+ ['Erase the Deccan rain shadow','Switch to Jun–Sep total, then change the terrain.',()=>!S.g],
+ ['Trigger a break in the monsoon','Where does the rain go?',()=>S.brk]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+
+/* climograph */
+function drawClimo(){
+  const s=S.sel,c=cellAt(s.lon,s.lat),b=makeCell(s.lon,s.lat,true,true);
+  const a=months(c,P),n=months(b,P0),mx=Math.max(10,...a,...n);
+  const cm=MD.findIndex(v=>v>S.day)-1;
+  $('cTitle').textContent=s.name;
+  const tot=a.reduce((x,y)=>x+y,0),nt=n.reduce((x,y)=>x+y,0);
+  $('cSub').textContent=Math.round(tot).toLocaleString('en-IN')+' mm a year in this scenario, '+Math.round(nt).toLocaleString('en-IN')+' mm in a normal year. '+MN[cm]+': '+Math.round(a[cm]).toLocaleString('en-IN')+' mm.';
+  $('bars').innerHTML=a.map((v,i)=>'<div class="bar'+(i===cm?' cur':'')+'" title="'+MN[i]+' '+Math.round(v)+' mm"><i style="height:'+(v/mx*100).toFixed(1)+'%"></i><u style="bottom:'+(n[i]/mx*100).toFixed(1)+'%"></u></div>').join('');
+}
+
+/* render */
+function render(full){
+  TL=8+17*Math.cos(2*Math.PI*(S.day-200)/365)+1.2*S.tib;
+  SW=smooth(clamp((TL-3)/17,0,1));
+  drawCells();drawOver();
+  const m=MD.findIndex(v=>v>S.day)-1;
+  $('rDate').textContent=(S.day-MD[m]+1)+' '+MN[m];
+  $('rPhase').textContent=PH[phase()][0];
+  $('rCov').textContent=Math.round(coverage()*100)+'%';
+  $('rPct').textContent=Math.round(PCT)+'%';
+  $('rCat').textContent=PCT<90?'Deficient':PCT<96?'Below normal':PCT<=104?'Normal':PCT<=110?'Above normal':'Excess';
+  $('months').innerHTML=MN.map((x,i)=>'<span'+(i===m?' class="on"':'')+'>'+(CW<560?x[0]:x)+'</span>').join('');
+  const dr=$('day');dr.value=S.day;dr.style.setProperty('--p',(S.day/364*100)+'%');
+  $('why').innerHTML=whyList().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=S.done.size+' of '+CH.length+' done';
+  drawClimo();
+  if(reduce)staticWind();
+}
+
+/* controls */
+const lab={enso:['Strong La Niña','La Niña','Weak La Niña','','Neutral','','Weak El Niño','El Niño','Strong El Niño'],iod:['Strong negative','Negative','Weak negative','','Neutral','','Weak positive','Positive','Strong positive'],tib:['Heavy snow, cool','Some extra snow','Normal','Warm plateau','Hot plateau']};
+function syncCtl(){
+  ['enso','iod'].forEach(k=>{const e=$(k);e.value=S[k];e.style.setProperty('--p',((S[k]+2)/4*100)+'%');$(k==='enso'?'oEnso':'oIod').textContent=lab[k][Math.round((S[k]+2)*2)]||'';});
+  const t=$('tib');t.value=S.tib;t.style.setProperty('--p',((S.tib+1)/2*100)+'%');$('oTib').textContent=lab.tib[Math.round((S.tib+1)*2)];
+  $('tGhats').setAttribute('aria-pressed',S.g);$('tGhats').textContent=S.g?'Western Ghats on':'Western Ghats flattened';
+  $('tHim').setAttribute('aria-pressed',S.h);$('tHim').textContent=S.h?'Himalaya on':'Himalaya removed';
+  $('bActive').setAttribute('aria-pressed',!S.brk);$('bBreak').setAttribute('aria-pressed',S.brk);
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  document.querySelectorAll('#layers button').forEach(b=>b.setAttribute('aria-pressed',!!S.L[b.dataset.l]));
+}
+function apply(){refreshParams();syncCtl();render();}
+['enso','iod','tib'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;apply();}));
+$('day').addEventListener('input',e=>{S.day=+e.target.value;render();});
+$('tGhats').onclick=()=>{S.g=!S.g;apply();};
+$('tHim').onclick=()=>{S.h=!S.h;apply();};
+function setBreak(on){S.brk=on;if(on){if(S.day<175||S.day>240)S.day=200;S.b0=S.day;}apply();}
+$('bActive').onclick=()=>setBreak(false);
+$('bBreak').onclick=()=>setBreak(true);
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;syncCtl();render();});
+document.querySelectorAll('#layers button').forEach(b=>b.onclick=()=>{S.L[b.dataset.l]=!S.L[b.dataset.l];syncCtl();if(!S.L.wind)clearWind();render();});
+
+const PRE=[['Normal year',{enso:0,iod:0,tib:0}],['El Niño drought, 2009-like',{enso:2,iod:0,tib:-0.5}],['El Niño + positive IOD, 1997-like',{enso:2,iod:2,tib:0}],['Positive IOD surplus, 2019-like',{enso:0.5,iod:2,tib:0}],["La Niña surplus",{enso:-2,iod:0,tib:0}]];
+$('presets').innerHTML=PRE.map((p,i)=>'<button data-p="'+i+'">'+p[0]+'</button>').join('');
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{const p=PRE[+b.dataset.p][1];Object.assign(S,p,{g:true,h:true,brk:false});S.mode=+b.dataset.p?'dep':'month';apply();});
+
+over.addEventListener('keydown',e=>{const hit=e.target.closest&&e.target.closest('[data-c]');if(hit&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const c=CITIES[+hit.dataset.c];S.sel={name:c[0],lon:c[1],lat:c[2]};render();}});
+over.addEventListener('click',e=>{
+  const hit=e.target.closest&&e.target.closest('[data-c]');
+  if(hit){const c=CITIES[+hit.dataset.c];S.sel={name:c[0],lon:c[1],lat:c[2]};render();return;}
+  const r=over.getBoundingClientRect(),k=Math.max(r.width,r.height)/VB;
+  const x=(e.clientX-r.left-(r.width-VB*k)/2)/k,y=(e.clientY-r.top-(r.height-VB*k)/2)/k;
+  const lon=x/SC+W0,lat=N0-y/SC;
+  if(!pip(lon,lat,INDIA))return;
+  const near=CITIES.find(c=>Math.hypot(c[1]-lon,c[2]-lat)<0.8);
+  S.sel=near?{name:near[0],lon:near[1],lat:near[2]}:{name:lat.toFixed(1)+'°N, '+lon.toFixed(1)+'°E',lon,lat};
+  render();
+});
+
+/* concepts */
+const CON=[
+ ['Differential heating','The land heats faster than the sea, so a heat low over north-west India pulls in moist ocean air. It explains the seasons, not the sudden burst.',{day:135,mode:'month',L:{pres:true,wind:true}}],
+ ['Northward shift of the ITCZ','In summer the ITCZ moves to about 25°N as the monsoon trough. South-east trades cross the equator and turn south-west.',{day:200,L:{pres:true,wind:true}}],
+ ['Jet streams','In early June the subtropical westerly jet leaves the south of the Himalaya and the tropical easterly jet forms over the peninsula. The burst over Kerala follows.',{day:152,L:{jet:true}}],
+ ['Tibetan Plateau','A heat source about 4.5 km up. Its high aloft drives the easterly jet. Heavy Eurasian snow in winter delays and weakens the monsoon.',{tib:1,day:165,L:{jet:true}}],
+ ['El Niño and Walker circulation','Warm east Pacific water moves rising air away from India. Most of India\'s major droughts have come in El Niño years.',{preset:1}],
+ ['Indian Ocean Dipole','A warmer west Indian Ocean feeds the monsoon and can cancel El Niño, as it did in 1997.',{preset:2}],
+ ['Orographic rain and rain shadow','Mumbai and Pune are 120 km apart. Compare their Jun–Sep totals, then flatten the Ghats.',{mode:'season',sel:2}],
+ ['Active and break spells','In a break the trough sits at the Himalayan foothills for days or weeks; Assam floods while Maharashtra waits.',{brk:true}],
+ ['Northeast monsoon','Tamil Nadu is in the rain shadow in summer and gets its main rain from October to December.',{day:318,sel:4}],
+ ['Western disturbances','Low-pressure systems from the Mediterranean ride the westerly jet and give the north-west its winter rain.',{day:20,sel:6,L:{jet:true}}]];
+$('concepts').innerHTML=CON.map((c,i)=>'<div class="concept"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+i+'">Show me</button></div>').join('');
+document.querySelectorAll('#concepts button').forEach(b=>b.onclick=()=>{
+  const g=CON[+b.dataset.k][2];
+  Object.assign(S,{enso:0,iod:0,tib:0,g:true,h:true,brk:false,mode:'month'});
+  if(g.preset!==undefined){Object.assign(S,PRE[g.preset][1]);S.mode='dep';}
+  ['day','tib','mode'].forEach(k=>{if(g[k]!==undefined)S[k]=g[k];});
+  if(g.L)Object.assign(S.L,g.L);
+  if(g.sel!==undefined){const c=CITIES[g.sel];S.sel={name:c[0],lon:c[1],lat:c[2]};}
+  if(g.brk){S.brk=true;S.day=200;S.b0=200;}
+  apply();$('mapbox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+});
+$('qs').innerHTML=['Why does Tamil Nadu get most of its rain from October to December, when most of India is dry?','How can a positive Indian Ocean Dipole cancel the effect of El Niño on the Indian monsoon?','Rainfall falls from east to west along the Ganga plain but from west to east across the peninsula. Explain both.'].map(q=>'<div><h3 style="color:#fff">Practice prompt</h3><p>'+q+'</p></div>').join('');
+
+/* winds */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('wind'),cx=cv.getContext('2d');
+let CW=0,K=1,DPR=1;
+function wind(lon,lat){
+  let su,sv;
+  if(lat<-3){su=-0.7;sv=0.55;}else if(lat<5){const t=(lat+3)/8;su=-0.7+1.75*t;sv=0.55+0.15*t;}else{su=1;sv=0.45;}
+  if(lon<57&&lat>-8&&lat<13){const k=Math.exp(-(((lon-50.5)/3.5)**2));su+=0.5*k;sv+=1.1*k*(lat<7?1:0.5);}
+  if(lon>83&&lat>8&&lat<23){const k=clamp((lon-83)/5,0,1);su=su*(1-k)+0.35*k;sv=sv*(1-k)+1.05*k;}
+  if(lat>troughLat(lon)&&lat<30.5&&lon>69&&lon<92){su=-0.95;sv=0.12;}
+  if(lat>30&&lon>72){if(S.h){su*=0.12;sv*=0.12;}else{sv=Math.abs(sv)+0.3;}}
+  let wu,wv;
+  if(lat>2){wu=-0.8;wv=-0.5;if(lat>30&&lon<82){wu=0.8;wv=-0.15;}}else if(lat>TL){wu=0.55;wv=-0.45;}else{wu=-0.7;wv=0.5;}
+  const f=clamp(P.F,0.6,1.3);
+  return [SW*su*f+(1-SW)*wu*0.8,SW*sv*f+(1-SW)*wv*0.8];
+}
+const view=()=>{const r=box.getBoundingClientRect();return r;};
+function sizeCanvas(){
+  const r=box.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);CW=r.width;K=Math.max(r.width,r.height)/VB;
+  fs=13/K;over.style.fontSize=fs+'px';over.style.setProperty('--halo',(3.4/K)+'px');
+}
+const toPx=(lon,lat)=>{const r=box.getBoundingClientRect();return [((X(lon)*K)+(r.width-VB*K)/2)*DPR,((Y(lat)*K)+(r.height-VB*K)/2)*DPR];};
+let PS=[];
+function spawn(p){p.lon=45+Math.random()*55;p.lat=-15+Math.random()*55;p.age=Math.floor(Math.random()*90);return p;}
+function initP(){const n=CW<500?420:700;PS=[];for(let i=0;i<n;i++)PS.push(spawn({}));}
+function clearWind(){cx.clearRect(0,0,cv.width,cv.height);}
+function step(){
+  if(!S.L.wind||reduce)return;
+  cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,0.09)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.globalCompositeOperation='source-over';cx.lineWidth=1.3*DPR;cx.lineCap='round';
+  const r=box.getBoundingClientRect(),ox=(r.width-VB*K)/2*DPR,oy=(r.height-VB*K)/2*DPR,k=K*DPR*SC;
+  const sea=[],land=[];
+  for(const p of PS){
+    const w=wind(p.lon,p.lat),sp=0.075;
+    const nl=p.lon+w[0]*sp,nt=p.lat+w[1]*sp;
+    const x1=(p.lon-W0)*k+ox,y1=(N0-p.lat)*k+oy,x2=(nl-W0)*k+ox,y2=(N0-nt)*k+oy;
+    (isLand(p.lon,p.lat)?land:sea).push(x1,y1,x2,y2);
+    p.lon=nl;p.lat=nt;p.age++;
+    if(p.age>110||nl<45||nl>100||nt<-15||nt>40||Math.hypot(w[0],w[1])<0.05)spawn(p),p.age=0;
+  }
+  const dr=(a,c)=>{cx.strokeStyle=c;cx.beginPath();for(let i=0;i<a.length;i+=4){cx.moveTo(a[i],a[i+1]);cx.lineTo(a[i+2],a[i+3]);}cx.stroke();};
+  dr(sea,'rgba(255,255,255,0.85)');dr(land,'rgba(14,40,56,0.7)');
+}
+function staticWind(){
+  clearWind();if(!S.L.wind)return;
+  const r=box.getBoundingClientRect(),ox=(r.width-VB*K)/2*DPR,oy=(r.height-VB*K)/2*DPR,k=K*DPR*SC;
+  cx.lineWidth=1.6*DPR;
+  for(let lon=47;lon<100;lon+=3.5)for(let lat=-13;lat<39;lat+=3.5){
+    const w=wind(lon,lat),m=Math.hypot(w[0],w[1]);if(m<0.05)continue;
+    const L=1.2*Math.min(1.4,m),ux=w[0]/m,uy=w[1]/m;
+    const x=(lon-W0)*k+ox,y=(N0-lat)*k+oy,x2=x+ux*L*k,y2=y-uy*L*k;
+    cx.strokeStyle=isLand(lon,lat)?'rgba(14,40,56,.8)':'rgba(255,255,255,.9)';
+    cx.beginPath();cx.moveTo(x,y);cx.lineTo(x2,y2);
+    const a=Math.atan2(-uy,ux),h=0.45*k;cx.lineTo(x2-h*Math.cos(a-0.5),y2-h*Math.sin(a-0.5));cx.moveTo(x2,y2);cx.lineTo(x2-h*Math.cos(a+0.5),y2-h*Math.sin(a+0.5));cx.stroke();
+  }
+}
+let playing=false,last=0;
+function loop(t){
+  if(playing&&t-last>70){last=t;S.day=(S.day+2)%365;render();}
+  step();requestAnimationFrame(loop);
+}
+$('play').onclick=()=>{playing=!playing;$('play').setAttribute('aria-label',playing?'Pause':'Play the year');$('playIco').innerHTML=playing?'<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z" fill="currentColor"/>':'<path d="M5 3l12 7-12 7z" fill="currentColor"/>';if(reduce&&playing){const iv=setInterval(()=>{if(!playing){clearInterval(iv);return;}S.day=(S.day+3)%365;render();},250);}};
+const ro=new ResizeObserver(()=>{sizeCanvas();if(!PS.length)initP();drawOver();if(reduce)staticWind();});
+ro.observe(box);
+sizeCanvas();initP();syncCtl();render();
+if(!reduce)requestAnimationFrame(loop);
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="Back to the full picture"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">Hide view</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'Show view':'Hide view';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    R=new Map();[cfg.picture,...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#mapbox',ro:'#ro',zone:'.deck'});
+</script>
+
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 "Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="About this lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="Resize panel"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'Monsoon Lab',
+ picture:'#mapbox',
+ float:['#legend','#ro'],
+ bar:'.scrub',
+ reveal:'#concepts button,#presets button',
+ tabs:[
+  {label:'Layers',icon:'layers',title:'Show on the map',items:['.deck .grp:nth-of-type(1)']},
+  {label:'Drivers',icon:'sliders',title:'Oceans and land',items:['.deck .grp:nth-of-type(2)','.deck .grp:nth-of-type(3)']},
+  {label:'Season',icon:'calendar',title:'Spells and real years',items:['.deck .grp:nth-of-type(4)']},
+  {label:'Rainfall',icon:'chart',title:'Rainfall by month',hint:'Tap the map for a place',badge:'#cTitle',items:['.row3>.card:first-child']},
+  {label:'Goals',icon:'target',title:'Challenges',badge:'#chN',items:['.row3>.card:last-child']},
+  {label:'Learn',icon:'book',title:'Learn',items:['header.top p','.whyc','.lens','.foot']}
+ ],
+ css:`
+html.pa-on #pa .grp{background:none;border:0;padding:0;border-radius:0}
+html.pa-on #pa .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+html.pa-on #pa .pa-pane .grp:only-child>h3:first-child,html.pa-on #pa .pa-pane:first-child .grp>h3:first-child{display:none}
+html.pa-on #pa .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+html.pa-on #pa .seg button{flex:1 1 auto}
+html.pa-on #pa .card{border-top:0;padding-top:0}
+html.pa-on #pa .card>h2{font-size:20px}
+html.pa-on #pa .row3>.card:last-child>h2,html.pa-on #pa .pa-pane .card>h2:has(#chN){display:none}
+html.pa-on #pa .bars{height:110px;margin-top:8px}
+html.pa-on #pa .card>h2{font-size:18px!important}
+html.pa-on #pa .whyc>h2{font-size:18px}
+html.pa-on #pa header.top p,html.pa-on #pa p:first-child{color:var(--mute)}
+html.pa-on #pa .lens{border-radius:14px;padding:16px 14px}
+html.pa-on #pa .lens .wrap{padding:0}
+html.pa-on #pa .lens h2{font-size:19px}
+html.pa-on #pa .cgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+html.pa-on #pa .foot{font-size:12.5px;color:var(--mute);padding:0}
+html.pa-on #pa .scrub{gap:12px}
+html.pa-on #pa .scrub #play{width:46px;height:46px;min-height:46px}
+html.pa-on #pa .months{font-size:12px}
+html.pa-on #pa #legend{color:#e6eef4;font-size:12px;gap:3px 8px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+html.pa-on #pa #legend i{width:14px;height:9px}
+html.pa-on #pa #legend{flex-wrap:wrap;gap:2px 7px;font-size:12px}
+html.pa-on #pa #legend>span:not(:has(i)){flex-basis:100%;order:-1;opacity:.85}
+html.pa-on #pa #ro>div>span:first-child{display:none}
+html.pa-on #pa #ro>div:nth-child(2)>b:before{content:"Covers ";font:500 12.5px Inter,sans-serif;color:#b9c9d6}
+html.pa-on #pa #ro>div:nth-child(3)>b:before{content:"Season ";font:500 12.5px Inter,sans-serif;color:#b9c9d6}
+html.pa-on #pa #ro .cat~*,html.pa-on #pa #ro b~span:has(.cat){font-size:0!important}
+html.pa-on #pa #ro .cat{font-size:12.5px!important;font-weight:700}
+html.pa-on #pa #ro{flex-wrap:wrap!important;order:-1}
+html.pa-on #pa #ro>div{padding:4px 10px!important;white-space:nowrap}
+html.pa-on #pa #ro{position:static;display:flex;flex-wrap:wrap;gap:6px;background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+html.pa-on #pa #ro>div{background:rgba(8,22,36,.78);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;display:flex;gap:6px;align-items:baseline;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.pa-on #pa #ro>div>span:first-child{font-size:12px;color:#b9c9d6}
+html.pa-on #pa #ro b{font-size:14.5px;margin:0;color:#fff}
+html.pa-on #pa #ro b~span{display:none}
+html.pa-on #pa #ro b~span:has(.cat){display:inline;font-size:12px;color:#b9c9d6}
+`
+});
+</script><!--/PHONE-->
+</body>
+</html>

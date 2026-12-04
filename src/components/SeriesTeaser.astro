@@ -1,0 +1,32 @@
+---
+// "Basic Structure", Season 1 (Polity): teaser only. Scripts exist (4 Dec 2026); no episode is made yet, so this says
+// "in the works" and promises no date. Owner to decide whether it goes live before episode 1 exists.
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+import '../styles/labs.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const EPS: [string, string][] = [
+  ['We, the People', 'Preamble'], ['Equal Protection', 'Art. 1–18'], ['Reasonable Restrictions', 'Art. 19–22'],
+  ['The Heart and Soul', 'Art. 23–32'], ['Basic Structure', 'Art. 368'], ['Quorum', 'Parliament'],
+  ['Aid and Advice', 'President'], ['Union of States', 'Federalism'], ['Gram Sabha', 'Part IX'], ['The Last Word', 'Supreme Court'],
+];
+---
+<section class="sec bs" id="basic-structure" data-say="Six aspirants, one rented house, and the whole of Polity. We're making it now.">
+  <div class="wrap bs-grid">
+    <div>
+      <p class="kick">An Aspiran original series · in the works</p>
+      <h2>Basic Structure</h2>
+      <p class="bs-tagline">"Some things in you can be amended. Some things can't."</p>
+      <p>Six aspirants, one rented house in Bengaluru, one exam cycle from Prelims to the final list. A drama where the Constitution is the plot: when a character is detained, outvoted or evicted, the episode teaches the Article that applies, and they use it.</p>
+      <ul class="bs-cast">
+        <li><b>Season 1</b> · Polity</li><li><b>10</b> episodes</li><li>A 60-second recap card in every episode</li>
+      </ul>
+      <div class="ctas"><a class="btn primary big" href={joinUrl('series-teaser', lang)} data-cta="join" data-where="series-teaser">Join free</a></div>
+    </div>
+    <div class="bs-door" aria-label="Season 1 episodes, chalked on a teak door">
+      <p class="bs-chalk" style="font-size:22px;margin:0">The Door · Season 1</p>
+      <ol class="bs-chalk">{EPS.map(([t, a]) => <li>{t} <span class="art">{a}</span></li>)}</ol>
+    </div>
+  </div>
+</section>

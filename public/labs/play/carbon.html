@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Budget Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an Aspiran concept lab for GS3 environment: calm, exact, honest about uncertainty
+   IDEA the world's carbon budget as a tank that every year's emissions drain, and the warming that follows
+   PICTURE an emissions pathway chart to 2100 with the warming line over it, the 1.5°C and 2°C lines, and a budget tank emptying
+   COLOUR white ground, ink; emissions grey-brown, removals green; warming line vermilion #e0532b; 1.5°C amber, 2°C red
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: chart and tank left, readouts and controls right; phone: chart, readouts, the three key sliders, then the rest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:22px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:600 16px Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:9px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.ro b{font:800 21px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{padding:7px 10px}.ro b{font-size:18px}.ro small{font-size:12px}h1{font-size:27px}header.top p{font-size:15px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:8px 24px;align-items:start}
+#ch1{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
+.tank{margin-top:16px}
+.tank .bar{position:relative;height:30px;border-radius:8px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.tank .bar i{position:absolute;top:0;bottom:0;left:0;background:#8a6a4f}
+.tank .bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.tank .tl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px;gap:8px}
+.side{display:flex;flex-direction:column;gap:16px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:4px}
+.big{font:800 clamp(40px,6vw,60px)/1 "Inter Tight",sans-serif;color:var(--acc)}
+.bigl{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">How much more carbon can the world emit?</h1>
+  <p>Warming tracks the total CO₂ ever emitted, not the yearly rate. So the world has a budget: once it is spent, temperatures stop rising only when emissions reach net zero. Shape the world's emissions to 2100 and watch the budget drain and the warming climb.</p>
+  <div class="pre" id="pre"></div>
+</header>
+
+<section class="wrap main">
+  <div>
+    <svg id="ch1" viewBox="0 0 640 360" role="img" aria-label="World CO2 emissions and warming, 2000 to 2100"></svg>
+    <div class="lg"><span style="--c:#8a6a4f">CO₂ emissions (left scale)</span><span style="--c:#1f8a5b">Removals</span><span style="--c:#e0532b">Warming (right scale)</span></div>
+    <div class="tank"><h3 id="tankH"></h3><div class="bar" id="tank"></div><div class="tl" id="tankL"></div></div>
+  </div>
+  <div class="side">
+    <div><div class="bigl">Warming in 2100, above 1850–1900</div><div class="big" id="t2100"></div></div>
+    <div class="ro" id="ro"></div>
+    <div class="grp" id="ctl">
+      <h3>The world's emissions</h3>
+      <div class="sl"><label for="peak">Emissions peak in</label><output id="oPeak"></output><input type="range" id="peak" min="2025" max="2050" step="1"></div>
+      <div class="sl"><label for="gr">Growth until the peak</label><output id="oGr"></output><input type="range" id="gr" min="-2" max="2" step="0.25"></div>
+      <div class="sl"><label for="nz">Net zero CO₂ by</label><output id="oNz"></output><input type="range" id="nz" min="2040" max="2105" step="1"><span class="d">Slide to the end for "never": emissions stay at their peak</span></div>
+      <div class="sl"><label for="rm">Carbon removal after net zero</label><output id="oRm"></output><input type="range" id="rm" min="0" max="10" step="1" style="--c:#1f8a5b"></div>
+      <h3 style="margin-top:10px">How sensitive is the climate?</h3>
+      <div class="seg" id="sens"><button data-k="0.27">Low</button><button data-k="0.45">Central</button><button data-k="0.63">High</button></div>
+      <p class="cap" style="margin-top:6px">Warming per 1,000 billion tonnes of CO₂: <span id="tcre"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>What's happening</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>Challenges <span id="chN" class="cap"></span></h2><ul class="ch" id="chl"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>Exam lens</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>Practice prompt</h3><p>What is a carbon budget? Why does it make "net zero" rather than "lower emissions" the condition for stopping warming?</p></div>
+      <div><h3>Practice prompt</h3><p>Examine India's position on climate equity in light of historical emissions and per-capita emissions.</p></div>
+      <div><h3>Practice prompt</h3><p>Discuss the role and limits of carbon dioxide removal in meeting the Paris Agreement goals.</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">A teaching model. Warming = about 1.36°C in early 2025 (human-caused, approximate) + a fixed 0.08°C for non-CO₂ gases and aerosols + TCRE × cumulative CO₂ from 2025. This reproduces a remaining 1.5°C budget of about 130 billion tonnes from 2025 with the central sensitivity, in line with recent published estimates. Past emissions are rounded. Real outcomes also depend on methane, aerosols and climate feedbacks. Practice prompts were written for this lab and are not past UPSC papers.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T0=1.36,NONCO2=0.08,E0=42;
+const HIST=[[2000,29],[2005,33],[2010,37],[2015,40],[2020,39],[2024,42]];
+const PRE={cur:['Emissions stay flat, no net zero',{peak:2030,gr:0.5,nz:2105,rm:0}],pl:['Net-zero pledges, about 2070',{peak:2025,gr:0,nz:2070,rm:0}],p15:['1.5°C-style pathway',{peak:2025,gr:0,nz:2050,rm:5}],fast:['Very fast cuts',{peak:2025,gr:0,nz:2040,rm:3}]};
+const S={peak:2030,gr:0.5,nz:2105,rm:0,k:0.45,pre:'cur',done:new Set()};
+function path(){
+  const E=[];let e=E0;let ep=null;
+  for(let y=2025;y<=2100;y++){
+    if(y<=S.peak){if(y>2025)e=e*(1+S.gr/100);ep=e;E.push([y,e]);continue;}
+    if(S.nz>2100){E.push([y,ep]);continue;}
+    if(y<S.nz){E.push([y,ep*(1-(y-S.peak)/(S.nz-S.peak))]);continue;}
+    const ramp=Math.min(1,(y-S.nz)/10);E.push([y,-S.rm*ramp]);
+  }
+  let cum=0;const T=[];E.forEach(([y,v])=>{cum+=v;T.push([y,T0+NONCO2*Math.min(1,(y-2024)/10)+S.k/1000*cum,cum]);});
+  return{E,T};
+}
+const budget=t=>(t-T0-NONCO2)/S.k*1000;
+let R;
+function draw(){
+  const svg=$('ch1');const W=Math.round(Math.max(320,Math.min(700,svg.getBoundingClientRect().width||640))),H=W<500?250:340;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const L=W<500?34:44,Rm=W<500?40:48,T=30,B=28;const x0=2000,x1=2100;
+  const X=y=>L+(W-L-Rm)*(y-x0)/(x1-x0);
+  const eMin=-10,eMax=60,Y=v=>T+(H-T-B)*(1-(v-eMin)/(eMax-eMin));
+  const tMin=0.5,tMax=3.5,YT=v=>T+(H-T-B)*(1-(v-tMin)/(tMax-tMin));
+  let s='<g font-size="'+(W<500?11.5:13)+'" fill="currentColor">';
+  for(let v=-10;v<=60;v+=10)s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" opacity=".7">'+v+'</text>';
+  for(let t=1;t<=3.5;t+=0.5)s+='<text x="'+(W-Rm+5)+'" y="'+(YT(t)+4)+'" fill="#e0532b" opacity=".85">'+t.toFixed(1)+'°</text>';
+  for(let y=2000;y<=2100;y+=(W<500?25:20))s+='<text x="'+X(y)+'" y="'+(H-8)+'" text-anchor="middle" opacity=".7">'+y+'</text>';
+  s+='<text x="2" y="12" opacity=".7" font-size="11">Gt CO₂ a year</text><text x="'+(W-2)+'" y="12" text-anchor="end" fill="#e0532b" font-size="11">Warming</text>';
+  /* threshold lines */
+  [[1.5,'#d99a1e','1.5°C'],[2,'#c2412d','2°C']].forEach(([t,c,l])=>{s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+YT(t)+'" y2="'+YT(t)+'" stroke="'+c+'" stroke-dasharray="6 4" stroke-width="1.5"/><text x="'+(L+6)+'" y="'+(YT(t)-5)+'" fill="'+c+'" font-weight="700">'+l+'</text>';});
+  /* now line */
+  s+='<line x1="'+X(2025)+'" x2="'+X(2025)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" opacity=".35"/><text x="'+(X(2025)+4)+'" y="'+(T+10)+'" opacity=".6" font-size="11">Now</text>';
+  /* history and future emissions area */
+  let a='M'+X(2000)+' '+Y(0);HIST.forEach(([y,v])=>a+='L'+X(y).toFixed(1)+' '+Y(v).toFixed(1));R.E.forEach(([y,v])=>{if(v>=0)a+='L'+X(y).toFixed(1)+' '+Y(v).toFixed(1);else a+='L'+X(y).toFixed(1)+' '+Y(0);});a+='L'+X(2100)+' '+Y(0)+'Z';
+  s+='<path d="'+a+'" fill="#8a6a4f" opacity=".55"/>';
+  let rmv='M'+X(2025)+' '+Y(0);R.E.forEach(([y,v])=>rmv+='L'+X(y).toFixed(1)+' '+Y(Math.min(0,v)).toFixed(1));rmv+='L'+X(2100)+' '+Y(0)+'Z';s+='<path d="'+rmv+'" fill="#1f8a5b" opacity=".7"/>';
+  s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--ink)" opacity=".5"/>';
+  /* warming line, with history approx */
+  const TH=[[2000,0.95],[2010,1.08],[2020,1.25],[2024,1.36]];
+  let tl='';TH.forEach(([y,t],i)=>tl+=(i?'L':'M')+X(y).toFixed(1)+' '+YT(t).toFixed(1));R.T.forEach(([y,t])=>tl+='L'+X(y).toFixed(1)+' '+YT(Math.min(t,tMax)).toFixed(1));
+  s+='<path d="'+tl+'" fill="none" stroke="#e0532b" stroke-width="3.2" stroke-linejoin="round"/>';
+  const last=R.T[R.T.length-1];s+='<circle cx="'+X(2100)+'" cy="'+YT(Math.min(last[1],tMax))+'" r="5" fill="#e0532b"/>';
+  s+='</g>';svg.innerHTML=s;
+}
+function render(){
+  R=path();const T=R.T;const t2100=T[T.length-1][1];const peakT=Math.max(...T.map(x=>x[1]));
+  const cross=th=>{const f=T.find(x=>x[1]>=th);return f?f[0]:null;};
+  const c15=cross(1.5),c2=cross(2);const cum2100=T[T.length-1][2];const b15=budget(1.5),b2=budget(2);
+  R.t2100=t2100;R.peakT=peakT;R.c15=c15;R.c2=c2;R.cum=cum2100;
+  draw();
+  $('t2100').textContent=t2100.toFixed(1)+'°C';
+  const yrsLeft=b15/E0;
+  $('ro').innerHTML=[['Crosses 1.5°C',c15||'Never'],['Crosses 2°C',c2||'Never'],['Peak warming',peakT.toFixed(2)+'°C'],['CO₂ emitted 2025–2100',Math.round(cum2100)+' Gt']].map((x,k)=>'<div><small>'+x[0]+'</small><b'+((k===1&&c2)?' class="bad"':'')+'>'+x[1]+'</b></div>').join('');
+  /* tank */
+  const used=Math.max(0,cum2100),cap=Math.max(b2*1.6,used*1.05);
+  $('tankH').textContent=used>b2?'By 2100 the 2°C budget is overspent: '+Math.round(used)+' billion tonnes against '+Math.round(b2):'Budget used by 2100: '+Math.round(used)+' of '+Math.round(b2)+' billion tonnes for 2°C';
+  $('tank').innerHTML='<i style="width:'+Math.min(100,used/cap*100)+'%"></i><em style="left:'+(b15/cap*100)+'%;background:#d99a1e"></em><em style="left:'+(b2/cap*100)+'%;background:#c2412d"></em>';
+  $('tankL').innerHTML='<span>1.5°C budget ≈ '+Math.round(b15)+' Gt, about '+yrsLeft.toFixed(1)+' years at today\'s rate</span><span>2°C ≈ '+Math.round(b2)+' Gt</span>';
+  $('title').textContent=t2100<1.6?'Warming held near '+t2100.toFixed(1)+'°C in 2100':c2?'The world passes 2°C in '+c2:'Warming reaches '+t2100.toFixed(1)+'°C by 2100';
+  ['peak','gr','nz','rm'].forEach(k=>$(k).value=S[k]);
+  $('oPeak').textContent=S.peak;$('oGr').textContent=(S.gr>0?'+':'')+S.gr+'% a year';$('oNz').textContent=S.nz>2100?'Never':S.nz;$('oRm').textContent=S.rm+' Gt a year';
+  $('nz').min=Math.max(2040,S.peak+5);
+  $('tcre').textContent=S.k+'°C ('+({0.27:'low end',0.45:'central estimate',0.63:'high end'})[S.k]+' of the likely range)';
+  $('sens').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===S.k));
+  $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pre));
+  $('why').innerHTML=why().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,k)=>{if(c[2]())S.done.add(k);});
+  $('chl').innerHTML=CH.map((c,k)=>'<li class="'+(S.done.has(k)?'done':'')+'">'+tick(S.done.has(k))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=S.done.size+' of '+CH.length+' done';
+}
+function why(){
+  const L=[],b15=budget(1.5);
+  L.push('The world emits about 42 billion tonnes of CO₂ a year. With the central estimate, about '+Math.round(b15)+' billion tonnes are left for a 50% chance of staying under 1.5°C: roughly '+(b15/E0).toFixed(0)+' years at today\'s rate.');
+  if(S.nz>2100)L.push('Without net zero, warming never stops rising. Even holding emissions flat adds the same warming every decade, because CO₂ stays in the air for centuries.');
+  else L.push('After net zero in '+S.nz+', warming roughly stops rising. That is the key idea: temperature stabilises when emissions reach net zero, not when they merely fall.');
+  if(S.rm>0&&S.nz<=2100)L.push('Removing '+S.rm+' billion tonnes a year after net zero brings warming slowly back down. Removal at that scale does not exist yet, so relying on it is a gamble.');
+  if(R.c15&&R.t2100<1.6)L.push('This path overshoots 1.5°C around '+R.c15+' and comes back. Many 1.5°C pathways now involve such an overshoot.');
+  if(S.k!==0.45)L.push('With '+(S.k<0.45?'low':'high')+' climate sensitivity the 1.5°C budget becomes '+Math.round(b15)+' billion tonnes. Uncertainty about sensitivity is one reason budgets are stated with probabilities.');
+  return L;
+}
+const CH=[
+ ['Keep warming below 2°C all century','',()=>R.peakT<2],
+ ['Stay below 1.6°C in 2100','Hint: it needs net zero by about mid-century and some removal.',()=>R.t2100<1.6],
+ ['Show that a late peak costs more than a slow decline','Peak in 2040 or later, then try to stay under 2°C.',()=>S.peak>=2040&&R.peakT<2],
+ ['Find out how warm "never net zero" gets','Slide net zero to the end.',()=>S.nz>2100],
+ ['Make warming fall after it peaks','Use carbon removal.',()=>R.peakT-R.t2100>0.05]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const CARDS=[
+ ['Paris Agreement goals','Hold warming "well below 2°C" and pursue efforts to limit it to 1.5°C. Countries submit Nationally Determined Contributions (NDCs), reviewed through a global stocktake every five years.',()=>set('p15')],
+ ['India\'s commitments','Net zero by 2070 (announced at COP26, Glasgow, 2021). The updated NDC (2022) aims to cut the emissions intensity of GDP by 45% from 2005 levels by 2030, and for about 50% of electric power capacity to come from non-fossil sources by 2030.',()=>set('pl')],
+ ['Equity and CBDR','India emits about 2 tonnes of CO₂ per person a year, under half the world average, and about 3% of historical emissions. That is the basis of its call for Common But Differentiated Responsibilities.',()=>set('cur')],
+ ['Carbon markets','Article 6 of the Paris Agreement allows trading of emission reductions. India notified a Carbon Credit Trading Scheme in 2023 to build a domestic market.',()=>set('fast')]];
+$('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-i="'+k+'">Show me</button></div>').join('');
+$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();document.querySelector('.main').scrollIntoView({behavior:'smooth'});});
+function set(k){Object.assign(S,PRE[k][1]);S.pre=k;render();}
+$('pre').innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.k));
+['peak','gr','nz','rm'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;if(k==='peak'&&S.nz<=2100&&S.nz<S.peak+5)S.nz=S.peak+5;S.pre='';render();}));
+$('sens').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.k=+b.dataset.k;render();});
+new ResizeObserver(()=>draw()).observe($('ch1'));
+render();
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="Back to the full picture"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">Hide view</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'Show view':'Hide view';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    const bg=getComputedStyle(frame).backgroundColor;dv.style.background=bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'transparent';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#ch1',ro:'#ro',zone:'#ctl'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 "Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="About this lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="Resize panel"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'Carbon Budget Lab',
+ picture:['#ch1','.main .lg'],
+ float:['.side>div:first-child','#ro'],floatAt:'strip',
+ bar:'#ctl>div:nth-of-type(3)',
+ reveal:'#pre button',
+ tabs:[
+  {label:'Emissions',icon:'sliders',title:"The world's emissions",items:['#ctl>div:nth-of-type(1)','#ctl>div:nth-of-type(2)','#ctl>div:nth-of-type(4)']},
+  {label:'Budget',icon:'chart',items:['.tank']},
+  {label:'Climate',icon:'globe',title:'How sensitive is the climate?',items:['#sens']},
+  {label:'Scenarios',icon:'calendar',title:'Pathways',items:['#pre']},
+  {label:'Goals',icon:'target',items:['.row3>.card:last-child']},
+  {label:'Learn',icon:'book',title:'Learn',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ css:`#pa .pa-strip>div:first-child{display:flex;align-items:baseline;gap:8px}#pa .pa-strip .bigl{font-size:13px;color:var(--mute)}#pa .pa-strip .big{font-size:22px!important;line-height:1.1;margin:0}
+#pa .pa-stage>.pa-multi{gap:2px;padding:4px 8px}#pa .pa-stage #ch1{width:100%;height:100%}#pa .pa-stage .lg{flex:0 0 auto;font-size:12px;margin:0}
+#pa .pa-pane .pre{margin:0}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

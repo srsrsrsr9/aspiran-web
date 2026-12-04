@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethics Case Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an Aspiran concept lab for GS4: thoughtful, even-handed, never preachy
+   IDEA a civil servant's case file: read the facts, weigh the options through different ethical lenses, and see how your weights change the answer
+   PICTURE a case file on the left, an options-by-lenses heat grid and ranked scores on the right, and an answer outline assembled below
+   COLOUR warm paper #faf7f0 file, ink; five lens colours; vermilion #e0532b for the chosen option
+   TYPE Source Serif 4 700 headings (a file, a judgement) + Inter body
+   LAYOUT laptop: case left, grid and weights right; phone stacks case, weights, grid, outline */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--paper:light-dark(#faf7f0,#17171a);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dfdbd0,#2c2f36);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px/1.2 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap{font-size:14px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr);gap:28px;padding-block:16px 24px;align-items:start}
+.file{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px);position:relative}
+.file .tag{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.file h2{margin:4px 0 10px}
+.file p+p{margin-top:10px}
+.sh{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sh span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+.opts{margin-top:14px;display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;font-weight:400;min-height:0}
+.opt b{font-weight:700}
+.opt .k{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter;background:var(--panel)}
+.opt[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt.sel .k{background:var(--acc);color:#fff}
+.opt.ill{opacity:.5}
+.opt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.grid{display:grid;gap:3px;margin-top:10px}
+.grid .r{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr)) minmax(0,1.5fr);gap:3px;align-items:stretch}
+.grid .hd{font:600 12px/1.2 Inter;color:var(--mute);text-align:center;padding:4px 2px;display:flex;align-items:end;justify-content:center}
+.grid .hd .sh2{display:none}
+.grid .hd.l{justify-content:start;text-align:left}
+.grid .c{border-radius:5px;display:grid;place-items:center;font:700 14px Inter;font-variant-numeric:tabular-nums;min-height:38px}
+.grid .n{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.grid .n i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel);flex:none}
+.grid .s{display:flex;align-items:center;gap:6px}
+.grid .s .b{height:14px;border-radius:3px;background:var(--ink);opacity:.8}
+.grid .s b{font-variant-numeric:tabular-nums;font-size:14px}
+.grid .r.win .n i{background:var(--acc);color:#fff}
+.grid .r.win .s .b{background:var(--acc);opacity:1}
+.grid .r.out{opacity:.4}
+.w{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center}
+.sl label{font-weight:600;font-size:14px;line-height:1.2}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:12px;color:var(--mute);line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.tog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+.pros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.pros div{border-top:3px solid var(--line);padding-top:8px;font-size:15px}
+.pros ul{margin:4px 0 0;padding-left:18px}
+.outline{background:var(--paper);border-block:1px solid var(--line);padding-block:28px}
+.outline ol{margin:12px 0 0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
+.outline ol b{font-family:"Source Serif 4",Georgia,serif}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.main,.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .r{grid-template-columns:minmax(0,1.1fr) repeat(5,minmax(0,0.7fr)) minmax(0,1.2fr)}.grid .n span{display:none}.grid .hd{font-size:12px}.grid .hd .lg{display:none}.grid .hd .sh2{display:inline}.pros{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">Same facts, different lenses</h1>
+  <p>GS4 case studies rarely have one right answer. Read the case, then decide how much each ethical lens should count. The options are re-ranked as you go, and an answer outline is built from your choice. Scores are one reasoned reading for practice, not an official key: argue with them.</p>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<section class="wrap main">
+  <div class="file" id="file"></div>
+  <div>
+    <h2>How each option scores</h2>
+    <p class="cap" style="margin-top:4px">0 to 10 under each lens. The last column is your weighted score.</p>
+    <div class="grid" id="grid"></div>
+    <div class="w">
+      <h3>How much should each lens count?</h3>
+      <div class="wl" id="wl"></div>
+      <label class="tog"><input type="checkbox" id="legal"> Rule out options that break the law or service rules</label>
+    </div>
+    <div class="pros" id="pros"></div>
+  </div>
+</section>
+
+<section class="outline">
+  <div class="wrap">
+    <h2>Your answer outline</h2>
+    <p class="cap" style="margin-top:4px">The usual structure for a case study answer, filled in from the case and your choice.</p>
+    <ol id="out"></ol>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>What your weights reveal</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>Challenges <span id="chN" class="cap"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>Exam lens: the five lenses</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>Practice prompt</h3><p>"An action that follows every rule can still be wrong." Discuss with an example from public administration.</p></div>
+      <div><h3>Practice prompt</h3><p>How should a civil servant balance compassion for affected people with impartial application of the law?</p></div>
+      <div><h3>Practice prompt</h3><p>Explain the relevance of Gandhi's talisman for decision-making in public service today.</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">The three cases are invented for this lab. Option scores are one reasoned reading meant to start discussion, not model answers. Practice prompts were written for this lab and are not past UPSC papers.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LENS=[
+ ['cons','Consequences','Greatest good for the most people (utilitarian)','#1f8a5b','Result'],
+ ['duty','Duty and law','Rules, oaths and rights must be respected (deontological)','#1d5fa8','Duty'],
+ ['virt','Character','What would a person of integrity and compassion do? (virtue)','#8e3b7a','Virtue'],
+ ['just','Justice','Protect the weakest and treat like cases alike (Rawlsian)','#c98a12','Justice'],
+ ['talis','Gandhi\'s talisman','Will it help the poorest person you have seen?','#c2412d','Gandhi']];
+const CASES=[
+{key:'river',tab:'The polluting factory',title:'A factory, a river and 2,000 jobs',
+ facts:['You are the District Magistrate. Tests show a sugar factory has been releasing untreated effluent into a river that downstream villages use for drinking water. Cases of skin and stomach illness have risen.','The factory employs about 2,000 local workers, many of them seasonal. Its owner is close to a local legislator, who calls you to say that closing it before the crushing season would ruin farmers who have already planted cane.'],
+ stake:['Downstream villagers','Factory workers','Cane farmers','The owner','The legislator','Pollution Control Board','You and your office'],
+ issues:['Right to clean water and health (Article 21) against livelihoods','Political pressure against impartiality','Short-term economic harm against long-term environmental harm'],
+ opts:[
+  ['Seal the factory at once','Order closure under environmental law until it treats its effluent.',[6,9,7,6,5],1,['Stops the harm now','Clear message that law applies to all'],['Workers and farmers lose income in season','May be challenged; no plan for the affected']],
+  ['Give a short deadline under close watch','Order an immediate stop to discharge, allow work only if effluent is trucked to treatment, and set 30 days to install a plant, with daily testing.',[9,8,8,8,8],1,['Ends the harm while saving jobs','Uses the law\'s own tools in proportion'],['Needs strict monitoring','Owner may stall']],
+  ['Let it run until the season ends','Defer action to avoid economic disruption, as the legislator asks.',[3,1,1,2,1],0,['No immediate loss of jobs'],['Villagers keep drinking polluted water','Yields to political pressure; dereliction of duty']],
+  ['Seal it and set up relief for workers','Close the factory and arrange wage support and alternative crushing for farmers through the sugar mills nearby.',[7,9,8,8,8],1,['Stops harm and cushions the weakest','Shows compassion alongside firmness'],['Relief takes time and money','Owner faces no incentive to fix quickly if relief works']]]},
+{key:'flood',tab:'Flood relief buying',title:'Relief needed in 48 hours, tender takes 15 days',
+ facts:['A flood has cut off 40 villages. As the officer in charge of relief, you must supply food and tarpaulins within 48 hours. The normal tender takes 15 days.','A supplier linked to an influential family offers to deliver everything tomorrow at a price 20% above market, and hints that no paperwork will be needed.'],
+ stake:['Flood-hit families','Taxpayers','The supplier','Other suppliers','Audit and vigilance','Your team'],
+ issues:['Saving lives fast against following procurement rules','Transparency and value for public money','Conflict of interest and the risk of corruption'],
+ opts:[
+  ['Follow the full tender','Run the normal 15-day tender and wait.',[2,7,4,2,1],1,['Fully by the book'],['People go without food and shelter for two weeks','Rules followed in letter, not spirit']],
+  ['Use emergency procurement, on record','Invoke the emergency provisions in the financial rules: get three quick quotes, buy from the lowest who can deliver in time, and record every reason.',[8,9,9,8,9],1,['Fast and lawful','Leaves an audit trail'],['Still takes a day or two','Some extra cost']],
+  ['Take the linked supplier\'s offer, no paperwork','Accept the offer to get supplies tomorrow.',[10,0,1,3,6],0,['Fastest delivery'],['Overpays with public money','Opens the door to corruption; no accountability']],
+  ['Ask the army and NGOs to fill the gap first','Request immediate supplies from the armed forces, NDRF and NGOs while emergency purchase is arranged.',[7,8,8,8,8],1,['Uses existing capacity','Buys time for proper procurement'],['Depends on others\' availability']]]},
+{key:'whistle',tab:'The falsified data',title:'Your senior is inflating a welfare scheme\'s numbers',
+ facts:['You are a junior officer in a district welfare department. You find that your senior has been reporting about 30% more beneficiaries under a nutrition scheme than really exist. The extra funds are not reaching children.','Your senior writes your annual appraisal and has hinted that "everyone does this to meet targets". You are on probation.'],
+ stake:['Children who should get nutrition','Honest beneficiaries','Your senior','You and your career','The department','Taxpayers'],
+ issues:['Loyalty to a senior against loyalty to the public','Personal risk against duty to report','Target pressure leading to falsification'],
+ opts:[
+  ['Stay silent','Do nothing and protect your career.',[2,1,1,1,1],0,['No personal risk'],['Children keep losing food','You become complicit']],
+  ['Speak to the senior privately first','Tell your senior what you found and ask them to correct the data, while keeping your own notes.',[6,6,8,5,5],1,['Gives a chance to correct','Respects the hierarchy'],['May lead to cover-up or retaliation','Delay continues the harm']],
+  ['Report through the official channel','Write to the head of department or vigilance with evidence, using the whistle-blower protections.',[8,9,8,8,8],1,['Duty to report fulfilled','Fixes the system'],['Career risk while on probation','Investigation takes time']],
+  ['Leak it to the media','Give the documents to a journalist.',[5,2,4,5,5],0,['Fast public pressure'],['Breaks conduct rules and confidentiality','Can harm innocent staff and the scheme\'s trust']]]}];
+const S={c:0,sel:null,w:[3,3,3,3,3],legal:false,done:new Set(),winners:{}, seenCases:new Set([0])};
+function scores(){const C=CASES[S.c];const tw=S.w.reduce((a,b)=>a+b,0)||1;return C.opts.map((o,i)=>{const out=S.legal&&!o[3];return{i,s:out?null:o[2].reduce((a,v,k)=>a+v*S.w[k],0)/tw,out};});}
+function ranked(){return scores().filter(x=>!x.out).sort((a,b)=>b.s-a.s);}
+const heat=v=>{const t=v/10;return 'color-mix(in srgb,'+(t>=0.5?'#1f8a5b':'#c2412d')+' '+Math.round(Math.abs(t-0.5)*2*70+8)+'%,transparent)';};
+function render(){
+  const C=CASES[S.c],sc=scores(),rk=ranked(),win=rk[0]?rk[0].i:-1;
+  if(S.sel===null||sc[S.sel].out)S.sel=win;
+  S.winners[S.c+':'+S.w.join(',')+S.legal]=win;S.win=win;
+  $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.c));
+  $('file').innerHTML='<div class="tag">Case file '+(S.c+1)+' of 3</div><h2>'+C.title+'</h2>'+C.facts.map(f=>'<p>'+f+'</p>').join('')+'<h3 style="margin-top:14px">Stakeholders</h3><div class="sh">'+C.stake.map(s=>'<span>'+s+'</span>').join('')+'</div><h3 style="margin-top:14px">Options</h3><div class="opts">'+C.opts.map((o,i)=>'<button class="opt'+(i===S.sel?' sel':'')+(sc[i].out?' ill':'')+'" data-i="'+i+'" aria-pressed="'+(i===S.sel)+'"><span class="k">'+'ABCD'[i]+'</span><span><b>'+o[0]+'</b><small>'+o[1]+'</small></span></button>').join('')+'</div>';
+  $('file').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sc[i].out)return;S.sel=i;render();});
+  const mx=Math.max(...sc.filter(x=>!x.out).map(x=>x.s),1);
+  $('grid').innerHTML='<div class="r"><div class="hd l">Option</div>'+LENS.map(l=>'<div class="hd" style="color:'+l[3]+'"><span class="lg">'+l[1]+'</span><span class="sh2">'+l[4]+'</span></div>').join('')+'<div class="hd l">Your score</div></div>'+C.opts.map((o,i)=>'<div class="r'+(i===win?' win':'')+(sc[i].out?' out':'')+'"><div class="n"><i>'+'ABCD'[i]+'</i><span>'+o[0]+'</span></div>'+o[2].map(v=>'<div class="c" style="background:'+heat(v)+'">'+v+'</div>').join('')+'<div class="s">'+(sc[i].out?'<span class="cap">ruled out</span>':'<div class="b" style="width:'+(sc[i].s/10*70)+'%"></div><b>'+sc[i].s.toFixed(1)+'</b>')+'</div></div>').join('');
+  const o=C.opts[S.sel];
+  $('pros').innerHTML='<div><h3>For option '+'ABCD'[S.sel]+'</h3><ul>'+o[4].map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div><h3>Against</h3><ul>'+o[5].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>';
+  /* weights */
+  LENS.forEach((l,k)=>{$('w'+k).value=S.w[k];$('ow'+k).textContent=S.w[k];});
+  $('legal').checked=S.legal;
+  $('title').textContent=win===S.sel?'Your weights favour option '+'ABCD'[win]+': '+C.opts[win][0].toLowerCase():'Your weights favour '+'ABCD'[win]+', but you picked '+'ABCD'[S.sel];
+  /* outline */
+  const top2=LENS.map((l,k)=>[k,o[2][k]*S.w[k]]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>LENS[x[0]][1].toLowerCase());
+  const rej=C.opts.map((x,i)=>i).filter(i=>i!==S.sel);
+  $('out').innerHTML=[
+   '<b>Facts in brief.</b> '+C.facts[0].split('. ').slice(0,2).join('. ')+'.',
+   '<b>Stakeholders.</b> '+C.stake.join(', ')+'.',
+   '<b>Ethical issues.</b> '+C.issues.join('; ')+'.',
+   '<b>Options considered.</b> '+rej.map(i=>'Option '+'ABCD'[i]+' ('+C.opts[i][0].toLowerCase()+') is weaker because '+C.opts[i][5][0].charAt(0).toLowerCase()+C.opts[i][5][0].slice(1)+'.').join(' '),
+   '<b>Chosen course: option '+'ABCD'[S.sel]+'.</b> '+o[1]+' It is strongest on '+top2.join(' and ')+': '+o[4].map(t=>t.charAt(0).toLowerCase()+t.slice(1)).join(', and ')+'. Its main weakness ("'+o[5][0].toLowerCase()+'") can be met with safeguards and follow-up.',
+   '<b>Way forward.</b> Fix the system so the dilemma does not recur: clear rules, monitoring, and channels for raising concerns.'].map(t=>'<li>'+t+'</li>').join('');
+  $('why').innerHTML=why(sc,rk).map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=S.done.size+' of '+CH.length+' done';
+}
+function why(sc,rk){
+  const C=CASES[S.c],L=[];const tw=S.w.reduce((a,b)=>a+b,0);
+  if(!tw){L.push('With every weight at zero, nothing counts and no option can be preferred. Ethics needs some standard to judge by.');return L;}
+  const top=S.w.indexOf(Math.max(...S.w));
+  const single=LENS.map((l,k)=>{const b=C.opts.map((o,i)=>[i,o[2][k]]).filter(x=>!(S.legal&&!C.opts[x[0]][3])).sort((a,b)=>b[1]-a[1])[0];return b[0];});
+  const uniq=[...new Set(single)];
+  L.push(uniq.length>1?'The lenses do not all agree: '+LENS.map((l,k)=>l[1].toLowerCase()+' favours '+'ABCD'[single[k]]).join(', ')+'. That tension is the dilemma.':'Every lens on its own favours option '+'ABCD'[uniq[0]]+'. When all the lenses agree, the hard part is not deciding but acting under pressure.');
+  if(rk.length>1&&rk[0].s-rk[1].s<0.4)L.push('Options '+'ABCD'[rk[0].i]+' and '+'ABCD'[rk[1].i]+' are almost tied. In an answer, show why you chose one and how you would reduce the costs of it.');
+  if(S.w[top]>=7&&S.w.filter(x=>x>0).length<=2)L.push('Weighting one lens heavily makes the answer simple but one-sided. Examiners look for an answer that sees several lenses.');
+  const bad=C.opts.findIndex(o=>!o[3]&&o[2][0]>=5);
+  if(bad>=0&&!S.legal)L.push('Option '+'ABCD'[bad]+' looks useful on consequences alone, yet it breaks the rules. Tick "rule out" to treat the law as a boundary, not one factor among many.');
+  if(S.sel!==S.win)L.push('You picked a different option from the one your weights rank first. Either your weights do not reflect what you value, or you see something the scores miss. Both are worth saying in an answer.');
+  return L;
+}
+const CH=[
+ ['Make the talisman decide','Put all the weight on Gandhi\'s talisman in the flood case.',()=>S.c===1&&S.w[4]>0&&S.w.filter((x,k)=>k!==4).every(x=>x===0)],
+ ['Find weights where breaking the rules wins','In the flood case, without ruling out illegal options.',()=>S.c===1&&!S.legal&&S.win===2],
+ ['Change the winner in the factory case','Move the weights until option A or D overtakes B.',()=>S.c===0&&(S.win===0||S.win===3)],
+ ['Pick against your own weights','Choose an option that is not ranked first.',()=>S.sel!==S.win],
+ ['Read all three case files','',()=>S.seenCases.size===3]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const CARDS=[
+ ['Utilitarianism','Bentham and Mill: judge actions by their results for everyone affected. Strong on welfare; weak when it lets the majority override a minority\'s rights.',0],
+ ['Deontology','Kant: some duties hold whatever the result, and people must never be used merely as means. Strong on rights and rules; can be rigid in emergencies.',1],
+ ['Virtue ethics','Aristotle, and the Gita\'s ideal of duty without attachment to reward: ask what a person of good character would do.',2],
+ ['Justice as fairness','Rawls: choose as if you did not know which stakeholder you would be. Favour arrangements that help the least advantaged.',3],
+ ['Gandhi\'s talisman','"Recall the face of the poorest and the weakest man whom you may have seen, and ask yourself if the step you contemplate is going to be of any use to him."',4]];
+$('cards').innerHTML=CARDS.map(c=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+c[2]+'">Weigh only this lens</button></div>').join('');
+$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.w=[0,0,0,0,0];S.w[+b.dataset.k]=10;S.sel=null;render();document.querySelector('.main').scrollIntoView({behavior:'smooth'});});
+$('tabs').innerHTML=CASES.map(c=>'<button>'+c.tab+'</button>').join('');
+$('tabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.c=i;S.sel=null;S.seenCases.add(i);render();});
+$('wl').innerHTML=LENS.map((l,k)=>'<div class="sl"><label for="w'+k+'" style="color:'+l[3]+'">'+l[1]+'</label><output id="ow'+k+'"></output><input type="range" id="w'+k+'" min="0" max="10" step="1" style="--c:'+l[3]+'"><span class="d">'+l[2]+'</span></div>').join('');
+LENS.forEach((l,k)=>$('w'+k).addEventListener('input',e=>{S.w[k]=+e.target.value;S.sel=null;render();}));
+$('legal').addEventListener('change',e=>{S.legal=e.target.checked;S.sel=null;render();});
+render();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 "Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="About this lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="Resize panel"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'Ethics Lab',
+ picture:['.main>div:last-child>h2','#grid'],
+ float:['#title'],floatAt:'strip',
+ tabs:[
+  {label:'Case',icon:'book',title:'The case',items:['#tabs','#file']},
+  {label:'Weights',icon:'sliders',items:['.main .w']},
+  {label:'Reasons',icon:'scale',title:'Arguments for and against',items:['#pros']},
+  {label:'Outline',icon:'layers',items:['.outline .wrap']},
+  {label:'Goals',icon:'target',items:['.row3>.card:last-child']},
+  {label:'Learn',icon:'book',title:'Learn',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ start:1,peek:'clamp(240px,calc(100dvh - 480px),60dvh)',
+ css:`#pa .pa-stage>.pa-multi{justify-content:flex-start;padding:10px 14px;overflow-y:auto;gap:4px}
+#pa .pa-stage>.pa-multi>*{flex:0 0 auto}#pa .pa-stage>.pa-multi>h2{font-size:16px!important}
+#pa .pa-strip #title{font-size:16px!important;line-height:1.25}#pa .pa-pane .tabs{margin:0 0 12px}#pa .pa-pane .outline{background:none}#pa .pa-pane .wl{grid-template-columns:minmax(0,1fr)!important;gap:6px}#pa .pa-pane .tog{display:flex;align-items:center;gap:10px;min-height:44px}#pa .pa-pane .tog input{width:22px;height:22px}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

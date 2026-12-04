@@ -6,6 +6,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import ShortTile from './ShortTile.astro';
 import BingeFeed from './BingeFeed.astro';
+import NotAlone from './NotAlone.astro';
 import type { Lang } from '../lib/content';
 import { SHELVES, MINUTE, shortsIn, starters, cut, feedItem, shortUrl, shortsAt } from '../lib/shorts';
 
@@ -55,6 +56,8 @@ const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 3
       <div class="shelf-head"><h2>{T('Start with these', 'इनसे शुरू कीजिए')}</h2></div>
       <div class="shelf-row">{first.map((s, i) => <ShortTile s={s} lang={lang} eager={i < 4} />)}</div>
     </section>
+
+    <NotAlone lang={lang} variant="shelf" />
 
     <div id="shelves"></div>
     {SHELVES.map((sh) => {

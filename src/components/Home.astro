@@ -10,11 +10,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Phones from './Phones.astro';
 import Garden from './Garden.astro';
 import PyqCard from './PyqCard.astro';
-import PlayLink from './PlayLink.astro';
-import GetApp from './GetApp.astro';
-import { PLAY_LIVE, PHONE_FAQ, playLd } from '../lib/play';
 import ChotuFace from './ChotuFace.astro';
 import ShortTile from './ShortTile.astro';
+import LabsBand from './LabsBand.astro';
+import NotAlone from './NotAlone.astro';
+import SeriesTeaser from './SeriesTeaser.astro';
+import { LABS } from '../data/labs';
+import { NOT_ALONE } from '../data/notalone';
+import '../styles/labs.css';
 import { starters, shortsIn } from '../lib/shorts';
 import { waUrl } from '../i18n';
 import { joinUrl, tourUrl, shot, type Shot } from '../lib/links';
@@ -35,10 +38,10 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
 const NUMS: [string, string][] = [
   [fmt(pyqCount), T('PYQs, 2016–2026', 'PYQ, 2016–2026')],
   [String(Math.floor(totals.notes / 10) * 10) + '+', T('notes', 'नोट्स')],
+  [String(LABS.length), T('interactive labs', 'इंटरैक्टिव लैब')],
   ['400+', T('short videos', 'छोटे वीडियो')],
   [T('25+ hrs', '25+ घंटे'), T('audio notes', 'ऑडियो नोट्स')],
   ['35', T('full mocks', 'फ़ुल मॉक टेस्ट')],
-  ['9', T('papers, every syllabus line', 'पेपर, सिलेबस की हर लाइन')],
 ];
 
 // One row per thing the app does: a real screen, the aspirant's own words, what Aspiran does about it.
@@ -61,7 +64,8 @@ const rows: Row[] = [
   { shot: 'gov', pain: T('"Polity feels like reading a dictionary."', '"पॉलिटी पढ़ना डिक्शनरी पढ़ने जैसा लगता है।"'),
     h: T("Learn it by doing it", 'करके सीखिए'),
     pts: [T("Sit in the Governor's chair, sort the three lists, play the GST Council vote", 'राज्यपाल की कुर्सी पर बैठिए, तीनों लिस्ट छाँटिए, GST काउंसिल का वोट खेलिए'), T('400+ short videos and 25+ hours of audio notes for the metro', '400+ छोटे वीडियो और मेट्रो के लिए 25+ घंटे के ऑडियो नोट्स')],
-    say: T("You remember what you did far better than what you read. So in the app, you decide like the Governor would.", 'जो किया वो पढ़े हुए से कहीं ज़्यादा याद रहता है। इसलिए ऐप में आप राज्यपाल की तरह फ़ैसला लेते हैं।') },
+    say: T("You remember what you did far better than what you read. So in the app, you decide like the Governor would.", 'जो किया वो पढ़े हुए से कहीं ज़्यादा याद रहता है। इसलिए ऐप में आप राज्यपाल की तरह फ़ैसला लेते हैं।'),
+    link: ['/labs/', T('Play 108 labs free on this site', 'इसी साइट पर 108 लैब फ़्री में खेलिए')] },
   { shot: 'read', pain: T('"The monthly current affairs PDF is 200 pages."', '"मंथली करंट अफ़ेयर्स की PDF 200 पेज की है।"'),
     h: T('Current affairs: three cards with your morning chai', 'करंट अफ़ेयर्स: सुबह की चाय के साथ तीन कार्ड'),
     pts: [T('Each story tied to a syllabus line, with the facts and one question', 'हर ख़बर सिलेबस की लाइन से जुड़ी, तथ्यों और एक सवाल के साथ'), T('The facts you mark come back in revision before Prelims', 'जो तथ्य आप चुनें, प्रीलिम्स से पहले रिवीज़न में लौटते हैं')],
@@ -104,6 +108,7 @@ const fit = {
 // Free on this site: proof of the material, and the way in from search.
 const free: [string, string, string][] = [
   [sectionUrl('current-affairs', lang), T('Daily current affairs', 'रोज़ के करंट अफ़ेयर्स'), T(`${totals.caCards}+ cards`, `${totals.caCards}+ कार्ड`)],
+  ['/labs/', T('Interactive labs', 'इंटरैक्टिव लैब'), T(`${LABS.length} to play`, `${LABS.length} लैब`)],
   [pyqHome(lang), 'PYQs 2016–2026', T(`${fmt(pyqCount)} questions`, `${fmt(pyqCount)} सवाल`)],
   [sectionUrl('notes', lang), T('Notes', 'नोट्स'), T(`${pagesIn('notes', lang).length} topics`, `${pagesIn('notes', lang).length} टॉपिक`)],
   [sectionUrl('mains-answer-writing', lang), T('Mains answer writing', 'मेन्स आंसर राइटिंग'), T(`${pagesIn('mains-answer-writing', lang).length} PYQ frames`, `${pagesIn('mains-answer-writing', lang).length} PYQ फ़्रेम`)],
@@ -119,25 +124,15 @@ const faq = hi ? [
   ['मैं कोचिंग जाता/जाती हूँ, या YouTube से पढ़ता/पढ़ती हूँ। फिर यह क्यों?', 'कोचिंग एक बार पढ़ाती है। Aspiran उसे याद रखवाता है: जो पढ़ चुके हैं उस पर रोज़ 15 मिनट का रिवीज़न, और आंसर राइटिंग जिसकी जाँच मिनटों में हो। कोचिंग के साथ चलता है, उसकी जगह नहीं लेता।'],
   ['हिंदी मीडियम के लिए ठीक है?', 'हाँ। ऐप, नोट्स, प्रैक्टिस, करंट अफ़ेयर्स और आंसर की जाँच, सब हिंदी में, साथ में इंग्लिश–हिंदी शब्दकोश। कुछ वीडियो अभी इंग्लिश में हैं।'],
   ['आंसर कैसे जाँचे जाते हैं?', 'पहले आप ख़ुद नंबर देते हैं। फिर Aspiran का मार्कर आपके आंसर को UPSC के अच्छे नंबर वाले आंसर से मिलाकर 5 हिस्सों पर बताता है कि आप कहाँ हैं, और हर हिस्से का एक सुधार देता है। ग़लत भी हो सकता है, इसीलिए पहले आप ख़ुद जाँचते हैं।'],
-  ['फ़ोन पर चलेगा?', PHONE_FAQ.hi],
+  ['फ़ोन पर चलेगा?', 'हाँ। किसी भी फ़ोन या लैपटॉप के ब्राउज़र में चलता है, कुछ इंस्टॉल नहीं करना। Android ऐप भी जल्द Play Store पर।'],
   ['Plus का पेमेंट कैसे?', 'ऐप में Plus खोलिए: UPI, कार्ड या नेट बैंकिंग। एक बार का पेमेंट, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड।'],
-  // From the K3 website words (content account, 21 Nov 2026), cleaned at import.
-  ['Aspiran बार-बार वही क्यों पूछता है जो मैं पढ़ चुका/चुकी हूँ?', 'यही तो काम है। कुछ दिन बाद याद से जवाब निकालना, दोबारा पढ़ने से कहीं ज़्यादा दिन टिकता है। इसे spaced recall कहते हैं। जो सवाल थोड़ा मुश्किल लगे, वही अपना काम कर रहा है।'],
-  ['क्या मुझे दूसरों के मुक़ाबले रैंक किया जाएगा?', 'नहीं। Aspiran में कोई लीडरबोर्ड, पब्लिक स्कोर या स्ट्रीक नहीं है। आप सिर्फ़ अपनी प्रगति देखते हैं: क्या याद रहा और किसे फिर से देखना है।'],
-  ['पॉड और पॉड फ़्रेंड क्या हैं?', 'पॉड आपके स्टेज के 6 से 8 अभ्यर्थियों का छोटा ग्रुप है, ताकि रिवीज़न अकेले न करना पड़े। पॉड फ़्रेंड ऐप के स्टडी हेल्पर हैं, पॉड के सदस्य नहीं, और उन पर "स्टडी हेल्पर" लिखा रहता है।'],
-  ['तथ्य कहाँ से आते हैं?', 'मूल स्रोतों से: संविधान, संसद के क़ानून, सुप्रीम कोर्ट के फ़ैसले, PIB, मंत्रालयों के पेज, आर्थिक सर्वेक्षण और NCERT। जो तथ्य बदलते हैं, जैसे सुप्रीम कोर्ट में जजों की संख्या या रेपो रेट, उन पर रोज़ नज़र रखी जाती है।'],
 ] : [
-  ['Is it really free?', 'Yes, free forever, not a trial. Daily revision, current affairs, notes, PYQs, your pod, 3 answers checked a week and 1 mock a month are free. No card asked. Plus (₹3,999 a year) adds unlimited answer checking and all mocks.'],
+  ['Is it really free?', 'Yes, for good, not a trial. Daily revision, current affairs, notes, PYQs, your pod, 3 answers checked a week and 1 mock a month are free. No card asked. Plus (₹3,999 a year) adds unlimited answer checking and all mocks.'],
   ['I already go to coaching, or study from YouTube. Why this too?', 'Coaching teaches it once. Aspiran makes it stay: 15 minutes a day of revision on what you have already studied, and answer writing checked in minutes. It works alongside coaching, not instead of it.'],
   ['Does it work for Hindi medium?', 'Yes. The app, notes, practice, current affairs and answer checking are all in Hindi, with an English–Hindi glossary. Some videos are in English for now.'],
   ['How are answers marked?', "You mark your own first. Then Aspiran's marker compares it with a well-scoring UPSC answer and tells you, on 5 parts, where you stand, with one fix for each. It can be wrong, which is why you mark yours first."],
-  ['Does it work on my phone?', PHONE_FAQ.en],
+  ['Does it work on my phone?', 'Yes. It runs in the browser on any phone or laptop, nothing to install. An Android app is coming to the Play Store soon.'],
   ['How do I pay for Plus?', 'Open Plus in the app: UPI, card or net banking. One payment, no auto-renewal, refund within 7 days.'],
-  // From the K3 website words (content account, 21 Nov 2026), cleaned at import.
-  ['Why does Aspiran keep asking me things I already studied?', 'That is the point. Pulling an answer from memory after a gap makes it last far longer than reading it again. This is spaced recall. A question that feels slightly hard is doing its job.'],
-  ['Will I be ranked against other aspirants?', 'No. Aspiran has no leaderboards, public scores or streaks. You see your own progress: what has stuck and what needs another pass.'],
-  ['What are pods and pod friends?', 'A pod is a small group of 6 to 8 aspirants at your stage, so you are not revising alone. Pod friends are study helpers built into the app, not members, and they carry a "study helper" tag.'],
-  ['Where do the facts come from?', "Primary sources: the Constitution, Acts of Parliament, Supreme Court judgments, PIB, ministry pages, the Economic Survey and NCERT. Facts that change, like the Supreme Court's strength or the repo rate, are watched every day."],
 ];
 const faqLd = { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const appLd = { '@type': 'WebApplication', name: 'Aspiran', url: 'https://app.aspiran.in/app/', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web), Android',
@@ -150,7 +145,7 @@ const description = T(
   `UPSC का रोज़ का स्टडी ऐप: रिवीज़न जो पढ़ा हुआ भूलने से पहले लौटाता है, मेन्स आंसर की जाँच मिनटों में, ${fmt(pyqCount)} PYQ, करंट अफ़ेयर्स, मॉक और एक छोटा स्टडी पॉड। हमेशा फ़्री, हिंदी और इंग्लिश में।`);
 ---
 
-<SiteLayout title={title} description={description} lang={lang} alternates={{ en: '/', hi: '/hi/' }} jsonLd={[appLd, ...(PLAY_LIVE ? [playLd(lang)] : []), faqLd]} where="home"
+<SiteLayout title={title} description={description} lang={lang} alternates={{ en: '/', hi: '/hi/' }} jsonLd={[appLd, faqLd]} where="home"
   chotu={T("Hi, I'm Chotu. Tap the chips under the phone to see the app, or just join free. Takes a minute.", 'नमस्ते, मैं छोटू। फ़ोन के नीचे के बटन दबाकर ऐप देखिए, या सीधे फ़्री में जुड़िए। एक मिनट लगेगा।')}>
 
   <section class="hero">
@@ -162,11 +157,9 @@ const description = T(
           'भूलने से पहले लौटता रिवीज़न, मिनटों में मेन्स आंसर की जाँच, हर PYQ, और साथ पढ़ने को एक पॉड। हिंदी और इंग्लिश में।')}</p>
         <div class="ctas">
           <a class="btn primary big" href={join('hero')} data-cta="join" data-where="hero">{T('Join free', 'फ़्री में जुड़ें')}</a>
-          <PlayLink lang={lang} where="hero" size="big" />
           <a class="btn ghost big" href={tourUrl('hero', lang)} data-cta="tour" data-where="hero">▶ {T('Watch the 6-min tour', '6 मिनट का टूर देखिए')}</a>
         </div>
         <ul class="ticks">{(hi ? ['हमेशा फ़्री', 'कोई कार्ड नहीं', 'हिंदी और English', 'किसी भी फ़ोन पर'] : ['Free forever', 'No card', 'English and हिंदी', 'On any phone']).map((x) => <li>{x}</li>)}</ul>
-        <PlayLink lang={lang} where="hero-text" kind="text" />
       </div>
       <Phones lang={lang} />
     </div>
@@ -177,6 +170,9 @@ const description = T(
   </section>
 
   <Garden lang={lang} />
+
+  <!-- v9 (4 Dec 2026): the 108 Labs, right after the garden. -->
+  <LabsBand lang={lang} />
 
   <section class="sec feats">
     <div class="wrap">
@@ -217,6 +213,9 @@ const description = T(
     </section>
   )}
 
+  <!-- v9: "Not alone" motivation shorts (the 100-day line). -->
+  <NotAlone lang={lang} />
+
   <section class="sec night tour" data-say={T("Six minutes, one topic, start to finish. It ends with Join free, and I hope you will.", 'छह मिनट, एक टॉपिक, शुरू से अंत तक। आख़िर में "फ़्री में जुड़ें" आएगा, उम्मीद है आप जुड़ेंगे।')}>
     <div class="wrap tour-grid">
       <div>
@@ -250,7 +249,7 @@ const description = T(
       <div class="sec-head center"><h2>{T('Free forever. Plus when you want more.', 'हमेशा फ़्री। और चाहिए तो Plus।')}</h2></div>
       <div class="grid two price">
         <div class="card main">
-          <p class="kick">{T('Free · free forever', 'फ़्री · हमेशा फ़्री')}</p>
+          <p class="kick">{T('Free · not a trial', 'फ़्री · ट्रायल नहीं')}</p>
           <p class="amount">₹0</p>
           <ul class="ticks-list">{(hi ? ['रोज़ का रिवीज़न और करंट अफ़ेयर्स', 'सारे नोट्स, PYQ और वीडियो', 'हफ़्ते में 3 आंसर की जाँच, महीने में 1 मॉक', 'आपका पॉड और स्टडी रूम', 'डाउट के लिए छोटू']
             : ['Daily revision and current affairs', 'All notes, PYQs and videos', '3 answers checked a week, 1 mock a month', 'Your pod and study room', 'Chotu for everyday doubts']).map((x) => <li>{x}</li>)}</ul>
@@ -282,6 +281,9 @@ const description = T(
     </div>
   </section>
 
+  <!-- v9: Basic Structure teaser (owner to decide if it goes live before episode 1). English only. -->
+  {!hi && <SeriesTeaser lang={lang} />}
+
   <section class="sec" data-say={T("All of this is free to read. In the app, it also comes back to you before you forget it.", 'ये सब फ़्री में पढ़ सकते हैं। ऐप में ये भूलने से पहले आपके पास लौटकर भी आता है।')}>
     <div class="wrap">
       <div class="sec-head">
@@ -293,8 +295,6 @@ const description = T(
       </div>
     </div>
   </section>
-
-  <GetApp lang={lang} />
 
   <section class="sec" style="padding-top:0">
     <div class="wrap">
@@ -319,7 +319,6 @@ const description = T(
       <h2>{T('Your prep, remembered till exam day.', 'आपकी तैयारी, एग्ज़ाम के दिन तक याद।')}</h2>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary big" href={join('end')} data-cta="join" data-where="end">{T('Join free', 'फ़्री में जुड़ें')}</a>
-        <PlayLink lang={lang} where="end" size="big" />
         <a class="btn ghost big" href={tourUrl('end', lang)} data-cta="tour" data-where="end">▶ {T('6-min tour', '6 मिनट का टूर')}</a>
       </div>
       <p class="small">{T('Free forever · no card · English and हिंदी', 'हमेशा फ़्री · कोई कार्ड नहीं · हिंदी और English')}</p>

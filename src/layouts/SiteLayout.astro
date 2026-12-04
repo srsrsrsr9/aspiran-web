@@ -12,8 +12,6 @@ import '@fontsource/mukta/latin-700.css';
 import '../styles/site.css';
 import BaseLayout from './BaseLayout.astro';
 import Dock from '../components/Dock.astro';
-import PlayLink from '../components/PlayLink.astro';
-import { PLAY_LIVE, PLAY_TM } from '../lib/play';
 import { joinUrl } from '../lib/links';
 import { SECTIONS, sectionUrl, pyqHome, pyqYears, pyqCount, type Lang } from '../lib/content';
 
@@ -43,6 +41,7 @@ const nav = [
   { id: 'current-affairs', href: sectionUrl('current-affairs', lang), label: T('Current affairs', 'करंट अफ़ेयर्स') },
   { id: 'pyq', href: pyqHome(lang), label: 'PYQs' },
   { id: 'binge', href: `${P}/binge/`, label: T('Binge ▶', 'बिंज ▶') },
+  { id: 'labs', href: '/labs/', label: T('Labs', 'लैब') },
   { id: 'notes', href: sectionUrl('notes', lang), label: T('Notes', 'नोट्स') },
   { id: 'mains-answer-writing', href: sectionUrl('mains-answer-writing', lang), label: T('Answer writing', 'आंसर राइटिंग') },
   { id: 'free', href: `${P}/free/`, label: T('All free material', 'सारा फ़्री मटीरियल') },
@@ -67,7 +66,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
         Aspiran
       </a>
       <nav class="nav" aria-label={T('Main', 'मुख्य')}>
-        {nav.slice(0, 5).map((n) => <a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a>)}
+        {nav.slice(0, 6).map((n) => <a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a>)}
         <a href={`${P}/free/`} aria-current={current === 'free' ? 'page' : undefined}>{T('More free', 'और फ़्री')}</a>
       </nav>
       <div class="top-r">
@@ -81,7 +80,6 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
             <a href={`${P}/for-coaching/`}>{T('For coaching institutes', 'कोचिंग इंस्टिट्यूट के लिए')}</a>
             <a href={app('login')} data-cta="login" data-where="menu">{T('Log in', 'लॉग इन')}</a>
-            <PlayLink lang={lang} where="menu" base="menu-play" />
             <a href={app('menu')} data-cta="join" data-where="menu"><b>{T('Join free', 'फ़्री में जुड़ें')}</b></a>
           </div>
         </details>
@@ -106,8 +104,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
           <p style="margin-top:12px">{T(
             'The UPSC prep app for self-study, coaching students and working aspirants. Daily revision, answer checking, current affairs and a small study pod. English and Hindi.',
             'सेल्फ़-स्टडी, कोचिंग और जॉब के साथ तैयारी करने वालों के लिए UPSC ऐप। रोज़ का रिवीज़न, आंसर की जाँच, करंट अफ़ेयर्स और एक छोटा स्टडी पॉड। हिंदी और इंग्लिश में।')}</p>
-          <p><a class="btn primary sm" href={app('footer')} data-cta="join" data-where="footer">{T('Join free', 'फ़्री में जुड़ें')}</a> <PlayLink lang={lang} where="footer" size="sm" /></p>
-          {PLAY_LIVE && <p class="pl-desk"><PlayLink lang={lang} where="footer-text" kind="text" /></p>}
+          <p><a class="btn primary sm" href={app('footer')} data-cta="join" data-where="footer">{T('Join free', 'फ़्री में जुड़ें')}</a></p>
           <p><a href="mailto:hello@aspiran.in">hello@aspiran.in</a></p>
         </div>
         <div>
@@ -124,6 +121,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
             {pyqYears.slice(0, 6).map((y) => <li><a href={`${pyqHome(lang)}#y${y}`}>{T(`PYQs ${y}`, `PYQ ${y}`)}</a></li>)}
             <li><a href={pyqHome(lang)}>{T('All years, 2016–2026', 'सभी साल, 2016–2026')}</a></li>
             <li><a href={`${P}/binge/`}>{T('Binge: 2-minute stories', 'बिंज: 2 मिनट की कहानियाँ')}</a></li>
+            <li><a href="/labs/">{T('Labs: 108 simulators', 'लैब: 108 सिम्युलेटर')}</a></li>
           </ul>
         </div>
         <div>
@@ -140,7 +138,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
       </div>
       <div class="foot-base">
         <span>{T('© 2026 SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC. Answer marks and Chotu\'s replies can be wrong: check what matters.',
-          '© 2026 SnapSkill LLP, मोहाली, पंजाब। UPSC से जुड़ा नहीं। आंसर के नंबर और छोटू के जवाब ग़लत हो सकते हैं: ज़रूरी बातें ख़ुद जाँच लें।')}{PLAY_LIVE && ` ${PLAY_TM}`}</span>
+          '© 2026 SnapSkill LLP, मोहाली, पंजाब। UPSC से जुड़ा नहीं। आंसर के नंबर और छोटू के जवाब ग़लत हो सकते हैं: ज़रूरी बातें ख़ुद जाँच लें।')}</span>
         <button class="theme-switch" type="button" id="theme-switch">{T('Light / dark', 'लाइट / डार्क')}</button>
       </div>
     </div>

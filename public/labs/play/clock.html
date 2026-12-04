@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clocks and Calendars Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an Aspiran concept lab for CSAT: quick, exact, shows the working
+   IDEA turn the two formulas aspirants memorise (5.5 degrees a minute, odd days) into things you can drag and watch
+   PICTURE a big draggable clock face with the angle between the hands shaded, and a calendar engine that shows each odd-day step
+   COLOUR white ground, ink; hour hand ink, minute hand vermilion #e0532b, angle wedge amber; calendar steps in a column of chips
+   TYPE Inter Tight 800 + Inter, tabular numbers
+   LAYOUT laptop: clock left, working right; calendar section below in the same split; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b;--amb:#f2b134}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding-block:14px 30px;align-items:start}
+#clock{width:100%;max-width:500px;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none}
+#clock .hand{cursor:grab}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:10px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px}
+.ro b{font:800 22px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.work .ln{font-variant-numeric:tabular-nums;padding:4px 0;border-bottom:1px dashed var(--line)}
+.work .ln:last-child{border-bottom:0}
+.work .ln b{color:var(--acc)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:8px}
+.events button{font-size:14px;min-height:40px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.quiz{border-top:3px solid var(--ink);padding-top:12px;margin-top:18px}
+.quiz .q{font-size:18px;font-weight:600;margin:6px 0 10px}
+.quiz .a{display:none;margin-top:10px;background:var(--panel);border-radius:10px;padding:12px}
+.quiz.show .a{display:block}
+.calband{background:var(--panel);border-block:1px solid var(--line)}
+.dateIn{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6em;gap:8px;margin:10px 0}
+.dateIn input,.dateIn select{font:600 17px Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.steps{display:grid;gap:6px;margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;align-items:center}
+.step small{display:block;color:var(--mute);font-size:13px}
+.step b{text-align:right;font:800 20px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.step.tot{border-color:var(--acc)}
+.big{font:800 clamp(34px,5vw,54px)/1.05 "Inter Tight",sans-serif;color:var(--acc);margin-top:8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.week div{text-align:center;padding:8px 0;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:14px}
+.week div.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.week div small{display:block;font-size:12px;font-weight:500;opacity:.7}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards code{font:600 15px Inter;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sec,.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ro b{font-size:18px}.ro div{padding:8px}.week div{font-size:12px;padding:6px 0}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">Clocks and calendars, without memorising</h1>
+  <p>Two CSAT favourites. Drag the minute hand and watch the angle between the hands change at 5.5 degrees a minute. Then pick any date and see the odd-days method work out its weekday, step by step.</p>
+</header>
+
+<section class="wrap sec">
+  <div>
+    <svg id="clock" viewBox="0 0 400 400" role="slider" tabindex="0" aria-label="Clock. Drag the minute hand or use arrow keys to change the time"></svg>
+    <div class="seg" style="margin-top:10px"><button data-d="-60">−1 hr</button><button data-d="-1">−1 min</button><button data-d="1">+1 min</button><button data-d="60">+1 hr</button><button id="mir" aria-pressed="false">Mirror image</button></div>
+  </div>
+  <div>
+    <div class="ro" id="ro"></div>
+    <div class="work" id="work"></div>
+    <h3 style="margin-top:16px">Jump to an event in this hour</h3>
+    <div class="events" id="ev"></div>
+    <div class="quiz" id="quiz">
+      <h3>Try one</h3>
+      <p class="q" id="qq"></p>
+      <div class="seg"><button id="qShow">Show the working</button><button id="qNew">Another question</button></div>
+      <div class="a" id="qa"></div>
+    </div>
+  </div>
+</section>
+
+<section class="calband">
+  <div class="wrap sec" style="padding-top:28px">
+    <div>
+      <h2>What day was it?</h2>
+      <p class="cap" style="margin-top:4px">Pick a date from year 1 to 9999 (Gregorian calendar).</p>
+      <div class="dateIn"><input type="number" id="dd" min="1" max="31" aria-label="Day"><select id="mm" aria-label="Month"></select><input type="number" id="yy" min="1" max="9999" aria-label="Year"></div>
+      <div class="seg" id="famous"></div>
+      <div class="big" id="wd"></div>
+      <div class="week" id="week"></div>
+      <p class="cap" id="rep" style="margin-top:10px"></p>
+    </div>
+    <div>
+      <h3>Odd days, step by step</h3>
+      <p class="cap">An odd day is a day left over after counting whole weeks. Add them up, divide by 7, and the remainder gives the weekday.</p>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>What to notice</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>Challenges <span id="chN" class="cap"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>Exam lens: formulas worth knowing</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+<p class="foot wrap">Weekdays are worked out with the odd-days method on the Gregorian calendar, extended backwards before 1582, and checked against the browser's own date arithmetic. Practice questions are generated by this lab and are not past UPSC papers.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={t:3*60+15,mir:false,d:15,m:8,y:1947,done:new Set(),seenEv:new Set(),dates:new Set(),q:null};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+const leap=y=>y%400===0||(y%4===0&&y%100!==0);
+const pad=n=>String(n).padStart(2,'0');
+function hm(t){t=((t%720)+720)%720;const h=Math.floor(t/60),m=t-h*60;return[h,m];}
+function fmtT(t){const[h,m]=hm(t);const mi=Math.floor(m+1e-9),s=Math.round((m-mi)*60);return(h===0?12:h)+':'+pad(mi)+(s?(' '+frac11(m-mi)):'');}
+function frac11(x){const n=Math.round(x*11);return n?'+'+n+'/11 min':'';}
+function mixed(m){const w=Math.floor(m+1e-9),n=Math.round((m-w)*11);return n===0?w+'':n===11?(w+1)+'':w+' '+n+'/11';}
+function angle(t){const[h,m]=hm(t);let a=Math.abs(30*h-5.5*m)%360;return a>180?360-a:a;}
+function eventsIn(h){/* minutes past h where hands coincide, are opposite or at right angles */const E=[];
+  const add=(m,k)=>{if(m>=-1e-9&&m<60-1e-9)E.push([m,k]);};
+  add(60*h/11,'Together');[90,-90].forEach(a=>add((30*h+a)*2/11,'Right angle'));[90,-90].forEach(a=>add((30*h+a+360)*2/11,'Right angle'));
+  [180,-180].forEach(a=>add((30*h+a)*2/11,'Straight line'));add((30*h-180+360)*2/11,'Straight line');
+  const u=[];E.sort((a,b)=>a[0]-b[0]).forEach(e=>{if(!u.some(x=>Math.abs(x[0]-e[0])<1e-6))u.push(e);});return u;}
+function drawClock(){
+  const t=S.mir?(720-((S.t%720)+720)%720)%720:S.t;const[h,m]=hm(t);
+  const ha=(30*h+0.5*m),ma=6*m;const c=200,R=180;
+  const P=(a,r)=>[c+r*Math.sin(a*Math.PI/180),c-r*Math.cos(a*Math.PI/180)];
+  let s='<circle cx="200" cy="200" r="190" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>';
+  /* angle wedge (the smaller one) */
+  let a1=ha,a2=ma;let d=((a2-a1)%360+360)%360;if(d>180){[a1,a2]=[a2,a1];d=360-d;}
+  const p1=P(a1,110),p2=P(a1+d,110);
+  s+='<path d="M200 200L'+p1[0]+' '+p1[1]+'A110 110 0 '+(d>180?1:0)+' 1 '+p2[0]+' '+p2[1]+'Z" fill="var(--amb)" opacity=".35"/>';
+  const mid=P(a1+d/2,135);
+  for(let i=0;i<60;i++){const q=P(i*6,R-2),r2=P(i*6,i%5?R-10:R-20);s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+r2[0]+'" y2="'+r2[1]+'" stroke="currentColor" stroke-width="'+(i%5?1:3)+'" opacity="'+(i%5?.4:.9)+'"/>';}
+  for(let i=1;i<=12;i++){const q=P(i*30,R-42);s+='<text x="'+q[0]+'" y="'+(q[1]+8)+'" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor" font-family="Inter Tight">'+i+'</text>';}
+  const H=P(ha,95),M=P(ma,150);
+  s+='<line x1="200" y1="200" x2="'+H[0]+'" y2="'+H[1]+'" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>';
+  s+='<g class="hand"><line x1="200" y1="200" x2="'+M[0]+'" y2="'+M[1]+'" stroke="#e0532b" stroke-width="5" stroke-linecap="round"/><circle cx="'+M[0]+'" cy="'+M[1]+'" r="14" fill="#e0532b" opacity=".25"/></g>';
+  s+='<circle cx="200" cy="200" r="7" fill="#e0532b"/>';
+  if(d>8)s+='<text x="'+mid[0]+'" y="'+(mid[1]+5)+'" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor" paint-order="stroke" stroke="var(--panel)" stroke-width="4">'+(+d.toFixed(1))+'°</text>';
+  if(S.mir)s+='<text x="200" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#e0532b">MIRROR IMAGE</text>';
+  $('clock').innerHTML=s;
+  $('clock').setAttribute('aria-valuetext',fmtT(t));
+}
+function render(){
+  const t=((S.t%720)+720)%720;const[h,m]=hm(t);const a=angle(t);
+  drawClock();
+  const mt=(720-t)%720;
+  $('ro').innerHTML=[['Time',fmtT(t)],['Angle between hands',(+a.toFixed(2))+'°'],[S.mir?'Mirror shows':'Mirror would show',fmtT(mt)]].map(([x,y])=>'<div><small>'+x+'</small><b>'+y+'</b></div>').join('');
+  const H=h===0?12:h;
+  $('work').innerHTML='<div class="ln">Hour hand: 30° × '+h+' + 0.5° × '+mixed(m)+' = <b>'+(+(30*h+0.5*m).toFixed(2))+'°</b> from 12</div><div class="ln">Minute hand: 6° × '+mixed(m)+' = <b>'+(+(6*m).toFixed(2))+'°</b> from 12</div><div class="ln">Difference: |30 × '+h+' − 5.5 × '+mixed(m)+'| = '+(+Math.abs(30*h-5.5*m).toFixed(2))+'°'+(Math.abs(30*h-5.5*m)>180?', so take 360° minus it → <b>'+(+a.toFixed(2))+'°</b>':'')+'</div><div class="ln">The minute hand gains 5.5° a minute on the hour hand, so it laps it every 720/11 = 65 5/11 minutes.</div>';
+  $('ev').innerHTML=eventsIn(h).map(e=>'<button data-m="'+e[0]+'">'+e[1]+'<br><span class="cap">'+H+':'+pad(Math.floor(e[0]+1e-9))+(Math.round((e[0]-Math.floor(e[0]+1e-9))*11)?' '+Math.round((e[0]-Math.floor(e[0]+1e-9))*11)+'/11':'')+'</span></button>').join('');
+  $('ev').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.t=h*60+(+b.dataset.m);S.seenEv.add(b.textContent.split(/\d/)[0]);S.ev=b.firstChild.textContent;render();});
+  $('mir').setAttribute('aria-pressed',S.mir);
+  $('title').textContent=a<0.01?'The hands are together at '+fmtT(t):Math.abs(a-90)<0.01?'A right angle at '+fmtT(t):Math.abs(a-180)<0.01?'A straight line at '+fmtT(t):'At '+fmtT(t)+', the hands are '+(+a.toFixed(1))+'° apart';
+  renderCal();
+  meta();
+}
+function oddDays(d,m,y){
+  const st=[];const yc=y-1;const r400=yc%400;const c=Math.floor(r400/100);const cOdd=[0,5,3,1][c];
+  st.push(['Complete 400-year blocks: '+Math.floor(yc/400)*400+' years','Every 400 years have 0 odd days',0]);
+  st.push([c?c*100+' more years':'No extra centuries','100 yrs = 5, 200 = 3, 300 = 1 odd days',cOdd]);
+  const yrs=r400%100;const lp=Math.floor(yrs/4);
+  st.push([yrs+' remaining years, '+lp+' of them leap','Ordinary year = 1 odd day, leap year = 2',(yrs+lp)]);
+  let md=0;for(let i=0;i<m-1;i++)md+=ML[i]+(i===1&&leap(y)?1:0);
+  st.push([(m>1?'January to '+MON[m-2]+' '+y+': '+md+' days':'No complete months in '+y),'Divide by 7: remainder',md%7]);
+  st.push([d+' days of '+MON[m-1],'Divide by 7: remainder',d%7]);
+  const tot=st.reduce((a,s)=>a+s[2],0);
+  return{st,tot,wd:tot%7};
+}
+function renderCal(){
+  const mx=ML[S.m-1]+(S.m===2&&leap(S.y)?1:0);if(S.d>mx)S.d=mx;
+  $('dd').value=S.d;$('mm').value=S.m;$('yy').value=S.y;
+  const r=oddDays(S.d,S.m,S.y);
+  /* check against Date */
+  const D=new Date(Date.UTC(2000,S.m-1,S.d));D.setUTCFullYear(S.y);const chk=D.getUTCDay();
+  S.calOk=chk===r.wd;
+  $('steps').innerHTML=r.st.map(s=>'<div class="step"><div>'+s[0]+'<small>'+s[1]+'</small></div><b>'+s[2]+'</b></div>').join('')+'<div class="step tot"><div>Total '+r.tot+' odd days. '+r.tot+' ÷ 7 leaves '+r.wd+'<small>0 Sunday, 1 Monday, 2 Tuesday … 6 Saturday</small></div><b>'+r.wd+'</b></div>';
+  $('wd').textContent=S.d+' '+MON[S.m-1]+' '+S.y+' was a '+DAYS[r.wd];
+  if(S.y>=2026)$('wd').textContent=S.d+' '+MON[S.m-1]+' '+S.y+(S.y===2026?' is':' will be')+' a '+DAYS[r.wd];
+  $('week').innerHTML=DAYS.map((x,i)=>'<div class="'+(i===r.wd?'on':'')+'">'+x.slice(0,3)+'<small>'+i+'</small></div>').join('');
+  /* next year with the same calendar */
+  const j=y=>oddDays(1,1,y).wd;let ny=S.y+1;while(ny<S.y+40&&!(j(ny)===j(S.y)&&leap(ny)===leap(S.y)))ny++;
+  $('rep').textContent=S.y+' is '+(leap(S.y)?'a leap year':'not a leap year')+'. Its calendar repeats in '+ny+', '+(ny-S.y)+' years later.';
+  S.dates.add(S.d+'/'+S.m+'/'+S.y);S.rep=ny;
+  $('famous').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.d+'/'+S.m+'/'+S.y));
+}
+function meta(){
+  const t=((S.t%720)+720)%720,[h]=hm(t),L=[];
+  L.push('In 12 hours the hands are together 11 times, not 12, because the minute hand needs 65 5/11 minutes to lap the hour hand. In a full day that makes 22 times; they are at right angles 44 times and in a straight line 22 times.');
+  if(S.mir)L.push('A mirror flips the clock left to right, so the time you see is 11:60 minus the real time. Times before 12 and after work the same way.');
+  L.push('Century years are leap years only if divisible by 400, so 1900 was not a leap year but 2000 was. That is why 100 years leave 5 odd days (76 ordinary years + 24 leap years = 124 days over whole weeks, 124 ÷ 7 leaves 5).');
+  L.push('A calendar repeats after 6 or 11 years for ordinary years, and after 28 years for leap years, as long as no non-leap century year intervenes.');
+  $('why').innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=S.done.size+' of '+CH.length+' done';
+}
+const CH=[
+ ['Put the hands together between 4 and 5','Drag, or use the event buttons.',()=>{const t=((S.t%720)+720)%720;return t>=240&&t<300&&angle(t)<0.5;}],
+ ['Make a 90° angle at some time other than 3:00 or 9:00','',()=>{const t=((S.t%720)+720)%720;return Math.abs(angle(t)-90)<0.5&&t!==180&&t!==540;}],
+ ['Find a time that reads the same in the mirror','There are two in every 12 hours.',()=>{const t=((S.t%720)+720)%720;return t===0||t===360;}],
+ ['Find the weekday of India\'s Independence Day','15 August 1947.',()=>S.dates.has('15/8/1947')],
+ ['Find a year whose calendar repeats after 28 years','Leap years do this.',()=>leap(S.y)&&S.rep-S.y===28]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+/* quiz */
+function newQ(){
+  const k=Math.floor(Math.random()*4),h=1+Math.floor(Math.random()*10);
+  const H=h,N=h+1;
+  if(k===0){const m=Math.floor(Math.random()*60);const t=h*60+m;S.q={q:'What is the angle between the hands at '+H+':'+pad(m)+'?',a:'|30 × '+H+' − 5.5 × '+m+'| = '+(+Math.abs(30*h-5.5*m).toFixed(1))+'°'+(Math.abs(30*h-5.5*m)>180?', and 360° minus that is '+(+angle(t).toFixed(1))+'°':'')+'. Answer: <b>'+(+angle(t).toFixed(1))+'°</b>.',t};}
+  else if(k===1){const m=60*h/11;S.q={q:'At what time between '+H+' and '+N+' o\'clock are the hands together?',a:'At '+H+' o\'clock the hands are '+30*h+'° apart. The minute hand gains 5.5° a minute, so it needs '+30*h+' ÷ 5.5 = '+mixed(m)+' minutes. Answer: <b>'+mixed(m)+' minutes past '+H+'</b>.',t:h*60+m};}
+  else if(k===2){const ms=eventsIn(h).filter(e=>e[1]==='Right angle'&&e[0]>0.01);const e=ms[0];S.q={q:'When, between '+H+' and '+N+' o\'clock, are the hands first at right angles?',a:(()=>{const bh=Math.abs(5.5*e[0]-(30*h-90))<1e-6;return 'The minute hand must be 90° '+(bh?'behind':'ahead of')+' the hour hand: 5.5 × m = '+(30*h)+(bh?' − 90':' + 90')+' = '+Math.round(e[0]*5.5)+',';})()+' so m = '+mixed(e[0])+'. Answer: <b>'+mixed(e[0])+' minutes past '+H+'</b>.',t:h*60+e[0]};}
+  else{const m=Math.floor(Math.random()*11)*5+5;const t=h*60+m,mt=(720-t)%720;S.q={q:'A clock reads '+H+':'+pad(m)+'. What time does its mirror image show?',a:'Subtract from 11:60: 11:60 − '+H+':'+pad(m)+' = <b>'+fmtT(mt)+'</b>.',t,mir:true};}
+  $('qq').textContent=S.q.q;$('qa').innerHTML=S.q.a;$('quiz').classList.remove('show');$('qShow').textContent='Show the working';
+}
+$('qShow').onclick=()=>{const q=$('quiz');const on=!q.classList.contains('show');q.classList.toggle('show',on);$('qShow').textContent=on?'Hide the working':'Show the working';if(on){S.t=S.q.t;S.mir=false;render();}};
+$('qNew').onclick=newQ;
+/* clock interaction */
+let drag=false;
+function pt(e){const r=$('clock').getBoundingClientRect();const x=(e.clientX-r.left)/r.width*400-200,y=(e.clientY-r.top)/r.height*400-200;return(Math.atan2(x,-y)*180/Math.PI+360)%360;}
+$('clock').addEventListener('pointerdown',e=>{drag=true;$('clock').setPointerCapture(e.pointerId);mv(e);});
+$('clock').addEventListener('pointermove',e=>{if(drag)mv(e);});
+$('clock').addEventListener('pointerup',()=>drag=false);
+function mv(e){const a=pt(e);const nm=Math.round(a/6*4)/4;const[h,m]=hm(S.mir?(720-S.t%720)%720:S.t);let d=nm-m;if(d>30)d-=60;if(d<-30)d+=60;S.t=S.mir?S.t-d:S.t+d;S.t=((S.t%720)+720)%720;render();}
+$('clock').addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:60,PageDown:-60}[e.key];if(k){S.t+=k;render();e.preventDefault();}});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.t=Math.round(S.t)+(+b.dataset.d);render();});
+$('mir').onclick=()=>{S.mir=!S.mir;render();};
+/* calendar inputs */
+$('mm').innerHTML=MON.map((x,i)=>'<option value="'+(i+1)+'">'+x+'</option>').join('');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v|0));
+$('dd').addEventListener('change',e=>{S.d=clamp(+e.target.value,1,31);render();});
+$('mm').addEventListener('change',e=>{S.m=+e.target.value;render();});
+$('yy').addEventListener('change',e=>{S.y=clamp(+e.target.value,1,9999);render();});
+const FAM=[['15/8/1947','Independence Day'],['26/1/1950','Republic Day'],['2/10/1869','Gandhi born'],['1/1/2000','1 Jan 2000'],['29/2/2028','29 Feb 2028']];
+$('famous').innerHTML=FAM.map(f=>'<button data-v="'+f[0]+'">'+f[1]+'</button>').join('');
+$('famous').querySelectorAll('button').forEach(b=>b.onclick=()=>{const[d,m,y]=b.dataset.v.split('/').map(Number);Object.assign(S,{d,m,y});render();});
+const CARDS=[
+ ['Angle between hands','<code>θ = |30H − 5.5M|</code>, and if it exceeds 180°, take 360° − θ. The hour hand moves 0.5° a minute; the minute hand 6°.',()=>{S.t=3*60+40;S.mir=false;render();}],
+ ['Hands together','Between H and H+1 they meet at <code>60H/11</code> minutes past H. They meet 11 times in 12 hours, never between 11 and 1 except at 12.',()=>{S.t=4*60+240/11;S.mir=false;render();}],
+ ['Mirror and water images','Mirror image = 11:60 − time. A water image flips top to bottom: subtract from 18:30 and adjust for the hour wrap.',()=>{S.t=2*60+25;S.mir=true;render();}],
+ ['Odd days','1 ordinary year = 1, leap year = 2, 100 years = 5, 200 = 3, 300 = 1, 400 = 0. Jan 1 of year 1 was a Monday on this count.',()=>{Object.assign(S,{d:1,m:1,y:1});render();}]];
+$('cards').innerHTML=CARDS.map((c,i)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-i="'+i+'">Show me</button></div>').join('');
+$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();(b.dataset.i==='3'?document.querySelector('.calband'):document.querySelector('.sec')).scrollIntoView({behavior:'smooth'});});
+newQ();render();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 "Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="About this lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="Resize panel"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'Clocks and Calendars Lab',
+ picture:'#clock',
+ float:['#ro'],floatAt:'strip',
+ bar:'.sec>div:first-child>.seg',
+ tabs:[
+  {label:'Working',icon:'book',title:'The angle, worked out',items:['#work']},
+  {label:'Events',icon:'target',items:['.sec>div:last-child>h3','#ev']},
+  {label:'Quiz',icon:'sliders',title:'Try one',items:['#quiz']},
+  {label:'Calendar',icon:'calendar',title:'What day was it?',picture:['#wd','#week','#steps'],items:['.dateIn','#famous']},
+  {label:'Goals',icon:'target',items:['.row3>.card:last-child']},
+  {label:'Learn',icon:'book',title:'Learn',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>#clock{padding:8px;max-width:none}
+#pa .pa-bar .seg{display:flex;flex-wrap:nowrap;gap:6px}#pa .pa-bar .seg button{flex:1 1 auto;padding:6px 6px;font-size:14px}
+#pa .pa-stage>.pa-multi{justify-content:flex-start;overflow-y:auto;padding:12px 16px}#pa .pa-stage>.pa-multi>*{flex:0 0 auto}
+#pa .pa-stage .big{font-size:30px;margin:0}
+#pa .pa-pane #quiz>h3:first-child{display:none}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

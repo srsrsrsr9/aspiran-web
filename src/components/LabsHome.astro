@@ -1,0 +1,77 @@
+---
+// /labs/: the 108 Labs (v9, 4 Dec 2026). A lab to play at the top, then every lab by subject with its real first
+// screen, a filter and a search. Labs are English only for now.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LabTile from './LabTile.astro';
+import LabPhone from './LabPhone.astro';
+import { LABS, GROUPS } from '../data/labs';
+import { joinUrl } from '../lib/links';
+import '../styles/labs.css';
+const title = 'UPSC Labs: 108 interactive simulators, free';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Labs' }];
+const monsoon = LABS.find((l) => l.slug === 'monsoon')!;
+const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemListElement: LABS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in/labs/${l.slug}/`, name: `${l.title} Lab` })) };
+---
+<SiteLayout title={`${title} | Aspiran`} description={`Play the UPSC syllabus: be the Governor in a hung assembly, set the repo rate, drive the monsoon, crack CSAT puzzles. ${LABS.length} free interactive labs for Prelims, Mains and CSAT. No sign-up.`}
+  lang="en" alternates={{ en: '/labs/' }} crumbs={crumbs} jsonLd={[ld]} current="labs"
+  chotu="Pick any lab and press things. Nothing breaks. That's the point.">
+  <div class="wrap">
+    <header class="labs-hero">
+      <div>
+        <p class="kick">Free · no sign-up · works on any phone</p>
+        <h1>Don't read it.<br />Run it.</h1>
+        <p class="lede">{LABS.length} small simulators for the UPSC syllabus. Drive the monsoon, sit in the MPC room, run a floor test, watch a pollutant climb the food chain. You change one thing, and see what follows.</p>
+        <p class="ctas" style="margin-top:22px"><a class="btn primary big" href="#all">Browse all {LABS.length}</a>
+          <a class="btn ghost big" href={joinUrl('labs-hero', 'en')} data-cta="join" data-where="labs-hero">Join free</a></p>
+      </div>
+      <div class="night-stage"><LabPhone lab={monsoon} cap="The Monsoon Lab: an IMD chart you can drive." /></div>
+    </header>
+  </div>
+
+  <div class="labs-tools" id="all">
+    <div class="wrap" role="group" aria-label="Filter labs">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All <b>{LABS.length}</b></button>
+      {GROUPS.map((g) => <button class="chip" type="button" data-f={g.id} aria-pressed="false">{g.name} <b>{LABS.filter((l) => l.group === g.id).length}</b></button>)}
+      <input class="labs-search" type="search" placeholder="Search: repo rate, cyclone, Article 356…" aria-label="Search labs" />
+    </div>
+  </div>
+
+  <div class="wrap">
+    {GROUPS.map((g) => (
+      <section class="lab-group" data-g={g.id}>
+        <h2>{g.name} <small>{g.paper}</small></h2>
+        <div class="lab-grid">{LABS.filter((l) => l.group === g.id).map((l, i) => <LabTile lab={l} eager={g.id === 'polity' && i < 4} />)}</div>
+      </section>
+    ))}
+    <p class="labs-empty">No lab matches that yet. Try another word.</p>
+
+    <section class="sec" style="padding-top:20px" data-say="A lab shows you how it works. The app makes sure you still know it on exam day.">
+      <div class="sec-head"><p class="kick">Why it works</p><h2>You remember what you worked out</h2></div>
+      <ol class="labs-why" style="padding:0">
+        <li><b>Change one thing</b>Move a slider, make a call, and see what follows. Cause and effect, not a list to learn.</li>
+        <li><b>Guess, then check</b>Each lab has goals and scenarios. Predict first; being wrong once is how it sticks.</li>
+        <li><b>Then make it last</b>In the Aspiran app, what you study comes back as quick questions in 3 days, a week, then months.</li>
+      </ol>
+      <p class="ctas" style="margin-top:24px"><a class="btn primary big" href={joinUrl('labs-end', 'en')} data-cta="join" data-where="labs-end">Join free</a></p>
+    </section>
+  </div>
+</SiteLayout>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.labs-tools .chip')];
+  const q = document.querySelector<HTMLInputElement>('.labs-search')!;
+  let f = 'all';
+  function apply() {
+    const s = q.value.trim().toLowerCase(); let shown = 0;
+    document.querySelectorAll<HTMLElement>('.lab-group').forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('.ltile').forEach((t) => {
+        const ok = (f === 'all' || t.dataset.group === f) && (!s || t.dataset.name!.includes(s));
+        t.hidden = !ok; if (ok) n++;
+      });
+      sec.hidden = n === 0; shown += n;
+    });
+    (document.querySelector('.labs-empty') as HTMLElement).style.display = shown ? 'none' : 'block';
+  }
+  chips.forEach((c) => c.addEventListener('click', () => { f = c.dataset.f!; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); apply(); }));
+  q.addEventListener('input', apply);
+</script>

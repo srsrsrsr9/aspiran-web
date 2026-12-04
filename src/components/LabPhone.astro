@@ -1,0 +1,22 @@
+---
+// A live lab inside a phone frame. Shows the lab's first screen until tapped, then loads the real lab in place
+// (nothing loads or moves on its own).
+import { type Lab, labFile, labShot } from '../data/labs';
+interface Props { lab: Lab; cap?: string }
+const { lab, cap } = Astro.props;
+---
+<div>
+  <div class="lab-phone">
+    <button class="lab-cover" type="button" data-lab-src={labFile(lab)} aria-label={`Play the ${lab.title} lab here`}>
+      <img src={labShot(lab)} alt="" width="400" height="560" loading="lazy" decoding="async" /><span>▶ Play it here</span>
+    </button>
+  </div>
+  {cap && <p class="lab-phone-cap">{cap}</p>}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-lab-src]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.labSrc!; f.title = b.getAttribute('aria-label') ?? 'Lab'; f.loading = 'eager';
+    b.replaceWith(f);
+  }));
+</script>

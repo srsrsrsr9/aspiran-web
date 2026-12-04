@@ -1,0 +1,72 @@
+---
+// "Not alone" (v9, 4 Dec 2026): the 24 motivation shorts, the 100-day line ("Not alone") made watchable.
+// Tap a poster: a player opens and plays it with the sound off (never on its own, never with sound until asked).
+import { NOT_ALONE, motiSrc } from '../data/notalone';
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+import '../styles/labs.css';
+interface Props { lang: Lang; variant?: 'band' | 'shelf' }
+const { lang, variant = 'band' } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const secs = (n: number) => `0:${String(n).padStart(2, '0')}`;
+const list = NOT_ALONE.map((m) => ({ src: motiSrc(m, lang), t: m[lang] }));
+---
+{variant === 'band' ? (
+<section class="sec na-band" id="not-alone" data-say={T("Some days are hard. These are for those days. Under a minute each.", 'कुछ दिन मुश्किल होते हैं। ये उन्हीं दिनों के लिए हैं। हर एक एक मिनट से कम।')}>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">{T(`Not alone · ${NOT_ALONE.length} shorts for the hard days`, `अकेले नहीं · मुश्किल दिनों के लिए ${NOT_ALONE.length} शॉर्ट्स`)}</p>
+      <h2>{T('For the 1 a.m. moments.', 'रात 1 बजे वाले पलों के लिए।')}</h2>
+      <p>{T('The burnout, the comparison, the call from Maa, the night before Prelims. Under a minute each, music and no voice, in English and Hindi.',
+        'बर्नआउट, तुलना, माँ का फ़ोन, प्रीलिम्स से पहले की रात। हर एक एक मिनट से कम, सिर्फ़ संगीत, हिंदी और इंग्लिश में।')}</p>
+    </div>
+    <div class="na-row" data-na-list={JSON.stringify(list)}>
+      {NOT_ALONE.map((m, i) => (
+        <button class="na-tile" type="button" data-na={i}>
+          <span class="na-pic"><img src={`${motiSrc(m, lang)}.jpg`} alt="" width="360" height="640" loading="lazy" decoding="async" /><span class="na-dur">{secs(m.dur)}</span></span>
+          <span class="na-t">{m[lang]}</span>
+        </button>
+      ))}
+    </div>
+    <p class="mute" style="margin-top:14px">{T("And when it's 1 a.m. and you need people, not videos: a pod of up to 8 aspirants at your stage.", 'और जब रात 1 बजे वीडियो नहीं, लोग चाहिए: आपके स्टेज के 8 तक साथियों का पॉड। ')}
+      <a href={joinUrl('not-alone', lang)} data-cta="join" data-where="not-alone" style="color:#F2B42C;font-weight:700">{T('Join free', 'फ़्री में जुड़ें')} →</a></p>
+  </div>
+</section>
+) : (
+<section class="shelf na-light" id="not-alone">
+  <div class="shelf-head"><h2>{T('Not alone', 'अकेले नहीं')}</h2><p class="mute">{T('Under a minute, for the hard days', 'एक मिनट से कम, मुश्किल दिनों के लिए')}</p></div>
+  <div class="na-row" data-na-list={JSON.stringify(list)}>
+    {NOT_ALONE.map((m, i) => (
+      <button class="na-tile" type="button" data-na={i}>
+        <span class="na-pic"><img src={`${motiSrc(m, lang)}.jpg`} alt="" width="360" height="640" loading="lazy" decoding="async" /><span class="na-dur">{secs(m.dur)}</span></span>
+        <span class="na-t">{m[lang]}</span>
+      </button>
+    ))}
+  </div>
+</section>
+)}
+<dialog class="na-player" aria-label={T('Not alone shorts', 'अकेले नहीं शॉर्ट्स')}>
+  <div class="na-stage">
+    <video controls playsinline muted preload="none"></video>
+    <button class="na-prev" type="button" aria-label={T('Previous', 'पिछला')}>‹</button>
+    <button class="na-next" type="button" aria-label={T('Next', 'अगला')}>›</button>
+    <button class="na-x" type="button">{T('Close ✕', 'बंद ✕')}</button>
+    <p class="na-cap"><span></span> · <a href={joinUrl('not-alone-player', lang)} data-cta="join" data-where="not-alone-player">{T('Find your pod: join free', 'अपना पॉड ढूँढिए: फ़्री में जुड़ें')}</a></p>
+  </div>
+</dialog>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-na-list]').forEach((row) => {
+    const list: { src: string; t: string }[] = JSON.parse(row.dataset.naList!);
+    const dlg = row.closest('section')!.nextElementSibling as HTMLDialogElement;
+    const v = dlg.querySelector('video')!; const cap = dlg.querySelector('.na-cap span')!;
+    let i = 0;
+    const show = (n: number) => { i = (n + list.length) % list.length; v.src = `${list[i].src}.mp4`; v.poster = `${list[i].src}.jpg`; v.muted = true; cap.textContent = list[i].t; v.play().catch(() => {}); };
+    row.querySelectorAll<HTMLButtonElement>('[data-na]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); show(+b.dataset.na!); }));
+    dlg.querySelector('.na-next')!.addEventListener('click', () => show(i + 1));
+    dlg.querySelector('.na-prev')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.na-x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+    v.addEventListener('ended', () => {}); // every piece ends: no auto-next
+  });
+</script>

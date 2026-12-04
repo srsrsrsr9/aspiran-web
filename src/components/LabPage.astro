@@ -1,0 +1,37 @@
+---
+// /labs/<slug>/: one lab, full size, inside the site, with the ask after it and more labs from the same subject.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LabTile from './LabTile.astro';
+import { type Lab, LABS, labFile, groupOf } from '../data/labs';
+import { joinUrl } from '../lib/links';
+import '../styles/labs.css';
+interface Props { lab: Lab }
+const { lab } = Astro.props;
+const g = groupOf(lab.group);
+const same = LABS.filter((l) => l.group === lab.group && l.slug !== lab.slug).slice(0, 4);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Labs', href: '/labs/' }, { name: lab.title }];
+---
+<SiteLayout title={`${lab.title} Lab: UPSC ${g.name} simulator | Aspiran`} description={`${lab.hook} A free interactive lab for UPSC ${g.paper} ${g.name}. Works on any phone, no sign-up.`}
+  lang="en" alternates={{ en: `/labs/${lab.slug}/` }} crumbs={crumbs} current="labs" where={`lab-${lab.slug}`}
+  chotu="Try the scenarios first, then the goals. The Learn tab has the facts the exam asks.">
+  <div class="wrap">
+    <header class="lab-head">
+      <div><p class="kick">Lab · {g.name} · {g.paper}</p><h1>{lab.title}</h1><p class="lede">{lab.hook}</p></div>
+      <a class="btn ghost sm" href={labFile(lab)} target="_blank" rel="noopener">Open full screen ↗</a>
+    </header>
+    <iframe class="lab-frame" src={labFile(lab)} title={`${lab.title} Lab`} loading="eager"></iframe>
+    <div class="lab-after">
+      <div class="card">
+        <p class="kick">Liked doing it?</p>
+        <h2>The app is built the same way</h2>
+        <p class="mute">Sit in the Governor's chair, sort the three lists, play the GST Council vote. Then revision that comes back before you forget, every PYQ, and Mains answers marked in minutes.</p>
+        <p class="ctas"><a class="btn primary" href={joinUrl(`lab-${lab.slug}`, 'en')} data-cta="join" data-where={`lab-${lab.slug}`}>Join free</a></p>
+      </div>
+      <div class="card">
+        <p class="kick">More {g.name.toLowerCase()} labs</p>
+        <div class="lab-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px">{same.map((l) => <LabTile lab={l} size="sm" />)}</div>
+        <p style="margin:12px 0 0"><a class="more" href={`/labs/#all`}>All {LABS.length} labs →</a></p>
+      </div>
+    </div>
+  </div>
+</SiteLayout>
