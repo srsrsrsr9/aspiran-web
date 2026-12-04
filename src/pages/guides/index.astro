@@ -1,0 +1,30 @@
+---
+// /guides/: the study guides by paper (lib/guides.ts).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AppBox from '../../components/AppBox.astro';
+import { GUIDES, GROUP_ORDER, guideUrl } from '../../lib/guides';
+const open = GUIDES.filter((g) => g.free).length;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Study guides' }];
+---
+<SiteLayout title="UPSC study guides: essay, GS4, history, IR, CSAT and optionals | Aspiran" description={`${GUIDES.length} free UPSC study guides: the essay paper, GS4 theory and cases, ancient and world history, IR, internal security, CSAT, and the Geography and PSIR optionals.`}
+  lang="en" alternates={{ en: '/guides/' }} crumbs={crumbs} current="free" where="guides">
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">New · {GUIDES.length} guides</p>
+      <h1>Study guides</h1>
+      <p class="lede">Longer notes for the parts of the exam people find hardest to prepare alone: the essay, GS4, world history, IR, CSAT, the qualifying papers, and starter modules for the Geography and PSIR optionals.</p>
+      <p class="lock-note small">{open} open to everyone. The other {GUIDES.length - open} open with a free sign-up (🔒).</p>
+    </header>
+    {GROUP_ORDER.map((grp) => {
+      const gs = GUIDES.filter((g) => g.group === grp);
+      return (
+        <section class="index-group">
+          <h2>{grp} <span class="small">({gs.length})</span></h2>
+          <ul class="index-list">{[...gs.filter((g) => g.free), ...gs.filter((g) => !g.free)].map((g) => <li><a href={guideUrl(g)} lang={g.lang === 'hi' ? 'hi' : undefined}>{g.title}</a>{!g.free && <span class="lock-badge" style="margin-left:8px">🔒 Join free</span>}</li>)}</ul>
+        </section>
+      );
+    })}
+    <div class="narrow"><AppBox lang="en" where="guides-index" feature="revise" /></div>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>

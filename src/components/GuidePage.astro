@@ -1,0 +1,41 @@
+---
+// /guides/<slug>/: one study guide. Locked guides show the opening, then the free sign-up (JoinGate).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import JoinGate from './JoinGate.astro';
+import { type Guide, GUIDES, guideUrl } from '../lib/guides';
+interface Props { g: Guide }
+const { g } = Astro.props;
+const { Content } = g;
+const more = GUIDES.filter((x) => x.group === g.group && x.slug !== g.slug).concat(GUIDES.filter((x) => x.group !== g.group && x.free)).slice(0, 4);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Study guides', href: '/guides/' }, { name: g.title }];
+const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: g.lang === 'hi' ? 'hi-IN' : 'en-IN', dateModified: g.made, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' },
+  isAccessibleForFree: g.free, ...(g.free ? {} : { hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.locked-body' } }) };
+---
+<SiteLayout title={`${g.title} | UPSC study guide | Aspiran`} description={`${g.title}. A free UPSC study guide for ${g.paper || g.group}.`} lang="en" alternates={{ en: guideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`guide-${g.slug}`}>
+  <article class="wrap narrow article">
+    <header class="article-head">
+      <p class="kick">Study guide · {g.group}</p>
+      <h1 lang={g.lang === 'hi' ? 'hi' : undefined}>{g.title}</h1>
+      <div class="meta"><span>{g.paper}</span><span>About {Math.max(1, Math.round(g.words / 200))} min read</span><span>First edition, {g.made}</span></div>
+    </header>
+    <div class={g.free ? 'prose guide' : 'prose guide locked-body'} lang={g.lang === 'hi' ? 'hi' : undefined}><Content /></div>
+    {!g.free && <JoinGate lang="en" where={`guide-${g.slug}`} />}
+    <p class="small mute">First edition. Spotted a mistake? Write to <a href="mailto:hello@aspiran.in">hello@aspiran.in</a> and we'll fix it.</p>
+    <AppBox lang="en" where={`guide-${g.slug}`} feature={g.group.startsWith('Essay') ? 'essay' : g.group.startsWith('GS4') ? 'ethics' : 'revise'} />
+    {more.length > 0 && (
+      <section>
+        <h2 style="font-size:24px;margin-top:40px">More study guides</h2>
+        <ul class="index-list">{more.map((m) => <li><a href={guideUrl(m)}>{m.title}</a>{!m.free && <span class="lock-badge" style="margin-left:8px">🔒 Join free</span>}</li>)}</ul>
+        <p style="margin-top:16px"><a href="/guides/">All {GUIDES.length} study guides →</a></p>
+      </section>
+    )}
+  </article>
+</SiteLayout>
+<style is:global>
+  .guide table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 18px 0; display: block; overflow-x: auto; }
+  .guide th, .guide td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .guide th { border-bottom-width: 2px; }
+  .guide blockquote { margin: 18px 0; padding: 12px 18px; border-left: 4px solid var(--haldi); background: var(--card); border-radius: 0 10px 10px 0; }
+  .guide hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+</style>

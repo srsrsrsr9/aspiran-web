@@ -19,16 +19,23 @@ const BOOKS = [
   { id: 'syllabus-companion', pages: [99, 99], mb: [3.0, 3.3],
     en: ['Syllabus Companion: the whole syllabus as a workbook', 'Every line of the UPSC CSE syllabus as a map you shade as you go, a PYQ tracker, a mistake log, a news log by paper, Mains planning pages and a revision calendar. Works with whatever books you already use.'],
     hi: ['सिलेबस कंपैनियन: पूरा सिलेबस एक वर्कबुक में', 'UPSC CSE सिलेबस की हर लाइन एक नक़्शे की तरह, जिसे आप आगे बढ़ते हुए रंगते हैं। PYQ ट्रैकर, ग़लतियों का लॉग, पेपर के हिसाब से न्यूज़ लॉग, मेन्स प्लानिंग पेज और रिवीज़न कैलेंडर। जो भी किताबें आप पढ़ते हैं, उनके साथ चलती है।'] },
+  { id: 'ethics-workbook', pages: [67, 67], mb: [1.3, 1.6], first: true,
+    en: ['Ethics (GS4): the workbook you fill in', 'Six chapters for GS4, from what ethics is to solving case studies. Fill the gaps, draw the diagrams, sort and recall, explain why, and write one Mains answer in every chapter. The last chapter is a method for case studies, which are half the paper.'],
+    hi: ['नीतिशास्त्र (GS4): वह वर्कबुक जिसे आप भरते हैं', 'GS4 के छह अध्याय, नीतिशास्त्र क्या है से लेकर केस स्टडी हल करने तक। ख़ाली जगह भरिए, चित्र बनाइए, छाँटिए, याद कीजिए, "क्यों" समझाइए, और हर अध्याय में एक मेन्स उत्तर लिखिए। आख़िरी अध्याय केस स्टडी का तरीक़ा है, जो आधा पेपर हैं।'] },
+  { id: 'economy-workbook', pages: [67, 66], mb: [1.2, 1.5], first: true,
+    en: ['Economy: the workbook you fill in', 'Six chapters for GS3 and Prelims, from measuring GDP to jobs and inclusive growth. Draw the flows, calculate, sort and recall, explain why, and write one Mains answer in every chapter. Each chapter tells you where to find the current figure.'],
+    hi: ['अर्थव्यवस्था: वह वर्कबुक जिसे आप भरते हैं', 'GS3 और प्रीलिम्स के छह अध्याय, GDP मापने से लेकर रोज़गार और समावेशी वृद्धि तक। प्रवाह बनाइए, हिसाब लगाइए, छाँटिए, याद कीजिए, "क्यों" समझाइए, और हर अध्याय में एक मेन्स उत्तर लिखिए। हर अध्याय बताता है कि ताज़ा आँकड़ा कहाँ मिलेगा।'] },
 ];
-const NEXT: [string, string, string][] = [['ethics', 'Ethics (GS4)', 'नीतिशास्त्र (GS4)'], ['economy', 'Economy', 'अर्थव्यवस्था'], ['environment', 'Environment', 'पर्यावरण'],
+const CODE: Record<string, string> = { 'polity-workbook': 'pol', 'syllabus-companion': 'syl', 'ethics-workbook': 'eth', 'economy-workbook': 'eco' };
+const NEXT: [string, string, string][] = [['environment', 'Environment', 'पर्यावरण'],
   ['history', 'Modern History', 'आधुनिक इतिहास'], ['geography', 'Geography', 'भूगोल']];
-const title = T('Free UPSC workbooks: Polity and the Syllabus Companion', 'फ़्री UPSC वर्कबुक: राजव्यवस्था और सिलेबस कंपैनियन');
+const title = T('Free UPSC workbooks: Polity, Ethics, Economy and the Syllabus Companion', 'फ़्री UPSC वर्कबुक: राजव्यवस्था, नीतिशास्त्र, अर्थव्यवस्था और सिलेबस कंपैनियन');
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: T('Books', 'किताबें') }];
 const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type': 'Book', name: b[l][0], inLanguage: l === 'hi' ? 'hi-IN' : 'en-IN', numberOfPages: b.pages[k], bookFormat: 'https://schema.org/EBook',
   isAccessibleForFree: true, url: `https://aspiran.in/books/${b.id}-${l}.pdf`, publisher: { '@id': 'https://aspiran.in/#org' } })));
 ---
-<SiteLayout title={`${title} | Aspiran`} description={T('Two UPSC workbooks you fill in, free to download and print, in English and Hindi: the Polity workbook (12 chapters) and the Syllabus Companion. Ask for a printed copy.',
-  'दो UPSC वर्कबुक जिन्हें आप भरते हैं, डाउनलोड और प्रिंट के लिए फ़्री, हिंदी और इंग्लिश में: राजव्यवस्था वर्कबुक (12 अध्याय) और सिलेबस कंपैनियन। छपी हुई कॉपी भी मँगा सकते हैं।')}
+<SiteLayout title={`${title} | Aspiran`} description={T('Four UPSC workbooks you fill in, free to download and print, in English and Hindi: Polity, Ethics (GS4), Economy and the Syllabus Companion. Ask for a printed copy.',
+  'चार UPSC वर्कबुक जिन्हें आप भरते हैं, डाउनलोड और प्रिंट के लिए फ़्री, हिंदी और इंग्लिश में: राजव्यवस्था, नीतिशास्त्र (GS4), अर्थव्यवस्था और सिलेबस कंपैनियन। छपी हुई कॉपी भी मँगा सकते हैं।')}
   lang={lang} alternates={{ en: '/books/', hi: '/hi/books/' }} crumbs={crumbs} jsonLd={ld} current="free" where="books"
   chotu={T('Print a chapter and fill it in with a pencil. Then come and check it in the app.', 'एक अध्याय प्रिंट कीजिए और पेंसिल से भरिए। फिर ऐप में आकर जाँचिए।')}>
   <div class="wrap">
@@ -46,6 +53,7 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
           <img class="book-inside" src={`/books/covers/${b.id}-inside.webp`} alt={T('An inside page', 'अंदर का एक पेज')} width="595" height="842" loading="lazy" decoding="async" />
         </div>
         <div class="book-text">
+          {b.first && <p class="kick">{T('New · first edition, December 2026', 'नया · पहला संस्करण, दिसंबर 2026')}</p>}
           <h2>{b[lang][0]}</h2>
           <p>{b[lang][1]}</p>
           <p class="ctas">
@@ -66,7 +74,7 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
         <fieldset>
           <legend>{T('Ready to print', 'छपने को तैयार')}</legend>
           {BOOKS.map((b) => (['en', 'hi'] as const).map((l) => (
-            <label class="pick"><input type="checkbox" name="book" value={`${b.id === 'polity-workbook' ? 'pol' : 'syl'}-${l}`} /> {b[lang][0].split(':')[0]} · {l === 'en' ? 'English' : 'हिंदी'}</label>
+            <label class="pick"><input type="checkbox" name="book" value={`${CODE[b.id]}-${l}`} /> {b[lang][0].split(':')[0]} · {l === 'en' ? 'English' : 'हिंदी'}</label>
           )))}
         </fieldset>
         <fieldset>
