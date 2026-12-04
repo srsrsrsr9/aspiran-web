@@ -68,19 +68,19 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
   const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* private */ } } };
   // Quiet hours, India time (UTC+5:30): 23:30 to 07:00.
   const ist = new Date(Date.now() + 330 * 60000); const hm = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  // Owner, 4 Dec 2026: the page-matching lines (written in advance) run at all hours; only the sleepy cup shows the hours.
   const night = hm >= 23 * 60 + 30 || hm < 7 * 60;
   if (night) {
     dock.querySelector('.cf-open')?.setAttribute('style', 'display:none');
     dock.querySelector('.cf-shut')?.removeAttribute('style');
     dock.querySelector('.cf-steam')?.setAttribute('opacity', '.35');
-    lineEl.textContent = dock.dataset.night!;
   }
   let shown = false, said = '';
   const setState = (s: 'on' | 'min' | 'off') => { dock.dataset.state = s; document.documentElement.classList.toggle('dock-open', s === 'on'); dock.querySelector('.dock-chotu')!.setAttribute('aria-expanded', String(s === 'on')); };
   let fadeT = 0;
   const wake = () => { dock.classList.remove('faded'); clearTimeout(fadeT); fadeT = window.setTimeout(() => dock.classList.add('faded'), 3000); };
   const say = (text: string) => {
-    if (night || !text || text === said) return;
+    if (!text || text === said) return;
     said = text; lineEl.textContent = text; wake();
     dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk');
   };
@@ -107,7 +107,7 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
   addEventListener('chotu', (e) => {
     show();
     const text = (e as CustomEvent).detail?.say ?? '';
-    if (dock.dataset.state === 'min') { if (!night) { lineEl.textContent = text; said = text; wake(); dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk'); } return; }
+    if (dock.dataset.state === 'min') { lineEl.textContent = text; said = text; wake(); dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk'); return; }
     say(text);
   });
 </script>
