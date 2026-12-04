@@ -1,0 +1,184 @@
+---
+// /marks-back/ (4 Dec 2026): Marks Back. Photograph a handwritten Mains answer, get marks out of 10 the way an
+// examiner gives them, see the lab on this site that wins each lost mark back, then rewrite in the app.
+// The marking is the app's Answer Studio (app.aspiran.in /answers/evaluate), with this browser's visitor id as the
+// member: the same 3 free a week. The photo is shrunk here, sent once, and never kept by the site or the server.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { joinUrl } from '../../lib/links';
+import '../../styles/marks-back.css';
+const title = 'Marks Back: get your Mains answer marked from a photo, free';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Marks Back' }];
+const QS = [
+  { p: 'GS2', w: 150, q: 'Discuss the role of the Governor in the formation of a government when an election returns a hung assembly.' },
+  { p: 'GS3', w: 150, q: 'Explain how El Niño affects the Indian monsoon, and what it means for India\'s farm economy.' },
+  { p: 'GS3', w: 250, q: 'Groundwater depletion is India\'s silent crisis. Examine its causes and suggest measures.' },
+  { p: 'GS1', w: 150, q: 'Why do the Himalayas see frequent landslides? Bring out the role of natural and human factors.' },
+  { p: 'GS2', w: 150, q: 'Critically examine the working of the anti-defection law.' },
+  { p: 'GS3', w: 250, q: 'What is the fiscal deficit? Discuss its implications for inflation and growth in India.' },
+  { p: 'GS4', w: 150, q: 'What do you understand by probity in public life? How can it be strengthened?' },
+];
+const sample = `The Governor is the head of the state and is appointed by the President under Art 155. When no party gets majority it is called hung assembly. In this situation Governor has to invite someone to form government.
+
+Governor uses his discretion. He generally invites the largest party. Sometimes he invites a coalition. This has led to many controversies like in Karnataka and Goa where the Governor was accused of being partial.
+
+Therefore the Governor should be neutral and act according to constitution.`;
+const lost = [
+  { m: '−1.5', i: 'No Supreme Court judgments', f: 'S.R. Bommai (1994): a majority is tested on the floor of the House, not in Raj Bhavan.', lab: ['floor', 'Floor Test'] },
+  { m: '−1', i: 'Order of invitation missing', f: 'Sarkaria Commission: pre-poll alliance, then the largest party with support, then post-poll coalitions.', lab: ['coalition', 'Coalition Power'] },
+  { m: '−1', i: 'No constitutional basis', f: 'Name Article 163 (discretion) and Article 164 (the Chief Minister is appointed by the Governor).', lab: null },
+  { m: '−1', i: 'The ending is a slogan', f: 'A way forward: a time-bound floor test, and the Punchhi Commission\'s guidelines made binding.', lab: null },
+];
+---
+<SiteLayout title={`${title} | Aspiran`} description="Write your UPSC Mains answer by hand, take a photo, and get marks out of 10 with what each lost mark needs. Then play the lab that wins it back. English or Hindi, 3 free a week."
+  lang="en" alternates={{ en: '/marks-back/' }} crumbs={crumbs} current="marks-back" where="marks-back"
+  chotu="Write it on paper, like the exam. Then show me the photo.">
+  <div class="mb-top">
+    <div class="wrap mb-top-in">
+      <div>
+        <p class="kick">New · Mains answer writing · English and हिन्दी</p>
+        <h1>Every mark you lose,<br />you can win back.</h1>
+        <p class="lede">Snap your handwritten answer. See where each mark went, play the lab that fixes it, rewrite, and watch the marks come back.</p>
+        <p class="ctas"><a class="btn primary big" href="#try" data-cta="marksback-try">Mark my answer, free</a>
+          <a class="btn ghost big" href={joinUrl('marksback-hero', 'en')} data-cta="join" data-where="marksback-hero">Join free</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mb-desk">
+    <article class="mb-sheet" aria-label="A sample answer sheet with marks in the margin">
+      <div class="mb-sheet-head"><span><b>GS2</b> · 10 marks · 150 words</span><span>Examiner's copy</span></div>
+      <div class="mb-q">Q. {QS[0].q}</div>
+      <div class="mb-lines"><div class="mb-hand">{sample}</div>
+        <span class="mb-mk" style="top:8px">✓</span><span class="mb-mk" style="top:212px">?</span><span class="mb-mk" style="top:280px">cite</span>
+        <div class="mb-stamp"><b>4</b><span>out of 10</span></div></div>
+    </article>
+    <aside class="mb-ledger">
+      <div class="mb-panel"><div class="mb-score"><b>4</b><span>/ 10</span><em>4.5 marks you can win back</em></div>
+        <p class="mb-verdict">Knows the basics, but reads like a newspaper summary. No articles, no judgments, no commission.</p></div>
+      <div class="mb-panel"><h2>Where the marks went</h2>
+        <ul class="mb-lost">{lost.map((x) => <li><span class="m">{x.m}</span><span class="i">{x.i}</span><span class="f">{x.f}</span>
+          {x.lab && <a class="mb-lab" href={`/labs/${x.lab[0]}/`}>Win it back: play the {x.lab[1]} lab</a>}</li>)}</ul></div>
+      <p class="mb-after">After the rewrite: <b>7 / 10</b>, +3 marks won back. <span>A sample, marked in advance.</span></p>
+    </aside>
+  </div>
+
+  <section class="wrap mb-try" id="try">
+    <h2>Try it with your own answer</h2>
+    <p class="lede">Write on paper, as in the exam. Take one clear photo of the page, or type what you wrote. 3 answers a week are free.</p>
+    <form class="mb-form" novalidate>
+      <label>Question<select name="q">{QS.map((q, i) => <option value={i} data-w={q.w} data-q={q.q}>{q.p} · {q.w} words · {q.q}</option>)}<option value="own">My own question…</option></select></label>
+      <label class="mb-own" hidden>Your question<input name="own" type="text" maxlength="600" placeholder="Type the question" /></label>
+      <label class="mb-own" hidden>Word limit<select name="w"><option value="150">150 words (10 marks)</option><option value="250">250 words (15 marks)</option></select></label>
+      <label class="mb-drop">Photo of your answer page<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /><span>Choose a photo</span></label>
+      <details><summary>No photo? Type the answer instead</summary><textarea name="text" rows="8" maxlength="6000" placeholder="Type your answer as you wrote it"></textarea></details>
+      <label class="mb-hi"><input type="checkbox" name="hi" /> My answer is in Hindi (हिन्दी)</label>
+      <p class="ctas"><button class="btn primary big" type="submit">Mark my answer</button></p>
+      <p class="mb-status small" aria-live="polite"></p>
+    </form>
+    <div class="mb-result" hidden></div>
+  </section>
+
+  <section class="wrap mb-steps">
+    <ol>
+      <li><b>Write by hand</b>Mains is handwritten, so practise that way. 150 or 250 words, a timer if you like.</li>
+      <li><b>Get your marks</b>Marks out of 10 across five parts: the directive word, structure, content, examples and data, the conclusion.</li>
+      <li><b>Win them back</b>Each part that fell short points to the lab that teaches what was missing, plus two quick checks.</li>
+      <li><b>Rewrite</b>In the app, mark the rewrite free and see how many marks came back.</li>
+    </ol>
+    <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-steps', 'en')} data-cta="join" data-where="marksback-steps">Join free and rewrite it</a></p>
+  </section>
+</SiteLayout>
+
+<script>
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://app.aspiran.in';
+  const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+  const ph = (name: string, props: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(name, props);
+  const form = document.querySelector<HTMLFormElement>('.mb-form')!;
+  const out = form.querySelector<HTMLElement>('.mb-status')!;
+  const result = document.querySelector<HTMLElement>('.mb-result')!;
+  const sel = form.elements.namedItem('q') as HTMLSelectElement;
+  const photo = form.elements.namedItem('photo') as HTMLInputElement;
+  const dropLabel = form.querySelector<HTMLElement>('.mb-drop span')!;
+  sel.addEventListener('change', () => form.querySelectorAll<HTMLElement>('.mb-own').forEach((el) => { el.hidden = sel.value !== 'own'; }));
+  photo.addEventListener('change', () => { dropLabel.textContent = photo.files?.[0] ? `Photo: ${photo.files[0].name}` : 'Choose a photo'; });
+
+  /** Phone photos run to 5–10 MB: shrink to 1,800 px on the long side as a JPEG, well under the server's 4 MB. */
+  async function shrink(f: File): Promise<{ mime: string; data: string }> {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', 0.85);
+    return { mime: 'image/jpeg', data: url.split(',')[1] ?? '' };
+  }
+  const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const half = (n: number) => String(Math.round(Number(n || 0) * 2) / 2);
+  const NAMES: Record<string, string> = { directive: 'Directive word', structure: 'Structure', content: 'Content coverage', examples: 'Examples and data', conclusion: 'Conclusion' };
+
+  function render(r: any) {
+    result.replaceChildren();
+    const top = el('div', 'mb-panel');
+    const sc = el('div', 'mb-score'); sc.append(el('b', '', half(r.score)), el('span', '', `/ ${r.outOf}`), el('em', '', `${half(Math.max(0, r.outOf - r.score))} marks you can win back`));
+    top.append(sc, el('p', 'mb-verdict', r.summary || ''));
+    if (r.wordCount) top.append(el('p', 'small', `About ${r.wordCount} words${r.left != null ? ` · ${r.left} free this week` : ''}`));
+    const parts = el('div', 'mb-panel'); parts.append(el('h2', '', 'Where the marks went'));
+    const ul = el('ul', 'mb-lost');
+    for (const k of Object.keys(NAMES)) {
+      const a = r.areas?.[k]; if (!a) continue;
+      const li = el('li');
+      li.append(el('span', 'm', `${half(a.marks)}/${half(a.max)}`), el('span', 'i', NAMES[k]), el('span', 'f', [a.note, a.fix && `Fix: ${a.fix}`].filter(Boolean).join(' ')));
+      if (a.lab && /^https:\/\/aspiran\.in\/labs\/[a-z0-9-]+\/$/.test(a.lab.url)) { const l = el('a', 'mb-lab', `Win it back: play the ${a.lab.title} lab`) as HTMLAnchorElement; l.href = a.lab.url.replace('https://aspiran.in', ''); li.append(l); }
+      ul.append(li);
+    }
+    parts.append(ul);
+    result.append(top, parts);
+    if (r.check?.length) {
+      const ck = el('div', 'mb-panel'); ck.append(el('h2', '', 'Two quick checks before you rewrite'));
+      for (const c of r.check) {
+        const box = el('div', 'mb-check'); const res = el('p', 'small');
+        box.append(el('p', '', c.q));
+        c.options.forEach((o: string, j: number) => { const b = el('button', 'btn ghost sm', o) as HTMLButtonElement; b.type = 'button';
+          b.onclick = () => { res.textContent = j === c.answer ? 'Right.' : `Not quite: ${c.options[c.answer]}.`; }; box.append(b); });
+        box.append(res); ck.append(box);
+      }
+      result.append(ck);
+    }
+    const cta = el('div', 'mb-panel mb-cta');
+    const a = el('a', 'btn primary big', 'Join free and mark your rewrite') as HTMLAnchorElement;
+    a.href = (document.querySelector<HTMLAnchorElement>('[data-where="marksback-steps"]')?.href) ?? '/';
+    cta.append(el('p', '', 'Rewrite it with the fixes, then mark the rewrite free in the app and see the marks come back.'), a);
+    result.append(cta);
+    result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const own = sel.value === 'own';
+    const opt = sel.selectedOptions[0];
+    const question = own ? (form.elements.namedItem('own') as HTMLInputElement).value.trim() : (opt.dataset.q ?? '');
+    const words = own ? Number((form.elements.namedItem('w') as HTMLSelectElement).value) : Number(opt.dataset.w);
+    const text = (form.elements.namedItem('text') as HTMLTextAreaElement).value.trim();
+    const file = photo.files?.[0];
+    if (!question) { out.textContent = 'Type your question first.'; return; }
+    if (!file && text.split(/\s+/).filter(Boolean).length < 20) { out.textContent = 'Add a photo of your answer, or type at least 20 words.'; return; }
+    const memberId = store.get('aspiran-vid') ?? `v-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
+    store.set('aspiran-vid', memberId);
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!; btn.disabled = true;
+    out.textContent = file ? 'Reading your handwriting and marking it. This takes up to a minute…' : 'Marking your answer. This takes up to a minute…';
+    try {
+      const image = file ? await shrink(file) : undefined;
+      const hi = (form.elements.namedItem('hi') as HTMLInputElement).checked;
+      const res = await fetch(`${API}/answers/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ memberId, question, words, ...(image ? { image } : { text }), ...(hi ? { lang: 'hi' } : {}) }) });
+      const r = await res.json().catch(() => null);
+      if (r?.care) { out.textContent = 'That sounded heavy. Please talk to someone you trust today. In an emergency, call 112.'; return; }
+      if (!res.ok || !r || r.error) { out.textContent = r?.error ?? "That didn't go through. Try again in a minute."; return; }
+      if (r.score == null) { out.textContent = 'Marked, but the marks did not come through. Try again in a minute.'; return; }
+      out.textContent = '';
+      ph('marksback_marked', { via: image ? 'photo' : 'text', score: r.score, outOf: r.outOf });
+      render(r);
+    } catch { out.textContent = "Couldn't reach us just now. Try again."; }
+    finally { btn.disabled = false; }
+  });
+</script>
