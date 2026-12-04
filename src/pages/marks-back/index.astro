@@ -1,8 +1,8 @@
 ---
 // /marks-back/ (4 Dec 2026): Marks Back. Photograph a handwritten Mains answer, get marks out of 10 the way an
 // examiner gives them, see the lab on this site that wins each lost mark back, then rewrite in the app.
-// The marking is the app's Answer Studio (app.aspiran.in /answers/evaluate), with this browser's visitor id as the
-// member: the same 3 free a week. The photo is shrunk here, sent once, and never kept by the site or the server.
+// The marking itself is the app's Answer Studio, which needs a free sign-up, so this page shows a marked sample and
+// sends people to Join free.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { joinUrl } from '../../lib/links';
 import '../../styles/marks-back.css';
@@ -63,19 +63,11 @@ const lost = [
   </div>
 
   <section class="wrap mb-try" id="try">
-    <h2>Try it with your own answer</h2>
-    <p class="lede">Write on paper, as in the exam. Take one clear photo of the page, or type what you wrote. 3 answers a week are free.</p>
-    <form class="mb-form" novalidate>
-      <label>Question<select name="q">{QS.map((q, i) => <option value={i} data-w={q.w} data-q={q.q}>{q.p} · {q.w} words · {q.q}</option>)}<option value="own">My own question…</option></select></label>
-      <label class="mb-own" hidden>Your question<input name="own" type="text" maxlength="600" placeholder="Type the question" /></label>
-      <label class="mb-own" hidden>Word limit<select name="w"><option value="150">150 words (10 marks)</option><option value="250">250 words (15 marks)</option></select></label>
-      <label class="mb-drop">Photo of your answer page<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /><span>Choose a photo</span></label>
-      <details><summary>No photo? Type the answer instead</summary><textarea name="text" rows="8" maxlength="6000" placeholder="Type your answer as you wrote it"></textarea></details>
-      <label class="mb-hi"><input type="checkbox" name="hi" /> My answer is in Hindi (हिन्दी)</label>
-      <p class="ctas"><button class="btn primary big" type="submit">Mark my answer</button></p>
-      <p class="mb-status small" aria-live="polite"></p>
-    </form>
-    <div class="mb-result" hidden></div>
+    <div class="mb-panel mb-cta">
+      <h2>Get your own answer marked</h2>
+      <p class="lede">Write on paper, as in the exam. Join free, open Answer Studio, and send one clear photo of the page, or type what you wrote. English or Hindi. 3 answers a week are free, and marking each rewrite is free too.</p>
+      <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-try', 'en')} data-cta="join" data-where="marksback-try">Join free and mark my answer</a></p>
+    </div>
   </section>
 
   <section class="wrap mb-steps">
@@ -88,97 +80,3 @@ const lost = [
     <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-steps', 'en')} data-cta="join" data-where="marksback-steps">Join free and rewrite it</a></p>
   </section>
 </SiteLayout>
-
-<script>
-  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://app.aspiran.in';
-  const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
-  const ph = (name: string, props: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(name, props);
-  const form = document.querySelector<HTMLFormElement>('.mb-form')!;
-  const out = form.querySelector<HTMLElement>('.mb-status')!;
-  const result = document.querySelector<HTMLElement>('.mb-result')!;
-  const sel = form.elements.namedItem('q') as HTMLSelectElement;
-  const photo = form.elements.namedItem('photo') as HTMLInputElement;
-  const dropLabel = form.querySelector<HTMLElement>('.mb-drop span')!;
-  sel.addEventListener('change', () => form.querySelectorAll<HTMLElement>('.mb-own').forEach((el) => { el.hidden = sel.value !== 'own'; }));
-  photo.addEventListener('change', () => { dropLabel.textContent = photo.files?.[0] ? `Photo: ${photo.files[0].name}` : 'Choose a photo'; });
-
-  /** Phone photos run to 5–10 MB: shrink to 1,800 px on the long side as a JPEG, well under the server's 4 MB. */
-  async function shrink(f: File): Promise<{ mime: string; data: string }> {
-    const bmp = await createImageBitmap(f);
-    const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
-    const url = c.toDataURL('image/jpeg', 0.85);
-    return { mime: 'image/jpeg', data: url.split(',')[1] ?? '' };
-  }
-  const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-  const half = (n: number) => String(Math.round(Number(n || 0) * 2) / 2);
-  const NAMES: Record<string, string> = { directive: 'Directive word', structure: 'Structure', content: 'Content coverage', examples: 'Examples and data', conclusion: 'Conclusion' };
-
-  function render(r: any) {
-    result.replaceChildren();
-    const top = el('div', 'mb-panel');
-    const sc = el('div', 'mb-score'); sc.append(el('b', '', half(r.score)), el('span', '', `/ ${r.outOf}`), el('em', '', `${half(Math.max(0, r.outOf - r.score))} marks you can win back`));
-    top.append(sc, el('p', 'mb-verdict', r.summary || ''));
-    if (r.wordCount) top.append(el('p', 'small', `About ${r.wordCount} words${r.left != null ? ` · ${r.left} free this week` : ''}`));
-    const parts = el('div', 'mb-panel'); parts.append(el('h2', '', 'Where the marks went'));
-    const ul = el('ul', 'mb-lost');
-    for (const k of Object.keys(NAMES)) {
-      const a = r.areas?.[k]; if (!a) continue;
-      const li = el('li');
-      li.append(el('span', 'm', `${half(a.marks)}/${half(a.max)}`), el('span', 'i', NAMES[k]), el('span', 'f', [a.note, a.fix && `Fix: ${a.fix}`].filter(Boolean).join(' ')));
-      if (a.lab && /^https:\/\/aspiran\.in\/labs\/[a-z0-9-]+\/$/.test(a.lab.url)) { const l = el('a', 'mb-lab', `Win it back: play the ${a.lab.title} lab`) as HTMLAnchorElement; l.href = a.lab.url.replace('https://aspiran.in', ''); li.append(l); }
-      ul.append(li);
-    }
-    parts.append(ul);
-    result.append(top, parts);
-    if (r.check?.length) {
-      const ck = el('div', 'mb-panel'); ck.append(el('h2', '', 'Two quick checks before you rewrite'));
-      for (const c of r.check) {
-        const box = el('div', 'mb-check'); const res = el('p', 'small');
-        box.append(el('p', '', c.q));
-        c.options.forEach((o: string, j: number) => { const b = el('button', 'btn ghost sm', o) as HTMLButtonElement; b.type = 'button';
-          b.onclick = () => { res.textContent = j === c.answer ? 'Right.' : `Not quite: ${c.options[c.answer]}.`; }; box.append(b); });
-        box.append(res); ck.append(box);
-      }
-      result.append(ck);
-    }
-    const cta = el('div', 'mb-panel mb-cta');
-    const a = el('a', 'btn primary big', 'Join free and mark your rewrite') as HTMLAnchorElement;
-    a.href = (document.querySelector<HTMLAnchorElement>('[data-where="marksback-steps"]')?.href) ?? '/';
-    cta.append(el('p', '', 'Rewrite it with the fixes, then mark the rewrite free in the app and see the marks come back.'), a);
-    result.append(cta);
-    result.hidden = false;
-    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const own = sel.value === 'own';
-    const opt = sel.selectedOptions[0];
-    const question = own ? (form.elements.namedItem('own') as HTMLInputElement).value.trim() : (opt.dataset.q ?? '');
-    const words = own ? Number((form.elements.namedItem('w') as HTMLSelectElement).value) : Number(opt.dataset.w);
-    const text = (form.elements.namedItem('text') as HTMLTextAreaElement).value.trim();
-    const file = photo.files?.[0];
-    if (!question) { out.textContent = 'Type your question first.'; return; }
-    if (!file && text.split(/\s+/).filter(Boolean).length < 20) { out.textContent = 'Add a photo of your answer, or type at least 20 words.'; return; }
-    const memberId = store.get('aspiran-vid') ?? `v-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
-    store.set('aspiran-vid', memberId);
-    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!; btn.disabled = true;
-    out.textContent = file ? 'Reading your handwriting and marking it. This takes up to a minute…' : 'Marking your answer. This takes up to a minute…';
-    try {
-      const image = file ? await shrink(file) : undefined;
-      const hi = (form.elements.namedItem('hi') as HTMLInputElement).checked;
-      const res = await fetch(`${API}/answers/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ memberId, question, words, ...(image ? { image } : { text }), ...(hi ? { lang: 'hi' } : {}) }) });
-      const r = await res.json().catch(() => null);
-      if (r?.care) { out.textContent = 'That sounded heavy. Please talk to someone you trust today. In an emergency, call 112.'; return; }
-      if (!res.ok || !r || r.error) { out.textContent = r?.error ?? "That didn't go through. Try again in a minute."; return; }
-      if (r.score == null) { out.textContent = 'Marked, but the marks did not come through. Try again in a minute.'; return; }
-      out.textContent = '';
-      ph('marksback_marked', { via: image ? 'photo' : 'text', score: r.score, outOf: r.outOf });
-      render(r);
-    } catch { out.textContent = "Couldn't reach us just now. Try again."; }
-    finally { btn.disabled = false; }
-  });
-</script>
