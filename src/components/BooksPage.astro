@@ -1,0 +1,143 @@
+---
+// /books/ and /hi/books/ (owner, 4 Dec 2026: "put the books we made available for free; allow people to request printed
+// copies"). The two finished workbooks as free PDFs (public/books/, copied from app/artefacts/books on 4 Dec 2026), and a
+// form to ask for printed copies. The form posts to /web/lead on the app server: name and city go in details, the books,
+// copies and PIN go in the source tag ("print/…"), so staff see each request in Admin → Website leads. Nothing is charged
+// here: we message the visitor with the price and delivery time first. The rest of the series is listed as "next", with a
+// "tell me when it's ready" tick in the same form.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const BOOKS = [
+  { id: 'polity-workbook', pages: [155, 152], mb: [3.5, 4.2],
+    en: ['Polity: the workbook you fill in', 'Twelve chapters, from the making of the Constitution to the basic structure. Fill-in notes, blank diagrams to complete, UPSC-style questions with a "because" line, one Mains answer per chapter, and a news log that keeps growing until the exam.'],
+    hi: ['राजव्यवस्था: वह वर्कबुक जिसे आप भरते हैं', 'बारह अध्याय, संविधान निर्माण से मूल ढाँचे तक। भरने वाले नोट्स, पूरे करने वाले ख़ाली चित्र, "क्योंकि" वाली लाइन के साथ UPSC जैसे सवाल, हर अध्याय में एक मेन्स उत्तर, और एग्ज़ाम तक बढ़ता न्यूज़ लॉग।'] },
+  { id: 'syllabus-companion', pages: [99, 99], mb: [3.0, 3.3],
+    en: ['Syllabus Companion: the whole syllabus as a workbook', 'Every line of the UPSC CSE syllabus as a map you shade as you go, a PYQ tracker, a mistake log, a news log by paper, Mains planning pages and a revision calendar. Works with whatever books you already use.'],
+    hi: ['सिलेबस कंपैनियन: पूरा सिलेबस एक वर्कबुक में', 'UPSC CSE सिलेबस की हर लाइन एक नक़्शे की तरह, जिसे आप आगे बढ़ते हुए रंगते हैं। PYQ ट्रैकर, ग़लतियों का लॉग, पेपर के हिसाब से न्यूज़ लॉग, मेन्स प्लानिंग पेज और रिवीज़न कैलेंडर। जो भी किताबें आप पढ़ते हैं, उनके साथ चलती है।'] },
+];
+const NEXT: [string, string, string][] = [['ethics', 'Ethics (GS4)', 'नीतिशास्त्र (GS4)'], ['economy', 'Economy', 'अर्थव्यवस्था'], ['environment', 'Environment', 'पर्यावरण'],
+  ['history', 'Modern History', 'आधुनिक इतिहास'], ['geography', 'Geography', 'भूगोल']];
+const title = T('Free UPSC workbooks: Polity and the Syllabus Companion', 'फ़्री UPSC वर्कबुक: राजव्यवस्था और सिलेबस कंपैनियन');
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: T('Books', 'किताबें') }];
+const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type': 'Book', name: b[l][0], inLanguage: l === 'hi' ? 'hi-IN' : 'en-IN', numberOfPages: b.pages[k], bookFormat: 'https://schema.org/EBook',
+  isAccessibleForFree: true, url: `https://aspiran.in/books/${b.id}-${l}.pdf`, publisher: { '@id': 'https://aspiran.in/#org' } })));
+---
+<SiteLayout title={`${title} | Aspiran`} description={T('Two UPSC workbooks you fill in, free to download and print, in English and Hindi: the Polity workbook (12 chapters) and the Syllabus Companion. Ask for a printed copy.',
+  'दो UPSC वर्कबुक जिन्हें आप भरते हैं, डाउनलोड और प्रिंट के लिए फ़्री, हिंदी और इंग्लिश में: राजव्यवस्था वर्कबुक (12 अध्याय) और सिलेबस कंपैनियन। छपी हुई कॉपी भी मँगा सकते हैं।')}
+  lang={lang} alternates={{ en: '/books/', hi: '/hi/books/' }} crumbs={crumbs} jsonLd={ld} current="free" where="books"
+  chotu={T('Print a chapter and fill it in with a pencil. Then come and check it in the app.', 'एक अध्याय प्रिंट कीजिए और पेंसिल से भरिए। फिर ऐप में आकर जाँचिए।')}>
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">{T('Free to download · English and हिंदी · printed copies on request', 'फ़्री डाउनलोड · हिंदी और English · छपी कॉपी माँगने पर')}</p>
+      <h1>{T("Books you don't just read. You fill them in.", 'किताबें जो सिर्फ़ पढ़ी नहीं जातीं। भरी जाती हैं।')}</h1>
+      <p class="lede">{T('A textbook is worth the same on exam day as the day you bought it. A workbook is worth more every week, because it fills up with your own notes, mistakes and examples. Read your main book, close it, fill these in from memory.',
+        'पाठ्यपुस्तक एग्ज़ाम के दिन भी उतनी ही काम की होती है जितनी ख़रीदने के दिन। वर्कबुक हर हफ़्ते ज़्यादा काम की होती जाती है, क्योंकि उसमें आपके अपने नोट्स, ग़लतियाँ और उदाहरण भरते जाते हैं। अपनी मुख्य किताब पढ़िए, बंद कीजिए, फिर इन्हें याद से भरिए।')}</p>
+    </header>
+
+    {BOOKS.map((b) => (
+      <section class="book card">
+        <div class="book-pics">
+          <img class="book-cover" src={`/books/covers/${b.id}-${lang}.webp`} alt={T(`Cover: ${b.en[0]}`, `कवर: ${b.hi[0]}`)} width="595" height="842" loading="lazy" decoding="async" />
+          <img class="book-inside" src={`/books/covers/${b.id}-inside.webp`} alt={T('An inside page', 'अंदर का एक पेज')} width="595" height="842" loading="lazy" decoding="async" />
+        </div>
+        <div class="book-text">
+          <h2>{b[lang][0]}</h2>
+          <p>{b[lang][1]}</p>
+          <p class="ctas">
+            <a class="btn primary" href={`/books/${b.id}-${lang}.pdf`} download data-cta="book" data-where={`book-${b.id}-${lang}`}>⬇ {T(`Download free (PDF, ${b.pages[0]} pages, ${b.mb[0]} MB)`, `फ़्री डाउनलोड (PDF, ${b.pages[1]} पेज, ${b.mb[1]} MB)`)}</a>
+            <a class="btn ghost" href={`/books/${b.id}-${hi ? 'en' : 'hi'}.pdf`} download data-cta="book" data-where={`book-${b.id}-${hi ? 'en' : 'hi'}`} lang={hi ? 'en' : 'hi'}>{hi ? `English PDF (${b.pages[0]} pages)` : `हिंदी PDF (${b.pages[1]} पेज)`}</a>
+          </p>
+          <p class="small mute">{T('A4. Print it at any shop, or ask us for a printed copy below.', 'A4 साइज़। किसी भी दुकान पर प्रिंट कराइए, या नीचे से छपी कॉपी मँगाइए।')}</p>
+        </div>
+      </section>
+    ))}
+
+    <section class="card print-req" id="print">
+      <p class="kick">{T('Printed copies', 'छपी हुई कॉपी')}</p>
+      <h2>{T('Want it printed and bound?', 'छपी और बँधी हुई चाहिए?')}</h2>
+      <p>{T("Tell us which books and where to send them. We'll message you with the price and the delivery time before anything is printed. Nothing to pay now.",
+        'बताइए कौन-सी किताबें और कहाँ भेजनी हैं। कुछ भी छापने से पहले हम आपको क़ीमत और डिलीवरी का समय बताएँगे। अभी कुछ नहीं देना है।')}</p>
+      <form id="print-form" novalidate>
+        <fieldset>
+          <legend>{T('Ready to print', 'छपने को तैयार')}</legend>
+          {BOOKS.map((b) => (['en', 'hi'] as const).map((l) => (
+            <label class="pick"><input type="checkbox" name="book" value={`${b.id === 'polity-workbook' ? 'pol' : 'syl'}-${l}`} /> {b[lang][0].split(':')[0]} · {l === 'en' ? 'English' : 'हिंदी'}</label>
+          )))}
+        </fieldset>
+        <fieldset>
+          <legend>{T("Next in the series: tell me when it's ready", 'सीरीज़ में आगे: तैयार होने पर बताइए')}</legend>
+          {NEXT.map(([id, en, h]) => <label class="pick"><input type="checkbox" name="next" value={id} /> {hi ? h : en}</label>)}
+        </fieldset>
+        <div class="print-fields">
+          <label>{T('Your name', 'आपका नाम')}<input name="name" autocomplete="name" maxlength="60" /></label>
+          <label>{T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')}<input name="contact" inputmode="email" autocomplete="email" required maxlength="80" /></label>
+          <label>{T('City', 'शहर')}<input name="city" autocomplete="address-level2" maxlength="40" /></label>
+          <label>{T('PIN code', 'पिन कोड')}<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" /></label>
+          <label>{T('Copies of each', 'हर किताब की कॉपी')}<input name="qty" type="number" min="1" max="50" value="1" /></label>
+        </div>
+        <input name="company" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <label class="gate-ok"><input name="consent" type="checkbox" /> {T('Aspiran can message me about this request and my prep.', 'Aspiran मुझे इस अनुरोध और मेरी तैयारी के बारे में मैसेज कर सकता है।')}</label>
+        <p class="ctas"><button class="btn primary" type="submit">{T('Request printed copies', 'छपी कॉपी मँगाइए')}</button></p>
+        <p id="print-out" class="small" aria-live="polite"></p>
+      </form>
+      <p class="small mute">{T("We'll ask for the full address when we message you. Coaching centre or library wanting copies for students? Say so in the name box.",
+        'पूरा पता हम मैसेज करते समय पूछेंगे। कोचिंग सेंटर या लाइब्रेरी, छात्रों के लिए कॉपी चाहिए? नाम वाले बॉक्स में लिख दीजिए।')}</p>
+    </section>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
+
+<style>
+  .book { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: center; padding: 24px; margin: 22px 0; }
+  .book-pics { position: relative; padding-right: 70px; }
+  .book-pics img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: var(--shadow); }
+  .book-inside { position: absolute; right: 0; bottom: -10px; width: 48% !important; transform: rotate(4deg); border: 1px solid var(--line); }
+  .book-text h2 { margin-top: 0; font-size: clamp(22px, 3vw, 30px); }
+  .print-req { padding: 24px; margin: 34px 0; border: 2px solid var(--haldi); }
+  .print-req fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .print-req legend { font-weight: 700; padding: 0 6px; }
+  .pick { display: flex; gap: 6px; align-items: center; }
+  .print-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .print-fields label { display: grid; gap: 4px; font-size: 15px; color: var(--ink-2); }
+  .print-fields input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); min-width: 0; }
+  @media (max-width: 720px) { .book { grid-template-columns: 1fr; } .book-pics { max-width: 320px; margin: 0 auto; } }
+</style>
+
+<script>
+  const HI = document.documentElement.lang === 'hi';
+  const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://app.aspiran.in';
+  const f = document.getElementById('print-form') as HTMLFormElement | null;
+  f?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const out = document.getElementById('print-out')!;
+    const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement)?.value ?? '').trim();
+    const books = [...f.querySelectorAll<HTMLInputElement>('input[name=book]:checked')].map((x) => x.value);
+    const next = [...f.querySelectorAll<HTMLInputElement>('input[name=next]:checked')].map((x) => x.value);
+    const contact = v('contact'), digits = contact.replace(/[^\d+]/g, '');
+    if (!books.length && !next.length) { out.textContent = HI ? 'कम से कम एक किताब चुनिए।' : 'Pick at least one book.'; return; }
+    if (!/^\S+@\S+\.\S+$/.test(contact) && !/^(\+?91)?[6-9]\d{9}$/.test(digits)) { out.textContent = HI ? 'ईमेल या 10 अंकों का मोबाइल नंबर डालिए।' : 'Add an email or a 10-digit mobile number.'; return; }
+    if (books.length && !/^\d{6}$/.test(v('pin'))) { out.textContent = HI ? '6 अंकों का पिन कोड डालिए।' : 'Add your 6-digit PIN code.'; return; }
+    if (!(f.elements.namedItem('consent') as HTMLInputElement).checked) { out.textContent = HI ? 'बॉक्स पर टिक कीजिए, ताकि हम आपको क़ीमत बता सकें।' : 'Tick the box so we can message you the price.'; return; }
+    const qty = Math.max(1, Math.min(50, Number(v('qty')) || 1));
+    const source = `print/${books.join('+') || '-'}/x${qty}/pin${v('pin') || '-'}/next:${next.join('+') || '-'}`.slice(0, 120);
+    const visitorId = store.get('aspiran-vid') ?? `v-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
+    store.set('aspiran-vid', visitorId);
+    out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
+    try {
+      const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ visitorId, details: { name: v('name').slice(0, 60) || undefined, city: v('city').slice(0, 40) || undefined }, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: v('company') }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं भेज पाए। फिर कोशिश कीजिए।' : "Couldn't send just now. Try again."); return; }
+      out.textContent = books.length
+        ? (HI ? 'मिल गया। हम जल्द ही क़ीमत और डिलीवरी का समय लेकर मैसेज करेंगे।' : "Got it. We'll message you soon with the price and delivery time.")
+        : (HI ? 'मिल गया। किताब तैयार होते ही हम बताएँगे।' : "Got it. We'll tell you as soon as it's ready.");
+      (window as any).posthog?.capture?.('print_request', { books: books.length, next: next.length });
+      f.querySelector('button[type=submit]')?.setAttribute('disabled', '');
+    } catch { out.textContent = HI ? 'नेटवर्क नहीं मिला। फिर कोशिश कीजिए।' : "Couldn't reach us just now. Try again."; }
+  });
+</script>

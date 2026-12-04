@@ -1,12 +1,13 @@
 ---
 // One lab as a card: its real first screen, the paper, the name and a one-line hook.
 import { type Lab, labUrl, labShot, groupOf } from '../data/labs';
+import { labFree } from '../lib/free';
 interface Props { lab: Lab; size?: 'sm' | 'md'; eager?: boolean }
 const { lab, size = 'md', eager = false } = Astro.props;
 const g = groupOf(lab.group);
 ---
 <a class={`ltile ${size}`} href={labUrl(lab)} data-group={lab.group} data-name={`${lab.title} ${lab.hook} ${g.name}`.toLowerCase()}>
   <span class="ltile-pic"><img src={labShot(lab)} alt="" width="400" height="560" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    <span class="ltile-tag">{g.paper}</span><span class="ltile-go">Play ▶</span></span>
+    <span class="ltile-tag">{g.paper}</span><span class="ltile-go">Play ▶</span>{!labFree(lab.slug) && <span class="lock-badge">🔒 Join free</span>}</span>
   <span class="ltile-body"><span class="ltile-t">{lab.title}</span><span class="ltile-h">{lab.hook}</span></span>
 </a>

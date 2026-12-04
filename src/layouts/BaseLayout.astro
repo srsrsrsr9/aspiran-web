@@ -82,6 +82,8 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
       try {
         var t = localStorage.getItem('aspiran-theme');
         if (t) document.documentElement.setAttribute('data-theme', t);
+        // Joined free on the site (components/JoinGate.astro): open the locked pages, labs and shorts.
+        if (localStorage.getItem('aspiran-member')) document.documentElement.classList.add('member');
       } catch (e) {}
     </script>
 

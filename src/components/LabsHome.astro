@@ -6,6 +6,7 @@ import LabTile from './LabTile.astro';
 import LabPhone from './LabPhone.astro';
 import { LABS, GROUPS } from '../data/labs';
 import { joinUrl } from '../lib/links';
+import { labFree, FREE_LABS } from '../lib/free';
 import '../styles/labs.css';
 const title = 'UPSC Labs: 108 interactive simulators, free';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Labs' }];
@@ -18,7 +19,7 @@ const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemL
   <div class="wrap">
     <header class="labs-hero">
       <div>
-        <p class="kick">Free · no sign-up · works on any phone</p>
+        <p class="kick">{FREE_LABS.size} open to all · the other {LABS.length - FREE_LABS.size} with a free sign-up · works on any phone</p>
         <h1>Don't read it.<br />Run it.</h1>
         <p class="lede">{LABS.length} small simulators for the UPSC syllabus. Drive the monsoon, sit in the MPC room, run a floor test, watch a pollutant climb the food chain. You change one thing, and see what follows.</p>
         <p class="ctas" style="margin-top:22px"><a class="btn primary big" href="#all">Browse all {LABS.length}</a>
@@ -40,7 +41,7 @@ const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemL
     {GROUPS.map((g) => (
       <section class="lab-group" data-g={g.id}>
         <h2>{g.name} <small>{g.paper}</small></h2>
-        <div class="lab-grid">{LABS.filter((l) => l.group === g.id).map((l, i) => <LabTile lab={l} eager={g.id === 'polity' && i < 4} />)}</div>
+        <div class="lab-grid">{[...LABS.filter((l) => l.group === g.id && labFree(l.slug)), ...LABS.filter((l) => l.group === g.id && !labFree(l.slug))].map((l, i) => <LabTile lab={l} eager={g.id === 'polity' && i < 4} />)}</div>
       </section>
     ))}
     <p class="labs-empty">No lab matches that yet. Try another word.</p>

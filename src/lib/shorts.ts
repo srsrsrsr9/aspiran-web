@@ -56,7 +56,7 @@ export function shortsFor(nodes: string[], lang: Lang, n = 3, skip?: string): Sh
 }
 
 /** What the feed player needs, small enough to inline on the page. */
-export const feedItem = (s: Short, lang: Lang) => {
+export const feedItem = (s: Short, lang: Lang, locked = false) => {
   const c = cut(s, lang);
-  return { id: s.id, t: c.title, d: c.dur, v: c.mp4, c: c.vtt, p: c.poster, u: shortUrl(s, lang), q: c.quiz[0] ?? null };
+  return { ...(locked ? { lk: 1 } : {}), id: s.id, t: c.title, d: c.dur, v: c.mp4, c: c.vtt, p: c.poster, u: shortUrl(s, lang), q: c.quiz[0] ?? null };
 };

@@ -4,6 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import Art from './Art.astro';
 import { pageArt } from '../lib/visual';
+import { pageFree, GATED } from '../lib/free';
 import { type Lang, type SectionId, sectionById, pagesIn, grouped, pageUrl, sectionUrl } from '../lib/content';
 
 interface Props { id: SectionId; lang: Lang }
@@ -13,7 +14,10 @@ const T = (en: string, h: string) => (hi ? h : en);
 const P = hi ? '/hi' : '';
 const sec = sectionById(id)!;
 const pages = pagesIn(id, lang);
-const groups = grouped(pages, lang);
+// Free ones first in each group; the rest carry a lock until the visitor joins free (lib/free.ts).
+const groups = grouped(pages, lang).map(([g, ps]) => [g, [...ps.filter(pageFree), ...ps.filter((x) => !pageFree(x))]] as [string, typeof ps]);
+const gated = GATED.includes(id);
+const openN = pages.filter(pageFree).length;
 const enCount = pagesIn(id, 'en').length;
 const alternates = pagesIn(id, 'hi').length ? { en: sectionUrl(id, 'en'), hi: sectionUrl(id, 'hi') } : undefined;
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: sec.name[lang] }];
@@ -27,6 +31,7 @@ const list = { '@type': 'CollectionPage', name: sec.title[lang], description: se
       <p class="kick">{T(`Free · ${pages.length} ${pages.length === 1 ? sec.one.en : sec.one.en + 's'}`, `मुफ़्त · ${pages.length} ${sec.one.hi}`)}</p>
       <h1>{sec.title[lang]}</h1>
       <p class="lede">{sec.blurb[lang]}</p>
+      {gated && <p class="lock-note small">{T(`${openN} open to everyone. The other ${pages.length - openN} open with a free sign-up (🔒).`, `${openN} सबके लिए खुले हैं। बाक़ी ${pages.length - openN} फ़्री साइन-अप से खुलते हैं (🔒)।`)}</p>}
       {hi && pages.length < enCount && <p class="small">{`हिंदी में अभी ${pages.length}, अंग्रेज़ी में ${enCount}। `}<a href={sectionUrl(id, 'en')} lang="en">English</a></p>}
     </header>
     {groups.map(([g, ps]) => (
@@ -34,7 +39,7 @@ const list = { '@type': 'CollectionPage', name: sec.title[lang], description: se
         <h2>{g} <span class="small">({ps.length})</span></h2>
         {id === 'glossary'
           ? <ul class="index-list">{ps.map((p) => <li><a href={pageUrl(p, lang)}>{p.title[lang]}</a></li>)}</ul>
-          : <ul class="tiles">{ps.map((p) => <li><a href={pageUrl(p, lang)}><Art {...pageArt(p, lang)} shape="thumb" badge={undefined} /><span class="tile-t">{p.title[lang]}</span>{p.kind === 'read' && p.data.minutes && <span class="small">{T(`${p.data.minutes} min`, `${p.data.minutes} मिनट`)}</span>}</a></li>)}</ul>}
+          : <ul class="tiles">{ps.map((p) => <li><a href={pageUrl(p, lang)}><Art {...pageArt(p, lang)} shape="thumb" badge={undefined} /><span class="tile-t">{p.title[lang]}</span>{!pageFree(p) && <span class="lock-badge">🔒 {T('Join free', 'फ़्री जुड़ें')}</span>}{p.kind === 'read' && p.data.minutes && <span class="small">{T(`${p.data.minutes} min`, `${p.data.minutes} मिनट`)}</span>}</a></li>)}</ul>}
       </section>
     ))}
     <div class="narrow"><AppBox lang={lang} where={`free-${id}-index`} feature={({ 'mains-answer-writing': 'mark', 'ethics-case-studies': 'ethics', 'essay-topics': 'essay' } as const)[id as string] ?? 'revise'} /></div>

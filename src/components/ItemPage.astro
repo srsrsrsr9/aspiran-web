@@ -15,6 +15,8 @@ import YearLine from './viz/YearLine.astro';
 import PathSteps from './viz/PathSteps.astro';
 import Fork from './viz/Fork.astro';
 import WatchStrip from './WatchStrip.astro';
+import JoinGate from './JoinGate.astro';
+import { pageFree } from '../lib/free';
 import { pageArt, bigNumber } from '../lib/visual';
 import { type Lang, type Page, sectionById, pageUrl, sectionUrl, related, tx, has, paras, generatedAt } from '../lib/content';
 
@@ -33,7 +35,8 @@ const more = related(p, lang, 6);
 const updated = (p.updatedAt || generatedAt || '').slice(0, 10);
 const article = { '@type': p.section === 'notes' ? 'Article' : 'LearningResource', headline: p.title[lang].slice(0, 110), description: p.desc[lang], inLanguage: hi ? 'hi-IN' : 'en-IN',
   dateModified: updated, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, mainEntityOfPage: new URL(pageUrl(p, lang), 'https://aspiran.in').toString(),
-  educationalLevel: 'UPSC Civil Services Examination', isAccessibleForFree: true };
+  educationalLevel: 'UPSC Civil Services Examination', isAccessibleForFree: pageFree(p),
+  ...(pageFree(p) ? {} : { hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.locked-body' } }) };
 
 // Notes: the sections in this language.
 const sections: { heading: string; body: string }[] = p.kind === 'read' ? (d.sections?.[lang] ?? d.sections?.en ?? []) : [];
@@ -53,6 +56,7 @@ const pyqQ = pyqPaper?.questions.find((q) => Number(q.n) === Number(pyqM![2]));
 const pyqHref = pyqPaper && pyqQ && (lang === 'en' || pyqQ.hi?.q) ? qUrl(pyqPaper, pyqQ, lang) : undefined;
 const midAt = sections.length >= 4 ? Math.floor(sections.length / 2) : -1;
 const art = pageArt(p, lang);
+const free = pageFree(p);
 const nodes: string[] = [...new Set([d.node, ...(d.nodes ?? [])].filter(Boolean))] as string[];
 const stakeNames: string[] = (d.circle?.stakeholders ?? []).map((s: any) => t(s.who)).filter(Boolean);
 const yearItems = (sid: 'landmark-judgments' | 'government-schemes', key: string) => pagesIn(sid, lang).map((x) => ({ year: Number(x.data[key]) || 0, href: pageUrl(x, lang), title: x.title[lang], me: x === p }));
@@ -76,7 +80,7 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
       <Art {...art} shape="banner" class="head-art" />
     </header>
 
-    <div class="prose">
+    <div class={free ? 'prose' : 'prose locked-body'}>
       {p.kind === 'read' && (
         <>
           {sections.length > 3 && (
@@ -209,13 +213,14 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
       )}
     </div>
 
+    {!free && <JoinGate lang={lang} where={`${p.section}/${p.slug}`} />}
     <WatchStrip nodes={nodes} lang={lang} />
     <AppBox lang={lang} where={`free-${p.section}`} feature={feat} />
 
     {more.length > 0 && (
       <section>
         <h2 style="font-size:24px;margin-top:40px">{T(`More ${sec.name.en.toLowerCase()}`, `और ${sec.name.hi}`)}</h2>
-        <ul class="tiles">{more.map((m) => <li><a href={pageUrl(m, lang)}><Art {...pageArt(m, lang)} shape="thumb" badge={undefined} /><span class="tile-t">{m.title[lang]}</span><span class="small">{m.group[lang]}</span></a></li>)}</ul>
+        <ul class="tiles">{more.map((m) => <li><a href={pageUrl(m, lang)}><Art {...pageArt(m, lang)} shape="thumb" badge={undefined} /><span class="tile-t">{m.title[lang]}</span>{!pageFree(m) && <span class="lock-badge">🔒 {T('Join free', 'फ़्री जुड़ें')}</span>}<span class="small">{m.group[lang]}</span></a></li>)}</ul>
         <p style="margin-top:16px"><a href={sectionUrl(p.section, lang)}>{T(`All ${sec.name.en.toLowerCase()}`, `सभी ${sec.name.hi}`)} →</a></p>
       </section>
     )}

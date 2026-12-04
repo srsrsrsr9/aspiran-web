@@ -6,6 +6,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import ShortTile from './ShortTile.astro';
 import PyqPulse from './viz/PyqPulse.astro';
+import JoinGate from './JoinGate.astro';
+import { shortFree } from '../lib/free';
 import type { Lang } from '../lib/content';
 import { type Short, cut, shortUrl, bingeHome, shortsFor, shortsIn, mins, isoDur, shortsAt, SHELVES } from '../lib/shorts';
 
@@ -22,10 +24,11 @@ const next = more.length >= 4 ? more : [...more, ...pool.filter((x) => x.id !== 
 const L = 'abcd';
 const clip = (t: string, n: number) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
 const minute = s.format === 'minute';
+const free = shortFree(s);
 const alternates = s.hi ? { en: `/binge/${s.id}/`, hi: `/hi/binge/${s.id}/` } : { en: `/binge/${s.id}/` };
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Binge', 'बिंज'), href: bingeHome(lang) }, { name: c.title }];
 const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcript, 240) || c.title, thumbnailUrl: [c.poster], uploadDate: shortsAt,
-  duration: isoDur(c.dur), contentUrl: c.mp4, inLanguage: hi ? 'hi' : 'en', isAccessibleForFree: true, transcript: c.transcript || undefined, publisher: { '@id': 'https://aspiran.in/#org' } };
+  duration: isoDur(c.dur), contentUrl: c.mp4, inLanguage: hi ? 'hi' : 'en', isAccessibleForFree: free, transcript: c.transcript || undefined, publisher: { '@id': 'https://aspiran.in/#org' } };
 ---
 
 <SiteLayout title={`${c.title} | ${T('UPSC in two minutes', 'दो मिनट में UPSC')} | Aspiran`} description={clip(c.transcript, 155) || c.title}
@@ -33,7 +36,8 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
   chotu={T('Tap play. Sound is off until you turn it on, and the captions are on.', 'प्ले दबाइए। आवाज़ तब तक बंद है जब तक आप चालू न करें, और कैप्शन चालू हैं।')}>
   <div class="wrap short-page">
     <div class="short-player">
-      <video controls muted playsinline preload="none" poster={c.poster} crossorigin="anonymous" width="720" height="1280">
+      {!free && <div class="gate-cover"><img src={c.poster} alt="" width="720" height="1280" loading="eager" decoding="async" /></div>}
+      <video class={free ? undefined : 'locked-hide'} controls muted playsinline preload="none" poster={c.poster} crossorigin="anonymous" width="720" height="1280">
         <source src={c.mp4} type="video/mp4" />
         <track kind="captions" src={c.vtt} srclang={hi && s.hi ? 'hi' : 'en'} label={T('Captions', 'कैप्शन')} default />
       </video>
@@ -42,6 +46,7 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
       <p class="kick">{shelf ? shelf[lang][0] : T('One minute, one idea', 'एक मिनट, एक बात')} · {mins(c.dur)}</p>
       <h1>{c.title}</h1>
       <p class="small mute">{T('Sound is off until you turn it on. Captions are on.', 'आवाज़ तब तक बंद है जब तक आप चालू न करें। कैप्शन चालू हैं।')}</p>
+      {!free && <JoinGate lang={lang} where={`short-${s.id}`} what="short" />}
 
       {c.quiz.map((q, k) => (
         <article class="card mcq short-q" data-answer={q.answerIndex} data-kind="short">
@@ -58,7 +63,7 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
 
   <div class="wrap narrow">
     {c.transcript && (
-      <details class="card transcript">
+      <details class={free ? 'card transcript' : 'card transcript locked-hide'}>
         <summary><b>{T('Read it instead', 'पढ़ना है? पूरा पाठ')}</b> <span class="small mute">{T('the full narration', 'पूरा वाचन')}</span></summary>
         <p>{c.transcript}</p>
       </details>

@@ -7,7 +7,9 @@ type Item = { id: string; t: string; d: number; v: string; c: string; p: string;
 const raw = document.getElementById('feed-data')?.textContent;
 const feed = document.getElementById('feed');
 if (raw && feed) {
-  const { items, words: W, join, play: store } = JSON.parse(raw) as { items: Item[]; words: Record<string, string>; join: string; play?: { url: string; label: string } };
+  const { items: allItems, words: W, join, play: store } = JSON.parse(raw) as { items: (Item & { lk?: 1 })[]; words: Record<string, string>; join: string; play?: { url: string; label: string } };
+  // Locked shorts (lib/free.ts) stay out of the feed until the visitor joins free; their posters open their own page.
+  const items: Item[] = document.documentElement.classList.contains('member') ? allItems : allItems.filter((x) => !x.lk);
   const list = feed.querySelector<HTMLElement>('.feed-list')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ph = (n: string, p: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(n, p);

@@ -65,7 +65,7 @@ const rows: Row[] = [
     h: T("Learn it by doing it", 'करके सीखिए'),
     pts: [T("Sit in the Governor's chair, sort the three lists, play the GST Council vote", 'राज्यपाल की कुर्सी पर बैठिए, तीनों लिस्ट छाँटिए, GST काउंसिल का वोट खेलिए'), T('400+ short videos and 25+ hours of audio notes for the metro', '400+ छोटे वीडियो और मेट्रो के लिए 25+ घंटे के ऑडियो नोट्स')],
     say: T("You remember what you did far better than what you read. So in the app, you decide like the Governor would.", 'जो किया वो पढ़े हुए से कहीं ज़्यादा याद रहता है। इसलिए ऐप में आप राज्यपाल की तरह फ़ैसला लेते हैं।'),
-    link: ['/labs/', T('Play 108 labs free on this site', 'इसी साइट पर 108 लैब फ़्री में खेलिए')] },
+    link: ['/labs/', T('Play the labs free on this site', 'इसी साइट पर लैब फ़्री में खेलिए')] },
   { shot: 'read', pain: T('"The monthly current affairs PDF is 200 pages."', '"मंथली करंट अफ़ेयर्स की PDF 200 पेज की है।"'),
     h: T('Current affairs: three cards with your morning chai', 'करंट अफ़ेयर्स: सुबह की चाय के साथ तीन कार्ड'),
     pts: [T('Each story tied to a syllabus line, with the facts and one question', 'हर ख़बर सिलेबस की लाइन से जुड़ी, तथ्यों और एक सवाल के साथ'), T('The facts you mark come back in revision before Prelims', 'जो तथ्य आप चुनें, प्रीलिम्स से पहले रिवीज़न में लौटते हैं')],
@@ -110,6 +110,7 @@ const free: [string, string, string][] = [
   [sectionUrl('current-affairs', lang), T('Daily current affairs', 'रोज़ के करंट अफ़ेयर्स'), T(`${totals.caCards}+ cards`, `${totals.caCards}+ कार्ड`)],
   ['/labs/', T('Interactive labs', 'इंटरैक्टिव लैब'), T(`${LABS.length} to play`, `${LABS.length} लैब`)],
   [pyqHome(lang), 'PYQs 2016–2026', T(`${fmt(pyqCount)} questions`, `${fmt(pyqCount)} सवाल`)],
+  [`${P}/books/`, T('Workbooks (PDF)', 'वर्कबुक (PDF)'), T('2 free books', '2 फ़्री किताबें')],
   [sectionUrl('notes', lang), T('Notes', 'नोट्स'), T(`${pagesIn('notes', lang).length} topics`, `${pagesIn('notes', lang).length} टॉपिक`)],
   [sectionUrl('mains-answer-writing', lang), T('Mains answer writing', 'मेन्स आंसर राइटिंग'), T(`${pagesIn('mains-answer-writing', lang).length} PYQ frames`, `${pagesIn('mains-answer-writing', lang).length} PYQ फ़्रेम`)],
   [sectionUrl('ethics-case-studies', lang), T('Ethics case studies', 'एथिक्स केस स्टडी'), T(`${pagesIn('ethics-case-studies', lang).length} cases`, `${pagesIn('ethics-case-studies', lang).length} केस`)],
@@ -287,7 +288,7 @@ const description = T(
   <section class="sec" data-say={T("All of this is free to read. In the app, it also comes back to you before you forget it.", 'ये सब फ़्री में पढ़ सकते हैं। ऐप में ये भूलने से पहले आपके पास लौटकर भी आता है।')}>
     <div class="wrap">
       <div class="sec-head">
-        <p class="kick">{T('Free · no sign-up to read', 'फ़्री · पढ़ने के लिए साइन-अप नहीं')}</p>
+        <p class="kick">{T('Free · the best open to all, the rest with a free sign-up', 'फ़्री · सबसे अच्छे सबके लिए, बाक़ी फ़्री साइन-अप से')}</p>
         <h2>{T('Start reading free, right now', 'अभी फ़्री में पढ़ना शुरू कीजिए')}</h2>
       </div>
       <div class="free-tiles">

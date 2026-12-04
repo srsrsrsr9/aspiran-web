@@ -7,6 +7,7 @@ import AppBox from './AppBox.astro';
 import ShortTile from './ShortTile.astro';
 import BingeFeed from './BingeFeed.astro';
 import NotAlone from './NotAlone.astro';
+import { shortFree } from '../lib/free';
 import type { Lang } from '../lib/content';
 import { SHELVES, MINUTE, shortsIn, starters, cut, feedItem, shortUrl, shortsAt } from '../lib/shorts';
 
@@ -19,7 +20,10 @@ const all = shortsIn(lang);
 const first = starters(lang);
 const order = [...first, ...all.filter((s) => !first.includes(s))];
 const minute = hi ? [] : MINUTE;
-const items = [...order, ...minute].map((s) => feedItem(s, lang));
+// Free ones first in the feed; the rest join it once the visitor has joined free (scripts/binge.ts reads lk).
+const feedOrder = [...order, ...minute];
+const items = [...feedOrder.filter(shortFree), ...feedOrder.filter((s) => !shortFree(s))].map((s) => feedItem(s, lang, !shortFree(s)));
+const openN = feedOrder.filter(shortFree).length;
 const hours = Math.round(all.reduce((t, s) => t + cut(s, lang).dur, 0) / 360) / 10;
 const fan = first.slice(0, 3);
 const title = T('Binge UPSC: 100 two-minute stories', 'UPSC बिंज: दो मिनट की 100 कहानियाँ');
@@ -34,7 +38,7 @@ const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 3
   <div class="wrap">
     <header class="binge-hero">
       <div class="binge-hero-text">
-        <p class="kick">{T('Free · no sign-up · sound off until you want it', 'फ़्री · साइन-अप नहीं · आवाज़ तभी जब आप चाहें')}</p>
+        <p class="kick">{T(`${openN} open to all · the rest free with a sign-up · sound off until you want it`, `${openN} सबके लिए खुले · बाक़ी फ़्री साइन-अप से · आवाज़ तभी जब आप चाहें`)}</p>
         <h1>{T('Binge. But it counts.', 'बिंज कीजिए। पर काम का।')}</h1>
         <p class="lede">{T(`${all.length} illustrated stories from the UPSC syllabus, about two minutes each. The emperor who regretted a war. The pillar that hasn't rusted in 1,600 years. The radio that broadcast from hiding in 1942. Watch like it's your feed; it's quietly Prelims and Mains.`,
           `UPSC सिलेबस की ${all.length} चित्र-कहानियाँ, हर एक लगभग दो मिनट की। युद्ध पर पछताने वाला सम्राट। 1,600 साल से बिना जंग का स्तंभ। 1942 में छिपकर चलने वाला रेडियो। अपनी फ़ीड की तरह देखिए; असल में ये प्रीलिम्स और मेन्स है।`)}</p>

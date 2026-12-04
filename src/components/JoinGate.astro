@@ -1,0 +1,63 @@
+---
+// The free sign-up that opens the rest of the site (owner, 4 Dec 2026: "limit what we show for free, ask people to sign
+// up to see more, put the best ones out as free"). Shown on a locked note, frame, case, lab or short. The visitor leaves an
+// email or a WhatsApp number (with a yes to being messaged), it is saved by POST /web/lead on the app server (source
+// "unlock/<where>"; an email gets the welcome mail with the way into the app), and this browser remembers it
+// (localStorage "aspiran-member", read in BaseLayout before paint), so every locked item opens on this device.
+// It is a soft lock: the text is in the page (search engines see it, marked as not free in the JSON-LD).
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; where: string; what?: 'page' | 'lab' | 'short'; more?: string }
+const { lang, where, what = 'page', more } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const H = {
+  page: T('Read the rest free. Just join.', 'बाक़ी हिस्सा फ़्री में पढ़िए। बस जुड़िए।'),
+  lab: T('Play this lab free. Just join.', 'यह लैब फ़्री में खेलिए। बस जुड़िए।'),
+  short: T('Watch this one free. Just join.', 'यह वीडियो फ़्री में देखिए। बस जुड़िए।'),
+}[what];
+---
+<aside class="gate" data-where={where}>
+  <p class="kick">🔒 {T('Free with a sign-up', 'फ़्री, बस साइन-अप')}</p>
+  <h2>{H}</h2>
+  <p>{more ?? T('Leave your email or WhatsApp number and everything on this site opens on this device: every note, answer frame, case, lab and video. No card, no fee.',
+    'अपना ईमेल या WhatsApp नंबर दीजिए, और इस डिवाइस पर साइट का सब कुछ खुल जाएगा: हर नोट, आंसर फ़्रेम, केस, लैब और वीडियो। न कार्ड, न फ़ीस।')}</p>
+  <form class="gate-form" novalidate>
+    <input name="contact" type="text" inputmode="email" autocomplete="email" required aria-label={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} placeholder={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} />
+    <input name="company" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+    <button class="btn primary" type="submit">{T('Open it free', 'फ़्री में खोलिए')}</button>
+    <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep. I can stop it any time.', 'Aspiran मेरी तैयारी के बारे में मुझे मैसेज कर सकता है। मैं कभी भी बंद कर सकता/सकती हूँ।')}</label>
+    <p class="gate-out small" aria-live="polite"></p>
+  </form>
+  <p class="small mute">{T('Want the full app too (revision, answer marking, your pod)?', 'पूरा ऐप भी चाहिए (रिवीज़न, आंसर जाँच, पॉड)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
+</aside>
+
+<script>
+  const HI = document.documentElement.lang === 'hi';
+  const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://app.aspiran.in';
+  const ph = (name: string, props: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(name, props);
+  document.querySelectorAll<HTMLFormElement>('.gate-form').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const where = f.closest<HTMLElement>('.gate')?.dataset.where ?? 'page';
+    const out = f.querySelector<HTMLElement>('.gate-out')!;
+    const contact = (f.elements.namedItem('contact') as HTMLInputElement).value.trim();
+    const consent = (f.elements.namedItem('consent') as HTMLInputElement).checked;
+    const digits = contact.replace(/[^\d+]/g, '');
+    if (!/^\S+@\S+\.\S+$/.test(contact) && !/^(\+?91)?[6-9]\d{9}$/.test(digits)) { out.textContent = HI ? 'ईमेल या 10 अंकों का मोबाइल नंबर डालिए।' : 'Add an email or a 10-digit mobile number.'; return; }
+    if (!consent) { out.textContent = HI ? 'बॉक्स पर टिक कीजिए।' : 'Tick the box to say we can message you.'; return; }
+    const visitorId = store.get('aspiran-vid') ?? `v-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
+    store.set('aspiran-vid', visitorId);
+    out.textContent = HI ? 'खोल रहे हैं…' : 'Opening…';
+    try {
+      const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ visitorId, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source: `unlock/${where}`, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं हो पाया। फिर कोशिश कीजिए।' : "That didn't go through. Try again."); return; }
+    } catch { out.textContent = HI ? 'नेटवर्क नहीं मिला। फिर कोशिश कीजिए।' : "Couldn't reach us just now. Try again."; return; }
+    store.set('aspiran-member', new Date().toISOString());
+    ph('site_unlock', { where });
+    document.documentElement.classList.add('member');
+    window.dispatchEvent(new CustomEvent('aspiran-member'));
+    if (document.getElementById('feed-data')) location.reload();
+  }));
+</script>
