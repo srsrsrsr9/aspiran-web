@@ -149,6 +149,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--saf2)}
 .big.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
 .namein{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:0 12px;font:16px Mukta;background:#fff;margin-top:6px}
+.ad{border:2px dashed #1b2238;border-radius:10px;padding:10px 12px;margin:10px 0;background:#fffbe8;text-align:center}.ad small{display:block;font:800 10.5px Mukta;letter-spacing:.12em;text-transform:uppercase;color:#7a7560}.ad b{font:800 22px Martel,Georgia,serif;color:#c2410c}.ad p{margin:4px 0 8px;font:600 15px/1.35 Mukta}.ad a{display:inline-block;background:#1b2238;color:#fff;border-radius:9px;padding:6px 14px;font:800 14px Mukta;text-decoration:none}
 .masthead{text-align:center;border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:6px 0;margin-bottom:10px}
 .masthead h2{font-size:26px;letter-spacing:.5px}
 .masthead small{font-size:11px;font-weight:600;color:var(--muted)}
@@ -259,7 +260,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
 
 <script>
 {
-const SITE='https://aspiran.in',GAME_URL=SITE+'/dispatch/';
+const SITE='https://aspiran.in',GAME_URL=SITE+'/dispatch/',SHARE_URL=GAME_URL+'?utm_source=share&utm_campaign=dispatch';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -267,6 +268,15 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const store={get(k,d){try{const v=localStorage.getItem('dd-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dd-'+k,JSON.stringify(v))}catch(e){}}};
 {const q=new URLSearchParams(location.search);const l=q.get('lang');if(l==='hi'||l==='en'){store.set('lang',l)}if(q.get('from')==='app'&&store.get('muted',null)===null)store.set('muted',true)}
 const HI_ON=store.get('lang','en')==='hi';const HI={};const T=s=>(HI_ON&&HI[s])||s;
+/* ---- Tracking (Admin → Analytics → District Dispatch). Counts only: a random install id, no names, no answers. ---- */
+const API='https://app.aspiran.in',TRACK=/(^|\.)aspiran\.in$/.test(location.hostname);
+let IID=store.get('iid',null);if(!IID){IID=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,14)).replace(/[^\w-]/g,'');store.set('iid',IID)}
+function ev(name,props={}){if(!TRACK)return;try{fetch(API+'/events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({installId:IID,platform:'web',events:[{name,props}]}),keepalive:true}).catch(()=>{})}catch(e){}}
+const SRC=(()=>{const q=new URLSearchParams(location.search);const s=q.get('utm_source');if(s){store.set('utm',{s:s.slice(0,30),m:(q.get('utm_medium')||'').slice(0,30),c:(q.get('utm_campaign')||'').slice(0,30),at:Date.now()})}
+ const u=store.get('utm',null);if(u&&Date.now()-u.at<30*864e5)return u.s.replace(/[^\w.:-]/g,'').slice(0,30)||'direct';if(q.get('from')==='app')return 'app';try{const h=document.referrer&&new URL(document.referrer).hostname;if(h)return h.replace(/^www\./,'').replace(/[^\w.:-]/g,'').slice(0,30)}catch(e){}return 'direct'})();
+const appUrl=w=>`${API}/app/?utm_source=game&utm_medium=${w}&utm_campaign=dispatch${HI_ON?'&lang=hi':''}`;
+const siteUrl=(path,w)=>`${SITE}${path}${path.includes('?')?'&':'?'}utm_source=game&utm_medium=${w}&utm_campaign=dispatch`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)ev('game_cta',{where:a.dataset.cta})},true);
 const FAST=location.hash==='#fast'?8:1;
 
 /* ================= MAP ================= */
@@ -1221,7 +1231,7 @@ function pickRole(name){return new Promise(res=>{const b=$('#board');b.classList
  <button class="big" id="rgo">${esc(T('Next: take the oath'))}</button></div>`;
  let sel=store.get('role','ias');
  b.querySelector('.roles').onclick=e=>{const x=e.target.closest('.role');if(!x)return;const r=x.dataset.r;sfx('click');
-  if(ROLE_INFO[r].soon){votes[r]=1;store.set('votes',votes);x.querySelector('em').textContent=T('You asked for this ✓');toast(T('Noted. We build the most-wanted service next.'),'good');return}
+  if(ROLE_INFO[r].soon){if(!votes[r])ev('game_vote',{role:r});votes[r]=1;store.set('votes',votes);x.querySelector('em').textContent=T('You asked for this ✓');toast(T('Noted. We build the most-wanted service next.'),'good');return}
   sel=r;b.querySelectorAll('.role').forEach(z=>z.classList.toggle('sel',z===x))};
  $('#rgo').onclick=()=>{store.set('role',sel);res(sel)}})}
 function oath(name,role){return new Promise(res=>{const b=$('#board');b.classList.add('on');b.scrollTop=0;const yNow=new Date().getFullYear();let yr=store.get('year',yNow+1);
@@ -1278,6 +1288,9 @@ function endDay(){
 function checkLose(){if(G.over)return true;if(G.trust<=0||G.press>=100){G.over=true;G.paused=true;closeSheet();setTimeout(()=>finale(false),600);return true}return false}
 
 /* ================= EVENING ================= */
+const ADS=[["Every UPSC PYQ from 2016 to 2026, with answers. Free.", "2016 से 2026 तक हर UPSC PYQ, जवाब के साथ। मुफ़्त।", "Open the PYQs", "PYQ खोलिए", "/pyq/"], ["Current affairs in 3 cards, every morning at 7. Free.", "करंट अफ़ेयर्स 3 कार्ड में, हर सुबह 7 बजे। मुफ़्त।", "Get tomorrow's cards", "कल के कार्ड पाइए", ""], ["Studying alone? Join a pod of aspirants who keep each other going. Free.", "अकेले पढ़ रहे हैं? साथ चलने वाले aspirants का पॉड जॉइन कीजिए। मुफ़्त।", "Find your pod", "अपना पॉड पाइए", ""], ["Write one Mains answer a day and see what to fix. Free to start.", "रोज़ एक मेन्स आंसर लिखिए, जानिए क्या सुधारना है। मुफ़्त शुरुआत।", "Write today's answer", "आज का आंसर लिखिए", ""]];
+function adHtml(d){const a=ADS[d%ADS.length];const href=a[4]?siteUrl((HI_ON?'/hi':'')+a[4],'paper-ad'+d):appUrl('paper-ad'+d);
+ return `<div class="ad"><small>${HI_ON?'विज्ञापन':'Advertisement'}</small><b>Aspiran</b><p>${HI_ON?a[1]:a[0]}</p><a href="${href}" data-cta="paper-ad${d}" target="_blank" rel="noopener">${HI_ON?a[3]:a[2]} →</a></div>`}
 async function evening(){if(G.day===0)await movie('news');
   music('evening');sfx('newspaper');
   let letter='';if(G.trust>=60){G.gov+=30;letter='Appreciation letter from the Chief Secretary: +30 ★'}else if(G.trust<40){G.gov-=20;letter='Explanation called by the Chief Secretary: −20 ★'}if(G.press>=70){G.gov-=15;letter+=(letter?' · ':'')+'CMO worried about political heat: −15 ★'}if(letter)setTimeout(()=>sfx(letter.includes('+30')?'right':'wrong'),500);hud();
@@ -1291,6 +1304,7 @@ async function evening(){if(G.day===0)await movie('news');
   ${letter?`<div class="must" style="margin:6px 0"><b>${esc(letter)}</b> · Govt points: ${Math.round(G.gov)} ★</div>`:''}
   <div class="fwd"><b>${esc(f[0])}</b>${esc(f[1])}</div>
   ${tomorrowHint()}
+  ${adHtml(G.day)}
   <div class="evq"><h3>${esc(E.q)}</h3><div class="opts" style="padding:0">${E.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${esc(o.t)}</b><span>${esc(o.s)}</span></button>`).join('')}</div></div></div>`;
   b.querySelector('.evq .opts').onclick=e=>{const x=e.target.closest('.opt');if(!x)return;e.currentTarget.onclick=null;const oo=E.o[+x.dataset.i];oo.go(G);if(oo.gem)earn(oo.gem);sfx('stamp');G.budget+=6;toast('State grant: +₹6L for tomorrow','good');b.classList.remove('on');G.day++;hud();if(!checkLose())startDay()};
 }
@@ -1310,10 +1324,10 @@ function grade(){const s=G.gov/12+G.trust*.7+(G.budget>=0?G.budget*.4:G.budget*2
 function titleOf(){const f=G.f;if(ROLE==='ips'){if(f.favour)return'The SP who wrote “positive”';if(f.dkbasu&&f.munni)return'The SP who found Munni and booked their own men';if(f.dkbasu)return'The SP who booked their own men';if(f.cyberBust)return'The Cyber Sherlock of Suryapur';if(f.leakBust)return'The Paper-Leak Buster';if(f.munni)return'The SP who found Munni';if(f.backRathore)return'The SP with a spine';if(G.stats.ms>=5)return'The Walking BNSS';return'Supercop of Suryapur'}if(f.landGrab)return'The DM who gave away the farms';if(f.lathi)return'The DM of the lathi-charge';if(f.cartelBroken&&f.kiran===2)return'The Tanker Terminator who saved Kiran’s future';if(f.cartelBroken)return'The Tanker Terminator';if(f.pappuOut)return'Pappu’s Nightmare';if(f.kiran)return'The DM who stopped a child marriage';if(G.stats.ms>=5)return'The Walking Laxmikanth';return'The Firefighter of Suryapur'}
 function idLine(){return HI_ON?`भावी ${ROLE_INFO[ROLE].n} अधिकारी · CSE ${G.year}`:`Future ${ROLE_INFO[ROLE].n} officer · CSE ${G.year}`}
 function finale(won){
-  G.over=true;music(null);sfx(won?'win':'lose');
+  G.over=true;music(null);sfx(won?'win':'lose');$('#toast').style.display='none';
   const [g,gl]=won?grade():['T','Transferred'];const ttl=won?titleOf():G.outOfLives?'Three cases escalated. Posted to the State Archives, Room 404.':(G.trust<=0?'Transferred to the Directorate of Weights & Measures':'Transferred overnight. The MLA’s nephew posted a “bye” reel.');
   const best=store.get('best',null);const score=Math.round(G.trust+G.stats.ms*5-G.press/2);if(won&&(!best||score>best))store.set('best',score);
-  const img=shareCard(won,g,gl,ttl);
+  const img=shareCard(won,g,gl,ttl);ev('game_end',{role:G.role,won:won?1:0,grade:String(g).replace(/[^\w]/g,'').slice(0,3)||'T',day:G.day+1,gems:(store.get('gems',[])||[]).length,ms:G.stats.ms,gov:Math.max(0,Math.round(G.gov))});
   const b=$('#board');b.classList.add('on');b.scrollTop=0;
   b.innerHTML=`<div class="paper"><div class="identity">${esc(idLine())}</div><div class="kick">${won?'Annual Confidential Report · Week 1':'Order of the Chief Secretary'}</div><h1 style="font-size:30px">${won?esc(G.name)+', your first week':'You have been transferred'}</h1>
   <div class="grade"><b>${g}</b><div><strong>${esc(gl)}</strong><div style="font-size:14px;color:var(--muted)">${esc(ttl)}</div></div></div>
@@ -1323,12 +1337,15 @@ function finale(won){
   <img class="shot" alt="Your result card" src="${img}">
   <div class="row2"><button class="big" id="shareB">Share</button><button class="big alt" id="copyB">Copy text</button></div>
   <button class="big alt" id="againB">Take charge again</button>
-  <div class="cta"><b>Every flashback in this game is a real UPSC topic.</b><p style="margin:6px 0 0;font-size:14.5px;color:#cfd3e6">Every PYQ and daily current affairs are free on Aspiran, in English and Hindi.</p><a href="${SITE}/?utm_source=district-dispatch&utm_medium=${won?'win':'transfer'}" target="_blank" rel="noopener">Prepare free on aspiran.in</a></div></div>`;
-  let txt=won?`My first week as DM of Suryapur: ACR grade ${g} (${gl}). “${ttl}”. Trust ${Math.round(G.trust)}%, ${G.stats.ms} UPSC masterstrokes.\nCan you run a district? ${GAME_URL}`:`I got transferred out of Suryapur in ${G.day+1} day${G.day?'s':''}. ${ttl}\nCan you last a week as DM? ${GAME_URL}`;
-  const txtHi=won?`सूर्यपुर के DM के रूप में मेरा पहला हफ़्ता: ACR ग्रेड ${g} (${trUI(gl)})। “${trUI(ttl)}”। भरोसा ${Math.round(G.trust)}%, ${G.stats.ms} UPSC मास्टरस्ट्रोक।\nक्या आप एक ज़िला चला सकते हैं? ${GAME_URL}`:`सूर्यपुर से ${G.day+1} दिन में मेरा तबादला हो गया। ${trUI(ttl)}\nक्या आप एक हफ़्ता DM टिक सकते हैं? ${GAME_URL}`;
+  <div class="cta"><b>${HI_ON?(won?'आपने एक हफ़्ता ज़िला चलाया। अब असली परीक्षा की तैयारी कीजिए।':'हर अफ़सर पहली बार डगमगाता है। तैयारी से ही टिकते हैं।'):(won?'You ran a district for a week. Now prepare for the real exam.':'Every officer stumbles once. Preparation is what makes them last.')}</b>
+  <p style="margin:6px 0 10px;font-size:14.5px;color:#cfd3e6">${HI_ON?'इस गेम का हर फ़्लैशबैक असली UPSC टॉपिक है। Aspiran पर हर PYQ, रोज़ का करंट अफ़ेयर्स और पढ़ाई के साथी (पॉड) मुफ़्त हैं, हिंदी और इंग्लिश में।':'Every flashback in this game is a real UPSC topic. On Aspiran, every PYQ, daily current affairs and a study pod are free, in English and Hindi.'}</p>
+  <a href="${appUrl(won?'report':'transfer')}" data-cta="${won?'report':'transfer'}" target="_blank" rel="noopener">${HI_ON?'Aspiran पर मुफ़्त तैयारी शुरू करें':'Start preparing free on Aspiran'}</a>
+  <a href="${siteUrl(HI_ON?'/hi/pyq/':'/pyq/','report-pyq')}" data-cta="report-pyq" target="_blank" rel="noopener" style="background:transparent;border:2px solid #f6c343;color:#f6c343;margin-top:8px">${HI_ON?'असली UPSC PYQ आज़माइए':'Try real UPSC PYQs'}</a></div></div>`;
+  let txt=won?`My first week as DM of Suryapur: ACR grade ${g} (${gl}). “${ttl}”. Trust ${Math.round(G.trust)}%, ${G.stats.ms} UPSC masterstrokes.\nCan you run a district? ${SHARE_URL}`:`I got transferred out of Suryapur in ${G.day+1} day${G.day?'s':''}. ${ttl}\nCan you last a week as DM? ${SHARE_URL}`;
+  const txtHi=won?`सूर्यपुर के DM के रूप में मेरा पहला हफ़्ता: ACR ग्रेड ${g} (${trUI(gl)})। “${trUI(ttl)}”। भरोसा ${Math.round(G.trust)}%, ${G.stats.ms} UPSC मास्टरस्ट्रोक।\nक्या आप एक ज़िला चला सकते हैं? ${SHARE_URL}`:`सूर्यपुर से ${G.day+1} दिन में मेरा तबादला हो गया। ${trUI(ttl)}\nक्या आप एक हफ़्ता DM टिक सकते हैं? ${SHARE_URL}`;
   if(HI_ON)txt=txtHi;txt=roleTx(idLine()+'\n'+txt);
-  $('#copyB').onclick=()=>copy(txt);
-  $('#shareB').onclick=async()=>{try{const bl=await (await fetch(img)).blob();const file=new File([bl],'district-dispatch.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}copy(txt)};
+  $('#copyB').onclick=()=>{ev('game_share',{how:'copy',role:G.role});copy(txt)};
+  $('#shareB').onclick=async()=>{ev('game_share',{how:'share',role:G.role});try{const bl=await (await fetch(img)).blob();const file=new File([bl],'district-dispatch.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}copy(txt)};
   $('#againB').onclick=()=>{b.classList.remove('on');begin(G.name)};
 }
 function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it in the batch group.','good'),()=>toast('Long-press the card to save it'))}catch(e){toast('Long-press the card to save it')}}
@@ -1367,10 +1384,10 @@ function intro(){
   </div>
   <label style="font-size:13px;font-weight:800">Your name on the door</label><input class="namein" id="nm" maxlength="16" placeholder="Collector ___" autocomplete="given-name">
   <button class="big" id="go">Assume charge</button>
-  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px">A game by <a href="${SITE}" target="_blank" rel="noopener" style="color:var(--saf2)">Aspiran</a>, the free UPSC prep app. Sound on for the full drama.</p></div>`;
+  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px">A game by <a href="${siteUrl('/','intro')}" data-cta="intro" target="_blank" rel="noopener" style="color:var(--saf2)">Aspiran</a>, the free UPSC prep app. Sound on for the full drama.</p></div>`;
   $('#nm').value=store.get('name','');if(HI_ON)$('#nm').placeholder='कलेक्टर ___';
   b.querySelector('.lang').onclick=e=>{const x=e.target.closest('button');if(!x)return;const l=x.dataset.l;if((l==='hi')===HI_ON)return;store.set('lang',l);store.set('name',($('#nm').value||'').trim());const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())};
-  $('#go').onclick=async()=>{const n=($('#nm').value||'').trim().slice(0,16)||T('Officer');store.set('name',n);Object.keys(FB_TONES).forEach(loadSfx);sfx('click');const r=await pickRole(n);await oath(n,r);await movie('oath');b.classList.remove('on');applyRole(r);begin(n)};
+  $('#go').onclick=async()=>{const n=($('#nm').value||'').trim().slice(0,16)||T('Officer');store.set('name',n);Object.keys(FB_TONES).forEach(loadSfx);sfx('click');const r=await pickRole(n);await oath(n,r);ev('game_start',{role:r,year:+store.get('year',0)||0});await movie('oath');b.classList.remove('on');applyRole(r);begin(n)};
 }
 const pinIcon=()=>`<svg viewBox="0 0 34 34"><circle cx="17" cy="15" r="13" fill="none" stroke="#ef7d2d" stroke-width="3" opacity=".5"/><rect x="5" y="8" width="24" height="14" rx="5" fill="#d64532"/><text x="17" y="19" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Mukta">!30s</text></svg>`;
 const bookIcon=()=>`<svg viewBox="0 0 34 34"><path d="M4 7l13 3v20L4 27z" fill="#ef7d2d"/><path d="M30 7l-13 3v20l13-3z" fill="#f6c343"/></svg>`;
@@ -1471,6 +1488,7 @@ $('#pwr').addEventListener('click',e=>{const b=e.target.closest('.pw');if(!b||b.
  pwrBar()});
 $('#dock').addEventListener('click',e=>{const u=e.target.closest('.unit');if(!u||!G.dayRunning||G.over)return;const k=u.dataset.u;const c=G.active.filter(c=>c.st==='open'&&K[c.id].o.some(o=>o.u===k)).sort((a,b)=>a.left-b.left)[0];
  if(c)openSheet(c.uid);else{const v=G.vehicles.find(v=>v.unit===k);if(v){CAM.follow=v;toast(`Following the ${UNITS[k].n}`)}else toast(`No case needs the ${UNITS[k].n} right now`)}});
+ev('game_open',{src:SRC,lang:HI_ON?'hi':'en'});if(TRACK&&store.get('hitday','')!==new Date().toDateString()){store.set('hitday',new Date().toDateString());try{fetch(API+'/web/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({magnet:'dispatch'}),keepalive:true}).catch(()=>{})}catch(e){}}
 drawMap();newGame('Collector');hud();dock();pwrBar();fitMap();setTimeout(fitMap,300);intro();raf=requestAnimationFrame(loop);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__dd={get G(){return G},K,begin,endDay,openSheet,choose,flashback,D:{K,INT,LOC_CHAT,CR_GOSSIP,DAYS,EVENING,FWD,REVIEW,UNITS,LOC}};
