@@ -54,6 +54,11 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
 @keyframes blink{to{background:#ff6b52}}
 @keyframes chipin{from{transform:translateY(20px);opacity:0}}
 .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#tour{position:absolute;inset:0;z-index:55;display:none}#tour.on{display:block}
+.tr-ring{position:absolute;border-radius:14px;box-shadow:0 0 0 3px #f6c343,0 0 0 9999px rgba(17,22,38,.72);transition:all .35s;pointer-events:none}
+.tr-bub{position:absolute;left:12px;right:12px;max-width:440px;margin:0 auto;background:#fffdf5;border:2.5px solid #1b2238;border-radius:16px;padding:12px 14px;font:600 16.5px/1.4 Mukta;color:#1b2238;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:top .35s}
+.tr-bub b{color:#c2410c}.tr-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.tr-row small{color:#7a7560;font-weight:700}
+.tr-row button{background:#ef7d2d;color:#fff;border:2px solid #1b2238;border-radius:10px;padding:6px 18px;font:800 15px Mukta;box-shadow:0 3px 0 #1b2238}
 #movie{position:absolute;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #movie.on{display:flex;animation:mvin .5s}@keyframes mvin{from{opacity:0}}
 .mv-wrap{width:100%;max-width:960px;aspect-ratio:16/9;background:#000;overflow:hidden}.mv-wrap video{width:100%;height:100%;object-fit:cover;display:block}#movie.on .mv-wrap video{animation:mvz 7s ease-out forwards}@keyframes mvz{from{transform:scale(1)}to{transform:scale(1.08)}}@media (orientation:portrait){.mv-wrap{aspect-ratio:4/3}}
@@ -215,6 +220,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
   <div class="hud">
     <div class="hrow">
       <div class="badge"><div class="dm">DM</div><div><b>Suryapur District</b><span id="clock">Day 1 · 9:00 AM</span></div></div>
+            <button class="ibtn" id="helpBtn" aria-label="How to play" style="font:800 20px Mukta;color:#fff">?</button>
             <button class="ibtn" id="muteBtn" aria-label="Sound"><svg viewBox="0 0 20 20"><path d="M3 8h3l5-4v12l-5-4H3z" fill="#fff"/><path id="mwave" d="M14 6q3 4 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
     </div>
     <div class="meters m4">
@@ -235,6 +241,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
   <div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
 
   <div id="movie"><div class="mv-wrap"><video id="mvV" muted playsinline preload="auto"></video></div><div class="mv-cap" id="mvC"></div><button class="mv-skip" id="mvS">Skip ›</button></div>
+  <div id="tour"><div class="tr-ring" id="trR"></div><div class="tr-bub" id="trB"><div id="trT"></div><div class="tr-row"><small id="trN"></small><button id="trGo">Next</button></div></div></div>
   <div id="flash"><div class="fcard">
     <div class="fk">UPSC flashback · Mukherjee Nagar, 2:13 a.m.</div>
     <h3 id="fTitle">You highlighted this in three colours.</h3>
@@ -671,10 +678,11 @@ let uid=1;
 function spawn(id){
   const k=K[id];if(!k)return;
   if(G.active.some(c=>K[c.id].loc===k.loc)){G.queue.push({at:G.gm+25,id});return}
-  let t=k.t;if(G.f.helpline)t*=.85;
+  if(G.active.filter(c=>c.st==='open').length>=[1,2,3,9,9][G.day]){G.queue.push({at:G.gm+20,id});return}
+  let t=k.t*[1.6,1.3,1.1,1,1][G.day];if(G.f.helpline)t*=.85;
   const c={uid:uid++,id,left:t,max:t,st:'open',fbUsed:false};G.active.push(c);
   if(k.fb){G.fbCount++;if(G.fbCount>=3){c.mandatory=true;G.fbCount=0}}
-  sfx(['alert','alert2','alert3','alert4'][rnd(4)],.6);toast(`New at ${LOC[k.loc].n}: ${k.ti}`);camFocus(k.loc,1.8,1.8,1);dock();if(CLIP_OF[id]&&!G.sheet)movie(CLIP_OF[id]);
+  sfx(['alert','alert2','alert3','alert4'][rnd(4)],.6);toast(`New at ${LOC[k.loc].n}: ${k.ti}`);camFocus(k.loc,1.8,1.8,1);dock();if(CLIP_OF[id]&&!G.sheet)movie(CLIP_OF[id]);if(!tourSeen.has('pin')){let tries=0;const tp=()=>{if(tourSeen.has('pin')||G.over||++tries>25)return;if(!G.sheet&&G.dayRunning&&!G.paused&&!touring&&!$('#movie').classList.contains('on')&&document.querySelector('.pin'))tour(['pin']);else setTimeout(tp,800)};setTimeout(tp,1500)}
 }
 function resolve(c,eff,h,how){
   G.active=G.active.filter(x=>x!==c);G.stats.res++;
@@ -687,7 +695,7 @@ function resolve(c,eff,h,how){
   burst(K[c.id].loc,how==='ms'?'#f6c343':(eff.e&&eff.e.tr<0)?'#d64532':'#1f9e8f');
   sfx(how==='ms'?'master':(eff.e&&eff.e.tr<0)?'bad':'good');popChat(K[c.id].loc,reactLine(c.id,tr,how));
   G.streak=(G.streak||0)+1;if(G.streak>=5){G.streak=0;if(G.lives<3){G.lives++;sfx('master',.5);setTimeout(()=>toast('5 cases in a row! A chance comes back ♥','gold'),900)}}
-  if(how==='ms')givePwr();camFocus(K[c.id].loc,1.6,1.4,1);
+  if(how==='ms')givePwr();camFocus(K[c.id].loc,1.6,1.4,1);if(!tourSeen.has('hearts'))setTimeout(()=>{if(!G.sheet&&G.dayRunning&&!$('#movie').classList.contains('on'))tour(['hearts','pwr','dock','help'])},1800);
   pins();alerts();pwrBar();dock();
 }
 function expire(c){
@@ -889,6 +897,10 @@ function interview(day){return new Promise(async res=>{
  const I=INT[day];if(!I){res();return}
  const steps=INT_STEPS[day].map(s=>typeof s==='string'?Object.assign({type:'mcq'},I.qs[+s.slice(3)]):s);
  const b=$('#board');b.classList.add('on');music('evening');
+ await new Promise(go=>{b.scrollTop=0;sfx('newspaper');b.innerHTML=`<div class="paper"><div class="kick">${HI_ON?`दिन ${day+1} ख़त्म · शाम`:`Day ${day+1} is over · Evening`}</div><h1 style="font-size:28px">${HI_ON?'आज रात: इंटरव्यू':'Tonight: an interview'}</h1>
+  <div class="who" style="padding:10px 0"><div class="av">${person(P[I.who[2]])}</div><div><div class="nm">${esc(I.who[0])} · ${esc(I.who[1])}</div><q style="font-size:16px">${esc(I.kick)}</q></div></div>
+  <div class="sh-hint" style="margin:6px 0 14px">👉 ${HI_ON?`${steps.length} छोटे राउंड। हर राउंड एक अलग मिनी-गेम है। ऊपर लिखा निर्देश पढ़िए, फिर खेलिए। अच्छे जवाब = भरोसा और सरकार ★।`:`${steps.length} quick rounds. Each round is a different mini-game. Read the line at the top, then play. Good answers earn trust and Govt ★.`}</div>
+  <button class="big" id="ivgo">${HI_ON?'मैं तैयार हूँ':'I’m ready'}</button></div>`;$('#ivgo').onclick=()=>go()});
  for(let n=0;n<steps.length;n++){const S=steps[n];
   await new Promise(done=>{
    b.scrollTop=0;
@@ -1230,7 +1242,7 @@ function loop(ts){
   if(G.over)return;
   if(!G.paused&&G.dayRunning){
     const speed=(G.sheet?.6:1)*FAST;
-    G.gm+=dt*GM_PER_S*speed;G.trust-=dt*GM_PER_S*speed/30;G.press+=dt*GM_PER_S*speed/90;if(checkLose())return;
+    G.gm+=dt*GM_PER_S*speed;const ease=[.4,.7,1,1,1][G.day];G.trust-=dt*GM_PER_S*speed/30*ease;G.press+=dt*GM_PER_S*speed/90*ease;if(checkLose())return;
     const sc=DAYS[G.day].sp;for(const s of sc){if(!s.done&&G.gm>=s[0]){s.done=1;if(!s[2]||s[2](G))spawn(s[1])}}
     G.queue=G.queue.filter(q=>{if(G.gm>=q.at){spawn(q.id);return false}return true});
     if(G.freeze>0){G.freeze-=dt*FAST;if(G.freeze<=0){$('#map').classList.remove('frozen');pwrBar()}}else for(const c of G.active.slice()){if(c.st!=='open')continue;c.left-=dt*speed;if(c.left<=0)expire(c)}
@@ -1252,7 +1264,7 @@ function startDay(){G.expDay=G.stats.exp;
   hud();dock();pins();alerts();pwrBar();
   $('#dcKick').textContent=`Day ${G.day+1} · ${D.n}`;$('#dcTitle').textContent=D.ti;$('#dcSub').textContent=D.s;
   $('#daycard').classList.add('on');sfx('day');music('day');
-  setTimeout(()=>{$('#daycard').classList.remove('on');G.paused=false;G.dayRunning=true;if(G.day===0)setTimeout(()=>toast('Tap a pulsing pin, or the red chip below, to respond'),1200)},2200/Math.min(FAST,2));
+  setTimeout(()=>{$('#daycard').classList.remove('on');G.paused=false;G.dayRunning=true;if(G.day===0)setTimeout(()=>tour(['trust','budget','press','gov','coach']),400)},2200/Math.min(FAST,2));
 }
 function endDay(){
   if(G.stats.exp===G.expDay&&!G.active.some(c=>c.st==='open'))earn('discipline');
@@ -1382,6 +1394,20 @@ buildIps();
 function fitMap(){const S=$('#map'),a=$('#app').getBoundingClientRect();if(!a.width)return;const hb=document.querySelector('.hud').getBoundingClientRect().bottom-a.top;const db=$('#pwr').getBoundingClientRect().top-a.top-90;const avH=Math.max(200,db-hb);const s=Math.min(a.width/BOX.w,avH/BOX.h);
  const x0=BOX.x-(a.width/s-BOX.w)/2,y0=BOX.y-hb/s-(avH/s-BOX.h)/2;CAM.base={x:x0,y:y0,w:a.width/s,h:a.height/s};if(!CAM.cur)CAM.cur=Object.assign({},CAM.base);camSet(CAM.cur)}
 addEventListener('resize',fitMap);
+/* ================= GUIDED TOUR ================= */
+const TOUR_T={"trust": ["<b>Public trust.</b> How much people like your work. Good choices raise it. If it reaches 0, you are transferred.", "<b>जनता का भरोसा।</b> लोग आपके काम से कितने ख़ुश हैं। अच्छे फ़ैसले इसे बढ़ाते हैं। 0 हुआ तो तबादला।"], "budget": ["<b>Budget.</b> Your money. Some choices cost money. You get a little more every evening.", "<b>बजट।</b> आपका पैसा। कुछ फ़ैसलों में पैसा लगता है। हर शाम थोड़ा और मिलता है।"], "press": ["<b>Pressure.</b> Heat from politicians and the media. Keep it low. If it reaches 100, you are transferred.", "<b>दबाव।</b> नेताओं और मीडिया की गर्मी। इसे कम रखिए। 100 हुआ तो तबादला।"], "gov": ["<b>Govt ★.</b> Points from your bosses for good work. It is your score.", "<b>सरकार ★।</b> अच्छे काम पर बड़े अफ़सरों से मिलने वाले अंक। यही आपका स्कोर है।"], "coach": ["<b>This yellow strip</b> always tells you what to do next. Tap it to jump to that problem.", "<b>यह पीली पट्टी</b> हमेशा बताती है कि आगे क्या करना है। टैप करके सीधे उस मुसीबत पर जाइए।"], "pin": ["<b>A problem!</b> Tap the pin on the map, or the red button below. The number is the seconds left. Take your time: on day 1 the clock is slow.", "<b>एक मुसीबत!</b> नक्शे पर पिन या नीचे का लाल बटन टैप कीजिए। नंबर = बचे हुए सेकंड। पहले दिन घड़ी धीमी है, आराम से।"], "hearts": ["<b>Hearts.</b> You have 3. If a problem's time runs out, you lose one. Lose all 3 and the game ends. Fix 5 in a row to win one back.", "<b>दिल।</b> आपके पास 3 हैं। किसी मुसीबत का समय ख़त्म हुआ तो एक गया। तीनों गए तो खेल ख़त्म। लगातार 5 सुलझाइए, एक वापस।"], "pwr": ["<b>Power-ups.</b> Tap one to use it. ❄ stops all timers for 10 s. ⚡ makes your teams 3× faster. 💡 shows the best choice. 🎤 calms the town. You get a new one every morning.", "<b>पावर-अप।</b> टैप करके इस्तेमाल कीजिए। ❄ 10 सेकंड सब टाइमर रोकता है। ⚡ टीमें 3 गुना तेज़। 💡 सबसे अच्छा फ़ैसला दिखाता है। 🎤 शहर को शांत करता है। हर सुबह एक नया मिलता है।"], "dock": ["<b>Your teams.</b> Some choices send a team out on the map. A team does one job at a time. When a team glows, a problem needs it: tap it to go there.", "<b>आपकी टीमें।</b> कुछ फ़ैसले एक टीम को नक्शे पर भेजते हैं। एक टीम एक बार में एक ही काम करती है। जो टीम चमके, उसकी कहीं ज़रूरत है: टैप कीजिए।"], "help": ["Tap <b>?</b> at the top any time to see this tour again.", "यह टूर दोबारा देखने के लिए ऊपर <b>?</b> कभी भी टैप कीजिए।"]};
+const TOUR_SEL={trust:'#mTrust',budget:'#mBudget',press:'#mPress',gov:'#mGov',coach:'#coach',pin:'.pin',hearts:'.lives',pwr:'#pwr',dock:'#dock',help:'#helpBtn'};
+let touring=false;const tourSeen=new Set(store.get('tour',[]));
+function tour(keys,force){return new Promise(res=>{keys=keys.filter(k=>force||!tourSeen.has(k));if(!keys.length||location.hash==='#fast'||touring||!G||G.over)return res();
+ touring=true;const prev=G.paused;G.paused=true;const t=$('#tour'),R=$('#trR'),B=$('#trB');let i=0;t.classList.add('on');
+ const show=()=>{const k=keys[i];let el=document.querySelector(TOUR_SEL[k]);if(k==='pin'&&!el)el=document.querySelector('.chip[data-id]');const a=$('#app').getBoundingClientRect();
+  $('#trT').innerHTML=TOUR_T[k][HI_ON?1:0];$('#trN').textContent=(i+1)+' / '+keys.length;$('#trGo').textContent=i<keys.length-1?(HI_ON?'आगे':'Next'):(HI_ON?'समझ गया':'Got it');
+  if(el){const e=el.getBoundingClientRect();const pad=6;R.style.cssText=`display:block;left:${e.left-a.left-pad}px;top:${e.top-a.top-pad}px;width:${e.width+pad*2}px;height:${e.height+pad*2}px`;
+   const below=e.top-a.top<a.height*.5;B.style.top=below?(e.bottom-a.top+16)+'px':'auto';B.style.bottom=below?'auto':(a.bottom-e.top+16)+'px'}
+  else{R.style.cssText='display:block;left:50%;top:50%;width:0;height:0';B.style.top='40%';B.style.bottom='auto'}
+  tourSeen.add(k);store.set('tour',[...tourSeen]);sfx('click',.5)};
+ $('#trGo').onclick=()=>{i++;if(i<keys.length){show();return}t.classList.remove('on');touring=false;if(!G.over)G.paused=prev;res()};show()})}
+$('#helpBtn').addEventListener('click',()=>{if(!G||!G.dayRunning||G.over||G.sheet)return;tour(['trust','budget','press','gov','coach','hearts','pwr','dock'],true)});
 /* ================= MOVIE CLIPS ================= */
 const MOVIE={oath:['The oath. The uniform. The weight of a whole district.','शपथ। वर्दी। पूरे ज़िले का भार।'],water:['Old Town. Day three without water.','पुराना शहर। बिना पानी का तीसरा दिन।'],flood:['Monsoon night. The barrage is filling.','मानसून की रात। बैराज भर रहा है।'],
  raid:['Midnight. The highway never sleeps.','आधी रात। हाईवे कभी नहीं सोता।'],news:['Evening. The whole district is reading about you.','शाम। पूरा ज़िला आपके बारे में पढ़ रहा है।'],finale:['Sunrise over Suryapur. Your first week is done.','सूर्यपुर पर सूरज उगा। आपका पहला हफ़्ता पूरा।']};
