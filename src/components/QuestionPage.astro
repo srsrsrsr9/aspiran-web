@@ -5,7 +5,7 @@ import AppBox from './AppBox.astro';
 import PyqCard from './PyqCard.astro';
 import PyqPulse from './viz/PyqPulse.astro';
 import WatchStrip from './WatchStrip.astro';
-import { type Lang, type Paper, type PyqQ, paperName, paperUrl, qUrl, qIn, pyqHome, clip, nodeName, allPages, pageUrl } from '../lib/content';
+import { type Lang, type Paper, type PyqQ, paperName, paperUrl, qUrl, qIn, pyqHome, clip, nodeName, allPages, pageUrl, tx } from '../lib/content';
 interface Props { p: Paper; q: PyqQ; lang: Lang }
 const { p, q, lang } = Astro.props;
 const hi = lang === 'hi';
@@ -22,13 +22,23 @@ const alternates = q.hi?.q ? { en: qUrl(p, q, 'en'), hi: qUrl(p, q, 'hi') } : un
 const frame = p.exam === 'mains' ? allPages(lang).find((x) => x.kind === 'mains-skeleton' && x.data.pyqId === `${p.id}-q${String(q.n).padStart(2, '0')}`) : undefined;
 const topics = q.nodes.map((id) => nodeName(id)).filter(Boolean);
 const keyed = p.exam === 'prelims' && p.key.status === 'official' && typeof q.answer === 'number';
-const ld = { '@type': 'Quiz', name: `${name} Q${q.n}`, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true, educationalLevel: 'UPSC Civil Services' };
+// The question itself, its options and (for Prelims with a key) UPSC's answer, as data: search engines and AI answer
+// engines can then quote the question and cite this page as the place it comes from.
+const opts = (v.options?.length ?? 0) > 1 ? v.options! : [];
+const answered = keyed && opts.length > 1 && !p.key.dropped?.includes(q.n);
+const why = answered && q.explain ? tx(q.explain.why, lang) || tx(q.explain.why, 'en') : undefined;
+const question = { '@type': 'Question', eduQuestionType: opts.length ? 'Multiple choice' : 'Essay', text: String(v.q), name: lead, inLanguage: hi ? 'hi-IN' : 'en-IN',
+  ...(opts.length ? { suggestedAnswer: opts.map((o, k) => ({ '@type': 'Answer', position: k, text: o })) } : {}),
+  ...(answered ? { acceptedAnswer: { '@type': 'Answer', position: q.answer, text: opts[q.answer!], ...(why ? { answerExplanation: { '@type': 'Comment', text: String(why) } } : {}) } } : {}) };
+const ld = { '@type': 'Quiz', name: `UPSC ${name} Q${q.n}`, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true, educationalLevel: 'UPSC Civil Services Examination',
+  ...(topics.length ? { about: topics.map((t) => ({ '@type': 'Thing', name: t!.name })) } : {}), isPartOf: { '@type': 'CreativeWork', name: `UPSC ${name}`, url: new URL(paperUrl(p, lang), 'https://aspiran.in').toString() },
+  hasPart: [question] };
 ---
 <SiteLayout title={`${lead} | UPSC ${name} Q${q.n} | Aspiran`} description={T(`UPSC ${name}, question ${q.n}: ${clip(v.q, 180)}${keyed ? " With UPSC's official answer and why." : ''}`, `UPSC ${name}, प्रश्न ${q.n}: ${clip(v.q, 180)}`)}
   lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="article" current="pyq">
   <div class="wrap narrow">
     <p class="kick" style="margin-top:10px">{T(`UPSC ${name} · question ${q.n}`, `UPSC ${name} · प्रश्न ${q.n}`)}</p>
-    <PyqCard p={p} q={q} lang={lang} heading="h2" />
+    <PyqCard p={p} q={q} lang={lang} heading="h1" />
     {topics.length > 0 && <p class="small">{T('Syllabus: ', 'सिलेबस: ')}{topics.map((n, k) => <>{k > 0 && ', '}<a href={`https://app.aspiran.in${n!.learn}`}>{n!.name}</a></>)}</p>}
     {frame && <p class="box green"><b>{T('How to frame this answer: ', 'यह आंसर कैसे लिखें: ')}</b><a href={pageUrl(frame, lang)}>{T('intro, points, example and conclusion', 'भूमिका, पॉइंट, उदाहरण और निष्कर्ष')}</a></p>}
     <PyqPulse nodes={q.nodes} lang={lang} about={q.en.q} skip={`${p.id}-${q.n}`} />

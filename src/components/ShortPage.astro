@@ -32,12 +32,12 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
 ---
 
 <SiteLayout title={`${c.title} | ${T('UPSC in two minutes', 'दो मिनट में UPSC')} | Aspiran`} description={clip(c.transcript, 155) || c.title}
-  lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="video.other" current="binge"
+  lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="video.other" ogImage={c.poster} current="binge"
   chotu={T('Tap play. Sound is off until you turn it on, and the captions are on.', 'प्ले दबाइए। आवाज़ तब तक बंद है जब तक आप चालू न करें, और कैप्शन चालू हैं।')}>
   <div class="wrap short-page">
     <div class="short-player">
       {!free && <div class="gate-cover"><img src={c.poster} alt="" width="720" height="1280" loading="eager" decoding="async" /></div>}
-      <video class={free ? undefined : 'locked-hide'} controls muted playsinline preload="none" poster={c.poster} crossorigin="anonymous" width="720" height="1280">
+      <video data-locked={free ? undefined : ''} controls muted playsinline preload="none" poster={c.poster} crossorigin="anonymous" width="720" height="1280">
         <source src={c.mp4} type="video/mp4" />
         <track kind="captions" src={c.vtt} srclang={hi && s.hi ? 'hi' : 'en'} label={T('Captions', 'कैप्शन')} default />
       </video>
@@ -63,9 +63,9 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
 
   <div class="wrap narrow">
     {c.transcript && (
-      <details class={free ? 'card transcript' : 'card transcript locked-hide'}>
+      <details class="card transcript">
         <summary><b>{T('Read it instead', 'पढ़ना है? पूरा पाठ')}</b> <span class="small mute">{T('the full narration', 'पूरा वाचन')}</span></summary>
-        <p>{c.transcript}</p>
+        <p class={free ? undefined : 'locked-body short-text'}>{c.transcript}</p>
       </details>
     )}
     {s.nodes.length > 0 && <PyqPulse nodes={s.nodes} lang={lang} about={`${c.title} ${c.transcript.slice(0, 400)}`} />}
@@ -80,3 +80,11 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
   <div class="wrap narrow"><AppBox lang={lang} where={`binge-${s.id}`} feature="play" title={T('Watched it. Will you remember it in May?', 'देख लिया। मई में याद रहेगा?')} /></div>
   <div style="height:48px"></div>
 </SiteLayout>
+
+<script is:inline>
+  // A locked short stays on the page under its cover (so search engines can see the video), but it plays only for
+  // people who have joined free (html.member, components/JoinGate.astro).
+  document.querySelectorAll('video[data-locked]').forEach(function (v) {
+    v.addEventListener('play', function () { if (!document.documentElement.classList.contains('member')) v.pause(); });
+  });
+</script>

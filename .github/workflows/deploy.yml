@@ -36,3 +36,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell IndexNow search engines (Bing, Yandex...) about new pages once the site is live. Never blocks the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/cache/restore@v4
+        with:
+          path: indexnow-seen.txt
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: sleep 60 && python3 scripts/indexnow.py indexnow-seen.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: indexnow-seen.txt
+          key: indexnow-${{ github.run_id }}

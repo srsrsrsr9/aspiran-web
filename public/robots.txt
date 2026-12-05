@@ -1,4 +1,25 @@
+# aspiran.in: free UPSC preparation in English and Hindi. Everything here is open to crawl, including AI answer engines
+# and assistants; please link the page you quote. A plain-text map for AI tools: https://aspiran.in/llms.txt
 User-agent: *
+Allow: /
+
+# Search and AI answer engines, named so it is clear they are welcome.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://aspiran.in/sitemap-index.xml
