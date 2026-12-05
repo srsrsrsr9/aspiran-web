@@ -497,6 +497,11 @@ html:not(.member) .locked-hide { display: none !important; }
 .stile .lock-badge, .ltile .lock-badge { position: absolute; left: 8px; top: 8px; color: #1E1A16; background: var(--haldi); }
 .free-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--leaf, #2E7D4F); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; width: fit-content; }
 html.member .gate-cover { display: none !important; }
+/* A locked short: the video sits under its cover, so it is on the page for search, but can't be tapped until joined. */
+.short-player { position: relative; }
+.short-player .gate-cover { position: absolute; inset: 0; z-index: 2; max-width: none; margin: 0; border-radius: 18px; background: #15171F; }
+.short-player .gate-cover img { height: 100%; object-fit: cover; }
+html:not(.member) .locked-body.short-text { max-height: 7.5em; }
 .gate-cover { position: relative; max-width: 360px; margin: 0 auto 18px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
 .gate-cover img { display: block; width: 100%; height: auto; filter: saturate(.85); }
 .gate-cover::after { content: "🔒"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 46px; background: rgba(21, 23, 31, .35); }

@@ -25,8 +25,10 @@ interface Props {
   jsonLd?: unknown;
   ogType?: string;
   noindex?: boolean;
+  /** A picture for link previews (a video's poster, say). Defaults to the site card. */
+  ogImage?: string;
 }
-const { title, description, themeColor = '#FBF6EC', lang = 'en', alternates, jsonLd, ogType = 'website', noindex = false } = Astro.props;
+const { title, description, themeColor = '#FBF6EC', lang = 'en', alternates, jsonLd, ogType = 'website', noindex = false, ogImage: ogPic } = Astro.props;
 // Pages in both languages pass their two addresses. The older pages (home, How it works, coaching) are worked out here.
 const bare = Astro.url.pathname.replace(/^\/hi(?=\/|$)/, '').replace(/\/$/, '') || '/';
 const pair = ['/', '/how-it-works', '/for-coaching'].includes(bare);
@@ -34,7 +36,7 @@ const enPath = alternates ? alternates.en : pair ? (bare === '/' ? '/' : bare + 
 const hiPath = alternates ? alternates.hi : pair ? (bare === '/' ? '/hi/' : '/hi' + bare + '/') : undefined;
 const home = Boolean(enPath && hiPath);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-2026-11.png', Astro.site);
+const ogImage = new URL(ogPic ?? '/og-2026-11.png', Astro.site);
 
 // Analytics: PostHog (visits, where people click, how far they scroll, and session replays). Paste the project key
 // from PostHog (Project settings; it starts with "phc_" and is public by design) here and every page picks it up.
@@ -52,11 +54,12 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     {home && <link rel="alternate" hreflang="en" href={new URL(enPath!, Astro.site)} />}
     {home && <link rel="alternate" hreflang="hi" href={new URL(hiPath!, Astro.site)} />}
     {home && <link rel="alternate" hreflang="x-default" href={new URL(enPath!, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content={themeColor} />
 
     <meta property="og:title" content={title} />

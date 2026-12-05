@@ -25,13 +25,15 @@ interface Props {
   crumbs?: Crumb[];
   jsonLd?: unknown[];
   ogType?: string;
+  /** Link-preview picture for this page (see BaseLayout). */
+  ogImage?: string;
   current?: string;
   /** Where on the site this is, for the join links (analytics). */
   where?: string;
   /** Chotu's first line on this page. */
   chotu?: string;
 }
-const { title, description, lang = 'en', alternates, crumbs, jsonLd = [], ogType, current, where = current ?? 'page', chotu } = Astro.props;
+const { title, description, lang = 'en', alternates, crumbs, jsonLd = [], ogType, ogImage, current, where = current ?? 'page', chotu } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const P = hi ? '/hi' : '';
@@ -50,12 +52,16 @@ const nav = [
   { id: 'how', href: `${P}/how-it-works/`, label: T('How Aspiran works', 'Aspiran कैसे काम करता है') },
 ];
 const site = 'https://aspiran.in';
-const org = { '@type': 'Organization', '@id': `${site}/#org`, name: 'Aspiran', url: `${site}/`, logo: `${site}/favicon.svg`, email: 'hello@aspiran.in', parentOrganization: { '@type': 'Organization', name: 'SnapSkill LLP' } };
+const org = { '@type': 'EducationalOrganization', '@id': `${site}/#org`, name: 'Aspiran', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/logo-512.png`, width: 512, height: 512 }, email: 'hello@aspiran.in',
+  description: 'Free UPSC Civil Services preparation in English and Hindi: previous year questions with official keys, daily current affairs, notes, answer writing, 108 interactive labs, short videos and all 48 optionals.',
+  sameAs: ['https://play.google.com/store/apps/details?id=in.aspiran.app'], parentOrganization: { '@type': 'Organization', name: 'SnapSkill LLP' } };
+// Named once per page so search engines and AI answer engines tie every page to one site, in two languages.
+const website = { '@type': 'WebSite', '@id': `${site}/#website`, name: 'Aspiran', alternateName: 'Aspiran UPSC', url: `${site}/`, inLanguage: ['en-IN', 'hi-IN'], publisher: { '@id': `${site}/#org` } };
 const crumbLd = crumbs?.length ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.href ? { item: new URL(c.href, site).toString() } : {}) })) }] : [];
-const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...jsonLd] };
+const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumbLd, ...jsonLd] };
 ---
 
-<BaseLayout title={title} description={description} lang={lang} alternates={alternates} jsonLd={ld} ogType={ogType}>
+<BaseLayout title={title} description={description} lang={lang} alternates={alternates} jsonLd={ld} ogType={ogType} ogImage={ogImage}>
   <a class="skip" href="#main">{T('Skip to the page', 'सीधे पेज पर')}</a>
   <header class="top">
     <div class="wrap">

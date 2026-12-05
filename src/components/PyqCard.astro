@@ -1,7 +1,7 @@
 ---
 // One PYQ: UPSC's words; for Prelims, options you can tap, then "How sure?", then UPSC's answer and why.
 import { type Lang, type Paper, type PyqQ, qIn, qUrl, tx } from '../lib/content';
-interface Props { p: Paper; q: PyqQ; lang: Lang; link?: boolean; heading?: 'h2' | 'h3' }
+interface Props { p: Paper; q: PyqQ; lang: Lang; link?: boolean; heading?: 'h1' | 'h2' | 'h3' }
 const { p, q, lang, link = false, heading = 'h2' } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);

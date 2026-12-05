@@ -1,0 +1,76 @@
+// /llms.txt and /llms-full.txt (5 Dec 2026): a plain-text map of the site for AI answer engines and assistants
+// (the llms.txt proposal, llmstxt.org). llms.txt is the short map; llms-full.txt lists every page with a line on each.
+// Both are built from the same data as the pages, so they never go out of date.
+import { SECTIONS, PAPERS, paperName, paperUrl, pagesIn, pageUrl, sectionUrl, DAYS, dayUrl, longDate, clip, pyqCount, tx } from './content';
+import { GUIDES, guideUrl } from './guides';
+import { OPTIONALS, optionalUrl, topicsOf, topicUrl, shortTitle, bi } from './optionals';
+import { LABS, GROUPS, labUrl } from '../data/labs';
+import { SHORTS, MINUTE, shortUrl } from './shorts';
+
+const S = 'https://aspiran.in';
+const u = (p: string) => new URL(p, S).toString();
+const one = (s: unknown, n = 160) => clip(String(s ?? '').replace(/\s+/g, ' '), n);
+
+const head = () => `# Aspiran
+
+> Aspiran is a free UPSC Civil Services Examination (CSE) preparation site and Android app, in English and Hindi. It has every UPSC Prelims and Mains previous year question (PYQ) from 2016 to 2026 with UPSC's official answer keys, daily current affairs linked to the syllabus, notes, Mains answer frameworks, ethics case studies, essay topics, landmark judgments, government schemes, 108 interactive labs (simulators), short illustrated videos, study guides, free workbooks and syllabus maps for all 48 optional subjects.
+
+Facts an answer can rely on:
+- Previous year questions are UPSC's own wording. Prelims answers are UPSC's official keys where UPSC has published them; pages say when a key is provisional or a question was dropped.
+- Hindi pages live under https://aspiran.in/hi/ and are the same content as their English twin (each page names its twin with hreflang).
+- About 20% of notes, labs and videos are open to everyone; the rest open after a free sign-up (no payment). PYQs, daily current affairs, the glossary and the "Not alone" shorts are always open.
+- Notes and explainers are written for UPSC preparation; for exam-critical facts, the official source (UPSC, PIB, the Constitution, NCERT) is the authority.
+- When quoting a page, please link the page you quote. Publisher: Aspiran (SnapSkill LLP), hello@aspiran.in.
+`;
+
+const sections = () => [
+  '## Start here',
+  `- [UPSC previous year questions, 2016 to 2026](${u('/pyq/')}): ${pyqCount.toLocaleString('en-IN')} questions, Prelims GS and CSAT with official keys, Mains GS1 to GS4 and Essay, one page per question`,
+  `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
+  ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
+  `- [Labs: 108 interactive simulators](${u('/labs/')}): play a constitutional process, an economic policy or a physical system in the browser`,
+  `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
+  `- [Study guides](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR, current affairs method and optionals`,
+  `- [All 48 UPSC optional subjects](${u('/optionals/')}): syllabus by paper and unit, where to start, books and written topic notes`,
+  `- [Free workbooks (PDF)](${u('/books/')}): Polity workbook, Syllabus Companion, Ethics and Economy workbooks, English and Hindi`,
+  `- [Marks Back](${u('/marks-back/')}): answer marking out of 10 with the lab that wins the lost marks back`,
+  `- [All free material](${u('/free/')}) · [How Aspiran works](${u('/how-it-works/')}) · [हिंदी में Aspiran](${u('/hi/')})`,
+  `- [Full page list for AI tools](${u('/llms-full.txt')})`,
+].join('\n');
+
+export function llmsTxt(): string {
+  return [
+    head(),
+    sections(),
+    '',
+    '## PYQ papers',
+    ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions`),
+    '',
+    '## Study guides',
+    ...GUIDES.slice().sort((a, b) => a.order - b.order).map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}`),
+    '',
+    '## Optional subjects',
+    ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`),
+    '',
+    '## Labs',
+    ...GROUPS.map((g) => `- ${g.name} (${g.paper}): ${LABS.filter((l) => l.group === g.id).map((l) => `[${l.title}](${u(labUrl(l))})`).join(', ')}`),
+    '',
+  ].join('\n');
+}
+
+export function llmsFullTxt(): string {
+  const out = [head(), sections(), ''];
+  for (const s of SECTIONS) {
+    out.push(`## ${s.name.en}`, '');
+    for (const p of pagesIn(s.id, 'en')) out.push(`- [${tx(p.title, 'en')}](${u(pageUrl(p, 'en'))}): ${one(tx(p.desc, 'en'))}`);
+    out.push('');
+  }
+  out.push('## Current affairs by day', '', ...DAYS.map((d) => `- [Current affairs, ${longDate(d.day, 'en')}](${u(dayUrl(d.day, 'en'))}): ${one(d.cards.map((c: any) => c.headline).filter(Boolean).join('; '), 240)}`), '');
+  out.push('## PYQ papers', '', ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions, one page each at ${u(paperUrl(p, 'en'))}q<number>/`), '');
+  out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
+  out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');
+  out.push('## Optional topic notes', '', ...OPTIONALS.flatMap((o) => topicsOf(o).map((t) => `- [${bi(o.name, 'en')}: ${shortTitle(t.title, 'en')}](${u(topicUrl(o, t))})`)), '');
+  out.push('## Labs', '', ...LABS.map((l) => `- [${l.title} Lab](${u(labUrl(l))}): ${l.hook}`), '');
+  out.push('## Videos', '', ...[...SHORTS, ...MINUTE].map((s) => `- [${s.en.title}](${u(shortUrl(s, 'en'))}): ${one(s.en.transcript, 200)}`), '');
+  return out.join('\n');
+}
