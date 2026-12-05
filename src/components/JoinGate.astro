@@ -51,7 +51,7 @@ const H = {
     out.textContent = HI ? 'खोल रहे हैं…' : 'Opening…';
     try {
       const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ visitorId, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source: `unlock/${where}`, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
+        body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source: `unlock/${where}`, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
       if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं हो पाया। फिर कोशिश कीजिए।' : "That didn't go through. Try again."); return; }
     } catch { out.textContent = HI ? 'नेटवर्क नहीं मिला। फिर कोशिश कीजिए।' : "Couldn't reach us just now. Try again."; return; }
     store.set('aspiran-member', new Date().toISOString());

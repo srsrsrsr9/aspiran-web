@@ -445,7 +445,7 @@ const description = T(
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ visitorId, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
+          body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
         if (!r.ok) throw new Error();
         out.textContent = HI ? 'भेज दिया। अपना इनबॉक्स देखिए।' : 'Sent. Check your inbox.';
         ph('lead_saved', { kind: 'email' });

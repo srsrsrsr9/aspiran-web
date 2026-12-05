@@ -167,7 +167,7 @@ const steps = hi ? [
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ visitorId, contact, consent: true, lang: HI ? 'hi' : 'en', source: leadSource,
+          body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, contact, consent: true, lang: HI ? 'hi' : 'en', source: leadSource,
             details: { name: v('name'), role: v('role'), centre: v('centre'), city: v('city'), students: v('students') }, company: v('company') }) });
         if (!r.ok) throw new Error();
         out.textContent = HI ? 'मिल गया। हम दो कामकाजी दिनों में संपर्क करेंगे।' : 'Got it. We\'ll be in touch within two working days.';
