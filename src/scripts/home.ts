@@ -39,7 +39,7 @@ function setDetail(k: string, v: string) {
 async function postLead(extra: Record<string, unknown> = {}) {
   const r = await fetch(`${API}/web/lead`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ visitorId, details, lang: HI ? 'hi' : 'en', source, ...extra }),
+    body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details, lang: HI ? 'hi' : 'en', source, ...extra }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'Could not save');

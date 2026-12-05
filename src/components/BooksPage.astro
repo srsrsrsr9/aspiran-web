@@ -139,7 +139,7 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
     out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
     try {
       const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ visitorId, details: { name: v('name').slice(0, 60) || undefined, city: v('city').slice(0, 40) || undefined }, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: v('company') }) });
+        body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: { name: v('name').slice(0, 60) || undefined, city: v('city').slice(0, 40) || undefined }, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: v('company') }) });
       if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं भेज पाए। फिर कोशिश कीजिए।' : "Couldn't send just now. Try again."); return; }
       out.textContent = books.length
         ? (HI ? 'मिल गया। हम जल्द ही क़ीमत और डिलीवरी का समय लेकर मैसेज करेंगे।' : "Got it. We'll message you soon with the price and delivery time.")

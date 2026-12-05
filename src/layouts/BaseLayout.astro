@@ -87,6 +87,55 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
       } catch (e) {}
     </script>
 
+    <!--
+      Campaign links (5 Dec 2026, admin → Marketing → Campaigns). A visitor who arrives on a tagged link keeps its tags
+      for 30 days (this browser only). Then: the landing counts once a day per post (POST /web/land), every link into
+      the app carries the campaign (utm_campaign, utm_content), and lead forms send it (window.aspiranUtm()).
+      Free pages also count one view a day per browser (POST /web/hit), for Lead magnets → Seen. Counts only: no id.
+    -->
+    <script is:inline>
+      (function () {
+        var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://app.aspiran.in';
+        var K = 'aspiran-utm', today = new Date().toISOString().slice(0, 10), t = null, fresh = false;
+        var clean = function (v) { return String(v || '').replace(/[^\w.:-]/g, '').slice(0, 40); };
+        var once = function (key, body, path) {
+          try { if (localStorage.getItem(key) === today) return; localStorage.setItem(key, today); } catch (e) { return; }
+          try { fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); } catch (e) {}
+        };
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.get('utm_campaign') || q.get('utm_source')) {
+            t = { s: clean(q.get('utm_source')), m: clean(q.get('utm_medium')), c: clean(q.get('utm_campaign')), ct: clean(q.get('utm_content')), at: Date.now() };
+            fresh = true;
+            localStorage.setItem(K, JSON.stringify(t));
+          } else {
+            t = JSON.parse(localStorage.getItem(K) || 'null');
+            if (t && !(Date.now() - t.at < 30 * 864e5)) { localStorage.removeItem(K); t = null; }
+          }
+        } catch (e) {}
+        window.aspiranUtm = function () { return t ? [t.s, t.m, t.c, t.ct].join('/') : ''; };
+        // Lead magnet page views (Admin → Marketing → Lead magnets → Seen).
+        var p = location.pathname, mg = /^\/(hi\/)?pyq(\/|$)/.test(p) ? 'pyq' : /^\/(hi\/)?for-coaching/.test(p) ? 'coaching' : /^\/(hi\/?)?$/.test(p) ? 'site' : '';
+        if (mg) once('aspiran-hit:' + mg, { magnet: mg }, '/web/hit');
+        if (!t || !t.c) return;
+        if (fresh) once('aspiran-land:' + t.c + ':' + t.ct, { campaign: t.c, content: t.ct, source: t.s }, '/web/land');
+        // Carry the campaign into links to the app, so its first visit, sign-up and Plus count for the post.
+        var carry = function (e) {
+          var a = e.target && e.target.closest && e.target.closest('a[href*="app.aspiran.in"]');
+          if (!a) return;
+          try {
+            var u = new URL(a.href);
+            if (u.searchParams.get('utm_campaign')) return;
+            u.searchParams.set('utm_campaign', t.c);
+            if (t.ct) u.searchParams.set('utm_content', t.ct);
+            a.href = u.toString();
+          } catch (e2) {}
+        };
+        document.addEventListener('click', carry, true);
+        document.addEventListener('auxclick', carry, true);
+      })();
+    </script>
+
     {PLAY_LIVE && <style is:inline set:html={PLAY_CSS} />}
     {PLAY_LIVE && <script is:inline set:html={PLAY_JS} />}
 
