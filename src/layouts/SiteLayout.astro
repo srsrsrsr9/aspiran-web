@@ -42,8 +42,9 @@ const nav = [
   { id: 'pyq', href: pyqHome(lang), label: 'PYQs' },
   { id: 'binge', href: `${P}/binge/`, label: T('Binge ▶', 'बिंज ▶') },
   { id: 'labs', href: '/labs/', label: T('Labs', 'लैब') },
-  { id: 'game', href: hi ? '/dispatch/?lang=hi' : '/dispatch/', label: T('Game 🎮', 'गेम 🎮') },
+  { id: 'tools', href: '/tools/', label: T('Free tools', 'फ़्री टूल') },
   { id: 'notes', href: sectionUrl('notes', lang), label: T('Notes', 'नोट्स') },
+  { id: 'game', href: hi ? '/dispatch/?lang=hi' : '/dispatch/', label: T('Game 🎮', 'गेम 🎮') },
   { id: 'mains-answer-writing', href: sectionUrl('mains-answer-writing', lang), label: T('Answer writing', 'आंसर राइटिंग') },
   { id: 'optionals', href: `${P}/optionals/`, label: T('Optionals', 'ऑप्शनल') },
   { id: 'free', href: `${P}/free/`, label: T('All free material', 'सारा फ़्री मटीरियल') },
@@ -125,6 +126,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, ...crumbLd, ...js
             <li><a href={`${P}/binge/`}>{T('Binge: 2-minute stories', 'बिंज: 2 मिनट की कहानियाँ')}</a></li>
             <li><a href="/labs/">{T('Labs: 108 simulators', 'लैब: 108 सिम्युलेटर')}</a></li>
             <li><a href={hi ? '/dispatch/?lang=hi' : '/dispatch/'}>{T('District Dispatch: the UPSC game', 'डिस्ट्रिक्ट डिस्पैच: UPSC गेम')}</a></li>
+            <li><a href="/tools/">{T('Free UPSC tools: eligibility, chances, planner', 'फ़्री UPSC टूल: पात्रता, संभावना, प्लानर')}</a></li>
             <li><a href={`${P}/books/`}>{T('Free workbooks (PDF)', 'फ़्री वर्कबुक (PDF)')}</a></li>
             <li><a href="/guides/">{T('Study guides', 'स्टडी गाइड')}</a></li>
             <li><a href={`${P}/optionals/`}>{T('All 48 optionals', 'सभी 48 ऑप्शनल')}</a></li>
