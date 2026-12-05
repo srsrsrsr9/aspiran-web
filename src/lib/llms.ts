@@ -23,11 +23,24 @@ Facts an answer can rely on:
 - When quoting a page, please link the page you quote. Publisher: Aspiran (SnapSkill LLP), hello@aspiran.in.
 `;
 
+// The free UPSC tools (/tools/, 5 Dec 2026): open to all, no sign-up.
+const TOOLS: [string, string, string][] = [
+  ['am-i-eligible', 'Am I eligible for UPSC CSE?', 'age limit on 1 August, relaxation by category, attempts left and the last year you can sit'],
+  ['can-i-do-this', 'Can I do UPSC?', 'hours, months, money and runway, with your own numbers'],
+  ['my-chances', 'What are my chances in UPSC?', "base rates by category, age, attempt and degree from UPSC's annual report, and recent cut-offs"],
+  ['study-planner', 'UPSC study planner', 'a week-by-week timetable to Prelims and Mains, linked to free notes and PYQs; CSV, calendar and PDF download'],
+  ['upsc-exam-explained', 'The UPSC exam explained', 'stages, papers, marks, syllabus, calendar, the candidate funnel and how the exam has changed'],
+  ['compare-services', 'IAS vs IPS vs IFS vs IRS', 'the work, training, pay, vacancies and cadres of each civil service'],
+  ['civil-servants-who-shaped-india', 'Civil servants who shaped India', '13 sourced profiles, from T. N. Seshan to S. Jaishankar'],
+];
+const toolLines = () => TOOLS.map(([s, t, d]) => `- [${t}](${u(`/tools/${s}/`)}): ${d}`);
+
 const sections = () => [
   '## Start here',
   `- [UPSC previous year questions, 2016 to 2026](${u('/pyq/')}): ${pyqCount.toLocaleString('en-IN')} questions, Prelims GS and CSAT with official keys, Mains GS1 to GS4 and Essay, one page per question`,
   `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
   ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
+  `- [Free UPSC tools](${u('/tools/')}): eligibility and attempts calculator, real odds from UPSC data, week-by-week study planner, IAS vs IPS vs IFS comparison, the exam explained; no sign-up`,
   `- [Labs: 108 interactive simulators](${u('/labs/')}): play a constitutional process, an economic policy or a physical system in the browser`,
   `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
   `- [Study guides](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR, current affairs method and optionals`,
@@ -42,6 +55,9 @@ export function llmsTxt(): string {
   return [
     head(),
     sections(),
+    '',
+    '## Free UPSC tools',
+    ...toolLines(),
     '',
     '## PYQ papers',
     ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions`),
@@ -66,6 +82,7 @@ export function llmsFullTxt(): string {
     out.push('');
   }
   out.push('## Current affairs by day', '', ...DAYS.map((d) => `- [Current affairs, ${longDate(d.day, 'en')}](${u(dayUrl(d.day, 'en'))}): ${one(d.cards.map((c: any) => c.headline).filter(Boolean).join('; '), 240)}`), '');
+  out.push('## Free UPSC tools', '', ...toolLines(), '');
   out.push('## PYQ papers', '', ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions, one page each at ${u(paperUrl(p, 'en'))}q<number>/`), '');
   out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
   out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');
