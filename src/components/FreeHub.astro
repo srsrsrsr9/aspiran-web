@@ -2,6 +2,7 @@
 // /free/: every free section in one place.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
+import BiteDoor from './BiteDoor.astro';
 import Art from './Art.astro';
 import { pageArt, type Motif } from '../lib/visual';
 import { shortsIn, starters, cut } from '../lib/shorts';
@@ -28,6 +29,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
       <p class="lede">{T('Everything here is free, on any phone. Every PYQ and every day of current affairs is open to all; for notes, frames, cases, labs and videos the best are open and the rest open with a free sign-up (🔒). It is the same material that is inside the Aspiran app. The app adds the part a website can\'t: bringing it back before you forget, and checking what you write.',
         'यहाँ सब कुछ फ़्री है, किसी भी फ़ोन पर। हर PYQ और हर दिन के करंट अफ़ेयर्स सबके लिए खुले हैं; नोट्स, फ़्रेम, केस, लैब और वीडियो में सबसे अच्छे खुले हैं, बाक़ी फ़्री साइन-अप से (🔒)। यह वही सामग्री है जो Aspiran ऐप में है। ऐप वह जोड़ता है जो वेबसाइट नहीं कर सकती: भूलने से पहले वापस लाना, और आपका लिखा जाँचना।')}</p>
     </header>
+    <div class="narrow"><BiteDoor lang={lang} where="free-hub" /></div>
 
     <div class="grid">
       {latest && (

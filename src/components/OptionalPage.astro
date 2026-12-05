@@ -3,6 +3,7 @@
 // its topics (open or 🔒 Join free) and the rest show as "coming". Then where to start, books and questions.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
+import BiteDoor from './BiteDoor.astro';
 import { type Optional, type L, OPTIONALS, topicsOf, outlineOf, optionalUrl, topicUrl, bi, shortTitle, GUIDE_PREFIX } from '../lib/optionals';
 import { GUIDES, guideUrl } from '../lib/guides';
 interface Props { o: Optional; lang: L }
@@ -68,6 +69,7 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
       <ol>{o.questions.map((x) => <li>{x}</li>)}</ol>
       <p class="small mute">{T('First edition. Check the syllabus against the current UPSC notification before you plan around it.', 'पहला संस्करण। योजना बनाने से पहले सिलेबस को मौजूदा UPSC अधिसूचना से मिलाइए।')}</p>
     </div>
+    <BiteDoor lang={lang} where={`optional-${o.slug}`} subject={o.literature ? `opt-lit-${o.slug.replace(/-literature$/, '')}` : `opt-${o.slug}`} name={hi ? o.hi : o.name} />
     <AppBox lang={lang} where={`optional-${o.slug}`} feature="revise" />
     {same.length > 0 && (
       <section>

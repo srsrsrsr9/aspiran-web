@@ -1,0 +1,25 @@
+---
+// A door into the app's one-minute revision bites (5 Dec 2026). No sign-up needed to play: the bite opens in the app,
+// and the end of the bite asks for the free sign-up. `subject` is the bites subject id (opt-psir, opt-lit-tamil, prelims...).
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; where: string; subject?: string; name?: string }
+const { lang, where, subject, name } = Astro.props;
+const hi = lang === 'hi';
+const href = `${joinUrl(where, lang).replace('utm_medium=', 'utm_campaign=bites&utm_medium=')}#bites${subject ? '/s/' + subject : '/mix'}`;
+---
+<a class="bite-door" href={href}>
+  <span class="bite-door-play" aria-hidden="true">▶</span>
+  <span>
+    <strong>{name ? (hi ? `${name} एक मिनट में दोहराइए` : `Revise ${name} in a minute`) : (hi ? 'एक मिनट की बाइट खेलिए' : 'Play a one-minute bite')}</strong>
+    <span class="bite-door-sub">{hi ? 'स्वाइप, मिलान, ग़लती पकड़िए। मुफ़्त, बिना साइन-अप।' : 'Swipe, match, spot the error. Free, no sign-up to play.'}</span>
+  </span>
+</a>
+<style>
+  .bite-door { display: flex; gap: 14px; align-items: center; margin: 28px 0; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: inherit;
+    border: 1px solid color-mix(in srgb, var(--accent, #c77a1a) 40%, transparent); background: color-mix(in srgb, var(--accent, #c77a1a) 8%, transparent); }
+  .bite-door:hover { background: color-mix(in srgb, var(--accent, #c77a1a) 14%, transparent); }
+  .bite-door-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent, #c77a1a); color: #fff; font-size: 16px; }
+  .bite-door strong { display: block; font-size: 17px; }
+  .bite-door-sub { display: block; font-size: 14px; opacity: .75; margin-top: 2px; }
+</style>
