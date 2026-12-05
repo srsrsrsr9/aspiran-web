@@ -51,6 +51,13 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
           </a>
         ) : null;
       })}
+      <a class="card hub-card" href="/tools/">
+        <Art seed="hub-tools" motif="bars" shape="thumb" class="card-art" />
+        <p class="kick">{T('New · 7 free tools', 'नया · 7 फ़्री टूल')}</p>
+        <h3>{T('UPSC tools: eligibility, chances, study plan', 'UPSC टूल: पात्रता, संभावना, स्टडी प्लान')}</h3>
+        <p class="mute">{T("Check your age and attempts, see real odds from UPSC's own data, make a week-by-week timetable, and compare IAS, IPS and IFS.", 'उम्र और अटेम्प्ट जाँचिए, UPSC के अपने आँकड़ों से असली संभावना देखिए, हफ़्ते-दर-हफ़्ते टाइमटेबल बनाइए, और IAS, IPS, IFS की तुलना कीजिए। (अभी इंग्लिश में)')}</p>
+        <span class="more">{T('Try them', 'आज़माइए')} →</span>
+      </a>
       <a class="card hub-card" href={`${P}/books/`}>
         <img src={`/books/covers/polity-workbook-${lang}.webp`} alt="" width="595" height="842" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('New · free PDFs', 'नया · फ़्री PDF')}</p>

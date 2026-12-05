@@ -1,0 +1,18 @@
+---
+// The free UPSC tools (/tools/, 5 Dec 2026): the site's own header, footer and join links around each tool.
+// Tools need no sign-up and keep nothing a visitor types; their scripts are plain files in public/tools/assets/.
+import SiteLayout from './SiteLayout.astro';
+import '../styles/tools.css';
+interface Props { title: string; description: string; path: string; where: string; crumbs: { name: string; href?: string }[]; jsonLd?: unknown[]; scripts?: string[]; inline?: string[] }
+const { title, description, path, where, crumbs, jsonLd = [], scripts = [], inline = [] } = Astro.props;
+---
+<SiteLayout title={title} description={description} lang="en" alternates={{ en: path }} crumbs={crumbs} jsonLd={jsonLd} current="tools" where={where}
+  chotu="Free tools: no sign-up, and nothing you type leaves your phone.">
+  <div class="wrap tk">
+    <slot />
+    <p class="tk-foot">These tools are free, need no sign-up and keep nothing you type: it all stays in your browser. Aspiran is not connected to UPSC or the Government of India.
+      {path !== '/tools/' && <> <a href="/tools/">All free tools</a> ·</>} <a href="/free/">All free material</a></p>
+  </div>
+  {scripts.map((s) => <script is:inline src={`/tools/assets/${s}?v=20261205`}></script>)}
+  {inline.map((s) => <script is:inline set:html={s}></script>)}
+</SiteLayout>
