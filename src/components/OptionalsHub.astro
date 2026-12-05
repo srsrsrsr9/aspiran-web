@@ -1,0 +1,59 @@
+---
+// /optionals/ and /hi/optionals/: all 48 UPSC optional subjects, by group (lib/optionals.ts).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import { OPTIONALS, GROUPS, GROUP_HI, optionalUrl, topicsOf, unitCount, topicCount, type L } from '../lib/optionals';
+interface Props { lang: L }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const withTopics = OPTIONALS.filter((o) => topicsOf(o).length);
+// Hindi pages exist for subjects with written topics; the rest open in English.
+const href = (o: any) => optionalUrl(o, hi && topicsOf(o).length ? 'hi' : 'en');
+const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { name: T('Free study material', 'फ़्री स्टडी मटीरियल'), href: hi ? '/hi/free/' : '/free/' }, { name: T('Optionals', 'ऑप्शनल') }];
+---
+<SiteLayout title={T('All 48 UPSC optional subjects: syllabus, where to start, notes | Aspiran', 'UPSC के सभी 48 ऑप्शनल विषय: सिलेबस, शुरुआत, नोट्स | Aspiran')}
+  description={T(`Every UPSC optional, from Geography and PSIR to Mathematics and Tamil literature: both papers unit by unit, where to start, standard books, practice questions, and ${topicCount} topic notes.`, `हर UPSC ऑप्शनल, भूगोल और PSIR से गणित और तमिल साहित्य तक: दोनों पेपर यूनिट दर यूनिट, कहाँ से शुरू करें, मानक किताबें, अभ्यास प्रश्न, और ${topicCount} टॉपिक नोट्स।`)}
+  lang={lang} alternates={{ en: '/optionals/', hi: '/hi/optionals/' }} crumbs={crumbs} current="free" where="optionals">
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">{T(`New · all ${OPTIONALS.length} optionals`, `नया · सभी ${OPTIONALS.length} ऑप्शनल`)}</p>
+      <h1>{T('UPSC optional subjects', 'UPSC ऑप्शनल विषय')}</h1>
+      <p class="lede">{T('Your optional is two papers and 500 marks, more than any single GS paper. Pick yours to see both papers unit by unit, where to start, the standard books and questions to write.',
+        'ऑप्शनल दो पेपर और 500 अंक का है, किसी भी एक GS पेपर से ज़्यादा। अपना विषय चुनिए: दोनों पेपर यूनिट दर यूनिट, कहाँ से शुरू करें, मानक किताबें और लिखने के लिए सवाल।')}</p>
+      <p class="small mute">{T(`${withTopics.length} subjects also have full topic notes (${topicCount} so far): a note, questions, an answer frame and things to recall. More topics are being added.`,
+        `${withTopics.length} विषयों के पूरे टॉपिक नोट्स भी हैं (अभी ${topicCount}): नोट, सवाल, उत्तर का ढाँचा और याद करने की चीज़ें। और टॉपिक जुड़ रहे हैं।`)}</p>
+    </header>
+    <section class="index-group">
+      <h2>{T('Most chosen, with topic notes', 'सबसे ज़्यादा चुने जाने वाले, टॉपिक नोट्स के साथ')}</h2>
+      <div class="grid opt-grid">
+        {withTopics.map((o) => (
+          <a class="card opt-card" href={href(o)}>
+            <h3>{hi ? o.hi : (o.short ?? o.name)}</h3>
+            <p class="small mute">{T(`${topicsOf(o).length} topics written · ${unitCount(o)} syllabus units`, `${topicsOf(o).length} टॉपिक लिखे गए · ${unitCount(o)} सिलेबस यूनिट`)}</p>
+            <span class="more">{T('Open', 'खोलिए')} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    {GROUPS.map((grp) => {
+      const os = OPTIONALS.filter((o) => o.group === grp && !topicsOf(o).length);
+      return os.length ? (
+        <section class="index-group">
+          <h2>{hi ? GROUP_HI[grp] : grp} <span class="small">({os.length})</span></h2>
+          <ul class="index-list">{os.map((o) => <li><a href={href(o)}>{hi ? o.hi : o.name}</a><span class="small mute">{hi ? o.name : o.hi}</span></li>)}</ul>
+        </section>
+      ) : null;
+    })}
+    <p class="small mute" style="margin-top:24px">{T('First edition. Check every syllabus against the current UPSC notification. Spotted a mistake? Write to hello@aspiran.in.', 'पहला संस्करण। हर सिलेबस को मौजूदा UPSC अधिसूचना से मिलाइए। कोई ग़लती दिखे तो hello@aspiran.in पर लिखिए।')}</p>
+    <div class="narrow"><AppBox lang={lang} where="optionals-index" feature="revise" /></div>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
+<style>
+  .opt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 32px; }
+  .opt-card { text-decoration: none; color: var(--ink); }
+  .opt-card h3 { margin: 0 0 6px; }
+  .index-group { margin-bottom: 28px; }
+  @media (max-width: 760px) { .opt-grid { grid-template-columns: 1fr; } }
+</style>

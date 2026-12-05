@@ -1,0 +1,7 @@
+---
+import OptionalTopicPage from '../../../../components/OptionalTopicPage.astro';
+import { OPTIONALS, topicsOf } from '../../../../lib/optionals';
+export const getStaticPaths = () => OPTIONALS.flatMap((o) => topicsOf(o).map((t) => ({ params: { slug: o.slug, topic: t.slug }, props: { o, t } })));
+const { o, t } = Astro.props;
+---
+<OptionalTopicPage o={o} t={t} lang="hi" />

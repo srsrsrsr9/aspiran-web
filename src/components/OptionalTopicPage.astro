@@ -1,0 +1,94 @@
+---
+// /optionals/<slug>/<topic>/: one optional topic, from the app's optional-node item. Questions first (read what they ask
+// before what to know), then the note, the answer frame, thinkers, examples, the diagram, recall and a one-pager from memory.
+// Locked topics show "why it matters" and the questions, then the free sign-up.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import JoinGate from './JoinGate.astro';
+import { type Optional, type Topic, type L, topicsOf, optionalUrl, topicUrl, bi, shortTitle } from '../lib/optionals';
+interface Props { o: Optional; t: Topic; lang: L }
+const { o, t, lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const d = t.data;
+const title = shortTitle(t.title, lang);
+const full = bi(t.title, lang);
+const blocks = bi(d.note, lang).split(/\n\s*\n/).map((b: string) => b.trim()).filter(Boolean).map((b: string) => {
+  const lines = b.split('\n').map((x) => x.trim()).filter(Boolean);
+  const head = /^\d+\.\s/.test(lines[0]) ? lines.shift() : null;
+  const ask = lines.length > 1 ? lines.pop() : null;
+  return { head, body: lines, ask };
+});
+const all = topicsOf(o);
+const i = all.findIndex((x) => x.id === t.id);
+const prev = all[i - 1], next = all[i + 1];
+const name = hi ? o.hi : (o.short ?? o.name);
+const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { name: T('Optionals', 'ऑप्शनल'), href: hi ? '/hi/optionals/' : '/optionals/' }, { name, href: optionalUrl(o, lang) }, { name: title }];
+const clipDesc = (x: string) => { const s = x.replace(/\s+/g, ' ').trim(); return s.length > 155 ? s.slice(0, s.lastIndexOf(' ', 152)) + '…' : s; };
+const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.title, 'en')}`.slice(0, 110), inLanguage: hi ? 'hi-IN' : 'en-IN', author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' },
+  isAccessibleForFree: t.free, ...(t.free ? {} : { hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.locked-body' } }) };
+---
+<SiteLayout title={`${title} | ${T(`UPSC ${o.name} optional`, `UPSC ${o.hi} ऑप्शनल`)} | Aspiran`} description={clipDesc(bi(d.why, lang))}
+  lang={lang} alternates={{ en: topicUrl(o, t, 'en'), hi: topicUrl(o, t, 'hi') }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`optional-${t.id}`}>
+  <article class="wrap narrow article">
+    <header class="article-head">
+      <p class="kick">{name} · {T(`Paper ${t.paper}`, `पेपर ${t.paper}`)} · {bi(t.unit, lang)}</p>
+      <h1>{title}</h1>
+      {full !== title && <p class="mute">{full}</p>}
+    </header>
+    <div class="prose guide">
+      {d.why && <div class="card soft-card"><strong>{T('Why it matters', 'यह क्यों ज़रूरी है')}</strong><p>{bi(d.why, lang)}</p></div>}
+      {d.practiceQuestions?.length > 0 && <>
+        <h2>{T('What they ask', 'वे क्या पूछते हैं')}</h2>
+        <p class="small mute">{T('Read the questions before the note. Then try one from memory.', 'नोट से पहले सवाल पढ़िए। फिर एक याद से लिखने की कोशिश कीजिए।')}</p>
+        <ol>{d.practiceQuestions.map((q: any) => <li>{bi(q.q, lang)} <span class="small mute">· {q.marks} {T('marks', 'अंक')}, {q.words} {T('words', 'शब्द')}</span></li>)}</ol>
+      </>}
+    </div>
+    {t.free ? (
+      <div class="prose guide">
+        <h2>{T('The note', 'नोट')}</h2>
+        {blocks.map((b: any) => <>
+          {b.head && <h3>{b.head}</h3>}
+          {b.body.map((p: string) => <p>{p}</p>)}
+          {b.ask && <p class="try"><strong>{T('Try:', 'कोशिश कीजिए:')}</strong> {b.ask}</p>}
+        </>)}
+        {d.skeletons?.length > 0 && <>
+          <h2>{T('Answer frame', 'उत्तर का ढाँचा')}</h2>
+          {d.skeletons.map((s: any) => <div class="card">
+            <p class="small mute">{T('For', 'सवाल')} {(s.for ?? 0) + 1}: {bi(d.practiceQuestions?.[s.for ?? 0]?.q, lang)}</p>
+            <p><strong>{T('Open:', 'शुरुआत:')}</strong> {bi(s.intro, lang)}</p>
+            <ol>{(s.headings ?? []).map((h: any) => <li>{bi(h, lang)}</li>)}</ol>
+            {s.wayForward && <p><strong>{T('Close:', 'अंत:')}</strong> {bi(s.wayForward, lang).replace(/^(Close|निष्कर्ष):\s*/, '')}</p>}
+          </div>)}
+        </>}
+        {d.thinkers?.length > 0 && <><h2>{T('Thinkers to quote', 'उद्धृत करने लायक़ विचारक')}</h2><ul>{d.thinkers.map((x: any) => <li><strong>{x.name}:</strong> {bi(x.idea, lang)}</li>)}</ul></>}
+        {d.examples?.length > 0 && <><h2>{T('Examples to use', 'काम के उदाहरण')}</h2><ul>{d.examples.map((x: any) => <li>{bi(x, lang)}{x.source && <span class="small mute"> ({x.source})</span>}</li>)}</ul></>}
+        {d.diagram && <><h2>{T('Draw this', 'यह बनाइए')}</h2><p>{bi(d.diagram, lang)}</p></>}
+        {d.recall?.length > 0 && <><h2>{T('Recall: say it, then check', 'याद कीजिए: पहले बोलिए, फिर देखिए')}</h2>{d.recall.map((r: any) => <details class="recall"><summary>{bi(r.q, lang)}</summary><p>{bi(r.a, lang)}</p></details>)}</>}
+        {bi(d.onePagerPrompts, lang) && <><h2>{T('Your one-pager, from memory', 'आपका एक पन्ना, याद से')}</h2><p class="small mute">{T('Close this page and write a page on these points. The gaps are your real syllabus.', 'यह पेज बंद कीजिए और इन बिंदुओं पर एक पन्ना लिखिए। जो छूट जाए, वही आपका असली सिलेबस है।')}</p><ol>{(d.onePagerPrompts[lang] ?? d.onePagerPrompts.en).map((x: string) => <li>{x}</li>)}</ol></>}
+      </div>
+    ) : (
+      <div class="prose guide locked-body">
+        <h2>{T('The note', 'नोट')}</h2>
+        {blocks.slice(0, 1).map((b: any) => <>{b.head && <h3>{b.head}</h3>}<p>{b.body[0]}</p></>)}
+      </div>
+    )}
+    {!t.free && <JoinGate lang={lang} where={`optional-${t.id}`} />}
+    <p class="small mute">{T('First edition. Spotted a mistake? Write to', 'पहला संस्करण। कोई ग़लती दिखे तो लिखिए:')} <a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+    <nav class="opt-pn">
+      {prev ? <a href={topicUrl(o, prev, lang)}>← {shortTitle(prev.title, lang)}</a> : <span></span>}
+      {next ? <a href={topicUrl(o, next, lang)}>{shortTitle(next.title, lang)} →</a> : <span></span>}
+    </nav>
+    <p><a href={optionalUrl(o, lang)}>{T(`All ${name} topics →`, `${name} के सभी टॉपिक →`)}</a></p>
+    <AppBox lang={lang} where={`optional-${t.id}`} feature="revise" />
+  </article>
+</SiteLayout>
+<style is:global>
+  .guide table { width: 100%; border-collapse: collapse; }
+  .soft-card { background: var(--haldi-soft, var(--card)); margin: 12px 0 20px; }
+  .try { background: var(--card); border-left: 4px solid var(--haldi); padding: 8px 14px; border-radius: 0 8px 8px 0; }
+  .recall { border-bottom: 1px dashed var(--line); padding: 8px 0; }
+  .recall summary { cursor: pointer; font-weight: 600; }
+  .opt-pn { display: flex; justify-content: space-between; gap: 16px; margin: 28px 0 8px; font-weight: 600; }
+  .opt-pn a { max-width: 48%; }
+</style>

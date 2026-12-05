@@ -1,0 +1,88 @@
+---
+// /optionals/<slug>/: one optional subject. Both papers unit by unit; for subjects with written topics, each unit lists
+// its topics (open or 🔒 Join free) and the rest show as "coming". Then where to start, books and questions.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import { type Optional, type L, OPTIONALS, topicsOf, outlineOf, optionalUrl, topicUrl, bi, shortTitle, GUIDE_PREFIX } from '../lib/optionals';
+import { GUIDES, guideUrl } from '../lib/guides';
+interface Props { o: Optional; lang: L }
+const { o, lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const topics = topicsOf(o);
+const outline = outlineOf(o);
+const written = new Map(topics.map((t) => [t.id, t]));
+const guides = GUIDE_PREFIX[o.slug] ? GUIDES.filter((g) => g.slug.startsWith(GUIDE_PREFIX[o.slug])) : [];
+const name = hi ? o.hi : o.name;
+const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { name: T('Optionals', 'ऑप्शनल'), href: hi ? '/hi/optionals/' : '/optionals/' }, { name }];
+const same = OPTIONALS.filter((x) => x.group === o.group && x.slug !== o.slug).slice(0, 6);
+const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.why, provider: { '@id': 'https://aspiran.in/#org' }, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true };
+---
+<SiteLayout title={T(`UPSC ${o.name} optional: syllabus, where to start, books and notes | Aspiran`, `UPSC ${o.hi} ऑप्शनल: सिलेबस, शुरुआत, किताबें और नोट्स | Aspiran`)}
+  description={T(`The UPSC ${o.name} optional: both papers unit by unit, where to start, standard books and practice questions${topics.length ? `, plus ${topics.length} topic notes` : ''}.`, `UPSC ${o.hi} ऑप्शनल: दोनों पेपर यूनिट दर यूनिट, कहाँ से शुरू करें, मानक किताबें और अभ्यास प्रश्न${topics.length ? `, साथ में ${topics.length} टॉपिक नोट्स` : ''}।`)}
+  lang={lang} alternates={topics.length ? { en: optionalUrl(o, 'en'), hi: optionalUrl(o, 'hi') } : { en: optionalUrl(o, 'en') }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`optional-${o.slug}`}>
+  <div class="wrap narrow article">
+    <header class="article-head">
+      <p class="kick">{T('UPSC optional', 'UPSC ऑप्शनल')} · {hi ? (o.group === 'Literature' ? 'साहित्य' : o.name) : o.hi}</p>
+      <h1>{name}</h1>
+      <div class="meta"><span>{T('Two papers, 250 marks each', 'दो पेपर, 250-250 अंक')}</span><span>{T('3 hours each', 'हर पेपर 3 घंटे')}</span>{topics.length > 0 && <span>{T(`${topics.length} topic notes`, `${topics.length} टॉपिक नोट्स`)}</span>}</div>
+    </header>
+    <div class="prose">
+      <p><strong>{T('Why pick it:', 'क्यों चुनें:')}</strong> {o.why}</p>
+      {!topics.length && hi && <p class="small mute">इस विषय की गाइड अभी इंग्लिश में है।</p>}
+
+      <h2>{T('The two papers', 'दोनों पेपर')}</h2>
+      {outline.length ? outline.map((p) => (
+        <section class="opt-paper">
+          <h3>{o.papers[p.paper - 1]?.title ?? T(`Paper ${p.paper}`, `पेपर ${p.paper}`)}</h3>
+          {p.units.map((u) => (
+            <details class="opt-unit" open={u.nodes.some((n) => written.has(n.id))}>
+              <summary><strong>{bi(u.unit, lang)}</strong> <span class="small mute">{T(`${u.nodes.filter((n) => written.has(n.id)).length} of ${u.nodes.length} written`, `${u.nodes.length} में से ${u.nodes.filter((n) => written.has(n.id)).length} लिखे गए`)}</span></summary>
+              <ul class="opt-topics">{u.nodes.map((n) => {
+                const t = written.get(n.id);
+                return <li>{t ? <a href={topicUrl(o, t, lang)}>{shortTitle(n.title, lang)}</a> : <span class="mute">{shortTitle(n.title, lang)}</span>}
+                  {t && !t.free && <span class="lock-badge" style="margin-left:8px">🔒 {T('Join free', 'फ़्री में जुड़ें')}</span>}
+                  {!t && <span class="small mute"> · {T('coming', 'जल्द')}</span>}</li>;
+              })}</ul>
+            </details>
+          ))}
+        </section>
+      )) : o.papers.map((p) => (
+        <section class="opt-paper"><h3>{p.title}</h3><ol>{p.units.map((u) => <li>{u}</li>)}</ol></section>
+      ))}
+
+      {o.landmarks && <><h2>{T('Landmarks of the literature', 'साहित्य के मुख्य पड़ाव')}</h2><ul>{o.landmarks.map((x) => <li>{x}</li>)}</ul></>}
+
+      <h2>{T('Where to start', 'कहाँ से शुरू करें')}</h2>
+      <p>{T('Begin with these. They come up often and the rest of the syllabus builds on them.', 'इनसे शुरू कीजिए। ये बार-बार पूछे जाते हैं और बाक़ी सिलेबस इन्हीं पर टिका है।')}</p>
+      <ol>{o.start.map((x) => <li>{x}</li>)}</ol>
+
+      {guides.length > 0 && <><h2>{T('Starter modules', 'शुरुआती मॉड्यूल')}</h2><ul>{guides.map((g) => <li><a href={guideUrl(g)}>{g.title}</a>{!g.free && <span class="lock-badge" style="margin-left:8px">🔒</span>}</li>)}</ul></>}
+
+      <h2>{T('Standard books', 'मानक किताबें')}</h2>
+      <ul>{o.books.map((x) => <li>{x}</li>)}</ul>
+      <p class="small mute">{T('Read one standard text per unit, then write. Buying more books is not the same as reading one well.', 'हर यूनिट की एक मानक किताब पढ़िए, फिर लिखिए। ज़्यादा किताबें ख़रीदना एक को अच्छी तरह पढ़ने जैसा नहीं है।')}</p>
+
+      <h2>{T('Write one of these', 'इनमें से एक लिखिए')}</h2>
+      <p>{T('Original practice questions in the UPSC style. Write one in 250 words, by hand, before you read more.', 'UPSC शैली के मौलिक अभ्यास प्रश्न। आगे पढ़ने से पहले एक का उत्तर 250 शब्दों में, हाथ से लिखिए।')}</p>
+      <ol>{o.questions.map((x) => <li>{x}</li>)}</ol>
+      <p class="small mute">{T('First edition. Check the syllabus against the current UPSC notification before you plan around it.', 'पहला संस्करण। योजना बनाने से पहले सिलेबस को मौजूदा UPSC अधिसूचना से मिलाइए।')}</p>
+    </div>
+    <AppBox lang={lang} where={`optional-${o.slug}`} feature="revise" />
+    {same.length > 0 && (
+      <section>
+        <h2 style="font-size:24px;margin-top:40px">{T('Other optionals', 'दूसरे ऑप्शनल')}</h2>
+        <ul class="index-list">{same.map((x) => <li><a href={optionalUrl(x, hi && topicsOf(x).length ? 'hi' : 'en')}>{hi ? x.hi : x.name}</a></li>)}</ul>
+        <p style="margin-top:16px"><a href={hi ? '/hi/optionals/' : '/optionals/'}>{T(`All ${OPTIONALS.length} optionals →`, `सभी ${OPTIONALS.length} ऑप्शनल →`)}</a></p>
+      </section>
+    )}
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
+<style>
+  .opt-paper { margin: 12px 0 20px; }
+  .opt-unit { border-bottom: 1px dashed var(--line); padding: 10px 0; }
+  .opt-unit summary { cursor: pointer; }
+  .opt-topics { margin: 10px 0 4px; }
+  .opt-topics li { margin: 6px 0; }
+</style>
