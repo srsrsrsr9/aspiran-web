@@ -54,6 +54,11 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
 @keyframes blink{to{background:#ff6b52}}
 @keyframes chipin{from{transform:translateY(20px);opacity:0}}
 .dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#movie{position:absolute;inset:0;z-index:60;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#movie.on{display:flex;animation:mvin .5s}@keyframes mvin{from{opacity:0}}
+.mv-wrap{width:100%;max-width:960px;aspect-ratio:16/9;background:#000;overflow:hidden}.mv-wrap video{width:100%;height:100%;object-fit:cover;display:block}#movie.on .mv-wrap video{animation:mvz 7s ease-out forwards}@keyframes mvz{from{transform:scale(1)}to{transform:scale(1.08)}}@media (orientation:portrait){.mv-wrap{aspect-ratio:4/3}}
+.mv-cap{color:#f6e7c1;font:700 20px/1.35 Martel,Georgia,serif;text-align:center;padding:0 22px;max-width:560px;opacity:0;transition:opacity .8s}.mv-cap.on{opacity:1}
+.mv-skip{position:absolute;right:14px;bottom:calc(18px + var(--sb));background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:7px 16px;font:700 14px Mukta}
 .coach{display:flex;align-items:center;gap:8px;background:#f6c343;color:#1b2238;border:2px solid #1b2238;border-radius:12px;padding:5px 10px;font:800 14.5px/1.25 Mukta;min-height:36px;box-shadow:0 3px 0 rgba(27,34,56,.35);pointer-events:auto;cursor:pointer}
 .coach b{font-size:17px;flex:none}.coach span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .coach.warn{background:#ffb4a6}.coach.calm{background:#d9f2ec}.coach.pop{animation:cpop .45s}@keyframes cpop{40%{transform:scale(1.04)}}
@@ -229,6 +234,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
 
   <div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
 
+  <div id="movie"><div class="mv-wrap"><video id="mvV" muted playsinline preload="auto"></video></div><div class="mv-cap" id="mvC"></div><button class="mv-skip" id="mvS">Skip ›</button></div>
   <div id="flash"><div class="fcard">
     <div class="fk">UPSC flashback · Mukherjee Nagar, 2:13 a.m.</div>
     <h3 id="fTitle">You highlighted this in three colours.</h3>
@@ -668,7 +674,7 @@ function spawn(id){
   let t=k.t;if(G.f.helpline)t*=.85;
   const c={uid:uid++,id,left:t,max:t,st:'open',fbUsed:false};G.active.push(c);
   if(k.fb){G.fbCount++;if(G.fbCount>=3){c.mandatory=true;G.fbCount=0}}
-  sfx(['alert','alert2','alert3','alert4'][rnd(4)],.6);toast(`New at ${LOC[k.loc].n}: ${k.ti}`);camFocus(k.loc,1.8,1.8,1);dock();
+  sfx(['alert','alert2','alert3','alert4'][rnd(4)],.6);toast(`New at ${LOC[k.loc].n}: ${k.ti}`);camFocus(k.loc,1.8,1.8,1);dock();if(CLIP_OF[id]&&!G.sheet)movie(CLIP_OF[id]);
 }
 function resolve(c,eff,h,how){
   G.active=G.active.filter(x=>x!==c);G.stats.res++;
@@ -1260,7 +1266,7 @@ function endDay(){
 function checkLose(){if(G.over)return true;if(G.trust<=0||G.press>=100){G.over=true;G.paused=true;closeSheet();setTimeout(()=>finale(false),600);return true}return false}
 
 /* ================= EVENING ================= */
-function evening(){
+async function evening(){if(G.day===0)await movie('news');
   music('evening');sfx('newspaper');
   let letter='';if(G.trust>=60){G.gov+=30;letter='Appreciation letter from the Chief Secretary: +30 ★'}else if(G.trust<40){G.gov-=20;letter='Explanation called by the Chief Secretary: −20 ★'}if(G.press>=70){G.gov-=15;letter+=(letter?' · ':'')+'CMO worried about political heat: −15 ★'}if(letter)setTimeout(()=>sfx(letter.includes('+30')?'right':'wrong'),500);hud();
   const N=G.news[G.day].slice().sort((a,b)=>b.w-a.w);const lead=N[0]?N[0].h:'Quiet day in Suryapur; DM suspected of being a robot';
@@ -1285,7 +1291,7 @@ async function review(){
   b.innerHTML=`<div class="paper"><div class="kick">Friday, 6 p.m. · Circuit House</div><h1 style="font-size:32px">The CM’s review meeting</h1><p>The Chief Minister looks up from your file. “Three questions, Collector. Let’s see if the exam was worth it.”</p><button class="big" id="rv">Face the CM</button></div>`;
   await new Promise(r=>$('#rv').onclick=r);b.classList.remove('on');
   let right=0;for(const [i,r] of REVIEW.entries()){const ok=await quiz(r.q,r.a,r.w,r.n,`CM’s question ${i+1} of 3`,'The whole room is watching.',9000);if(ok){right++;G.trust+=5;G.press-=3}else G.trust-=4;G.stats.fbT++;if(ok)G.stats.fbR++}
-  G.review=right;hud();if(G.trust<=0||G.press>=100){finale(false);return}finale(true);
+  G.review=right;hud();if(G.trust<=0||G.press>=100){finale(false);return}await movie('finale');finale(true);
 }
 function grade(){const s=G.gov/12+G.trust*.7+(G.budget>=0?G.budget*.4:G.budget*2)-G.press*.5+G.stats.ms*3+(G.review||0)*3;
   if(s>=90)return['A+','Outstanding'];if(s>=70)return['A','Very good'];if(s>=50)return['B','Good'];if(s>=30)return['C','Average'];return['D','Below average']}
@@ -1352,7 +1358,7 @@ function intro(){
   <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px">A game by <a href="${SITE}" target="_blank" rel="noopener" style="color:var(--saf2)">Aspiran</a>, the free UPSC prep app. Sound on for the full drama.</p></div>`;
   $('#nm').value=store.get('name','');if(HI_ON)$('#nm').placeholder='कलेक्टर ___';
   b.querySelector('.lang').onclick=e=>{const x=e.target.closest('button');if(!x)return;const l=x.dataset.l;if((l==='hi')===HI_ON)return;store.set('lang',l);store.set('name',($('#nm').value||'').trim());const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())};
-  $('#go').onclick=async()=>{const n=($('#nm').value||'').trim().slice(0,16)||T('Officer');store.set('name',n);Object.keys(FB_TONES).forEach(loadSfx);sfx('click');const r=await pickRole(n);await oath(n,r);b.classList.remove('on');applyRole(r);begin(n)};
+  $('#go').onclick=async()=>{const n=($('#nm').value||'').trim().slice(0,16)||T('Officer');store.set('name',n);Object.keys(FB_TONES).forEach(loadSfx);sfx('click');const r=await pickRole(n);await oath(n,r);await movie('oath');b.classList.remove('on');applyRole(r);begin(n)};
 }
 const pinIcon=()=>`<svg viewBox="0 0 34 34"><circle cx="17" cy="15" r="13" fill="none" stroke="#ef7d2d" stroke-width="3" opacity=".5"/><rect x="5" y="8" width="24" height="14" rx="5" fill="#d64532"/><text x="17" y="19" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Mukta">!30s</text></svg>`;
 const bookIcon=()=>`<svg viewBox="0 0 34 34"><path d="M4 7l13 3v20L4 27z" fill="#ef7d2d"/><path d="M30 7l-13 3v20l13-3z" fill="#f6c343"/></svg>`;
@@ -1376,6 +1382,17 @@ buildIps();
 function fitMap(){const S=$('#map'),a=$('#app').getBoundingClientRect();if(!a.width)return;const hb=document.querySelector('.hud').getBoundingClientRect().bottom-a.top;const db=$('#pwr').getBoundingClientRect().top-a.top-90;const avH=Math.max(200,db-hb);const s=Math.min(a.width/BOX.w,avH/BOX.h);
  const x0=BOX.x-(a.width/s-BOX.w)/2,y0=BOX.y-hb/s-(avH/s-BOX.h)/2;CAM.base={x:x0,y:y0,w:a.width/s,h:a.height/s};if(!CAM.cur)CAM.cur=Object.assign({},CAM.base);camSet(CAM.cur)}
 addEventListener('resize',fitMap);
+/* ================= MOVIE CLIPS ================= */
+const MOVIE={oath:['The oath. The uniform. The weight of a whole district.','शपथ। वर्दी। पूरे ज़िले का भार।'],water:['Old Town. Day three without water.','पुराना शहर। बिना पानी का तीसरा दिन।'],flood:['Monsoon night. The barrage is filling.','मानसून की रात। बैराज भर रहा है।'],
+ raid:['Midnight. The highway never sleeps.','आधी रात। हाईवे कभी नहीं सोता।'],news:['Evening. The whole district is reading about you.','शाम। पूरा ज़िला आपके बारे में पढ़ रहा है।'],finale:['Sunrise over Suryapur. Your first week is done.','सूर्यपुर पर सूरज उगा। आपका पहला हफ़्ता पूरा।']};
+const CLIP_OF={water:'water',redalert:'flood',breach:'flood',evac:'flood',stranded:'flood',truck:'raid',corridor:'raid',hooch:'raid',drunk:'raid'};
+const seenMv=new Set();
+function movie(name){return new Promise(res=>{if(seenMv.has(name)||location.hash==='#fast')return res();seenMv.add(name);
+ const m=$('#movie'),v=$('#mvV'),c=$('#mvC');let done=false,t1,t2;const prev=G?G.paused:true;if(G)G.paused=true;
+ const end=()=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);v.pause();m.classList.remove('on');c.classList.remove('on');if(G&&!G.over)G.paused=prev;res()};
+ v.onerror=end;v.onended=end;$('#mvS').onclick=end;$('#mvS').textContent=HI_ON?'आगे ›':'Skip ›';
+ c.textContent=MOVIE[name][HI_ON?1:0];v.src='video/'+name+'.mp4';v.poster='video/'+name+'.webp';
+ t1=setTimeout(end,2500);v.oncanplay=()=>{clearTimeout(t1);if(done)return;m.classList.add('on');v.play().catch(()=>{});setTimeout(()=>c.classList.add('on'),600);t2=setTimeout(end,11000)};v.load()})}
 /* ================= COACH: what to do next ================= */
 const CO=HI_ON?{tap:(t,l)=>`${l} पर लाल पिन टैप कीजिए: ${t}`,hurry:(t,l)=>`जल्दी! ${l} का समय ख़त्म हो रहा है। अभी टैप कीजिए`,must:(l)=>`${l}: पहले पीले बॉक्स वाला UPSC सवाल कीजिए`,
  road:(u,l)=>`${u} ${l} जा रही है। तब तक इंतज़ार कीजिए`,calm:'सब शांत है। नई मुसीबत आते ही पिन चमकेगा',lowT:'भरोसा कम है! वो फ़ैसले चुनिए जिनमें हरा +भरोसा हो',hiP:'दबाव ज़्यादा है! 🎤 प्रेस वार्ता या हरे -दबाव वाले फ़ैसले चुनिए',
