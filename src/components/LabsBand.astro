@@ -9,7 +9,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
-const P = hi ? '/hi' : '';
 const floor = LABS.find((l) => l.slug === 'floor')!;
 const csat = LABS.filter((l) => l.group === 'csat').length;
 ---
@@ -29,7 +28,7 @@ const csat = LABS.filter((l) => l.group === 'csat').length;
           <li><b>0</b><span>{T('sign-ups needed', 'साइन-अप ज़रूरी')}</span></li>
         </ul>
         <div class="ctas">
-          <a class="btn primary big" href={`${P}/labs/`} data-cta="labs" data-where="home-labs">{T(`Open all ${LABS.length} labs`, `सभी ${LABS.length} लैब खोलिए`)}</a>
+          <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs">{T(`Open all ${LABS.length} labs`, `सभी ${LABS.length} लैब खोलिए`)}</a>
           <a class="btn ghost big" style="color:var(--night-ink);border-color:#3A3D4A" href={joinUrl('home-labs', lang)} data-cta="join" data-where="home-labs">{T('Join free', 'फ़्री में जुड़ें')}</a>
         </div>
       </div>
