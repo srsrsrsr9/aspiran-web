@@ -7,6 +7,7 @@
 //   labs and shorts: picked by hand for range and openings (see the lists below).
 import { type Page, type SectionId, allPages } from './content';
 import { pyqPulse } from './visual';
+import { LABS } from '../data/labs';
 import { SHORTS, MINUTE, type Short } from './shorts';
 
 export const SHARE = 0.2;
@@ -23,10 +24,9 @@ for (const sec of GATED) {
 }
 export const pageFree = (p: Page) => !GATED.includes(p.section) || FREE_PAGES.has(`${p.section}/${p.slug}`);
 
-// Labs: 22 of 108, every subject, the ones with the strongest "you decide" moment.
-export const FREE_LABS = new Set(['floor', 'bill', 'emergency', 'president', 'policy', 'gst', 'msp', 'deficit', 'cpi',
-  'monsoon', 'enso', 'cyclone', 'seasons', 'carbon', 'ozone', 'foodchain', 'orbit', 'reactor', 'epidemic', 'ethics', 'direction', 'venn']);
-export const labFree = (slug: string) => FREE_LABS.has(slug);
+// Labs: all 108 open, no sign-up (P, 7 Dec 2026: labs are the open magnet; their play files were reachable anyway).
+export const FREE_LABS = new Set(LABS.map((l) => l.slug));
+export const labFree = (_slug: string) => true;
 
 // Binge: the 12 starters plus 8 more across the shelves, and a fifth of the one-minute GS videos.
 const MORE_SHORTS = ['ambedkars-three-warnings', 'case-file-the-flood-warning-at-two-a-m', 'mangroves-the-sundarbans-shield', 'msp-myths-and-facts',
