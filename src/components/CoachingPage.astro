@@ -21,25 +21,25 @@ const T = (en: string, h: string) => (hi ? h : en);
 const home = hi ? '/hi/' : '/';
 const demo = `https://app.aspiran.in/app/?utm_source=site&utm_medium=coaching${hi ? '&lang=hi' : ''}#try/path-pol-federalism`;
 
-const title = T('Aspiran for coaching centres and study libraries', 'कोचिंग संस्थानों और स्टडी लाइब्रेरी के लिए Aspiran');
+const title = T('Aspiran for coaching centres and study libraries', 'Coaching centres और study libraries के लिए Aspiran');
 const description = T(
   'Give every UPSC student Aspiran with your centre\'s name on it: daily recall, answers marked in minutes, batch chat, doubts, study plans and a list of who has gone quiet. Free 30-day pilot.',
-  'हर UPSC छात्र को आपके संस्थान के नाम के साथ Aspiran: रोज़ का रिव्यू, मिनटों में उत्तर-जाँच, बैच चैट, डाउट, स्टडी प्लान और कौन चुप हो गया उसकी सूची। 30 दिन का मुफ़्त पायलट।',
+  'आपके हर UPSC student को, आपके centre के नाम से, Aspiran: रोज़ का revision, minutes में answer check, batch chat, doubts, study plan, और कौन गायब हो गया उसकी list। 30 दिन का फ़्री pilot।',
 );
 
 // Copy rewritten 7 Dec 2026 (owner: direct, short sentences, common words, benefits backed by research, with the source).
 // "Book a demo" added the same day (marketing ask): the form books a video call; the wanted time goes in the lead's source
 // (coaching:demo:<time>), which the owner's email and Admin → Website leads already show.
 const gets = hi ? [
-  ['आपका नाम और लोगो', 'छात्र आपके कोड से जुड़ते हैं। फिर ऐप में आपका लोगो और रंग दिखता है।'],
-  ['मिनटों में उत्तर की जाँच', 'छात्र रोज़ उत्तर लिखते हैं। हर उत्तर को 5 हिस्सों पर अंक और हर हिस्से के लिए एक सुधार मिलता है। शिक्षक अंक पक्के कर सकें, यह व्यू हम पहले संस्थानों के साथ बना रहे हैं।'],
-  ['कौन पीछे छूट रहा है', 'हर बैच के कमज़ोर टॉपिक। कौन कुछ दिनों से नहीं आया। छोड़ने से पहले उनसे बात कीजिए।'],
-  ['बैच चैट', 'हर बैच का अपना चैट। घोषणाएँ ऊपर पिन कीजिए। शिक्षक संदेश छिपा सकते हैं।'],
-  ['डाउट और स्टडी प्लान', 'छात्र पूछते हैं, शिक्षक जवाब देते हैं। बैच या एक छात्र के लिए दिन-दर-दिन प्लान।'],
-  ['आपकी अपनी सामग्री', 'अपने नोट्स और सवाल Aspiran की लाइब्रेरी के साथ डालिए।'],
+  ['आपका नाम, आपका logo', 'Students आपके code से जुड़ते हैं। फिर ऐप में आपका logo और colours दिखते हैं।'],
+  ['Answer checking, मिनटों में', 'Students रोज़ answer लिखते हैं। हर answer को 5 हिस्सों पर marks और हर हिस्से का एक सुधार। Teachers marks confirm कर सकें, ये view हम पहले centres के साथ बना रहे हैं।'],
+  ['कौन पीछे छूट रहा है', 'हर batch के कमज़ोर topics। कौन कुछ दिनों से नहीं आया। छोड़ने से पहले उनसे बात कीजिए।'],
+  ['Batch chat', 'हर batch का अपना chat। Announcements ऊपर pin कीजिए। Teachers messages छिपा सकते हैं।'],
+  ['Doubts और study plan', 'Students पूछते हैं, teachers जवाब देते हैं। Batch या एक student के लिए day-by-day plan।'],
+  ['आपका अपना material', 'अपने notes और question sets, Aspiran की library के साथ डालिए।'],
 ] : [
   ['Your name and logo', 'Students join with your code. The app then shows your logo and colours.'],
-  ['Answers marked in minutes', 'Students write every day. Each answer gets marks on 5 parts and one fix for each part. A view for teachers to confirm marks is being built with our first centres.'],
+  ['Answers checked in minutes', 'Students write every day. Each answer gets marks on 5 parts and one fix for each part. A view for teachers to confirm marks is being built with our first centres.'],
   ['See who is slipping', 'Weak topics for each batch. Who hasn\'t come for a few days. Talk to them before they leave.'],
   ['Batch chat', 'Each batch gets its own chat. Pin announcements. Teachers can hide messages.'],
   ['Doubts and study plans', 'Students ask, teachers answer. Day-by-day plans for a batch or for one student.'],
@@ -47,26 +47,26 @@ const gets = hi ? [
 ];
 
 const promises = hi
-  ? ['हम आपके छात्रों को कुछ नहीं बेचते, कोई विज्ञापन नहीं', 'आपके छात्रों को कोई दूसरा संस्थान नहीं दिखता', 'डेटा आपका है। CSV में डाउनलोड कीजिए', 'छात्र की निजी चीज़ें (पॉड, जर्नल, नोट्स) निजी रहती हैं, आपसे भी', 'कोई लॉक-इन नहीं। जब चाहें छोड़िए']
+  ? ['हम आपके students को कुछ नहीं बेचते। कोई ads नहीं।', 'आपके students को कोई दूसरा centre नहीं दिखता', 'Data आपका है। CSV में download कीजिए।', 'Student का pod, journal और notes private रहते हैं, आपसे भी', 'कोई lock-in नहीं। जब चाहें छोड़िए।']
   : ['We never sell to your students. No ads.', 'Your students never see another centre', 'Your data is yours. Download it as CSV.', 'A student\'s pod, journal and notes stay private, from you too', 'No lock-in. Leave when you like.'];
 
 const steps = hi ? [
-  ['20 मिनट का डेमो', 'वीडियो कॉल पर हम ऐप और सेंटर व्यू दिखाते हैं। आप सवाल पूछिए।'],
-  ['हम सेंटर सेट करते हैं', 'आपका नाम, लोगो, बैच और कोड, एक दिन में।'],
-  ['30 दिन का मुफ़्त पायलट', '1 या 2 बैच के साथ। उनके हर छात्र को Plus मुफ़्त। हर हफ़्ते साथ में देखते हैं क्या काम कर रहा है।'],
-  ['फिर आप तय कीजिए', 'पायलट के बाद आपके आकार के हिसाब से क़ीमत। न जमे तो कुछ नहीं देना।'],
+  ['20 मिनट का demo', 'Video call पर हम ऐप और centre view दिखाते हैं। जो पूछना है, पूछिए।'],
+  ['हम centre set up करते हैं', 'आपका नाम, logo, batches और codes, एक दिन में।'],
+  ['30 दिन का फ़्री pilot', '1 या 2 batches के साथ। उनके हर student को Plus फ़्री। हर हफ़्ते साथ बैठकर देखते हैं क्या काम कर रहा है।'],
+  ['फिर आप तय कीजिए', 'Pilot के बाद आपके size के हिसाब से price। न जमे तो एक रुपया नहीं।'],
 ] : [
   ['A 20-minute demo', 'On a video call, we show you the app and the centre view. Ask anything.'],
   ['We set up your centre', 'Your name, logo, batches and joining codes, in a day.'],
-  ['A free 30-day pilot', 'With 1 or 2 batches. Every student in them gets Plus free. We check what works with you each week.'],
-  ['Then you decide', 'A price for your size after the pilot. If it doesn\'t fit, you pay nothing.'],
+  ['A free 30-day pilot', 'With 1 or 2 batches. Every student in them gets Plus free. We check what works with you every week.'],
+  ['Then you decide', 'A price for your size after the pilot. If it doesn\'t fit, you pay nothing. Not one rupee.'],
 ];
 const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', 'दोपहर (1 से 5)'], ['evening', 'शाम (5 से 8)']] : [['morning', 'Morning (10 to 1)'], ['afternoon', 'Afternoon (1 to 5)'], ['evening', 'Evening (5 to 8)']];
 ---
 
 <BaseLayout title={title} description={description} themeColor="#06070F" lang={lang}>
   <div class="sh" id="top">
-    <a class="skip" href="#main">{T('Skip to the page', 'पेज पर जाएँ')}</a>
+    <a class="skip" href="#main">{T('Skip to the page', 'सीधे page पर')}</a>
     <nav class="sh-nav" aria-label="Site">
       <a class="sh-brand" href={home}>
         <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40">
@@ -77,66 +77,66 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
         <b>Aspiran</b>
       </a>
       <div class="sh-nav-r">
-        <a href={home}>{T('For aspirants', 'अभ्यर्थियों के लिए')}</a>
-        <a href="https://app.aspiran.in/institute" style="white-space:nowrap" data-cta="coaching-console" data-where="nav">{T('Centre sign-in', 'सेंटर लॉगिन')}</a>
+        <a href={home}>{T('For aspirants', 'Aspirants के लिए')}</a>
+        <a href="https://app.aspiran.in/institute" style="white-space:nowrap" data-cta="coaching-console" data-where="nav">{T('Centre sign-in', 'Centre login')}</a>
         {hi ? <a href="/for-coaching/" hreflang="en" lang="en">English</a> : <a class="sh-lang" href="/hi/for-coaching/" hreflang="hi" lang="hi">हिंदी</a>}
-        <a class="sh-btn ghost sm" href="#talk" data-cta="coaching-demo" data-where="nav">{T('Book a demo', 'डेमो बुक करें')}</a>
+        <a class="sh-btn ghost sm" href="#talk" data-cta="coaching-demo" data-where="nav">{T('Book a demo', 'Demo book करें')}</a>
       </div>
     </nav>
 
     <main id="main">
       <header class="sh-hero">
-        <p class="sh-kick">{T('FOR UPSC COACHING CENTRES AND STUDY LIBRARIES', 'UPSC कोचिंग संस्थानों और स्टडी लाइब्रेरी के लिए')}</p>
-        <h1>{hi ? <>आपके शिक्षक पढ़ाते हैं।<br /><span class="glow">Aspiran याद रखवाता है।</span></> : <>Your teachers teach.<br /><span class="glow">Aspiran makes it stay.</span></>}</h1>
+        <p class="sh-kick">{T('FOR UPSC COACHING CENTRES AND STUDY LIBRARIES', 'UPSC coaching centres और study libraries के लिए')}</p>
+        <h1>{hi ? <>आपके teachers पढ़ाते हैं।<br /><span class="glow">Aspiran याद रखवाता है।</span></> : <>Your teachers teach.<br /><span class="glow">Aspiran makes it stay.</span></>}</h1>
         <p class="sh-lede">{T(
-          'Students forget most of a class within a week. Aspiran asks them short questions on what you taught, just before they forget. It marks their Mains answers in minutes. And it shows you who is slipping, before they drop out.',
-          'छात्र एक हफ़्ते में क्लास का ज़्यादातर हिस्सा भूल जाते हैं। Aspiran भूलने से ठीक पहले उनसे छोटे सवाल पूछता है। मेन्स उत्तर मिनटों में जाँचता है। और बताता है कि कौन पीछे छूट रहा है, छोड़ने से पहले।')}</p>
-        <p class="sh-why"><b>{T('Why it works:', 'यह क्यों काम करता है:')}</b> {T('Students who tested themselves remembered 61% after a week. Students who re-read remembered 40%.', 'जिन छात्रों ने ख़ुद को टेस्ट किया, उन्हें एक हफ़्ते बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
+          'Your best lecture? Half of it is gone in a week. Not your fault, it is how memory works. Aspiran asks students small questions on what you taught, just before they forget. It checks their Mains answers in minutes. And it shows you who is slipping, before they drop out.',
+          'आपका सबसे अच्छा lecture? हफ़्ते भर में आधा उड़ जाता है। आपकी ग़लती नहीं, memory ऐसे ही चलती है। Aspiran भूलने से ठीक पहले students से छोटे सवाल पूछता है। Mains answers मिनटों में check करता है। और बताता है कौन पीछे छूट रहा है, छोड़ने से पहले।')}</p>
+        <p class="sh-why"><b>{T('Proof:', 'सबूत:')}</b> {T('Students who tested themselves remembered 61% after a week. Students who re-read remembered 40%.', 'जिन students ने ख़ुद को test किया, उन्हें हफ़्ते भर बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
         <p class="sh-ctas">
-          <a class="sh-btn primary" href="#talk" data-cta="coaching-demo" data-where="hero">{T('Book a free demo', 'मुफ़्त डेमो बुक करें')}</a>
-          <a class="sh-btn ghost" href={demo} data-cta="try" data-where="coaching-hero">{T('See what students see', 'देखिए छात्र क्या देखते हैं')}</a>
+          <a class="sh-btn primary" href="#talk" data-cta="coaching-demo" data-where="hero">{T('Book a free demo', 'फ़्री demo book करें')}</a>
+          <a class="sh-btn ghost" href={demo} data-cta="try" data-where="coaching-hero">{T('See what students see', 'देखिए students क्या देखते हैं')}</a>
           <PlayLink lang={lang} where="coaching-hero" base="sh-btn" />
         </p>
-        <ul class="sh-ticks">{(hi ? ['30 दिन का मुफ़्त पायलट', 'हिंदी और अंग्रेज़ी', PLAY_LIVE ? 'छात्रों के लिए वेब और Android' : 'छात्रों के लिए अभी वेब, Android जल्द'] : ['Free 30-day pilot', 'Hindi and English', PLAY_LIVE ? 'Students on the web and Android' : 'Students on the web now, Android coming soon']).map((t) => <li>{t}</li>)}</ul>
+        <ul class="sh-ticks">{(hi ? ['30 दिन का फ़्री pilot', 'हिंदी और English', PLAY_LIVE ? 'Students के लिए web और Android' : 'Students के लिए अभी web, Android जल्द ही'] : ['Free 30-day pilot', 'Hindi and English', PLAY_LIVE ? 'Students on the web and Android' : 'Students on the web now, Android coming soon']).map((t) => <li>{t}</li>)}</ul>
       </header>
 
       <section class="sh-sec" aria-labelledby="gets-h">
-        <h2 id="gets-h">{T('What your centre gets', 'आपके संस्थान को क्या मिलता है')}</h2>
+        <h2 id="gets-h">{T('What your centre gets', 'आपके centre को क्या मिलता है')}</h2>
         <div class="sh-grid">{gets.map(([h, p]) => <div class="sh-card"><h3>{h}</h3><p>{p}</p></div>)}</div>
         <p class="sh-note">{T(
           `And all of Aspiran for every student: daily review, ${pyqCount.toLocaleString('en-IN')} PYQs with UPSC's keys, 2,000+ practice questions, 400+ short videos and 25+ hours of audio notes. Most of it in Hindi too.`,
-          `और हर छात्र के लिए पूरा Aspiran: रोज़ का रिव्यू, UPSC की आंसर-की के साथ ${pyqCount.toLocaleString('en-IN')} PYQ, 2,000+ प्रैक्टिस सवाल, 400+ छोटे वीडियो और 25+ घंटे के ऑडियो नोट्स। ज़्यादातर हिंदी में भी।`)}</p>
+          `और हर student के लिए पूरा Aspiran: रोज़ का revision, UPSC की answer key के साथ ${pyqCount.toLocaleString('en-IN')} PYQ, 2,000+ practice सवाल, 400+ छोटे videos और 25+ घंटे के audio notes। ज़्यादातर हिंदी में भी।`)}</p>
       </section>
 
       <section class="sh-sec" aria-labelledby="prom-h">
         <div class="sh-grid two">
           <div class="sh-card main">
-            <h2 id="prom-h">{T('Our promises to you', 'आपसे हमारे वादे')}</h2>
+            <h2 id="prom-h">{T('Our promises to you', 'हमारे वादे')}</h2>
             <ul class="sh-never ok">{promises.map((n) => <li>{n}</li>)}</ul>
           </div>
           <div class="sh-card">
-            <h2>{T('How it starts', 'शुरुआत कैसे होती है')}</h2>
+            <h2>{T('How it starts', 'शुरुआत कैसे होगी')}</h2>
             <ol class="sh-steps">{steps.map(([h, p]) => <li><b>{h}</b><span>{p}</span></li>)}</ol>
           </div>
         </div>
       </section>
 
       <section class="sh-sec" id="talk" aria-labelledby="talk-h">
-        <h2 id="talk-h">{T('Book a free demo', 'मुफ़्त डेमो बुक कीजिए')}</h2>
-        <p class="sh-note" style="margin-top:0">{T('20 minutes on a video call. Tell us when suits you. We reply within two working days to fix the time. Or write to ', '20 मिनट, वीडियो कॉल पर। बताइए कब ठीक रहेगा। हम दो कामकाजी दिनों में समय तय करने के लिए जवाब देते हैं। या लिखिए ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+        <h2 id="talk-h">{T('Book a free demo', 'फ़्री demo book कीजिए')}</h2>
+        <p class="sh-note" style="margin-top:0">{T('20 minutes on a video call. Tell us when suits you. We reply within two working days to fix the time. Or write to ', '20 मिनट, video call पर। बताइए कब ठीक रहेगा। 2 working days में time fix करने के लिए हम reply करेंगे। या लिखिए ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
         <p style="margin:0 0 16px"><a class="sh-btn ghost" href={waUrl(T("Hi Aspiran! I run a UPSC coaching centre / study library and I'd like to book a demo of Aspiran.", 'Hi Aspiran! मैं UPSC कोचिंग / स्टडी लाइब्रेरी चलाता/चलाती हूँ, Aspiran का डेमो बुक करना है।'))} target="_blank" rel="noopener" data-cta="whatsapp" data-where="coaching-talk">{T('Rather talk now? WhatsApp us', 'अभी बात करनी है? WhatsApp कीजिए')}</a></p>
         <form class="sh-card sh-form" id="centre" novalidate>
           <label>{T('Your name', 'आपका नाम')}<input name="name" maxlength="80" autocomplete="name" /></label>
-          <label>{T('Your role', 'आपकी भूमिका')}<select name="role">
-            {(hi ? ['मालिक / निदेशक', 'सेंटर मैनेजर', 'शिक्षक', 'लाइब्रेरी चलाते हैं'] : ['Owner / director', 'Centre manager', 'Teacher', 'I run a study library']).map((o) => <option>{o}</option>)}</select></label>
-          <label>{T('Centre or library name', 'संस्थान या लाइब्रेरी का नाम')} *<input name="centre" maxlength="80" required /></label>
+          <label>{T('Your role', 'आप कौन हैं')}<select name="role">
+            {(hi ? ['Owner / director', 'Centre manager', 'Teacher', 'Library चलाते हैं'] : ['Owner / director', 'Centre manager', 'Teacher', 'I run a study library']).map((o) => <option>{o}</option>)}</select></label>
+          <label>{T('Centre or library name', 'Centre या library का नाम')} *<input name="centre" maxlength="80" required /></label>
           <label>{T('City', 'शहर')}<input name="city" maxlength="80" autocomplete="address-level2" /></label>
-          <label>{T('UPSC students', 'UPSC छात्र')}<select name="students">{['< 50', '50–200', '200–500', '500+'].map((o) => <option>{o}</option>)}</select></label>
-          <label>{T('Phone or email', 'फ़ोन या ईमेल')} *<input name="contact" maxlength="80" required autocomplete="email" /></label>
-          <label>{T('Best time for the call', 'कॉल का सही समय')}<select name="when">{times.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+          <label>{T('UPSC students', 'UPSC students')}<select name="students">{['< 50', '50–200', '200–500', '500+'].map((o) => <option>{o}</option>)}</select></label>
+          <label>{T('Phone or email', 'Phone या email')} *<input name="contact" maxlength="80" required autocomplete="email" /></label>
+          <label>{T('Best time for the call', 'Call का सही time')}<select name="when">{times.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
           <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-          <button class="sh-btn primary" type="submit">{T('Book my demo', 'मेरा डेमो बुक करें')}</button>
-          <p class="sh-small">{T('By sending, you agree we can contact you about Aspiran for your centre. ', 'भेजकर आप मानते हैं कि हम आपके संस्थान के लिए Aspiran के बारे में आपसे संपर्क कर सकते हैं। ')}<a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a>.</p>
+          <button class="sh-btn primary" type="submit">{T('Book my demo', 'मेरा demo book करें')}</button>
+          <p class="sh-small">{T('By sending, you agree we can contact you about Aspiran for your centre. ', 'भेजकर आप मानते हैं कि हम आपके centre के लिए Aspiran के बारे में आपसे contact कर सकते हैं। ')}<a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a>.</p>
           <p class="sh-out" id="centre-out" aria-live="polite"></p>
         </form>
       </section>
@@ -144,7 +144,7 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
 
     <footer class="sh-foot">
       <b>Aspiran</b>
-      <nav aria-label="Footer"><a href={home}>{T('For aspirants', 'अभ्यर्थियों के लिए')}</a><a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a><a href="/terms">{T('Terms', 'शर्तें')}</a></nav>
+      <nav aria-label="Footer"><a href={home}>{T('For aspirants', 'Aspirants के लिए')}</a><a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a><a href="/terms">{T('Terms', 'शर्तें')}</a></nav>
       <p>{T('Aspiran is made by SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC.', 'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। UPSC से संबद्ध नहीं।')}{PLAY_LIVE && ` ${PLAY_TM}`} <PlayLink lang={lang} where="coaching-foot" kind="text" /></p>
     </footer>
   </div>
@@ -174,7 +174,7 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
       const out = document.getElementById('centre-out')!;
       const contact = v('contact');
       const okContact = /^\S+@\S+\.\S+$/.test(contact) || /^(\+?91)?[6-9]\d{9}$/.test(contact.replace(/[^\d+]/g, ''));
-      if (!v('centre') || !okContact) { out.textContent = HI ? 'संस्थान का नाम और एक सही फ़ोन नंबर या ईमेल डालिए।' : 'Add your centre\'s name and a valid phone number or email.'; return; }
+      if (!v('centre') || !okContact) { out.textContent = HI ? 'Centre का नाम और एक सही phone number या email डालिए।' : 'Add your centre\'s name and a valid phone number or email.'; return; }
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },

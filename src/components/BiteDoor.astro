@@ -11,8 +11,8 @@ const href = `${joinUrl(where, lang).replace('utm_medium=', 'utm_campaign=bites&
 <a class="bite-door" href={href}>
   <span class="bite-door-play" aria-hidden="true">▶</span>
   <span>
-    <strong>{name ? (hi ? `${name} एक मिनट में दोहराइए` : `Revise ${name} in a minute`) : (hi ? 'एक मिनट की बाइट खेलिए' : 'Play a one-minute bite')}</strong>
-    <span class="bite-door-sub">{hi ? 'स्वाइप, मिलान, ग़लती पकड़िए। मुफ़्त, बिना साइन-अप।' : 'Swipe, match, spot the error. Free, no sign-up to play.'}</span>
+    <strong>{name ? (hi ? `${name}, 1 मिनट में revise कीजिए` : `Revise ${name} in 1 minute`) : (hi ? '1 मिनट का bite खेलिए' : 'Play a 1-minute bite')}</strong>
+    <span class="bite-door-sub">{hi ? 'Swipe कीजिए, match कीजिए, ग़लती पकड़िए। फ़्री, बिना sign-up।' : 'Swipe, match, spot the mistake. Free, no sign-up.'}</span>
   </span>
 </a>
 <style>

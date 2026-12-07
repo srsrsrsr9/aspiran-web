@@ -7,26 +7,26 @@ const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const href = hi ? '/dispatch/?lang=hi' : '/dispatch/';
 ---
-<section class="sec night game-band" id="game" data-say={T('Five days as a District Magistrate. Every choice has a consequence, and the law you studied is your masterstroke.', 'पाँच दिन ज़िलाधिकारी बनकर। हर फ़ैसले का नतीजा है, और जो क़ानून आपने पढ़ा, वही आपका मास्टरस्ट्रोक।')}>
+<section class="sec night game-band" id="game" data-say={T('Five days as a District Magistrate. Every choice has a result, and the law you studied is your masterstroke.', '5 दिन DM बनकर देखिए। हर फ़ैसले का नतीजा है, और जो क़ानून पढ़ा, वही आपका masterstroke।')}>
   <div class="wrap">
     <div class="labs-split">
       <div>
-        <span class="new-pill">{T('New · Game', 'नया · गेम')}</span>
-        <h2>{T('Your first week as DM starts now.', 'ज़िलाधिकारी के तौर पर आपका पहला हफ़्ता, अभी।')}</h2>
-        <p class="lede">{T('District Dispatch: pick IAS or IPS, take the oath, and run Suryapur for five days. Water riots, floods, a missing child, a hooch tragedy. Send your teams across the map, recall the right law for a masterstroke, face the evening interview, and collect what you will carry into the exam, the interview and the job.',
-          'डिस्ट्रिक्ट डिस्पैच: IAS या IPS चुनिए, शपथ लीजिए, और पाँच दिन सूर्यपुर चलाइए। पानी का संकट, बाढ़, लापता बच्ची, ज़हरीली शराब। टीमें नक्शे पर भेजिए, सही क़ानून याद करके मास्टरस्ट्रोक लगाइए, शाम का इंटरव्यू दीजिए, और वो सब इकट्ठा कीजिए जो परीक्षा, इंटरव्यू और नौकरी में साथ जाएगा।')}</p>
+        <span class="new-pill">{T('New · Game', 'नया · Game')}</span>
+        <h2>{T('DM sahab, your first week starts now.', 'DM साहब, आपका पहला हफ़्ता अभी शुरू।')}</h2>
+        <p class="lede">{T('District Dispatch: pick IAS or IPS, take the oath, and run Suryapur for five days. Water riots, floods, a missing child, a hooch tragedy. Send your teams, use the right law for a masterstroke, and face the evening interview. Your mother will finally understand what you are preparing for.',
+          'District Dispatch: IAS या IPS चुनिए, शपथ लीजिए, और 5 दिन सूर्यपुर चलाइए। पानी पर दंगा, बाढ़, एक लापता बच्चा, ज़हरीली शराब। अपनी teams भेजिए, सही क़ानून लगाकर masterstroke मारिए, और शाम का interview face कीजिए। अब मम्मी को भी समझ आएगा कि आप किस चीज़ की तैयारी कर रहे हैं।')}</p>
         <ul class="labs-count">
-          <li><b>2</b><span>{T('services', 'सेवाएँ')}</span></li>
-          <li><b>50+</b><span>{T('crises', 'संकट')}</span></li>
-          <li><b>13</b><span>{T('gems to collect', 'जेम')}</span></li>
-          <li><b>0</b><span>{T('sign-ups needed', 'साइन-अप ज़रूरी')}</span></li>
+          <li><b>2</b><span>{T('services', 'services')}</span></li>
+          <li><b>50+</b><span>{T('crises', 'मुसीबतें')}</span></li>
+          <li><b>13</b><span>{T('gems to collect', 'gems जीतने हैं')}</span></li>
+          <li><b>0</b><span>{T('sign-ups needed', 'sign-up चाहिए')}</span></li>
         </ul>
         <div class="ctas">
-          <a class="btn primary big" href={href} data-cta="game" data-where="home-game">{T('Play District Dispatch', 'डिस्ट्रिक्ट डिस्पैच खेलिए')}</a>
+          <a class="btn primary big" href={href} data-cta="game" data-where="home-game">{T('Play District Dispatch', 'District Dispatch खेलिए')}</a>
         </div>
-        <p class="small" style="color:var(--night-2)">{T('Free, on any phone, in English and Hindi. About 15 minutes.', 'फ़्री, किसी भी फ़ोन पर, इंग्लिश और हिंदी में। लगभग 15 मिनट।')}</p>
+        <p class="small" style="color:var(--night-2)">{T('Free. Any phone. Hindi and English. About 15 minutes.', 'फ़्री। किसी भी phone पर। हिंदी और English। लगभग 15 मिनट।')}</p>
       </div>
-      <a class="game-phone" href={href} aria-label={T('Play District Dispatch', 'डिस्ट्रिक्ट डिस्पैच खेलिए')}>
+      <a class="game-phone" href={href} aria-label={T('Play District Dispatch', 'District Dispatch खेलिए')}>
         <img src="/dispatch/poster.webp" width="390" height="844" loading="lazy" alt={T('The District Dispatch map: Suryapur with a crisis pin at Old Town', 'डिस्ट्रिक्ट डिस्पैच का नक्शा: सूर्यपुर, पुराने शहर में संकट')} />
       </a>
     </div>

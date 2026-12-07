@@ -15,15 +15,15 @@ const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemL
 ---
 <SiteLayout title={`${title} | Aspiran`} description={`Play the UPSC syllabus: be the Governor in a hung assembly, set the repo rate, drive the monsoon, crack CSAT puzzles. ${LABS.length} free interactive labs for Prelims, Mains and CSAT. No sign-up.`}
   lang="en" alternates={{ en: '/labs/' }} crumbs={crumbs} jsonLd={[ld]} current="labs"
-  chotu="Pick any lab and press things. Nothing breaks. That's the point.">
+  chotu="Pick any lab and press buttons. Nothing breaks. That's the whole idea.">
   <div class="wrap">
     <header class="labs-hero">
       <div>
-        <p class="kick">All {LABS.length} open to all · no sign-up · works on any phone</p>
+        <p class="kick">All {LABS.length} free · no sign-up · any phone</p>
         <h1>Don't read it.<br />Run it.</h1>
-        <p class="lede">{LABS.length} small simulators for the UPSC syllabus. Drive the monsoon, sit in the MPC room, run a floor test, watch a pollutant climb the food chain. You change one thing, and see what follows.</p>
-        <p class="ctas" style="margin-top:22px"><a class="btn primary big" href="#all">Browse all {LABS.length}</a>
-          <a class="btn ghost big" href={joinUrl('labs-hero', 'en')} data-cta="join" data-where="labs-hero">Join free</a></p>
+        <p class="lede">{LABS.length} small games made from the UPSC syllabus. Drive the monsoon. Sit in the RBI's MPC room. Run a floor test. Change one thing, see what happens. It is like a video game, except your parents will approve.</p>
+        <p class="ctas" style="margin-top:22px"><a class="btn primary big" href="#all">See all {LABS.length} labs</a>
+          <a class="btn ghost big" href={joinUrl('labs-hero', 'en')} data-cta="join" data-where="labs-hero">Start free</a></p>
       </div>
       <div class="night-stage"><LabPhone lab={monsoon} cap="The Monsoon Lab: an IMD chart you can drive." /></div>
     </header>
@@ -49,13 +49,13 @@ const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemL
     <p class="labs-empty">No lab matches that yet. Try another word.</p>
 
     <section class="sec" style="padding-top:20px" data-say="A lab shows you how it works. The app makes sure you still know it on exam day.">
-      <div class="sec-head"><p class="kick">Why it works</p><h2>You remember what you worked out</h2></div>
+      <div class="sec-head"><p class="kick">Why it works</p><h2>What you work out yourself, you remember</h2></div>
       <ol class="labs-why" style="padding:0">
-        <li><b>Change one thing</b>Move a slider, make a call, and see what follows. Cause and effect, not a list to learn.</li>
-        <li><b>Guess, then check</b>Each lab has goals and scenarios. Predict first; being wrong once is how it sticks.</li>
-        <li><b>Then make it last</b>In the Aspiran app, what you study comes back as quick questions in 3 days, a week, then months.</li>
+        <li><b>Change one thing</b>Move a slider. Make a call. See what follows. Cause and effect, not a list to mug up.</li>
+        <li><b>Guess, then check</b>Each lab has goals. Guess first. Being wrong once is how it sticks. (Kornell, Hays &amp; Bjork, 2009)</li>
+        <li><b>Then make it last</b>In the Aspiran app, what you learn comes back as quick questions after 3 days, 1 week, 1 month.</li>
       </ol>
-      <p class="ctas" style="margin-top:24px"><a class="btn primary big" href={joinUrl('labs-end', 'en')} data-cta="join" data-where="labs-end">Join free</a></p>
+      <p class="ctas" style="margin-top:24px"><a class="btn primary big" href={joinUrl('labs-end', 'en')} data-cta="join" data-where="labs-end">Start free</a></p>
     </section>
   </div>
 </SiteLayout>

@@ -62,10 +62,10 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
   chotu={T('Print a chapter and fill it in with a pencil. Then come and check it in the app.', 'एक अध्याय प्रिंट कीजिए और पेंसिल से भरिए। फिर ऐप में आकर जाँचिए।')}>
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
-      <p class="kick">{T('Free · English and हिंदी · two to read here, every PDF on WhatsApp', 'फ़्री · हिंदी और English · दो यहीं पढ़िए, हर PDF WhatsApp पर')}</p>
-      <h1>{T("Books you don't just read. You fill them in.", 'किताबें जो सिर्फ़ पढ़ी नहीं जातीं। भरी जाती हैं।')}</h1>
-      <p class="lede">{T('A textbook is worth the same on exam day as the day you bought it. A workbook is worth more every week, because it fills up with your own notes, mistakes and examples. Read your main book, close it, fill these in from memory.',
-        'पाठ्यपुस्तक Exam के दिन भी उतनी ही काम की होती है जितनी ख़रीदने के दिन। वर्कबुक हर हफ़्ते ज़्यादा काम की होती जाती है, क्योंकि उसमें आपके अपने नोट्स, ग़लतियाँ और उदाहरण भरते जाते हैं। अपनी मुख्य किताब पढ़िए, बंद कीजिए, फिर इन्हें याद से भरिए।')}</p>
+      <p class="kick">{T('Free · Hindi and English · 2 to read here, every PDF on WhatsApp', 'फ़्री · हिंदी और English · 2 यहीं पढ़िए, हर PDF WhatsApp पर')}</p>
+      <h1>{T("Books you don't just read. You fill them in.", 'ये किताबें पढ़ने की नहीं, भरने की हैं।')}</h1>
+      <p class="lede">{T('Read your main book. Close it. Now fill these in from memory. Every week the workbook gets more useful, because it fills up with your own notes, mistakes and examples. Your textbook can never say that.',
+        'अपनी main किताब पढ़िए। बंद कीजिए। अब इन्हें याद से भरिए। हर हफ़्ते workbook और काम की होती जाती है, क्योंकि उसमें आपके अपने notes, ग़लतियाँ और examples भरते जाते हैं। ये बात आपकी textbook कभी नहीं कह सकती।')}</p>
     </header>
 
     {ORDER.map((b) => (
@@ -75,7 +75,7 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
           <img class="book-inside" src={`/books/covers/${b.id}-inside.webp`} alt={T('An inside page', 'अंदर का एक पेज')} width="595" height="842" loading="lazy" decoding="async" />
         </div>
         <div class="book-text">
-          {b.first && <p class="kick">{T('New · first edition, December 2026', 'नया · पहला संस्करण, दिसंबर 2026')}</p>}
+          {b.first && <p class="kick">{T('New · first edition, December 2026', 'नया · पहला edition, दिसंबर 2026')}</p>}
           <h2>{b[lang][0]}</h2>
           <p>{b[lang][1]}</p>
           <p class="ctas">
@@ -91,8 +91,8 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
     ))}
 
     <section class="coming">
-      <p class="kick">{T('Coming next · in the pipeline', 'आगे आ रही हैं · तैयारी में')}</p>
-      <h2>{T('More workbooks on the way', 'और वर्कबुक आ रही हैं')}</h2>
+      <p class="kick">{T('Coming next · in the pipeline', 'जल्द आ रही हैं')}</p>
+      <h2>{T('More workbooks on the way', 'और workbooks आ रही हैं')}</h2>
       <div class="coming-grid">
         {NEXT.map(([, en, h, den, dhi]) => (
           <div class="card coming-card"><span class="chip">{T('Coming soon', 'जल्द आ रही है')}</span><h3>{hi ? h : en}</h3><p class="mute small">{hi ? dhi : den}</p></div>
@@ -102,8 +102,8 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
     </section>
 
     <section class="card print-req" id="print">
-      <p class="kick">{T('Printed copies', 'छपी हुई कॉपी')}</p>
-      <h2>{T('Want it printed and bound?', 'छपी और बँधी हुई चाहिए?')}</h2>
+      <p class="kick">{T('Printed copies', 'Printed copy')}</p>
+      <h2>{T('Want it printed and bound?', 'छपी हुई, binding वाली चाहिए?')}</h2>
       <p>{T("Tell us which books and where to send them. We'll message you with the price and the delivery time before anything is printed. Nothing to pay now.",
         'बताइए कौन-सी किताबें और कहाँ भेजनी हैं। कुछ भी छापने से पहले हम आपको क़ीमत और डिलीवरी का समय बताएँगे। अभी कुछ नहीं देना है।')}</p>
       <form id="print-form" novalidate>
