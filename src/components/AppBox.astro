@@ -11,30 +11,31 @@ interface Props { lang: Lang; where: string; feature?: Feature; title?: string; 
 const { lang, where, feature = 'revise', title, text, button, compact = false } = Astro.props;
 const hi = lang === 'hi';
 const F: Record<Feature, { shot: Shot; en: [string, string[], string]; hi: [string, string[], string] }> = {
+  // Copy rewritten 7 Dec 2026 (owner: be direct, short words, sell the science-backed benefit). One line of research per box.
   revise: { shot: 'cards',
-    en: ['Read it today. Still know it in the exam.', ['This topic comes back as quick questions: in 3 days, a week, then months', '15 minutes a day, and it ends', 'Notes, audio, videos and PYQs on every topic'], "Reading once isn't enough. Join free and I'll bring this back right before you'd forget it."],
-    hi: ['आज पढ़िए। एग्ज़ाम में भी याद रहे।', ['यही टॉपिक छोटे सवालों में लौटेगा: 3 दिन, फिर हफ़्ते, फिर महीनों बाद', 'रोज़ बस 15 मिनट, फिर ख़त्म', 'हर टॉपिक पर नोट्स, ऑडियो, वीडियो और PYQ'], 'एक बार पढ़ना काफ़ी नहीं। फ़्री में जुड़िए, मैं इसे भूलने से ठीक पहले वापस लाऊँगा।'] },
+    en: ['Read it today. Remember it in the exam.', ['The app asks you short questions on this topic', 'After 3 days, 1 week, then 1 month: just before you forget', 'Testing yourself beats re-reading: 61% vs 40% remembered after a week (Roediger & Karpicke, 2006)'], 'Reading once is not enough. Join free. I will ask you this again before you forget it.'],
+    hi: ['आज पढ़िए। एग्ज़ाम में याद रखिए।', ['ऐप इस टॉपिक पर आपसे छोटे सवाल पूछता है', '3 दिन, 1 हफ़्ते, फिर 1 महीने बाद: भूलने से ठीक पहले', 'ख़ुद को टेस्ट करना दोबारा पढ़ने से बेहतर: एक हफ़्ते बाद 61% बनाम 40% याद (Roediger & Karpicke, 2006)'], 'एक बार पढ़ना काफ़ी नहीं। फ़्री में जुड़िए। भूलने से पहले मैं यह फिर पूछूँगा।'] },
   mark: { shot: 'desk',
-    en: ['Write this answer. Get it marked in minutes.', ['Write on paper and take a photo, or type, in Hindi or English', 'Marks on 5 parts and one fix for each, then rewrite', '3 answers a week free · unlimited on Plus'], "Reading frames won't get you marks. Writing will. Write this one in the app and I'll mark it in minutes."],
-    hi: ['यह आंसर लिखिए। मिनटों में जाँच पाइए।', ['काग़ज़ पर लिखकर फ़ोटो लीजिए, या टाइप कीजिए, हिंदी या इंग्लिश में', '5 हिस्सों पर नंबर और हर एक का सुधार, फिर दोबारा लिखिए', 'हफ़्ते में 3 आंसर फ़्री · Plus में अनलिमिटेड'], 'फ़्रेम पढ़ने से नंबर नहीं आते, लिखने से आते हैं। ऐप में लिखिए, मैं मिनटों में जाँच दूँगा।'] },
+    en: ['Write this answer. Get it checked in minutes.', ['Write on paper and take a photo. Or type. Hindi or English.', 'Marks on 5 parts, and one fix for each. Then rewrite.', '3 answers a week free. Unlimited on Plus.'], 'Reading answers does not get marks. Writing does. Write this one in the app. I will check it in minutes.'],
+    hi: ['यह आंसर लिखिए। मिनटों में जँचवाइए।', ['काग़ज़ पर लिखकर फ़ोटो लीजिए। या टाइप कीजिए। हिंदी या इंग्लिश।', '5 हिस्सों पर नंबर, और हर एक का सुधार। फिर दोबारा लिखिए।', 'हफ़्ते में 3 आंसर फ़्री। Plus में अनलिमिटेड।'], 'आंसर पढ़ने से नंबर नहीं आते। लिखने से आते हैं। ऐप में लिखिए, मैं मिनटों में जाँचूँगा।'] },
   pyq: { shot: 'pyq',
-    en: ['Every PYQ, and you learn where you guess.', [`${pyqCount.toLocaleString('en-IN')} PYQs from 2016 to 2026 with UPSC's keys`, '"How sure are you?" before every answer, so negative marking stops surprising you', '35 full mocks with the −⅓'], "PYQs show what UPSC likes to ask. In the app I keep track of the ones you guessed, and bring those back."],
-    hi: ['हर PYQ, और पता चले कि कहाँ तुक्का लग रहा है।', [`2016 से 2026 तक ${pyqCount.toLocaleString('en-IN')} PYQ, UPSC की आंसर-की के साथ`, 'हर जवाब से पहले "कितने पक्के हैं?", ताकि नेगेटिव मार्किंग चौंकाए नहीं', '35 फ़ुल मॉक टेस्ट, −⅓ के साथ'], 'PYQ बताते हैं UPSC क्या पूछता है। ऐप में मैं याद रखता हूँ कौन-से तुक्के थे, और वही दोबारा पूछता हूँ।'] },
+    en: ['Every PYQ. See where you guess.', [`All ${pyqCount.toLocaleString('en-IN')} PYQs, 2016 to 2026, with UPSC's keys`, 'Before each answer, say how sure you are', 'Your sure-but-wrong answers come back first. 35 full mocks with −⅓.'], 'A lucky guess is risky in the exam. The app keeps a list of your guesses and asks them again.'],
+    hi: ['हर PYQ। देखिए कहाँ तुक्का लगता है।', [`2016 से 2026 तक सभी ${pyqCount.toLocaleString('en-IN')} PYQ, UPSC की आंसर-की के साथ`, 'हर जवाब से पहले बताइए कितने पक्के हैं', 'पक्के-पर-ग़लत जवाब सबसे पहले लौटते हैं। −⅓ वाले 35 फ़ुल मॉक।'], 'एग्ज़ाम में तुक्का ख़तरनाक है। ऐप आपके तुक्कों की लिस्ट रखता है और उन्हें फिर पूछता है।'] },
   ca: { shot: 'read',
-    en: ['Three cards with your morning chai.', ['Every story tied to a syllabus line, with a question', 'The facts you mark come back in revision before Prelims', 'No 40-page monthly PDF'], "Current affairs slip away by Prelims. In the app the facts come back to you. Join free, it's 10 minutes a morning."],
-    hi: ['सुबह की चाय के साथ तीन कार्ड।', ['हर ख़बर सिलेबस की लाइन से जुड़ी, एक सवाल के साथ', 'जो तथ्य आप चुनें, प्रीलिम्स से पहले रिवीज़न में लौटते हैं', '40 पेज की मंथली PDF नहीं'], 'करंट अफ़ेयर्स प्रीलिम्स तक भूल जाते हैं। ऐप में तथ्य ख़ुद लौटकर आते हैं। फ़्री में जुड़िए, सुबह बस 10 मिनट।'] },
+    en: ['Current affairs in 10 minutes a day.', ['3 short cards each morning, each linked to the syllabus', 'Facts you save come back before Prelims', 'No 200-page monthly PDF'], 'Most current affairs are forgotten by Prelims. In the app, the facts come back to you. 10 minutes a morning.'],
+    hi: ['करंट अफ़ेयर्स, रोज़ 10 मिनट में।', ['हर सुबह 3 छोटे कार्ड, हर एक सिलेबस से जुड़ा', 'जो तथ्य आप रखें, वो प्रीलिम्स से पहले लौटते हैं', '200 पेज की मंथली PDF नहीं'], 'ज़्यादातर करंट अफ़ेयर्स प्रीलिम्स तक भूल जाते हैं। ऐप में तथ्य ख़ुद लौटते हैं। सुबह बस 10 मिनट।'] },
   play: { shot: 'gov',
-    en: ['Learn it by doing it.', ['Be the Governor, sort the lists, play the GST vote', '400+ short videos and 25+ hours of audio notes', 'Every topic ends with real PYQs'], "Reading the same page again is boring. In the app you sit at the Governor's desk. Come and try it, free."],
-    hi: ['करके सीखिए।', ['राज्यपाल बनिए, लिस्ट छाँटिए, GST का वोट खेलिए', '400+ छोटे वीडियो और 25+ घंटे के ऑडियो नोट्स', 'हर टॉपिक के अंत में असली PYQ'], 'एक ही पेज बार-बार पढ़ना बोरिंग है। ऐप में आप राज्यपाल की कुर्सी पर बैठते हैं। फ़्री में आज़माइए।'] },
+    en: ['Learn by doing, not only reading.', ['Be the Governor. Sort the lists. Vote in the GST Council.', '400+ short videos. 25+ hours of audio notes.', 'Every topic ends with real PYQs'], 'You remember what you decide better than what you read. Try it free in the app.'],
+    hi: ['सिर्फ़ पढ़िए मत, करके सीखिए।', ['राज्यपाल बनिए। लिस्ट छाँटिए। GST काउंसिल में वोट कीजिए।', '400+ छोटे वीडियो। 25+ घंटे के ऑडियो नोट्स।', 'हर टॉपिक के अंत में असली PYQ'], 'जो फ़ैसला आप लेते हैं, वो पढ़े हुए से बेहतर याद रहता है। ऐप में फ़्री आज़माइए।'] },
   essay: { shot: 'essay',
-    en: ['Write the essay. Get it marked from 3 photos.', ['Skeleton, outline, first page: checked step by step', 'Margin notes like a strict teacher, minus the scolding', 'Plus: as many essays as you write'], "The Essay paper is 250 marks. Write one this week in the app and I'll mark it from three photos."],
-    hi: ['एसे लिखिए। 3 फ़ोटो से जाँच पाइए।', ['ढाँचा, आउटलाइन, पहला पेज: हर क़दम की जाँच', 'हाशिये में सख़्त टीचर जैसे नोट्स, बस डाँट के बिना', 'Plus में जितने चाहें उतने एसे'], 'एसे पेपर 250 नंबर का है। इस हफ़्ते ऐप में एक लिखिए, मैं तीन फ़ोटो से जाँच दूँगा।'] },
+    en: ['Write the essay. Get it checked from 3 photos.', ['Outline, structure, first page: checked step by step', 'Clear notes in the margin on what to fix', 'Plus: as many essays as you want'], 'The Essay paper is 250 marks. Write one this week in the app. I will check it from three photos.'],
+    hi: ['एसे लिखिए। 3 फ़ोटो से जँचवाइए।', ['आउटलाइन, ढाँचा, पहला पेज: हर क़दम की जाँच', 'हाशिये में साफ़ नोट्स, क्या सुधारना है', 'Plus में जितने चाहें उतने एसे'], 'एसे पेपर 250 नंबर का है। इस हफ़्ते ऐप में एक लिखिए। मैं तीन फ़ोटो से जाँचूँगा।'] },
   ethics: { shot: 'desk',
-    en: ['Write your case answer. Get it marked.', ['GS4 cases with stakeholders, options and a reasoned choice', 'Your answer marked on 5 parts, in minutes', 'Practice interview conversations too'], "GS4 is all about how you reason. Write your answer in the app and I'll show you where it holds and where it slips."],
-    hi: ['केस का आंसर लिखिए। जाँच पाइए।', ['GS4 केस: हितधारक, विकल्प और तर्कपूर्ण चुनाव', 'आपका आंसर 5 हिस्सों पर मिनटों में जाँचा', 'इंटरव्यू की प्रैक्टिस बातचीत भी'], 'GS4 में असली बात आपका तर्क है। ऐप में आंसर लिखिए, मैं दिखाऊँगा कहाँ मज़बूत है, कहाँ फिसलता है।'] },
+    en: ['Write your case answer. Get it checked.', ['GS4 cases: who is affected, the options, your choice', 'Your answer checked on 5 parts, in minutes', 'Practice interview talks too'], 'GS4 is about how you think it through. Write your answer in the app. I will show what works and what does not.'],
+    hi: ['केस का आंसर लिखिए। जँचवाइए।', ['GS4 केस: किस पर असर, विकल्प, आपका चुनाव', 'आपका आंसर 5 हिस्सों पर मिनटों में जाँचा', 'इंटरव्यू की प्रैक्टिस बातचीत भी'], 'GS4 में असली बात आपका तर्क है। ऐप में आंसर लिखिए। मैं दिखाऊँगा क्या ठीक है, क्या नहीं।'] },
   pod: { shot: 'pods',
-    en: ['Never prep alone again.', ['A pod of up to 8 aspirants at your stage', 'Study room together, doubts in the group', 'No ranks, no showing off'], 'Prep is a long road. In the app you get a small pod to walk it with. Join free.'],
-    hi: ['अब अकेले तैयारी नहीं।', ['आपके स्टेज के 8 तक साथियों का पॉड', 'साथ में स्टडी रूम, ग्रुप में डाउट', 'न रैंक, न दिखावा'], 'तैयारी लंबा सफ़र है। ऐप में साथ चलने को एक छोटा पॉड मिलता है। फ़्री में जुड़िए।'] },
+    en: ['You are not studying alone.', ['A study room with other aspirants', 'Ask doubts in the group', 'No ranks. No showing off.'], 'Prep is a long road. In the app you study with others. Join free.'],
+    hi: ['आप अकेले नहीं पढ़ रहे।', ['दूसरे अभ्यर्थियों के साथ स्टडी रूम', 'ग्रुप में डाउट पूछिए', 'न रैंक, न दिखावा।'], 'तैयारी लंबा सफ़र है। ऐप में दूसरों के साथ पढ़िए। फ़्री में जुड़िए।'] },
 };
 const f = F[feature];
 const [h, bullets, chotu] = f[lang];
@@ -48,8 +49,8 @@ const [h, bullets, chotu] = f[lang];
     <div class="ctas">
       <a class="btn primary" href={joinUrl(where, lang)} data-cta="join" data-where={where}>{button ?? (hi ? 'फ़्री में जुड़ें' : 'Join free')}</a>
       <PlayLink lang={lang} where={where} />
-      <a class="btn ghost" href={tourUrl(where, lang)} data-cta="tour" data-where={where}>▶ {hi ? 'पहले 6 मिनट का टूर' : 'Watch a 6-min tour first'}</a>
+      <a class="btn ghost" href={tourUrl(where, lang)} data-cta="tour" data-where={where}>▶ {hi ? '6 मिनट में ऐप देखिए' : 'See the app in 6 min'}</a>
     </div>
-    <p class="small" style="margin:10px 0 0">{hi ? 'हमेशा फ़्री वाला प्लान · कोई कार्ड नहीं · हिंदी और इंग्लिश' : 'Free forever plan · no card · English and हिंदी'}</p>
+    <p class="small" style="margin:10px 0 0">{hi ? 'हमेशा फ़्री · कोई कार्ड नहीं · हिंदी और इंग्लिश' : 'Free forever · No card · English and हिंदी'}</p>
   </div>
 </aside>

@@ -16,29 +16,29 @@ const { lang, where, what = 'page', more } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const H = {
-  page: T('Read the rest free. Just join.', 'बाक़ी हिस्सा फ़्री में पढ़िए। बस जुड़िए।'),
-  lab: T('Play this lab free. Just join.', 'यह लैब फ़्री में खेलिए। बस जुड़िए।'),
-  short: T('Watch this one free. Just join.', 'यह वीडियो फ़्री में देखिए। बस जुड़िए।'),
+  page: T('Read the rest. It is free.', 'बाक़ी हिस्सा पढ़िए। फ़्री है।'),
+  lab: T('Play this lab. It is free.', 'यह लैब खेलिए। फ़्री है।'),
+  short: T('Watch this video. It is free.', 'यह वीडियो देखिए। फ़्री है।'),
 }[what];
 ---
 <aside class="gate" data-where={where} data-no-dock>
   <p class="kick">🔒 {T('Free with a sign-up', 'फ़्री, बस साइन-अप')}</p>
   <h2>{H}</h2>
-  <p>{more ?? T('Leave your email or WhatsApp number and everything on this site opens on this device: every note, answer frame, case, lab and video. No card, no fee.',
-    'अपना ईमेल या WhatsApp नंबर दीजिए, और इस डिवाइस पर साइट का सब कुछ खुल जाएगा: हर नोट, आंसर फ़्रेम, केस, लैब और वीडियो। न कार्ड, न फ़ीस।')}</p>
+  <p>{more ?? T('Give your email or WhatsApp number. Every note, answer, case and video on this site opens on this device. No card. No fee.',
+    'अपना ईमेल या WhatsApp नंबर दीजिए। इस डिवाइस पर साइट का हर नोट, आंसर, केस और वीडियो खुल जाएगा। न कार्ड, न फ़ीस।')}</p>
   <form class="gate-form" novalidate>
     <input name="contact" type="text" inputmode="email" autocomplete="email" required aria-label={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} placeholder={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} />
     <input name="company" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <button class="btn primary" type="submit">{T('Open it free', 'फ़्री में खोलिए')}</button>
-    <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep. I can stop it any time.', 'Aspiran मेरी तैयारी के बारे में मुझे मैसेज कर सकता है। मैं कभी भी बंद कर सकता/सकती हूँ।')}</label>
+    <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep (3 short tips in a week). I can stop any time.', 'Aspiran मेरी तैयारी पर मुझे मैसेज कर सकता है (एक हफ़्ते में 3 छोटी टिप्स)। मैं कभी भी रोक सकता/सकती हूँ।')}</label>
     <p class="gate-out small" aria-live="polite"></p>
   </form>
-  <p class="small mute">{T('Want the full app too (revision, answer marking, your pod)?', 'पूरा ऐप भी चाहिए (रिवीज़न, आंसर जाँच, पॉड)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
+  <p class="small mute">{T('Want the full app (revision, answer checking)?', 'पूरा ऐप चाहिए (रिवीज़न, आंसर जाँच)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
 </aside>
 <div class="gate-done" hidden role="status">
   <p class="kick">✓ {T('Opened on this device', 'इस डिवाइस पर खुल गया')}</p>
-  <p>{T('Every note, frame, case, lab and video on this site is open for you now. Next step: join free in the app, and what you read here comes back as quick questions right before you would forget it.',
-    'इस साइट का हर नोट, फ़्रेम, केस, लैब और वीडियो अब आपके लिए खुला है। अगला क़दम: ऐप में फ़्री जुड़िए, जो यहाँ पढ़ेंगे वो भूलने से ठीक पहले छोटे सवाल बनकर लौटेगा।')}</p>
+  <p>{T('Everything on this site is open for you now. Next: join the free app. What you read here comes back as short questions, just before you forget it.',
+    'इस साइट का सब कुछ अब आपके लिए खुला है। अगला क़दम: फ़्री ऐप में जुड़िए। जो यहाँ पढ़ेंगे, वो भूलने से ठीक पहले छोटे सवाल बनकर लौटेगा।')}</p>
   <div class="ctas">
     <a class="btn primary" href={joinUrl(`unlocked-${where}`, lang)} data-cta="join" data-where={`unlocked-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')}</a>
     <PlayLink lang={lang} where={`unlocked-${where}`} />

@@ -5,6 +5,10 @@
 // (scripts/quiz.ts sends a "chotu" event), and always carries Join free. Text only, never sound.
 // Chotu sleeps from 23:30 to 07:00 IST (standing rule): eyes shut and no lines; the bar keeps a plain Join free.
 // The cross shrinks it to Chotu alone for this visit; tapping Chotu opens it again. No "AI" label anywhere.
+// 7 Dec 2026 (owner: "the Chotu pop-over at the bottom seems a distraction - take a call"): it now starts small, as Chotu
+// alone in a corner, and never opens by itself. A tap opens the bar with Join free; the cross closes it again. While
+// it is small it says nothing (no lines as you scroll). Join free stays in the header and on the page; the Play button
+// is in the hero, the price card and the end.
 import PlayLink from './PlayLink.astro';
 import ChotuFace from './ChotuFace.astro';
 import { joinUrl, tourUrl } from '../lib/links';
@@ -13,8 +17,8 @@ interface Props { lang: Lang; where: string; line?: string }
 const { lang, where, line } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
-const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you study here stays till exam day.",
-  'नमस्ते, मैं छोटू। फ़्री में जुड़िए, जो यहाँ पढ़ेंगे वो एग्ज़ाम तक याद रखवाऊँगा।');
+const first = line ?? T("Hi, I'm Chotu. Join free. I will help you remember what you study here.",
+  'नमस्ते, मैं छोटू। फ़्री में जुड़िए। जो यहाँ पढ़ेंगे, उसे याद रखने में मदद करूँगा।');
 ---
 <aside class="dock" id="dock" data-where={where} aria-label={T('Join Aspiran free', 'Aspiran से फ़्री में जुड़ें')} data-state="off"
   data-night={T('Free forever. No card. Sign up in under a minute.', 'हमेशा फ़्री। कोई कार्ड नहीं। एक मिनट में जुड़िए।')}>
@@ -84,7 +88,8 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
     said = text; lineEl.textContent = text; wake();
     dock.classList.remove('talk'); void (dock as HTMLElement).offsetWidth; dock.classList.add('talk');
   };
-  const show = () => { if (shown) return; shown = true; setState(ss.get('dock-min') ? 'min' : 'on'); wake(); ph('dock_shown', { where: dock.dataset.where }); };
+  // Small unless they opened it this visit.
+  const show = () => { if (shown) return; shown = true; setState(ss.get('dock-open') ? 'on' : 'min'); wake(); ph('dock_shown', { where: dock.dataset.where }); };
   // Shows after the first screen (or straight away on short pages), and steps aside for any big Join section on screen.
   const onScroll = () => { if (scrollY > innerHeight * 0.6 || document.body.scrollHeight < innerHeight * 1.6) show(); };
   addEventListener('scroll', onScroll, { passive: true }); setTimeout(onScroll, 1200);
@@ -97,10 +102,10 @@ const first = line ?? T("Hi, I'm Chotu. Join free and I'll make sure what you st
     }
   }, { rootMargin: '-35% 0px -35% 0px' });
   document.querySelectorAll('[data-say], [data-no-dock]').forEach((el) => io.observe(el));
-  dock.querySelector('.dock-x')!.addEventListener('click', () => { setState('min'); ss.set('dock-min', '1'); ph('dock_min'); });
+  dock.querySelector('.dock-x')!.addEventListener('click', () => { setState('min'); ss.set('dock-open', ''); ph('dock_min'); });
   dock.querySelector('.dock-chotu')!.addEventListener('click', () => {
-    if (dock.dataset.state === 'min') { setState('on'); ss.set('dock-min', ''); ph('dock_open'); return; }
-    say(HI ? 'जुड़ना फ़्री है, और रहेगा। मैं रोज़ सुबह 7 से रात 11:30 तक आपके डाउट के लिए हूँ।' : "Joining is free, and stays free. I'm here for your doubts from 7 am to 11:30 pm, every day.");
+    if (dock.dataset.state === 'min') { setState('on'); ss.set('dock-open', '1'); ph('dock_open'); return; }
+    say(HI ? 'जुड़ना फ़्री है, और रहेगा। मैं रोज़ सुबह 7 से रात 11:30 तक आपके डाउट के लिए हूँ।' : 'Joining is free, always. I help with doubts from 7 am to 11:30 pm, every day.');
   });
   // A question answered on the page (scripts/quiz.ts): Chotu says what it means, and the bar comes up if it was down.
   // If they made it small, it stays small: Chotu just hops, and the line waits for when they open him.
