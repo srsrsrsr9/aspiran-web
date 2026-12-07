@@ -154,3 +154,4 @@ html.lab-full-open .dock { display: none; }
 .lab-poster span { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; background: var(--chai); color: #FFF8F0; font: 700 16px/1 var(--sans); padding: 13px 20px; border-radius: 999px; box-shadow: 0 10px 30px #00000059; }
 .lab-stage[data-locked] .lab-poster span { background: var(--haldi); color: #1E1A16; }
 .lab-stage.inline .lab-poster { display: none; }
+.lab-acts { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>मौद्रिक नीति लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a central-bank briefing pack, newspaper graphics-desk standard, for UPSC economy prep
+   IDEA the MPC meeting room: set the rates, then read the staff projection charts for the next three years
+   PICTURE two stacked projection charts, inflation inside its 2-6% band and GDP growth, with a dashed no-change path
+   COLOUR white ground, ink, deep teal #0b5d63 for the policy path, vermilion for the tolerance breach, grey for baseline
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: charts left 60%, levers and the rate corridor right; phone: title, readout, charts, levers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#555f66,#9fb0b6);--panel:light-dark(#f2f5f5,#141f22);--line:light-dark(#d8e0e1,#26383c);--acc:#e0532b;--teal:light-dark(#0b5d63,#4fc1c8);--band:light-dark(#e3f1ef,#163033);--sea:#16496b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(19px,2.2vw,26px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.ro .bad{color:var(--acc)}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:28px}
+.chart h2{margin-bottom:2px}
+.chart .sub{margin-bottom:6px}
+.fig{position:relative;height:250px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Mukta,Inter,sans-serif;fill:var(--mute)}
+.fig .lab2{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.key i{display:inline-block;width:20px;height:0;border-top:3px solid var(--teal);vertical-align:4px;margin-right:6px}
+.key i.base{border-top:2px dashed var(--mute)}
+.key i.bd{height:10px;border:0;background:var(--band);vertical-align:-1px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0d1416)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.deck{display:flex;flex-direction:column;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.ctl output{font:700 16px Mukta,"Inter Tight",sans-serif;white-space:nowrap}
+.ctl small{display:block;color:var(--mute);font-size:13px;margin-top:-6px}
+.corr{display:grid;gap:4px;margin-top:6px}
+.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:14px}
+.cr .t{position:relative;height:16px;background:var(--line);border-radius:8px}
+.cr .t i{position:absolute;top:-3px;width:4px;height:22px;border-radius:2px;background:var(--ink)}
+.cr .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.liq{margin-top:10px;font-size:14px}
+.liq .bar{position:relative;height:12px;background:var(--line);border-radius:6px;margin-top:4px}
+.liq .bar i{position:absolute;top:0;height:12px;border-radius:6px}
+.liq .bar u{position:absolute;left:50%;top:-3px;height:18px;border-left:2px solid var(--ink)}
+.emi{margin-top:10px;font-size:15px}
+.emi b{font:800 20px Mukta,"Inter Tight",sans-serif}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:8px 36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute)}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.tools{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.tools th,.tools td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tools th{font-size:13px;color:var(--mute);font-weight:600}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bcd9ea;max-width:70ch;margin:8px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.concept{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.concept p{font-size:15px;color:#d5e7f1;flex:1}
+.concept button{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.concept button:hover{background:rgba(255,255,255,.12)}
+.qs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}header.top{grid-template-columns:minmax(0,1fr)}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ro{position:sticky;top:0;z-index:5}.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.deck{display:flex}.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro>div{padding:8px 10px}.ro b{font-size:19px}.fig{height:210px}.tools{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+
+/* mobile pass: compact sticky readouts */
+@media(max-width:620px){.ro{box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.ro>div{padding:6px 8px}.ro span{font-size:12px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ro b{font-size:18px;margin:1px 0}.ro b~span:not(:has(.cat,.bad)){display:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>मौद्रिक नीति लैब</h1>
+    <p>आप मौद्रिक नीति समिति के अध्यक्ष हैं। अर्थव्यवस्था पर कोई झटका लाइए, रेपो दर, CRR, SLR और खुले बाज़ार की क्रियाएँ तय कीजिए, और अगले तीन वर्षों में मुद्रास्फीति, वृद्धि और रुपये का स्टाफ़ अनुमान देखिए।</p>
+  </div>
+  <div class="ro" aria-live="polite">
+    <div><span>अधिकतम मुद्रास्फीति</span><b id="rPk">6.1%</b><span id="rPkT">लक्ष्य 4%</span></div>
+    <div><span>2–6% के दायरे में तिमाहियाँ</span><b id="rIn">12 / 12</b><span>अगले 3 वर्ष</span></div>
+    <div><span>औसत वृद्धि</span><b id="rG">6.5%</b><span id="rGt">GDP प्रति वर्ष</span></div>
+    <div><span>रुपया</span><b id="rFx">0%</b><span>डॉलर के मुक़ाबले, 3 वर्ष</span></div>
+  </div>
+</header>
+
+<main class="lab wrap">
+  <section class="chart">
+    <h2 id="hInf">मुद्रास्फीति</h2>
+    <p class="sub" id="sInf">CPI मुद्रास्फीति, % प्रति वर्ष, आपके निर्णय के बाद तिमाही-दर-तिमाही</p>
+    <div class="fig" id="fInf"><svg id="cInf"></svg></div>
+    <div class="key"><span><i></i>आपकी नीति के साथ</span><span><i class="base"></i>अगर आप कुछ न बदलें</span><span><i class="bd"></i>सहनशीलता दायरा 2–6%</span></div>
+    <h2 id="hG">वृद्धि</h2>
+    <p class="sub">वास्तविक GDP वृद्धि, % प्रति वर्ष</p>
+    <div class="fig" id="fG"><svg id="cG"></svg></div>
+    <div class="grp" style="margin-top:14px">
+      <h3>अर्थव्यवस्था पर झटका लाइए</h3>
+      <div class="seg" id="shocks"></div>
+    </div>
+  </section>
+
+  <aside class="deck">
+    <div class="grp">
+      <h3>नीतिगत दरें</h3>
+      <div class="ctl"><label for="repo">रेपो दर <output id="oRepo">5.50%</output></label><input type="range" id="repo" min="3" max="9" step="0.25" value="5.5"><small id="stance">तटस्थ रुख़</small></div>
+      <div class="corr" id="corr"></div>
+      <p class="sub" id="rule" style="margin-top:8px"></p>
+    </div>
+    <div class="grp">
+      <h3>तरलता</h3>
+      <div class="ctl"><label for="crr">CRR <output id="oCrr">3.00%</output></label><input type="range" id="crr" min="2" max="6" step="0.25" value="3"><small>जमा का वह हिस्सा जो बैंकों को RBI के पास रखना होता है, बिना किसी ब्याज के</small></div>
+      <div class="ctl"><label for="slr">SLR <output id="oSlr">18%</output></label><input type="range" id="slr" min="15" max="25" step="0.5" value="18"><small>जमा का वह हिस्सा जो बैंकों को सरकारी बॉन्ड, सोने या नक़दी में रखना होता है</small></div>
+      <div class="ctl"><label for="omo">खुले बाज़ार की क्रियाएँ <output id="oOmo">कोई नहीं</output></label><input type="range" id="omo" min="-2" max="2" step="0.5" value="0"><small>नक़दी सोखने के लिए बॉन्ड बेचें, या नक़दी डालने के लिए बॉन्ड ख़रीदें (₹ लाख करोड़)</small></div>
+      <div class="liq"><span id="liqT">बैंकिंग प्रणाली की तरलता</span><div class="bar"><i id="liqB"></i><u></u></div></div>
+    </div>
+    <div class="grp">
+      <h3>कर्ज़ लेने वाले पर असर</h3>
+      <div class="emi" id="emi"></div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap row3">
+  <div class="card"><h2>अनुमान ऐसा क्यों दिखता है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="sub"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="wrap" style="padding-bottom:36px">
+  <div class="card">
+    <h2>एक नज़र में RBI के औज़ार</h2>
+    <table class="tools stack"><thead><tr><th>औज़ार</th><th>यह क्या है</th><th>मुद्रास्फीति ठंडी करने के लिए</th></tr></thead><tbody>
+      <tr><td>रेपो दर</td><td>वह दर जिस पर RBI सरकारी बॉन्ड के बदले बैंकों को रातभर के लिए उधार देता है। मुख्य नीतिगत संकेत।</td><td>बढ़ाएँ</td></tr>
+      <tr><td>स्थायी जमा सुविधा (SDF)</td><td>गलियारे का निचला छोर: बैंक बिना गिरवी के अपनी अतिरिक्त नक़दी RBI के पास रेपो से 0.25% कम दर पर रखते हैं।</td><td>रेपो के साथ बढ़ती है</td></tr>
+      <tr><td>सीमांत स्थायी सुविधा (MSF), बैंक दर</td><td>गलियारे का ऊपरी छोर: रेपो से 0.25% अधिक पर आपात उधार, SLR बॉन्ड के बदले भी।</td><td>रेपो के साथ बढ़ती है</td></tr>
+      <tr><td>CRR</td><td>शुद्ध माँग और सावधि देयताओं के अनुपात में वह नक़दी जो बैंकों को RBI के पास रखनी होती है।</td><td>बढ़ाएँ</td></tr>
+      <tr><td>SLR</td><td>तरल परिसंपत्तियाँ जो बैंकों को ख़ुद रखनी होती हैं, ज़्यादातर सरकारी बॉन्ड।</td><td>बढ़ाएँ</td></tr>
+      <tr><td>खुले बाज़ार की क्रियाएँ</td><td>टिकाऊ तरलता बदलने के लिए सरकारी बॉन्ड की सीधी ख़रीद या बिक्री।</td><td>बॉन्ड बेचें</td></tr>
+      <tr><td>परिवर्ती दर रेपो और रिवर्स रेपो नीलामी</td><td>तरलता समायोजन सुविधा के तहत बारीक समायोजन।</td><td>रिवर्स रेपो से नक़दी सोखें</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: आठ विचार जो यह लैब दिखाती है</h2>
+    <p>हर बटन एक झटका और एक नीति तय करता है, ताकि विचार चार्ट में दिखे।</p>
+    <div class="cgrid" id="concepts"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<p class="foot wrap">यह एक शिक्षण मॉडल है, जिसके गुणांक काल्पनिक पर यथार्थवादी हैं: नीति को असर दिखाना शुरू करने में लगभग दो तिमाहियाँ लगती हैं, संभावित वृद्धि 6.5% और तटस्थ वास्तविक दर 1.5% मानी गई है। शुरुआती दरें उदाहरण के लिए हैं, ये RBI की आज की वास्तविक दरें नहीं हैं। ढाँचे के तथ्य (2–6% दायरे के साथ 4% CPI लक्ष्य, छह सदस्यीय MPC, रेपो के दोनों ओर 25 आधार अंकों का गलियारा) संशोधित RBI अधिनियम, 1934 के अनुसार हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const N=12,POT=6.5,RSTAR=1.5,TGT=4,R0=5.5;
+const S={repo:5.5,crr:3,slr:18,omo:0,shock:'food',done:new Set(),moved:false};
+const SH={none:['कोई झटका नहीं',{}],food:['ख़राब मानसून के बाद खाद्य कीमतों में उछाल',{s:2.6}],oil:['तेल की कीमतों का झटका',{s:1.8,d:-0.8}],boom:['क़र्ज़ से बढ़ा माँग का उछाल',{d:1.6,dk:0.85}],fed:['अमेरिकी फ़ेड दरें बढ़ाता है, पैसा भारत से निकलता है',{f:7}],slump:['महामारी जैसी मंदी',{d:-6,dk:0.55,s:-0.5}]};
+function sim(p){
+  const sh=SH[S.shock][1];
+  const L=1+(3-p.crr)*0.8+p.omo;
+  const wacr=clamp(p.repo-0.25*clamp(L/1.5,-1,1),p.repo-0.25,p.repo+0.25);
+  let y=[0,0],pc=TGT,out={inf:[],g:[],fx:0,wacr,L};
+  let rr=[R0-TGT-0.12,R0-TGT-0.12],fxc=0,yprev=0;
+  for(let t=0;t<=N;t++){
+    const s=(sh.s||0)*(t===0?0.5:Math.pow(0.65,t-1)),d=(sh.d||0)*Math.pow(sh.dk||0.6,t),f=(sh.f||0)*Math.pow(0.5,t);
+    const dep=f*0.5-0.9*(wacr-(R0-0.12))*(t<1?0.5:1)/4;
+    fxc+=dep;
+    const inf=pc+s;
+    out.inf.push(inf);
+    const yt=y[y.length-1];
+    out.g.push(POT+0.9*yt+1.6*(yt-yprev));
+    yprev=yt;
+    const Eexp=0.5*inf+0.5*TGT;
+    rr.push(wacr-Eexp);
+    const ynew=0.7*yt-0.28*(rr[rr.length-3]-RSTAR)+d*0.45-0.05*(p.slr-18)+0.04*dep;
+    y.push(ynew);
+    pc=0.68*pc+0.32*TGT+0.3*yt+0.12*Math.max(0,dep)+0.4*s;
+  }
+  out.fx=fxc;
+  return out;
+}
+/* charts */
+function chart(svg,data,base,lo,hi,band,fmt,lab){
+  const W=svg.clientWidth,H=svg.clientHeight,m={l:40,r:W<520?44:96,t:12,b:26};
+  const x=i=>m.l+i*(W-m.l-m.r)/N,y=v=>m.t+(hi-v)*(H-m.t-m.b)/(hi-lo);
+  let s='';
+  if(band)s+='<rect x="'+m.l+'" y="'+y(band[1])+'" width="'+(W-m.l-m.r)+'" height="'+Math.max(0,y(band[0])-y(band[1]))+'" fill="var(--band)"/>';
+  const step=hi-lo>12?4:2;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+='<path d="M'+m.l+' '+y(v)+'H'+(W-m.r)+'" stroke="var(--line)"/><text x="'+(m.l-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+  if(band)s+='<path d="M'+m.l+' '+y(TGT)+'H'+(W-m.r)+'" stroke="var(--teal)" stroke-opacity=".5" stroke-dasharray="2 4"/>';
+  for(let i=0;i<=N;i+=W<520?4:2)s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+(i===0?'अभी':'Q'+i)+'</text>';
+  const path=a=>'M'+a.map((v,i)=>x(i).toFixed(1)+' '+y(clamp(v,lo,hi)).toFixed(1)).join('L');
+  s+='<path d="'+path(base)+'" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>';
+  s+='<path d="'+path(data)+'" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round"/>';
+  if(band)data.forEach((v,i)=>{if(v>band[1]||v<band[0])s+='<circle cx="'+x(i)+'" cy="'+y(clamp(v,lo,hi))+'" r="5" fill="var(--acc)"/>';});
+  const last=data[N];s+='<text class="lab2" x="'+(x(N)+8)+'" y="'+(y(clamp(last,lo,hi))+4)+'">'+fmt(last)+(W<520?'':' '+lab)+'</text>';
+  svg.innerHTML=s;
+}
+let CUR,BASE;
+function draw(){
+  chart($('cInf'),CUR.inf,BASE.inf,0,12,[2,6],v=>v.toFixed(1)+'%','3 वर्ष बाद');
+  const all=CUR.g.concat(BASE.g),lo=Math.min(-2,Math.floor(Math.min(...all)/2)*2),hi=Math.max(10,Math.ceil(Math.max(...all)/2)*2);
+  chart($('cG'),CUR.g,BASE.g,lo,hi,null,v=>v.toFixed(1)+'%','3 वर्ष बाद');
+}
+const roI=new ResizeObserver(()=>draw());
+/* render */
+function emi(rate){const P=5000000,n=240,r=rate/1200;return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+function render(){
+  CUR=sim(S);BASE=sim({repo:R0,crr:3,slr:18,omo:0});
+  draw();
+  const pk=Math.max(...CUR.inf),inb=CUR.inf.slice(1).filter(v=>v>=2&&v<=6).length,ag=CUR.g.slice(1).reduce((a,b)=>a+b,0)/N;
+  $('rPk').textContent=pk.toFixed(1)+'%';$('rPk').className=pk>6?'bad':'';
+  $('rIn').textContent=inb+' / '+N;$('rG').textContent=ag.toFixed(1)+'%';$('rGt').textContent=ag<5?'संभावित 6.5% से नीचे':'GDP प्रति वर्ष';
+  const fx=CUR.fx;$('rFx').textContent=(fx>0?'−':'+')+Math.abs(fx).toFixed(1)+'%';
+  const minI=Math.min(...CUR.inf.slice(1));
+  $('hInf').textContent=pk>6?'मुद्रास्फीति 6% के दायरे से ऊपर निकल जाती है':minI<2?'मुद्रास्फीति 2% के दायरे से नीचे गिर जाती है':'मुद्रास्फीति 2–6% के दायरे में रहती है';
+  const ming=Math.min(...CUR.g.slice(1));
+  $('hG').textContent=ming<3?'वृद्धि गिरकर '+ming.toFixed(1)+'%':ag<5.8?'वृद्धि धीमी होकर औसतन '+ag.toFixed(1)+'%':ag>7.2?'वृद्धि तेज़ होकर '+ag.toFixed(1)+'%':'वृद्धि अपनी 6.5% संभावित दर के पास रहती है';
+  /* controls */
+  const set=(id,v,a,b)=>{const e=$(id);e.value=v;e.style.setProperty('--p',((v-a)/(b-a)*100)+'%');};
+  set('repo',S.repo,3,9);set('crr',S.crr,2,6);set('slr',S.slr,15,25);set('omo',S.omo,-2,2);
+  $('oRepo').textContent=S.repo.toFixed(2)+'%';$('oCrr').textContent=S.crr.toFixed(2)+'%';$('oSlr').textContent=S.slr+'%';
+  $('oOmo').textContent=S.omo===0?'कोई नहीं':(S.omo>0?'ख़रीदें ₹':'बेचें ₹')+Math.abs(S.omo)+' लाख करोड़';
+  $('stance').textContent=(S.repo<5.25?'उदार':S.repo<=6?'तटस्थ':'सख़्त')+' रुख़ · वास्तविक रेपो लगभग '+(S.repo-CUR.inf[0]).toFixed(1)+'% आज की मुद्रास्फीति के मुक़ाबले';
+  const c=[['SDF (निचला छोर)',S.repo-0.25],['रेपो',S.repo],['MSF, बैंक दर',S.repo+0.25],['कॉल मनी (WACR)',CUR.wacr]];
+  $('corr').innerHTML=c.map(r=>'<div class="cr"><span>'+r[0]+'</span><div class="t"><i style="left:calc('+((r[1]-2.5)/7*100).toFixed(1)+'% - 2px);'+(r[0].startsWith('कॉल')?'background:var(--acc)':'')+'"></i></div><span class="v">'+r[1].toFixed(2)+'%</span></div>').join('');
+  const tay=R0+1.5*(CUR.inf[0]-TGT)+0.5*0+(SH[S.shock][1].d||0)*0.5;
+  $('rule').textContent='टेलर जैसा एक सरल नियम इस झटके के लिए लगभग इतनी रेपो दर सुझाएगा: '+clamp(tay,3,9).toFixed(2)+'%।';
+  const L=CUR.L;$('liqT').textContent='बैंकिंग प्रणाली की तरलता: '+(L>0.3?'अधिशेष':L<-0.3?'कमी':'लगभग संतुलन')+' , लगभग ₹'+Math.abs(L).toFixed(1)+' लाख करोड़';
+  const lb=$('liqB');const w=clamp(Math.abs(L)/4*50,0,50);lb.style.left=(L>=0?50:50-w)+'%';lb.style.width=w+'%';lb.style.background=L>=0?'var(--teal)':'var(--acc)';
+  const lr=S.repo+2.75,e1=emi(lr),e0=emi(R0+2.75);
+  $('emi').innerHTML='रेपो से जुड़ा गृह ऋण लगभग <b>'+lr.toFixed(2)+'%</b><br>₹50 लाख पर 20 वर्ष की EMI: <b>'+inr(e1)+'</b> प्रति माह'+(Math.abs(e1-e0)>1?' ('+(e1>e0?'+':'−')+inr(Math.abs(e1-e0)).slice(1)+' , 5.50% रेपो के मुक़ाबले)':'');
+  document.querySelectorAll('#shocks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.shock));
+  $('why').innerHTML=why().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+function why(){
+  const L=[],k=S.shock;
+  if(k==='food')L.push('खाद्य कीमतों का झटका आपूर्ति का झटका है: अर्थव्यवस्था के गरम हुए बिना कीमतें उछलती हैं। दरें बढ़ाने से सब्ज़ियाँ ज़्यादा नहीं उगतीं, इसलिए RBI मुख्य रूप से दूसरे दौर के असर रोकने के लिए क़दम उठाता है, जब मज़दूरी और अपेक्षाएँ कोर मुद्रास्फीति को ऊपर धकेलती हैं।');
+  if(k==='oil')L.push('तेल का झटका कीमतें बढ़ाता है और साथ ही वृद्धि घटाता है, यही मुद्रास्फीतिजनित मंदी (स्टैगफ़्लेशन) की दुविधा है: सख़्ती मुद्रास्फीति से लड़ती है पर मंदी को गहरा करती है।');
+  if(k==='boom')L.push('माँग का उछाल उत्पादन को संभावित स्तर से ऊपर ले जाता है और कुछ तिमाहियों बाद मुद्रास्फीति आती है। यहीं दरें बढ़ाना सबसे अच्छा काम करता है।');
+  if(k==='fed')L.push('जब अमेरिका दरें बढ़ाता है, निवेशक पैसा निकालते हैं, रुपया कमज़ोर होता है और आयातित वस्तुएँ महँगी होती हैं। रेपो बढ़ाने से दरों का अंतर घटता है और रुपया सँभलता है, पर वृद्धि की क़ीमत पर। यह असंभव त्रयी का असर है: भारत अपनी ब्याज दर, विनिमय दर और पूँजी प्रवाह, तीनों को एक साथ पूरी तरह नियंत्रित नहीं कर सकता।');
+  if(k==='slump')L.push('मंदी में माँग ढह जाती है और मुद्रास्फीति गिरती है। दरें घटाना और तरलता डालना (CRR घटाना, बॉन्ड ख़रीदना) गिरावट को थामता है।');
+  if(k==='none')L.push('बिना झटके के, रेपो को तटस्थ स्तर (लक्ष्य मुद्रास्फीति जमा तटस्थ वास्तविक दर, लगभग 5.5%) के पास रखने से मुद्रास्फीति 4% पर और वृद्धि संभावित स्तर पर रहती है।');
+  L.push('नीति देर से असर करती है: रेपो कॉल मनी दर को तुरंत बदलता है, पर ऋण, ख़र्च और कीमतें दो या अधिक तिमाहियों में प्रतिक्रिया देते हैं। इसीलिए दोनों रेखाएँ कुछ समय बाद ही अलग होती हैं।');
+  if(S.crr!==3||S.omo!==0)L.push('CRR और OMO तरलता के ज़रिए काम करते हैं: अधिशेष कॉल मनी दर को गलियारे के निचले छोर की ओर खींचता है, कमी उसे ऊपरी छोर की ओर धकेलती है।');
+  if(S.slr>18)L.push('ऊँचा SLR बैंकों का पैसा सरकारी बॉन्ड में बाँध देता है, जिससे व्यवसायों को देने के लिए कम बचता है: यह वित्तीय दमन का एक रूप है।');
+  return L;
+}
+const CH=[
+ ['खाद्य मुद्रास्फीति को दायरे के भीतर लौटाएँ','खाद्य झटके के बाद, Q5 से हर तिमाही 2% और 6% के बीच।',()=>S.shock==='food'&&CUR.inf.slice(5).every(v=>v>=2&&v<=6)],
+ ['मंदी के बिना उछाल को क़ाबू करें','माँग का उछाल: मुद्रास्फीति 5% से नीचे रहे और वृद्धि कभी 5.5% से नीचे न जाए।',()=>S.shock==='boom'&&Math.max(...CUR.inf)<5&&Math.min(...CUR.g.slice(1))>=5.5],
+ ['अर्थव्यवस्था को मंदी से उबारें','महामारी जैसी मंदी में औसत वृद्धि 5.5% या अधिक।',()=>S.shock==='slump'&&CUR.g.slice(1).reduce((a,b)=>a+b,0)/N>=5.5],
+ ['रुपये की रक्षा करें','फ़ेड के झटके में रुपया 3% से कम गिरे।',()=>S.shock==='fed'&&CUR.fx<3],
+ ['कॉल दर को गलियारे के निचले छोर तक ले जाएँ','प्रणाली को तरलता से भर दें।',()=>Math.abs(CUR.wacr-(S.repo-0.25))<0.01]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+$('shocks').innerHTML=Object.keys(SH).map(k=>'<button data-s="'+k+'">'+SH[k][0]+'</button>').join('');
+document.querySelectorAll('#shocks button').forEach(b=>b.onclick=()=>{S.shock=b.dataset.s;render();});
+['repo','crr','slr','omo'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;render();}));
+const CON=[
+ ['मुद्रास्फीति लक्ष्यीकरण','4% की CPI मुद्रास्फीति, 2% से 6% के दायरे के साथ, जिसे सरकार RBI अधिनियम के तहत तय करती है। लगातार तीन तिमाहियाँ दायरे से बाहर रहना विफलता माना जाता है।',{shock:'none',repo:5.5}],
+ ['मौद्रिक नीति समिति','छह सदस्य, तीन RBI से और तीन सरकार द्वारा नियुक्त; गवर्नर के पास निर्णायक मत है।',{shock:'boom',repo:6.5}],
+ ['असर पहुँचने में देरी','दरें आज बदलती हैं; ख़र्च और कीमतें दो या अधिक तिमाहियों बाद बदलती हैं।',{shock:'boom',repo:7}],
+ ['आपूर्ति बनाम माँग वाली मुद्रास्फीति','दरें बढ़ाना माँग पर अंकुश लगाता है, फ़सल की बर्बादी पर नहीं। खाद्य झटके की तुलना उछाल से कीजिए।',{shock:'food',repo:6.5}],
+ ['मुद्रास्फीतिजनित मंदी','तेल का झटका एक साथ कीमतें बढ़ाता है और वृद्धि घटाता है।',{shock:'oil',repo:6}],
+ ['तरलता समायोजन सुविधा','रेपो, SDF और MSF एक गलियारा बनाते हैं; तरलता तय करती है कि कॉल दर उसमें कहाँ रहेगी।',{shock:'none',repo:5.5,omo:2,crr:2}],
+ ['असंभव त्रयी','मुक्त पूँजी प्रवाह, स्थिर विनिमय दर और स्वतंत्र ब्याज दर नीति, तीनों एक साथ संभव नहीं।',{shock:'fed',repo:6.5}],
+ ['भारतीय ढंग की मात्रात्मक सहजता','मंदी में CRR घटाना और बॉन्ड ख़रीदना (OMO ख़रीद) टिकाऊ तरलता डालता है।',{shock:'slump',repo:4,crr:2,omo:2}]];
+$('concepts').innerHTML=CON.map((c,i)=>'<div class="concept"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+i+'">दिखाइए</button></div>').join('');
+document.querySelectorAll('#concepts button').forEach(b=>b.onclick=()=>{const c=CON[+b.dataset.k][2];Object.assign(S,{crr:3,slr:18,omo:0},c);render();$('fInf').scrollIntoView({behavior:'smooth',block:'center'});});
+$('qs').innerHTML=['मौद्रिक नीति माँग-जनित मुद्रास्फीति की तुलना में खाद्य मुद्रास्फीति के विरुद्ध कम प्रभावी क्यों है?','समझाइए कि नीतिगत दर का गलियारा और तरलता क्रियाएँ रेपो दर का असर अर्थव्यवस्था तक कैसे पहुँचाती हैं।','असंभव त्रयी क्या है, और जब अमेरिकी फ़ेडरल रिज़र्व दरें बढ़ाता है तो यह RBI को कैसे बाँधती है?'].map(q=>'<div><h3 style="color:#fff">अभ्यास प्रश्न</h3><p>'+q+'</p></div>').join('');
+roI.observe($('fInf'));roI.observe($('fG'));
+render();
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#fInf',ro:'.ro',zone:'.deck'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'मौद्रिक नीति लैब',
+ picture:'section.chart',
+ float:['.ro'],floatAt:'strip',
+ reveal:'#concepts button,#shocks button',
+ peek:'clamp(200px,37dvh,310px)',
+ tabs:[
+  {label:'दरें',icon:'sliders',items:['.deck .grp:nth-of-type(1)']},
+  {label:'तरलता',icon:'layers',items:['.deck .grp:nth-of-type(2)']},
+  {label:'झटके',icon:'scale',items:['section.chart>.grp']},
+  {label:'कर्ज़दार',icon:'chart',items:['.deck .grp:nth-of-type(3)']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child',()=>document.querySelector('table.tools').closest('section'),'.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>section.chart{display:flex;flex-direction:column;padding:6px 12px 4px;overflow:hidden}
+#pa section.chart>h2{font-size:15px!important;margin:2px 0 0}
+#pa section.chart>.fig{flex:1 1 0;height:auto!important;min-height:0}
+#pa section.chart>.key{margin:2px 0 4px;font-size:12px;gap:2px 12px}`
+});
+</script><!--/PHONE-->
+</body>
+</html>
