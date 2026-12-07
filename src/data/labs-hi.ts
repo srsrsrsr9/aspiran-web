@@ -1,4 +1,4 @@
-// Hindi labs (7 Dec 2026, batch 1 of the Hindi pass: 17 of 108). Files: public/labs/play/hi/<slug>.html.
+// Hindi labs (7 Dec 2026, batches 1-2 of the Hindi pass: 37 of 108). Files: public/labs/play/hi/<slug>.html.
 // Same code as the English lab, every on-screen string in Hindi. The rest arrive in later batches.
 export type LabHi = { slug: string; title: string; hook: string };
 
@@ -20,6 +20,26 @@ export const LABS_HI: LabHi[] = [
   {slug: "policy", title: "मौद्रिक नीति", hook: "MPC की बैठक में बैठिए। रेपो दर तय कीजिए और अनुमान पढ़िए।"},
   {slug: "gst", title: "GST शृंखला", hook: "किसी उत्पाद को दुकान तक ले जाइए। इनपुट टैक्स क्रेडिट, चरण-दर-चरण।"},
   {slug: "msp", title: "MSP और मूल्य नियंत्रण", hook: "गेहूँ मंडी में न्यूनतम मूल्य तय कीजिए। किसे लाभ, कौन छूट जाता है?"},
+  {slug: "deficit", title: "बजट घाटा", hook: "\"बजट एक नज़र में\" को नया रूप दीजिए: राजकोषीय, राजस्व और प्राथमिक घाटा।"},
+  {slug: "gdp", title: "GDP लेखा", hook: "GVA से NNP तक, GDP को खंड-दर-खंड बनाइए।"},
+  {slug: "cpi", title: "मुद्रास्फीति की टोकरी", hook: "खाद्य कीमतें बढ़ाइए और देखिए कि मुख्य मुद्रास्फीति कैसे पीछे आती है।"},
+  {slug: "bank", title: "बैंक की बैलेंस शीट", hook: "डूबे ऋणों के लिए प्रावधान चाहिए, और प्रावधान पूँजी खा जाते हैं। एक बैंक चलाइए।"},
+  {slug: "moneymult", title: "मुद्रा सृजन", hook: "एक जमा कैसे कई ऋण बनती है, और CRR इसे कहाँ रोकता है।"},
+  {slug: "bond", title: "बॉन्ड की कीमत", hook: "दरें ऊपर, कीमतें नीचे। खींचकर देखिए क्यों।"},
+  {slug: "rupee", title: "रुपया और भुगतान संतुलन", hook: "विदेशी मुद्रा डेस्क चलाइए। RBI कब दख़ल देता है?"},
+  {slug: "tariff", title: "टैरिफ़", hook: "आयात पर कर: किसे लाभ, कौन चुकाता है, और क्या खोता है।"},
+  {slug: "multiplier", title: "राजकोषीय गुणक", hook: "सरकारी ख़र्च का एक रुपया, और वह आगे कहाँ जाता है।"},
+  {slug: "debt", title: "सार्वजनिक ऋण", hook: "वृद्धि, ब्याज और घाटे: ऋण अनुपात बढ़ता है या घटता है?"},
+  {slug: "interest", title: "वास्तविक प्रतिफल", hook: "₹1 लाख बढ़ाइए, फिर उसकी दौड़ मुद्रास्फीति से कराइए।"},
+  {slug: "laffer", title: "कर दर", hook: "दर बढ़ाइए। क्या राजस्व हमेशा साथ बढ़ता है?"},
+  {slug: "buffer", title: "खाद्य बफ़र स्टॉक", hook: "बहुत कम अनाज संकट है, बहुत ज़्यादा सड़ जाता है। सही दायरा खोजिए।"},
+  {slug: "monopoly", title: "प्रतिस्पर्धा", hook: "एक विक्रेता बनाम कई: कीमतें, उत्पादन और प्रतिस्पर्धा आयोग।"},
+  {slug: "labour", title: "रोज़गार आँकड़े", hook: "LFPR, WPR और बेरोज़गारी: PLFS को अर्थशास्त्री की तरह पढ़िए।"},
+  {slug: "lorenz", title: "असमानता", hook: "लॉरेंज़ वक्र खींचिए और उससे गिनी पढ़िए।"},
+  {slug: "poverty", title: "ग़रीबी रेखा", hook: "रेखा खिसकाइए और देखिए कि कौन ग़रीब गिना जाता है।"},
+  {slug: "pds", title: "कल्याण लक्ष्यीकरण", hook: "बहिष्करण या समावेशन त्रुटि: चुनिए कि कौन-सी ग़लती आप सह सकते हैं।"},
+  {slug: "monsoon", title: "मानसून", hook: "IMD का मौसम चार्ट चलाइए: द्रोणी, सोमाली जेट, मानसून का आगमन।"},
+  {slug: "enso", title: "एल नीनो", hook: "प्रशांत को एल नीनो या ला नीना की ओर धकेलिए और भारत की वर्षा देखिए।"},
 ];
 
 export const labHi = (slug: string) => LABS_HI.find((l) => l.slug === slug);

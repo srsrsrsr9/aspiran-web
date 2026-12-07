@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>बजट घाटा लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Libre+Franklin:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics-desk explainer of the Union Budget for exam prep
+   IDEA the Budget at a Glance table turned into two stacked columns you can reshape, earnings against spending, the gap is borrowing
+   PICTURE two tall stacked columns with brackets marking fiscal, revenue, effective revenue and primary deficits; a debt path chart beside the meters
+   COLOUR pale pink ground #ffe3dc bands, ink, teal #0d7680 for receipts, claret #990f3d for spending, hatched borrowing
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: columns left 55%, line-item sliders right; meters and debt chart below; phone stacks with columns first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1512);--ink:light-dark(#1a1817,#f1e9e5);--mute:light-dark(#5c5653,#b4a8a2);--pink:light-dark(#ffe3dc,#2a1f1b);--line:light-dark(#e6d5cf,#3d2f29);--teal:light-dark(#0d7680,#4fb7c0);--claret:light-dark(#990f3d,#e0607f);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+.band{background:var(--pink)}
+header.top{padding-block:24px 16px}
+header.top p{color:var(--mute);max-width:66ch;margin-top:8px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px/1.2 Mukta,"Libre Franklin",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-block:20px 28px}
+.fig{position:relative;height:560px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px Mukta,"Libre Franklin",sans-serif;fill:var(--ink)}
+.fig text.m{fill:var(--mute);font-weight:500;font-size:13px}
+.fig text.w{fill:#fff}
+.fig text.h{paint-order:stroke;stroke:var(--pink);stroke-width:6px;stroke-linejoin:round}
+.items h3{margin:14px 0 2px}
+.items h3:first-child{margin-top:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:2px 10px;align-items:center}
+.it label{font-size:15px;font-weight:600}
+.it output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it input{grid-column:1/-1}
+.it small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--ink));margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--ink))}
+.meters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.mt{display:grid;grid-template-columns:11em minmax(0,1fr) 5em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mt .bar{position:relative;height:18px;background:var(--pink);border-radius:3px}
+.mt .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--claret);border-radius:3px}
+.mt .bar u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--ink)}
+.mt b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px}
+.mt span small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.dfig{position:relative;height:260px}
+.dfig svg{position:absolute;inset:0;width:100%;height:100%}
+.dfig text{font:13px Mukta,"Libre Franklin",sans-serif;fill:var(--mute)}
+.dfig .k{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sub{font-size:14px;color:var(--mute)}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px 36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-block:28px}
+.qs div{border-left:3px solid var(--claret);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.lab,.meters,.row3{grid-template-columns:minmax(0,1fr)}.fig{height:500px}}
+@media(max-width:560px){.mt{grid-template-columns:8.5em minmax(0,1fr) 4.2em}.fig{height:470px}}
+</style>
+</head>
+<body>
+<div class="band">
+<header class="top wrap">
+  <h1 id="title">सरकार ₹15.7 लाख करोड़ उधार लेती है, GDP का 4.4%</h1>
+  <p>केंद्रीय बजट को मद-दर-मद नए सिरे से बनाइए। सरकार अपनी कमाई से ऊपर जो भी रुपया ख़र्च करती है, वह उधार लेना पड़ता है। साथ-साथ चारों घाटे, FRBM लक्ष्य और सार्वजनिक ऋण की राह बदलते देखिए।</p>
+  <div class="pre" id="pre"></div>
+</header>
+</div>
+
+<main class="wrap lab">
+  <section>
+    <div class="fig" id="fig"><svg id="cols" role="img" aria-label="प्राप्तियाँ और व्यय खड़े स्तंभों में, घाटों के निशान के साथ"></svg></div>
+    <p class="sub">₹ लाख करोड़। शुरुआती आँकड़े 2025-26 के पूर्णांकित बजट अनुमान हैं।</p>
+  </section>
+  <aside class="items" id="items"></aside>
+</main>
+
+<div class="band">
+<section class="wrap meters">
+  <div>
+    <h2>चारों घाटे, GDP के % में</h2>
+    <p class="sub" style="margin:4px 0 8px">टूटी रेखा: FRBM लक्ष्य, जहाँ है</p>
+    <div id="meters"></div>
+  </div>
+  <div>
+    <h2 id="dTitle">ऋण की राह</h2>
+    <p class="sub" style="margin:4px 0 8px">केंद्र सरकार का ऋण, GDP के % में, यदि यह घाटा और सांकेतिक GDP वृद्धि छह वर्ष तक बनी रहे</p>
+    <div class="it"><label for="ng">सांकेतिक GDP वृद्धि</label><output id="oNg">10.1%</output><input type="range" id="ng" min="4" max="14" step="0.1" value="10.1"></div>
+    <div class="dfig" id="dfig"><svg id="debt"></svg></div>
+  </div>
+</section>
+</div>
+
+<section class="wrap row3">
+  <div class="card"><h2>आँकड़े क्या कहते हैं</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="sub"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="wrap">
+  <div class="card">
+    <h2>याद रखने योग्य परिभाषाएँ</h2>
+    <ul class="why">
+      <li><b>राजकोषीय घाटा</b> = कुल व्यय − (राजस्व प्राप्तियाँ + गैर-ऋण पूँजीगत प्राप्तियाँ)। यह सरकार के कुल उधार के बराबर है।</li>
+      <li><b>राजस्व घाटा</b> = राजस्व व्यय − राजस्व प्राप्तियाँ। रोज़मर्रा के ख़र्च के लिए उधार।</li>
+      <li><b>प्रभावी राजस्व घाटा</b> = राजस्व घाटा − पूँजीगत परिसंपत्तियों के सृजन हेतु अनुदान। 2011-12 में शुरू हुआ, क्योंकि सड़कों और स्कूलों के लिए राज्यों को दिए अनुदान राजस्व व्यय में दर्ज होने पर भी परिसंपत्तियाँ बनाते हैं।</li>
+      <li><b>प्राथमिक घाटा</b> = राजकोषीय घाटा − ब्याज भुगतान। आज का वह उधार जो केवल कल के ऋण को चुकाने के लिए नहीं है।</li>
+    </ul>
+  </div>
+  <div class="qs">
+    <div><h3>अभ्यास प्रश्न</h3><p>ऊँचे राजस्व घाटे को उतने ही बड़े राजकोषीय घाटे से बुरा क्यों माना जाता है?</p></div>
+    <div><h3>अभ्यास प्रश्न</h3><p>शून्य के क़रीब प्राथमिक घाटा सरकार के वित्त के बारे में क्या बताता है?</p></div>
+    <div><h3>अभ्यास प्रश्न</h3><p>सरकार के राजकोषीय घाटा चलाते रहने पर भी ऋण-GDP अनुपात कैसे घट सकता है?</p></div>
+  </div>
+</section>
+<p class="foot wrap">गणित स्पष्ट करने के लिए आँकड़े पूर्णांकित हैं और आधिकारिक नहीं हैं; परीक्षा के लिए नवीनतम "बजट एक नज़र में" देखिए। दिखाए गए FRBM लक्ष्य: राजकोषीय घाटा GDP का 3% और राजस्व घाटा 0 (मूल FRBM अधिनियम, 2003); सरकार का मौजूदा लक्ष्य 2030-31 तक केंद्रीय ऋण को GDP के लगभग 50% पर लाना है। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ₹ lakh crore */
+const ITEMS=[
+ ['tax','शुद्ध कर राजस्व (केंद्र को)','rec','rev',10,45,'वित्त आयोग के तहत राज्यों का हिस्सा देने के बाद'],
+ ['nontax','गैर-कर राजस्व','rec','rev',1,12,'RBI का लाभांश, शुल्क, प्राप्त ब्याज'],
+ ['ndcr','गैर-ऋण पूँजीगत प्राप्तियाँ','rec','cap',0,5,'विनिवेश और ऋणों की वसूली'],
+ ['int','ब्याज भुगतान','exp','rev',5,20,'पिछले उधार पर'],
+ ['sub','सब्सिडी','exp','rev',1,12,'खाद्य, उर्वरक, ईंधन'],
+ ['gca','पूँजीगत परिसंपत्तियों के सृजन हेतु अनुदान','exp','rev',0,10,'परिसंपत्तियाँ बनाने वाला राजस्व व्यय, ज़्यादातर राज्यों में'],
+ ['orev','अन्य राजस्व व्यय','exp','rev',8,30,'वेतन, पेंशन, रक्षा का चालू ख़र्च, योजनाएँ'],
+ ['capex','पूँजीगत व्यय','exp','cap',2,20,'सड़कें, रेलवे, रक्षा उपकरण, राज्यों को ऋण']];
+const PRE={
+ b26:['2025-26 बजट (लगभग)',{tax:28.37,nontax:5.83,ndcr:0.76,int:12.76,sub:4.26,gca:4.27,orev:18.15,capex:11.21,gdp:357}],
+ covid:['महामारी वर्ष, 2020-21 जैसा',{tax:14.3,nontax:2.1,ndcr:0.6,int:6.8,sub:7.1,gca:2.3,orev:14.5,capex:4.3,gdp:198}],
+ frbm:['FRBM के अनुरूप 3%',{tax:30.5,nontax:6.0,ndcr:1.5,int:12.76,sub:3.5,gca:4.27,orev:16.5,capex:11.7,gdp:357}]};
+const S=Object.assign({},PRE.b26[1],{pre:'b26',ng:10.1,debt0:56,done:new Set()});
+const f2=v=>v.toFixed(2);
+function calc(){
+  const rr=S.tax+S.nontax,re=S.int+S.sub+S.gca+S.orev,te=re+S.capex;
+  const fd=te-rr-S.ndcr,rd=re-rr,erd=rd-S.gca,pd=fd-S.int;
+  const g=S.gdp;
+  return {rr,re,te,fd,rd,erd,pd,p:v=>v/g*100};
+}
+/* items */
+$('items').innerHTML='<h3>प्राप्तियाँ</h3>'+ITEMS.filter(i=>i[2]==='rec').map(it).join('')+'<h3>व्यय</h3>'+ITEMS.filter(i=>i[2]==='exp').map(it).join('');
+function it(i){return '<div class="it"><label for="i_'+i[0]+'">'+i[1]+'</label><output id="o_'+i[0]+'"></output><input type="range" id="i_'+i[0]+'" min="'+i[4]+'" max="'+i[5]+'" step="0.05" style="--c:'+(i[2]==='rec'?'var(--teal)':'var(--claret)')+'"><small>'+i[6]+'</small></div>';}
+ITEMS.forEach(i=>$('i_'+i[0]).addEventListener('input',e=>{S[i[0]]=+e.target.value;S.pre='';render();}));
+$('pre').innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{Object.assign(S,PRE[b.dataset.k][1]);S.pre=b.dataset.k;render();});
+$('ng').addEventListener('input',e=>{S.ng=+e.target.value;render();});
+/* columns */
+function drawCols(){
+  const svg=$('cols'),W=svg.clientWidth,H=svg.clientHeight,c=calc(),narrow=W<520;
+  const top=30,bot=H-40,mx=Math.max(c.te,c.rr+S.ndcr)*1.04,k=(bot-top)/mx;
+  const cw=narrow?W*0.33:Math.min(150,W*0.22),gap=narrow?W*0.06:Math.min(50,W*0.07);
+  const x1=narrow?W*0.05:Math.max(150,W*0.2),x2=x1+cw+gap,bx=x2+cw+(narrow?6:16);
+  let s='<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--pink)"/><path d="M0 0V8" stroke="var(--claret)" stroke-width="3"/></pattern></defs>';
+  const block=(x,y0,v,fill,label,cls)=>{const h=v*k,y=y0-h;let o='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="'+cw+'" height="'+Math.max(0,h).toFixed(1)+'" fill="'+fill+'" stroke="var(--bg)" stroke-width="1.5"/>';if(h>34)o+='<text class="'+(cls||'w')+'" x="'+(x+8)+'" y="'+(y+18).toFixed(1)+'">'+label+'</text><text class="'+(cls||'w')+'" x="'+(x+8)+'" y="'+(y+34).toFixed(1)+'" style="font-weight:500">'+f2(v)+'</text>';else if(h>17)o+='<text class="'+(cls||'w')+'" x="'+(x+8)+'" y="'+(y+h/2+5).toFixed(1)+'">'+label+' '+f2(v)+'</text>';return [o,y];};
+  /* receipts column */
+  let y=bot,o;
+  [[S.tax,'var(--teal)','कर'],[S.nontax,'color-mix(in srgb,var(--teal) 70%,var(--bg))','गैर-कर'],[S.ndcr,'color-mix(in srgb,var(--teal) 45%,var(--bg))',narrow?'गैर-ऋण':'गैर-ऋण पूँजीगत']].forEach(b=>{[o,y]=block(x1,y,b[0],b[1],b[2]);s+=o;});
+  const yRec=y;
+  if(c.fd>0){[o,y]=block(x1,y,c.fd,'url(#hat)','उधार','h');s+=o;}
+  /* expenditure column */
+  let ye=bot;const yb={};
+  [['int',S.int,'var(--claret)','ब्याज'],['sub',S.sub,'color-mix(in srgb,var(--claret) 80%,var(--bg))','सब्सिडी'],['gca',S.gca,'color-mix(in srgb,var(--claret) 62%,var(--bg))',narrow?'अनुदान':'परिसंपत्तियों हेतु अनुदान'],['orev',S.orev,'color-mix(in srgb,var(--claret) 48%,var(--bg))',narrow?'अन्य राजस्व':'अन्य राजस्व'],['capex',S.capex,'#c9a227','पूँजीगत']].forEach(b=>{yb[b[0]+'0']=ye;[o,ye]=block(x2,ye,b[1],b[2],b[3],b[0]==='capex'||b[0]==='orev'?'':'w');s+=o;yb[b[0]]=ye;});
+  /* revenue receipts line and brackets */
+  const yRR=bot-c.rr*k,yRE=yb.orev;
+  s+='<path d="M'+(x1-6)+' '+yRR.toFixed(1)+'H'+(x2+cw+6)+'" stroke="var(--ink)" stroke-dasharray="4 4"/>';
+  s+='<text class="m" x="'+(x1-8)+'" y="'+(yRR+4).toFixed(1)+'" text-anchor="end">'+(narrow?'':'राजस्व प्राप्तियाँ')+'</text>';
+  const br=(ya,yb2,lab,val,lvl)=>{if(Math.abs(yb2-ya)<2)return '';const xx=bx+lvl*(narrow?0:0);const t=Math.min(ya,yb2),b=Math.max(ya,yb2);return '<path d="M'+xx+' '+t.toFixed(1)+'h8V'+b.toFixed(1)+'h-8" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="'+(xx+14)+'" y="'+((t+b)/2-2).toFixed(1)+'">'+lab+'</text><text class="m" x="'+(xx+14)+'" y="'+((t+b)/2+14).toFixed(1)+'">'+val+'</text>';};
+  if(!narrow){
+    s+=br(yRR,yRE,'राजस्व घाटा',f2(c.rd)+' · '+c.p(c.rd).toFixed(1)+'%',0);
+  }
+  /* fiscal deficit bracket on the left of receipts */
+  if(c.fd>0){const t=yRec-c.fd*k,b=yRec,xx=x1-(narrow?4:10);s+='<path d="M'+xx+' '+t.toFixed(1)+'h-8V'+b.toFixed(1)+'h8" fill="none" stroke="var(--claret)" stroke-width="3"/>';if(!narrow)s+='<text x="'+(xx-14)+'" y="'+((t+b)/2-2).toFixed(1)+'" text-anchor="end" style="fill:var(--claret)">राजकोषीय घाटा</text><text class="m" x="'+(xx-14)+'" y="'+((t+b)/2+14).toFixed(1)+'" text-anchor="end">'+f2(c.fd)+'</text>';}
+  s+='<text x="'+(x1+cw/2)+'" y="'+(bot+22)+'" text-anchor="middle">कमाई</text><text class="m" x="'+(x1+cw/2)+'" y="'+(top-10)+'" text-anchor="middle">'+f2(c.rr+S.ndcr)+'</text>';
+  s+='<text x="'+(x2+cw/2)+'" y="'+(bot+22)+'" text-anchor="middle">ख़र्च</text><text class="m" x="'+(x2+cw/2)+'" y="'+(Math.min(top-10,ye-8))+'" text-anchor="middle">'+f2(c.te)+'</text>';
+  if(narrow)s+='<text class="m" x="'+(bx)+'" y="'+(yRR+4).toFixed(1)+'">RR</text>';
+  svg.innerHTML=s;
+}
+/* debt path */
+function drawDebt(){
+  const svg=$('debt'),W=svg.clientWidth,H=svg.clientHeight,c=calc(),fdp=c.p(c.fd)/100,g=S.ng/100;
+  const d=[S.debt0];for(let t=1;t<=6;t++)d.push((d[t-1]/100/(1+g)+fdp)*100);
+  const m={l:40,r:W<480?64:110,t:14,b:24},lo=30,hi=90;
+  const x=i=>m.l+i*(W-m.l-m.r)/6,y=v=>m.t+(hi-clamp(v,lo,hi))*(H-m.t-m.b)/(hi-lo);
+  let s='';
+  for(let v=30;v<=90;v+=15)s+='<path d="M'+m.l+' '+y(v)+'H'+(W-m.r)+'" stroke="var(--line)"/><text x="'+(m.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+  s+='<path d="M'+m.l+' '+y(50)+'H'+(W-m.r)+'" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="'+(W-m.r+6)+'" y="'+(y(50)+4)+'">'+(W<480?'50%':'लक्ष्य ≈ 50%')+'</text>';
+  for(let i=0;i<=6;i+=W<480?2:1)s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+(i?'वर्ष '+i:'अभी')+'</text>';
+  s+='<path d="M'+d.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')+'" fill="none" stroke="var(--claret)" stroke-width="3.5"/>';
+  s+='<circle cx="'+x(6)+'" cy="'+y(d[6])+'" r="5" fill="var(--claret)"/><text class="k" x="'+(x(6)+8)+'" y="'+(y(d[6])+(Math.abs(d[6]-50)<4?(d[6]>=50?-10:18):5)).toFixed(1)+'">'+d[6].toFixed(1)+'%</text>';
+  svg.innerHTML=s;
+  const steady=fdp*(1+g)/g*100;
+  $('dTitle').textContent=d[6]<d[0]-0.5?'छह वर्षों में ऋण घटकर GDP का '+d[6].toFixed(1)+'% हो जाता है':d[6]>d[0]+0.5?'छह वर्षों में ऋण बढ़कर GDP का '+d[6].toFixed(1)+'% हो जाता है':'ऋण स्थिर रहता है: GDP का लगभग '+d[0]+'%';
+  return {d6:d[6],steady};
+}
+function meters(){
+  const c=calc(),rows=[['राजकोषीय घाटा','कुल उधार',c.fd,3],['राजस्व घाटा','रोज़मर्रा के ख़र्च के लिए उधार',c.rd,0],['प्रभावी राजस्व घाटा','राजस्व घाटा घटा परिसंपत्ति बनाने वाले अनुदान',c.erd,null],['प्राथमिक घाटा','राजकोषीय घाटा घटा ब्याज',c.pd,null]];
+  const mx=10;
+  $('meters').innerHTML=rows.map(r=>{const p=c.p(r[2]);return '<div class="mt"><span>'+r[0]+'<small>'+r[1]+'</small></span><div class="bar"><i style="width:'+clamp(p/mx*100,0,100).toFixed(1)+'%;'+(p<0?'background:var(--teal);width:'+clamp(-p/mx*100,0,100).toFixed(1)+'%':'')+'"></i>'+(r[3]!==null?'<u style="left:'+(r[3]/mx*100)+'%"></u>':'')+'</div><b>'+(p<0?'−':'')+Math.abs(p).toFixed(1)+'%</b></div>';}).join('');
+}
+const CH=[
+ ['3% का FRBM लक्ष्य पाएँ','राजकोषीय घाटा GDP के 3% या उससे कम।',c=>c.p(c.fd)<=3],
+ ['राजस्व घाटा मिटा दें','राजस्व प्राप्तियाँ पूरे राजस्व व्यय को ढक लें।',c=>c.rd<=0],
+ ['प्राथमिक अधिशेष चलाएँ','जितना ब्याज चुकाते हैं, उससे कम उधार लें।',c=>c.pd<0],
+ ['घाटा बढ़ाए बिना पूँजीगत व्यय बढ़ाएँ','पूँजीगत व्यय ₹13 लाख करोड़ से ऊपर, राजकोषीय घाटा 4.4% या उससे कम।',c=>S.capex>=13&&c.p(c.fd)<=4.4],
+ ['छह वर्षों में ऋण को GDP के 50% पर लाएँ','घाटे और वृद्धि के स्लाइडर का उपयोग करें।',()=>DD&&DD.d6<=50]];
+let DD=null;
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+function why(c){
+  const L=[];const fdp=c.p(c.fd);
+  L.push('सरकार के हर ₹100 के ख़र्च में से ₹'+Math.round(c.fd/c.te*100)+' उधार का है। अकेला ब्याज राजस्व प्राप्तियों के हर ₹100 में से ₹'+Math.round(S.int/c.rr*100)+' ले लेता है।');
+  if(c.rd>0)L.push(Math.round(c.rd/c.fd*100)+'% उधार परिसंपत्ति बनाने के बजाय रोज़मर्रा के राजस्व ख़र्च में जाता है। "स्वर्णिम नियम" कहता है कि सरकारों को केवल निवेश के लिए उधार लेना चाहिए।');
+  else L.push('राजस्व प्राप्तियाँ पूरे राजस्व व्यय को ढकती हैं, इसलिए उधार का हर रुपया पूँजी में जाता है: स्वर्णिम नियम पूरा होता है।');
+  if(c.pd<0)L.push('प्राथमिक अधिशेष: पुराने ऋण का ब्याज न होता, तो सरकार को उधार लेने की ज़रूरत ही नहीं पड़ती।');
+  else L.push('प्राथमिक घाटा GDP का '+c.p(c.pd).toFixed(1)+'%: नए उधार का कुछ हिस्सा केवल पुराने ऋण को चुकाने के लिए नहीं है।');
+  if(DD)L.push('यदि यह घाटा और वृद्धि दर हमेशा बनी रहे, तो ऋण लगभग GDP के '+DD.steady.toFixed(0)+'% पर टिक जाएगा। तेज़ सांकेतिक वृद्धि उसी घाटे के साथ भी ऋण अनुपात घटाती है।');
+  return L;
+}
+function render(){
+  const c=calc();
+  ITEMS.forEach(i=>{$('i_'+i[0]).value=S[i[0]];$('o_'+i[0]).textContent=f2(S[i[0]]);});
+  $('ng').value=S.ng;$('oNg').textContent=S.ng.toFixed(1)+'%';
+  $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pre));
+  $('title').textContent=c.fd>0?'सरकार ₹'+c.fd.toFixed(1)+' लाख करोड़ उधार लेती है, यानी GDP का '+c.p(c.fd).toFixed(1)+'%':'सरकार के पास अधिशेष है: ₹'+(-c.fd).toFixed(1)+' लाख करोड़';
+  drawCols();meters();DD=drawDebt();
+  $('why').innerHTML=why(c).map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((h,i)=>{if(h[2](c))S.done.add(i);});
+  $('ch').innerHTML=CH.map((h,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+h[0]+'</span><small>'+h[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+const ro=new ResizeObserver(()=>{drawCols();DD=drawDebt();});ro.observe($('fig'));ro.observe($('dfig'));
+render();
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#fig',zone:'#items'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'घाटा लैब',
+ picture:'#fig',
+ float:['#title'],floatAt:'strip',
+ reveal:'#pre button',
+ tabs:[
+  {label:'बजट',icon:'sliders',title:'प्राप्तियाँ और व्यय बदलें',items:['#items']},
+  {label:'परिदृश्य',icon:'calendar',title:'वास्तविक बजट और परिदृश्य',items:['#pre']},
+  {label:'घाटे',icon:'chart',items:['.meters>div:first-child']},
+  {label:'ऋण',icon:'scale',items:['.meters>div:last-child']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child',()=>[...document.querySelectorAll('section.wrap')].pop(),'.foot']}
+ ],
+ css:`#pa .pa-strip{background:var(--pink)}#pa .pa-strip #title{font-size:16px!important;line-height:1.25;white-space:normal}
+#pa .pa-stage>#fig{background:var(--pink)}
+#pa .pa-pane #items{display:block}#pa .pa-pane .pre{margin:0}#pa .pa-pane .dfig{height:200px}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

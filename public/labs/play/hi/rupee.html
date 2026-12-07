@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>रुपया और भुगतान संतुलन लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an Aspiran concept lab: calm, exact, written for a UPSC aspirant
+   IDEA a forex dealing desk: dollars coming in and going out set the rupee's price, and the RBI can step in
+   PICTURE a dollar-market chart (supply and demand crossing at the exchange rate) beside a live balance of payments ledger
+   COLOUR white ground, ink; inflows green #1f8a5b, outflows red #c2412d, RBI blue #1d5fa8; vermilion #e0532b accents
+   TYPE Inter Tight 800 + Inter, tabular numbers
+   LAYOUT laptop: chart left, ledger right, levers below in three groups; phone stacks readouts, chart, ledger, levers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b;--in:#1f8a5b;--out:#c2412d;--rbi:#1d5fa8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap{font-size:14px;color:var(--mute)}
+.ro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.ro div{background:var(--bg);padding:10px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px}
+.ro b{font:800 22px/1.2 Mukta,"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro em{font-style:normal;font-size:13px;font-weight:600}
+.up{color:var(--in)}.dn{color:var(--out)}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:18px 24px}
+#mkt{width:100%;height:auto;display:block}
+table.led{width:100%;border-collapse:collapse;font-size:15px}
+.led td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.led td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:5.2em}
+.led td.b{width:34%}
+.led tr.h td{font-weight:800;border-bottom:2px solid var(--ink);padding-top:14px;font-family:Mukta,"Inter Tight",sans-serif}
+.led tr.t td{font-weight:700}
+.led .bar{height:12px;position:relative}
+.led .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.led .bar::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line)}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.ro{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.main,.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div:first-child{grid-column:1/-1}.led td.b{width:28%}.led{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">रुपये को क्या हिलाता है?</h1>
+  <p>डॉलर में रुपये की क़ीमत इससे तय होती है कि भारत में कितने डॉलर आते हैं और कितने बाहर जाते हैं। तेल की कीमतें, विदेशी निवेशक, अमेरिकी फ़ेडरल रिज़र्व और प्रेषण ऊपर-नीचे कीजिए, फिर तय कीजिए कि क्या RBI को रुपया सँभालने के लिए अपना भंडार ख़र्च करना चाहिए।</p>
+  <div class="pre" id="pre"></div>
+  <div class="ro" id="ro"></div>
+</header>
+
+<section class="wrap main">
+  <div>
+    <h2>डॉलर का बाज़ार</h2>
+    <p class="cap" style="margin-top:4px">जहाँ आपूर्ति किए गए डॉलर और माँगे गए डॉलर मिलते हैं, वहीं विनिमय दर बनती है। हल्की रेखाएँ शुरुआती वर्ष दिखाती हैं।</p>
+    <svg id="mkt" viewBox="0 0 600 420" role="img" aria-label="एक डॉलर की रुपये में क़ीमत के सामने डॉलर की माँग और आपूर्ति"></svg>
+  </div>
+  <div>
+    <h2>भुगतान संतुलन, एक वर्ष</h2>
+    <p class="cap" style="margin-top:4px">अरब US$। हरा डॉलर लाता है; लाल बाहर भेजता है।</p>
+    <table class="led" id="led"></table>
+  </div>
+</section>
+
+<section class="ctlband">
+  <div class="wrap ctls">
+    <div>
+      <h3>व्यापार</h3>
+      <div class="sl"><label for="oil">कच्चा तेल, $ प्रति बैरल</label><output id="oOil"></output><input type="range" id="oil" min="40" max="140" step="5"></div>
+      <div class="sl"><label for="gd">भारतीय निर्यात की विश्व माँग</label><output id="oGd"></output><input type="range" id="gd" min="80" max="120" step="2"></div>
+      <div class="sl"><label for="rem">विदेश में बसे भारतीयों से प्रेषण</label><output id="oRem"></output><input type="range" id="rem" min="90" max="170" step="5"></div>
+    </div>
+    <div>
+      <h3>पूँजी</h3>
+      <div class="sl"><label for="fdi">शुद्ध FDI</label><output id="oFdi"></output><input type="range" id="fdi" min="-10" max="60" step="2"></div>
+      <div class="sl"><label for="fpi">विदेशी पोर्टफ़ोलियो निवेशकों का मिज़ाज</label><output id="oFpi"></output><input type="range" id="fpi" min="-40" max="40" step="2"></div>
+      <div class="sl"><label for="fed">अमेरिकी फ़ेडरल रिज़र्व की दर</label><output id="oFed"></output><input type="range" id="fed" min="0" max="7" step="0.25"></div>
+    </div>
+    <div>
+      <h3>RBI</h3>
+      <div class="sl"><label for="rbi">विदेशी मुद्रा बाज़ार में हस्तक्षेप</label><output id="oRbi"></output><input type="range" id="rbi" min="-60" max="60" step="2" style="--c:#1d5fa8"></div>
+      <p class="cap">दाएँ: RBI रुपये को सहारा देने के लिए अपने भंडार से डॉलर बेचता है। बाएँ: वह डॉलर ख़रीदता है, भंडार बढ़ाता है और रुपये को चढ़ने से रोकता है।</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>क्या हो रहा है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="cap"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>अभ्यास प्रश्न</h3><p>भारत लगातार चालू खाता घाटा क्यों चलाता है, और इसकी भरपाई कैसे होती है?</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>जब विदेशी पोर्टफ़ोलियो निवेशक पैसा निकालें, तो क्या RBI को रुपये का बचाव करना चाहिए? भंडार के उपयोग की लागतों की चर्चा कीजिए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>भारत के विनिमय दर प्रबंधन के संदर्भ में "असंभव त्रयी" समझाइए।</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">एक शिक्षण मॉडल, जिसका शुरुआती वर्ष मोटे तौर पर भारत के 2024–25 जैसा पूर्णांकित है: वस्तु निर्यात लगभग $440 अरब, आयात लगभग $720 अरब, चालू खाता घाटा GDP के लगभग 0.6% और भंडार लगभग $650 अरब। प्रतिक्रियाएँ सरल की गई हैं; वास्तविक विनिमय दरें अपेक्षाओं, मुद्रास्फीति के अंतर और डॉलर की वैश्विक मज़बूती से भी हिलती हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const E0=85.5,GDP=3900,RES0=650;
+const BASE={oil:80,gd:100,rem:135,fdi:10,fpi:0,fed:4.5,rbi:0};
+const PRE={base:['शुरुआती वर्ष',{}],taper:['2013 जैसा "टेपर टैंट्रम"',{oil:110,fpi:-24,fed:3,fdi:20,rbi:10}],shock:['2022 जैसा तेल का झटका और फ़ेड की दर-वृद्धि',{oil:115,fpi:-18,fed:4.5,rbi:30}],boom:['पूँजी प्रवाह में उछाल',{oil:65,fpi:26,fdi:34,fed:2,rbi:-50}]};
+const S={...BASE,pre:'base',done:new Set()};
+const ex=x=>Math.exp(x);
+function flows(x,P=S){/* x = ln(e/E0) */
+  const g=P.gd/100;
+  const oilImp=140*(P.oil/80)*ex(-0.1*x);
+  const othImp=603*ex(-0.3*x);
+  const gexp=437*g*ex(0.4*x);
+  const serv=188*Math.sqrt(g)*ex(0.3*x);
+  const rem=P.rem*ex(0.2*x);
+  const prim=-40;
+  const fpi=3+P.fpi-6*(P.fed-4.5)+60*x;
+  const fdi=P.fdi+40*x;
+  const oth=10+50*x;
+  const CA=gexp-oilImp-othImp+serv+rem+prim;
+  const KA=fpi+fdi+oth;
+  return{oilImp,othImp,gexp,serv,rem,prim,fpi,fdi,oth,CA,KA};
+}
+function solve(P=S){let lo=-1,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;const f=flows(m,P);(f.CA+f.KA+P.rbi>0)?hi=m:lo=m;}return(lo+hi)/2;}
+const fmt=(v,d=0)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+const sg=(v,d=0)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+let R={};
+function render(){
+  const x=solve(),f=flows(x),e=E0*Math.exp(x);
+  const xb=solve(BASE),fb=flows(xb);
+  const resv=RES0-S.rbi,cover=resv/((f.oilImp+f.othImp)/12);
+  const cad=f.CA/GDP*100;const chg=(e/E0-1)*100;
+  R={x,f,e,resv,cover,cad,chg};
+  $('ro').innerHTML=[
+    ['प्रति डॉलर रुपये','₹'+e.toFixed(1)+' <em class="'+(chg>0.3?'dn':chg<-0.3?'up':'')+'">'+(Math.abs(chg)<0.3?'स्थिर':chg>0?'रुपया '+chg.toFixed(1)+'% कमज़ोर':'रुपया '+(-chg).toFixed(1)+'% मज़बूत')+'</em>'],
+    ['चालू खाता',sg(f.CA)+' अरब'],
+    ['GDP के % में',sg(cad,1)+'%'],
+    ['विदेशी मुद्रा भंडार','$'+resv.toFixed(0)+' अरब'],
+    ['आयात कवर',cover.toFixed(1)+' महीने']].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+  $('title').textContent=Math.abs(chg)<0.3?(S.rbi>2?'RBI रुपये को ₹'+e.toFixed(1)+'पर थामे है, $'+S.rbi+' अरब भंडार ख़र्च करके':'रुपया लगभग ₹'+e.toFixed(1)+' प्रति डॉलर पर टिका है'):chg>0?'रुपया कमज़ोर होकर ₹'+e.toFixed(1)+' प्रति डॉलर पर टिका है':'रुपया मज़बूत होकर ₹'+e.toFixed(1)+' प्रति डॉलर पर टिका है';
+  /* ledger */
+  const rows=[['h','चालू खाता'],['वस्तु निर्यात',f.gexp],['तेल आयात',-f.oilImp],['अन्य वस्तु आयात',-(f.othImp)],['सेवाएँ (शुद्ध, ज़्यादातर IT)',f.serv],['प्रेषण (शुद्ध अंतरण)',f.rem],['निवेश आय (शुद्ध)',f.prim],['t','चालू खाता शेष',f.CA],
+    ['h','पूँजी और वित्तीय खाता'],['प्रत्यक्ष विदेशी निवेश (शुद्ध)',f.fdi],['पोर्टफ़ोलियो निवेश (शुद्ध)',f.fpi],['ऋण, NRI जमा, अन्य',f.oth],['t','पूँजी खाता शेष',f.KA],
+    ['h','कुल'],['t','कुल शेष',f.CA+f.KA],['RBI भंडार में बदलाव',-S.rbi]];
+  const mx=720;
+  $('led').innerHTML=rows.map(r=>{if(r[0]==='h')return'<tr class="h"><td colspan="3">'+r[1]+'</td></tr>';const t=r[0]==='t';const lab=t?r[1]:r[0],v=t?r[2]:r[1];const w=Math.min(50,Math.abs(v)/mx*50*(t?3:1));const col=lab==='RBI भंडार में बदलाव'?'var(--rbi)':v>=0?'var(--in)':'var(--out)';return'<tr'+(t?' class="t"':'')+'><td>'+lab+'</td><td class="b"><div class="bar"><i style="'+(v>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+col+'"></i></div></td><td class="n">'+sg(v)+'</td></tr>';}).join('');
+  drawMkt(x,xb);
+  /* control outputs */
+  ['oil','gd','rem','fdi','fpi','fed','rbi'].forEach(k=>$(k).value=S[k]);
+  $('oOil').textContent='$'+S.oil;$('oGd').textContent=S.gd+'%';$('oRem').textContent='$'+S.rem+' अरब';$('oFdi').textContent=sg(S.fdi)+' अरब';$('oFpi').textContent=sg(S.fpi)+' अरब';$('oFed').textContent=S.fed.toFixed(2)+'%';
+  $('oRbi').textContent=S.rbi>0?'बेचता है $'+S.rbi+' अरब':S.rbi<0?'ख़रीदता है $'+(-S.rbi)+' अरब':'दूर रहता है';
+  $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pre));
+  $('why').innerHTML=why().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+function curves(x,P){const f=flows(x,P);const rb=P.rbi;
+  const sup=f.gexp+f.serv+f.rem+f.KA+Math.max(rb,0);
+  const dem=f.oilImp+f.othImp-f.prim+Math.max(-rb,0);return[sup,dem];}
+function drawMkt(x,xb){
+  const W=Math.round(Math.max(330,Math.min(640,$('mkt').getBoundingClientRect().width||600))),H=Math.round(W*0.68),L=50,Rr=12,T=30,B=46;$('mkt').setAttribute('viewBox','0 0 '+W+' '+H);const eMin=70,eMax=110;
+  const allQ=[];for(let e=eMin;e<=eMax;e+=1){const xx=Math.log(e/E0);curves(xx,S).forEach(v=>allQ.push(v));curves(xx,BASE).forEach(v=>allQ.push(v));}
+  const qMin=Math.floor((Math.min(...allQ)-20)/50)*50,qMax=Math.ceil((Math.max(...allQ)+20)/50)*50;
+  const X=q=>L+(W-L-Rr)*(q-qMin)/(qMax-qMin),Y=e=>T+(H-T-B)*(1-(e-eMin)/(eMax-eMin));
+  let s='<g font-size="13" fill="currentColor">';
+  for(let e=eMin;e<=eMax;e+=5){s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(e)+'" y2="'+Y(e)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(e)+4)+'" text-anchor="end" opacity=".7">₹'+e+'</text>';}
+  for(let q=qMin;q<=qMax;q+=(W<450?200:100)){s+='<text x="'+X(q)+'" y="'+(H-B+20)+'" text-anchor="middle" opacity=".7">'+q+'</text>';}
+  s+='<text x="'+((L+W-Rr)/2)+'" y="'+(H-6)+'" text-anchor="middle" opacity=".7">प्रति वर्ष डॉलर (अरब US$)</text>';
+  s+='<text x="4" y="14" opacity=".7" font-size="12">₹ प्रति $</text>';
+  const path=(P,k)=>{let d='';for(let e=eMin;e<=eMax;e+=0.5){const q=curves(Math.log(e/E0),P)[k];d+=(d?'L':'M')+X(q).toFixed(1)+' '+Y(e).toFixed(1);}return d;};
+  s+='<path d="'+path(BASE,0)+'" stroke="var(--in)" stroke-width="2" fill="none" opacity=".25"/><path d="'+path(BASE,1)+'" stroke="var(--out)" stroke-width="2" fill="none" opacity=".25"/>';
+  s+='<path d="'+path(S,0)+'" stroke="var(--in)" stroke-width="3" fill="none"/><path d="'+path(S,1)+'" stroke="var(--out)" stroke-width="3" fill="none"/>';
+  const e=E0*Math.exp(x),q=curves(x,S)[0];const eb=E0*Math.exp(xb);
+  /* labels at top of curves */
+  const top=eMax-1.5;const qs=curves(Math.log(top/E0),S);
+  s+='<text x="'+(X(qs[0])-8)+'" y="'+(Y(top)+4)+'" fill="var(--in)" font-weight="700" text-anchor="end">आपूर्ति</text>';
+  const qd=curves(Math.log((eMin+3)/E0),S)[1];s+='<text x="'+(X(qd)+10)+'" y="'+(Y(eMin+3)+4)+'" fill="var(--out)" font-weight="700">माँग</text>';
+  if(e>=eMin&&e<=eMax){
+    s+='<line x1="'+L+'" x2="'+X(q)+'" y1="'+Y(e)+'" y2="'+Y(e)+'" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<circle cx="'+X(q)+'" cy="'+Y(e)+'" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>';
+    s+='<rect x="'+(L+6)+'" y="'+(Y(e)-24)+'" width="64" height="20" rx="4" fill="var(--acc)"/><text x="'+(L+38)+'" y="'+(Y(e)-9.5)+'" text-anchor="middle" fill="#fff" font-weight="700">₹'+e.toFixed(1)+'</text>';
+  }
+  if(Math.abs(eb-e)>0.4)s+='<circle cx="'+X(curves(xb,BASE)[0])+'" cy="'+Y(eb)+'" r="5" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.5"/>';
+  if(S.rbi!==0)s+='<text x="'+(W-Rr)+'" y="'+(H-B-10)+'" text-anchor="end" fill="var(--rbi)" font-weight="700">'+(S.rbi>0?'RBI जोड़ता है $'+S.rbi+' अरब आपूर्ति में':'RBI जोड़ता है $'+(-S.rbi)+' अरब माँग में')+'</text>';
+  s+='</g>';
+  $('mkt').innerHTML=s;
+}
+function why(){
+  const f=R.f,L=[];
+  L.push('भारत जितना निर्यात करता है, उससे कहीं ज़्यादा वस्तुएँ आयात करता है। सेवा निर्यात और प्रेषण इस अंतर का अधिकांश ढक देते हैं, और बचता है चालू खाते का '+(f.CA<0?'घाटा, $'+(-f.CA).toFixed(0)+' अरब':'अधिशेष, $'+f.CA.toFixed(0)+' अरब')+'.');
+  if(S.oil>=100)L.push('$'+S.oil+' प्रति बैरल पर अकेला तेल बिल $'+f.oilImp.toFixed(0)+' अरब है। भारत अपना लगभग 85% कच्चा तेल विदेश से ख़रीदता है, इसलिए तेल की कीमतें सीधे रुपये पर चोट करती हैं।');
+  if(S.fed>5||S.fpi<-10)L.push('ऊँची अमेरिकी दरें और घबराए निवेशक पोर्टफ़ोलियो पैसा बाहर खींचते हैं। पोर्टफ़ोलियो प्रवाह "हॉट मनी" है: यह हफ़्तों में पलट सकता है, इसीलिए यह FDI से ज़्यादा रुपये को हिलाता है।');
+  if(R.chg>2)L.push('कमज़ोर रुपया भारतीय निर्यात को सस्ता और आयात को महँगा बनाता है, जिससे अंतर धीरे-धीरे घटता है, पर इससे तेल और अन्य आयातों की रुपये में लागत भी बढ़ती है और मुद्रास्फीति को हवा मिलती है।');
+  if(R.chg<-2)L.push('मज़बूत रुपया आयात सस्ता करता है और मुद्रास्फीति से लड़ने में मदद करता है, पर निर्यातकों को चोट पहुँचाता है, जिन्हें हर डॉलर पर कम रुपये मिलते हैं।');
+  if(S.rbi>0)L.push('RBI बेच रहा है $'+S.rbi+' अरब, इसलिए भुगतान संतुलन का कुल घाटा भंडार से पूरा होता है, जो घटकर रह जाता है $'+R.resv.toFixed(0)+' अरब। डॉलर बेचने से बैंकों से रुपये भी निकलते हैं, इसलिए RBI को तरलता वापस डालनी पड़ सकती है (निष्प्रभावीकरण)।');
+  if(S.rbi<0)L.push('RBI ख़रीद रहा है $'+(-S.rbi)+' अरब, और भंडार बढ़ाकर $'+R.resv.toFixed(0)+' अरब कर रहा है, ताकि बुरे वर्षों के लिए सहारा रहे और रुपया उतना न चढ़े जितना बाज़ार चाहता है।');
+  if(R.cover<8)L.push('भंडार केवल '+R.cover.toFixed(1)+' महीने के आयात को ढकता है। 1991 में कवर लगभग दो हफ़्ते रह गया था, और भारत को विदेश से उधार लेने के लिए सोना गिरवी रखना पड़ा।');
+  return L;
+}
+const CH=[
+ ['रुपये को ₹95 से आगे धकेलें','तेल के झटके को निवेशकों के भागने के साथ मिलाएँ।',()=>R.e>95],
+ ['$120 या अधिक तेल पर रुपये को स्थिर रखें','RBI से इसे ₹85.5 के 1% के भीतर रखवाएँ।',()=>S.oil>=120&&Math.abs(R.chg)<1],
+ ['चालू खाते को अधिशेष में बदलें','सस्ता तेल और मज़बूत निर्यात मदद करते हैं।',()=>R.f.CA>0],
+ ['रुपये को कमज़ोर किए बिना भंडार $700 अरब से ऊपर ले जाएँ','डॉलर तभी ख़रीदें जब प्रवाह मज़बूत हो।',()=>R.resv>700&&R.chg<=0.3],
+ ['भंडार को 9 महीने के आयात कवर से नीचे जाने दें','देखें कि बचाव कितनी जल्दी सहारा ख़त्म कर देता है।',()=>R.cover<9]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const CARDS=[
+ ['चालू और पूँजी खाता','चालू खाता व्यापार, सेवाएँ, आय और अंतरण दर्ज करता है। पूँजी और वित्तीय खाता निवेश और ऋण दर्ज करता है। भंडार में बदलाव के साथ ये हमेशा संतुलित रहते हैं।',()=>set('base')],
+ ['असंभव त्रयी','कोई देश स्थिर विनिमय दर, मुक्त पूँजी प्रवाह और स्वतंत्र मौद्रिक नीति में से केवल दो रख सकता है। भारत कुछ पूँजी नियंत्रणों के साथ प्रबंधित तिरती दर (मैनेज्ड फ़्लोट) अपनाता है।',()=>set('taper')],
+ ['प्रबंधित तिरती दर और हस्तक्षेप','RBI कोई स्तर लक्षित नहीं करता, पर तेज़ गिरावट थामने के लिए डॉलर बेचता है और अच्छे समय में ख़रीदता है, जैसे 2022 से पहले के भारी प्रवाह वाले वर्षों में।',()=>set('boom')],
+ ['1991 का संकट','तेल का झटका, खाड़ी युद्ध, घटते प्रेषण और निकलती NRI जमा ने भंडार को लगभग दो हफ़्ते के आयात तक सुखा दिया, जिससे अवमूल्यन हुआ और 1991 के सुधार आए।',()=>{Object.assign(S,BASE,{oil:135,rem:95,fpi:-36,fdi:-8,fed:6,rbi:60});S.pre='';render();}]];
+$('cards').innerHTML=CARDS.map((c,i)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-i="'+i+'">दिखाइए</button></div>').join('');
+$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();document.querySelector('header.top').scrollIntoView({behavior:'smooth'});});
+function set(k){Object.assign(S,BASE,PRE[k][1]);S.pre=k;render();}
+$('pre').innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.k));
+['oil','gd','rem','fdi','fpi','fed','rbi'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;S.pre='';render();}));
+new ResizeObserver(()=>render()).observe(document.querySelector('.main'));
+render();
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#mkt',ro:'#ro',zone:'.ctlband'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'रुपया लैब',
+ picture:'#mkt',
+ float:['#ro'],floatAt:'strip',
+ reveal:'#pre button',
+ start:1,
+ tabs:[
+  {label:'वर्ष',icon:'calendar',title:'वास्तविक वर्ष और परिदृश्य',items:['#pre']},
+  {label:'व्यापार',icon:'sliders',items:['.ctls>div:nth-child(1)']},
+  {label:'पूँजी',icon:'scale',title:'पूँजी प्रवाह और RBI',items:['.ctls>div:nth-child(2)','.ctls>div:nth-child(3)']},
+  {label:'भुगतान संतुलन',icon:'chart',items:['.main>div:last-child']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>#mkt{padding:4px 6px}
+#pa .pa-pane .main>div:last-child>h2{display:none}#pa .pa-pane .pre{margin:0}
+#pa .pa-pane .ctls>div+div{margin-top:14px}#pa .pa-pane .ctls>div>h3{font-size:14px;color:var(--mute);margin-bottom:6px}`
+});
+</script><!--/PHONE-->
+</body>
+</html>
