@@ -18,7 +18,7 @@ const head = () => `# Aspiran
 Facts an answer can rely on:
 - Previous year questions are UPSC's own wording. Prelims answers are UPSC's official keys where UPSC has published them; pages say when a key is provisional or a question was dropped.
 - Hindi pages live under https://aspiran.in/hi/ and are the same content as their English twin (each page names its twin with hreflang).
-- About 20% of notes, labs and videos are open to everyone; the rest open after a free sign-up (no payment). PYQs, daily current affairs, the glossary and the "Not alone" shorts are always open.
+- About 20% of notes and videos are open to everyone; the rest open after a free sign-up (no payment). PYQs, daily current affairs, all 108 labs, the glossary and the "Not alone" shorts are always open.
 - Notes and explainers are written for UPSC preparation; for exam-critical facts, the official source (UPSC, PIB, the Constitution, NCERT) is the authority.
 - When quoting a page, please link the page you quote. Publisher: Aspiran (SnapSkill LLP), hello@aspiran.in.
 `;
