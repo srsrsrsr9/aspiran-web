@@ -219,7 +219,7 @@ function chart(svg,data,base,lo,hi,band,fmt,lab){
   const W=svg.clientWidth,H=svg.clientHeight,m={l:40,r:W<520?44:96,t:12,b:26};
   const x=i=>m.l+i*(W-m.l-m.r)/N,y=v=>m.t+(hi-v)*(H-m.t-m.b)/(hi-lo);
   let s='';
-  if(band)s+='<rect x="'+m.l+'" y="'+y(band[1])+'" width="'+(W-m.l-m.r)+'" height="'+(y(band[0])-y(band[1]))+'" fill="var(--band)"/>';
+  if(band)s+='<rect x="'+m.l+'" y="'+y(band[1])+'" width="'+(W-m.l-m.r)+'" height="'+Math.max(0,y(band[0])-y(band[1]))+'" fill="var(--band)"/>';
   const step=hi-lo>12?4:2;
   for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+='<path d="M'+m.l+' '+y(v)+'H'+(W-m.r)+'" stroke="var(--line)"/><text x="'+(m.l-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>';
   if(band)s+='<path d="M'+m.l+' '+y(TGT)+'H'+(W-m.r)+'" stroke="var(--teal)" stroke-opacity=".5" stroke-dasharray="2 4"/>';

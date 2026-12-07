@@ -193,7 +193,7 @@ function draw(){
   let s='<rect width="'+W+'" height="'+H+'" fill="#f1f2f4"/>';
   const tx=tw*0.25,tW=tw*0.5,ty=th*0.22,tH=th*0.62,mx=Math.max(8,...R.out.map(o=>o.p)),lv=M.o.p/mx;
   s+='<rect x="'+tx+'" y="'+ty+'" width="'+tW+'" height="'+tH+'" fill="#fff" stroke="#6b7785" stroke-width="2" rx="4"/>';
-  s+='<rect x="'+(tx+2)+'" y="'+(ty+tH*(1-lv))+'" width="'+(tW-4)+'" height="'+(tH*lv-2)+'" fill="#e0a03a" opacity=".85"/>';
+  s+='<rect x="'+(tx+2)+'" y="'+(ty+tH*(1-lv))+'" width="'+(tW-4)+'" height="'+Math.max(0,tH*lv-2)+'" fill="#e0a03a" opacity=".85"/>';
   s+=L3.t(tx+tW/2,ty+tH*(1-lv)-6>ty+14?ty+tH*(1-lv)-6:ty+tH*(1-lv)+18,M.o.p.toFixed(1)+' crore',{fs:14,a:'middle',w:800,halo:'#fff'});
   const iw=clamp(M.o.inn*4,3,16),ow=clamp(M.o.dis*4,3,16);
   s+='<path d="M8 '+(ty-10)+'L'+(tx+tW*0.3)+' '+(ty-10)+'L'+(tx+tW*0.3)+' '+(ty+10)+'" stroke="#5b8fd1" stroke-width="'+iw+'" fill="none"/>'+L3.t(8,ty-18-iw/2,'Filed '+M.o.inn.toFixed(2)+' cr/yr',{fs:12.5,w:700,c:'#2a5c9a'});

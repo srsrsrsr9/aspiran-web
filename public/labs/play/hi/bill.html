@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>विधेयक से क़ानून लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for Indian polity, exact, with the article numbers an examiner wants
+   IDEA a metro map of Parliament: the bill is a train, each House and the President a station, deadlocks are branch lines
+   PICTURE the route map drawn large with the bill's journey lit, stations named, dead ends marked
+   COLOUR white, ink, Lok Sabha green #00a05a, Rajya Sabha red #e6261f, President blue #0a5cff, amber #ffb400 for branches
+   TYPE Figtree 800 + Figtree
+   LAYOUT laptop: route map full width, then decision panel left and journey log right; phone: map turns vertical, decisions under it */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#121418,#e9edf2);--mute:light-dark(#59616b,#9aa4b0);--panel:light-dark(#f3f4f6,#171b22);--line:light-dark(#dde1e6,#2a313b);--ls:#00a05a;--rs:#e6261f;--pr:#0a5cff;--br:#ffb400;--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:62ch;margin-top:8px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.types button{text-align:left;padding:10px 12px}
+.types button small{display:block;font-weight:500;font-size:13px;color:inherit;opacity:.8}
+button{font:700 15px/1.25 Mukta,Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.map{position:relative;width:100%;height:300px;margin-top:10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:700 14px Mukta,Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.map text.s{font-weight:500;fill:var(--mute);font-size:13px}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding-block:14px 32px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.now .where{font-size:14px;color:var(--mute);font-weight:600}
+.now h2{margin:2px 0 6px}
+.now p.ctx{color:var(--mute);margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.opts button small{grid-column:1/-1;font-weight:500;color:var(--mute);font-size:14px}
+.opts button em{font-style:normal;font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.res{border-radius:14px;padding:16px;color:#fff}
+.res b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.res.ok{background:var(--ls)}
+.res.dead{background:var(--rs)}
+.res.wait{background:#7a6400}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools .dis{border-color:var(--rs);color:var(--rs)}
+ol.log{margin:8px 0 0;padding:0;list-style:none;counter-reset:n}
+ol.log li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.log li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px}
+ol.log small{display:block;color:var(--mute);font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.calc label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.calc input{font:600 16px Mukta,Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.y{color:var(--ls);font-weight:700;white-space:nowrap}
+td.n{color:var(--rs);font-weight:700;white-space:nowrap}
+.band2{background:var(--panel);border-block:1px solid var(--line);padding-block:clamp(24px,4vw,48px)}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.sub{font-size:14px;color:var(--mute)}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.cmp{width:100%;font-size:15px}
+.lens{background:#12253a;color:#eaf1f8;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bccbdc;max-width:70ch;margin:8px 0 20px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--br);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){header.top,.lab,.row3{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.types{grid-template-columns:minmax(0,1fr)}.map{height:560px}table{font-size:14px}}
+
+@media(max-width:600px){.mtab thead{display:none}.mtab,.mtab tbody{display:block}.mtab tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.mtab td{border:0!important;padding:0!important}.mtab td:nth-child(1){font-weight:700}.mtab td:nth-child(2){grid-column:1/-1;grid-row:2}.mtab td:nth-child(3){grid-row:1;grid-column:2;font-weight:700}.mtab td:nth-child(4){grid-column:1/-1;grid-row:3;color:var(--mute);font-size:14px}.mtab td:nth-child(4)::before{content:"Used for: "}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>विधेयक से क़ानून लैब</h1>
+    <p>विधेयक का प्रकार चुनिए और उसे संसद से पारित कराइए। हर पड़ाव पर आप तय करते हैं कि आगे क्या होगा: संशोधन, गतिरोध, संयुक्त बैठक, राज्यों का अनुसमर्थन और राष्ट्रपति का वीटो। किसी भी समय लोकसभा भंग करके देखिए कि विधेयक बचता है या व्यपगत होता है।</p>
+  </div>
+  <div class="types" id="types"></div>
+</header>
+
+<section class="wrap">
+  <div class="map" id="map"><svg id="m" role="img" aria-label="संसद में विधेयक की यात्रा का मार्ग-चित्र"></svg></div>
+</section>
+
+<main class="wrap lab">
+  <div>
+    <div id="now"></div>
+    <div class="tools"><button class="dis" id="dissolve">अभी लोकसभा भंग करें</button><button id="restart">फिर से शुरू करें</button></div>
+  </div>
+  <div class="card">
+    <h2>अब तक की यात्रा</h2>
+    <ol class="log" id="log"></ol>
+  </div>
+</main>
+
+<section class="band2">
+  <div class="wrap">
+    <h2>बहुमत जाँचक</h2>
+    <p class="sub" style="margin-top:6px">लोकसभा में मत दर्ज कीजिए (या राज्यसभा के लिए सदस्य संख्या बदलिए) और देखिए कि वह किस प्रकार का बहुमत पूरा करता है।</p>
+    <div class="calc">
+      <label>कुल सदस्य संख्या<input id="mT" type="number" min="1" value="543" inputmode="numeric"></label>
+      <label>रिक्तियाँ<input id="mV" type="number" min="0" value="3" inputmode="numeric"></label>
+      <label>उपस्थित और मतदान करने वाले<input id="mP" type="number" min="0" value="480" inputmode="numeric"></label>
+      <label>पक्ष में मत<input id="mA" type="number" min="0" value="300" inputmode="numeric"></label>
+    </div>
+    <div class="scroll"><table class="mtab"><thead><tr><th>बहुमत</th><th>ज़रूरत</th><th>पूरा?</th><th>कहाँ लागू</th></tr></thead><tbody id="mres"></tbody></table></div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card">
+    <h2>चार प्रकार के विधेयकों की तुलना</h2>
+    <div class="scroll"><table class="cmp"><thead><tr><th></th><th>साधारण</th><th>धन (अनु. 110)</th><th>वित्तीय I (अनु. 117(1))</th><th>संशोधन (अनु. 368)</th></tr></thead><tbody>
+      <tr><td>कहाँ पेश हो</td><td>किसी भी सदन में</td><td>केवल लोकसभा में</td><td>केवल लोकसभा में</td><td>किसी भी सदन में</td></tr>
+      <tr><td>राष्ट्रपति की पूर्व सिफ़ारिश</td><td>नहीं</td><td>हाँ</td><td>हाँ</td><td>नहीं</td></tr>
+      <tr><td>राज्यसभा की शक्ति</td><td>बराबर</td><td>14 दिन, केवल सिफ़ारिशें</td><td>बराबर</td><td>बराबर</td></tr>
+      <tr><td>संयुक्त बैठक</td><td>हाँ (अनु. 108)</td><td>नहीं</td><td>हाँ</td><td>नहीं</td></tr>
+      <tr><td>बहुमत</td><td>साधारण</td><td>साधारण</td><td>साधारण</td><td>विशेष; संघीय प्रावधानों के लिए आधे राज्य भी</td></tr>
+      <tr><td>राष्ट्रपति लौटा सकते हैं</td><td>हाँ, एक बार</td><td>नहीं</td><td>हाँ, एक बार</td><td>नहीं, स्वीकृति देनी होगी</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="sub"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: अभ्यास प्रश्न</h2>
+    <p>उत्तर लिखने से पहले हर मामले को लैब में चलाकर देखिए।</p>
+    <div class="qs">
+      <div><h3>संयुक्त बैठक</h3><p>राष्ट्रपति संयुक्त बैठक कब बुला सकते हैं, और धन विधेयक या संविधान संशोधन विधेयक के लिए यह कभी क्यों नहीं बुलाई जा सकती?</p></div>
+      <div><h3>अध्यक्ष का प्रमाणपत्र</h3><p>कोई विधेयक धन विधेयक है या नहीं, यह कौन तय करता है, और राज्यसभा उसके साथ क्या कर सकती है?</p></div>
+      <div><h3>जेबी वीटो</h3><p>राष्ट्रपति के आत्यंतिक, निलंबनकारी और जेबी वीटो को 1986 के भारतीय डाकघर (संशोधन) विधेयक के उदाहरण से समझाइए।</p></div>
+      <div><h3>विधेयकों का व्यपगत होना</h3><p>लोकसभा भंग होने पर कौन-से विधेयक व्यपगत होते हैं और कौन-से बचे रहते हैं?</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">नियम संविधान के अनुच्छेद 107–111, 117 और 368 के अनुसार हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं। संयुक्त बैठक अब तक केवल तीन बार हुई है: दहेज प्रतिषेध विधेयक (1961), बैंकिंग सेवा आयोग (निरसन) विधेयक (1978) और आतंकवाद निवारण विधेयक (2002) पर।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TYPES={ord:['साधारण विधेयक','ज़्यादातर क़ानून; अनु. 107–108'],money:['धन विधेयक','कर, उधार, संचित निधि; अनु. 110'],fin:['वित्त विधेयक (I)','धन संबंधी विषय और अन्य मद; अनु. 117(1)'],cab:['संविधान संशोधन','अनु. 368, विशेष बहुमत']};
+const S={type:'ord',fed:false,origin:null,stage:'intro',log:[],out:null,returned:false,done:new Set(),visited:new Set(['draft'])};
+const H=o=>o==='LS'?'लोकसभा':'राज्यसभा';
+const other=o=>o==='LS'?'RS':'LS';
+function L(t,a){S.log.push([t,a||'']);}
+function end(kind,title,txt){S.out=[kind,title,txt];if(kind==='ok')S.visited.add('act');}
+function go(stage,vis){S.stage=stage;if(vis)S.visited.add(vis);}
+/* stages: return {where,title,ctx,opts:[[label,note,fn,disabledReason]]} */
+function stage(){
+  const t=S.type,o=S.origin,cab=t==='cab',money=t==='money',fin=t==='fin';
+  switch(S.stage){
+  case 'intro':return {where:'मसौदा',title:'विधेयक कहाँ पेश करेंगे: '+TYPES[t][0]+'?',ctx:money||fin?'इस विधेयक के लिए राष्ट्रपति की सिफ़ारिश चाहिए और यह केवल लोकसभा में पेश हो सकता है (अनु. 109, 117)।':cab?'संशोधन विधेयक किसी भी सदन में, मंत्री या निजी सदस्य द्वारा, राष्ट्रपति की अनुमति के बिना पेश हो सकता है।':'साधारण विधेयक किसी भी सदन में पेश हो सकता है।',opts:[
+    ['लोकसभा में पेश करें','',()=>{S.origin='LS';L('लोकसभा में पेश हुआ'+(money||fin?' , राष्ट्रपति की सिफ़ारिश पर':''),money?'अनु. 109, 110':fin?'अनु. 117(1)':'अनु. 107(1)');go('h1','h1');}],
+    ['राज्यसभा में पेश करें','',()=>{S.origin='RS';L('राज्यसभा में पेश हुआ','अनु. 107(1)');go('h1','h1');},money||fin?'अनुमति नहीं: धन संबंधी विषय लोकसभा से ही शुरू होने चाहिए':null]]};
+  case 'h1':return {where:H(o),title:'मतदान: '+H(o),ctx:cab?'विशेष बहुमत चाहिए: कुल सदस्य संख्या का बहुमत और उपस्थित तथा मतदान करने वाले सदस्यों का दो-तिहाई (अनु. 368(2))।':money?'अध्यक्ष इसे धन विधेयक प्रमाणित करते हैं; यह निर्णय अंतिम है (अनु. 110(3), (4))।':'तीन वाचन, फिर साधारण बहुमत से मतदान।',opts:[
+    ['पारित','',()=>{L('पारित: '+H(o)+(cab?' , विशेष बहुमत से':''),cab?'अनु. 368(2)':'');go('h2','h2');}],
+    ['पराजित','',()=>{L('पराजित: '+H(o));end('dead','विधेयक गिर गया','जिस सदन में शुरू हुआ, वहीं अस्वीकृत, इसलिए आगे नहीं बढ़ेगा।');}]]};
+  case 'h2':{
+    const h=other(o);
+    if(money)return {where:'राज्यसभा',title:'राज्यसभा के पास 14 दिन हैं',ctx:'वह धन विधेयक को अस्वीकार या संशोधित नहीं कर सकती। वह केवल सिफ़ारिशें कर सकती है, जिन्हें मानना लोकसभा के लिए ज़रूरी नहीं (अनु. 109)।',opts:[
+      ['सिफ़ारिशों के साथ लौटाएँ','',()=>{L('राज्यसभा ने 14 दिनों के भीतर सिफ़ारिशों के साथ लौटाया','अनु. 109(2)');go('lsrec','h1');}],
+      ['बिना सिफ़ारिश के लौटाएँ','',()=>{L('राज्यसभा ने बिना सिफ़ारिश के लौटाया');L('दोनों सदनों से पारित माना गया','अनु. 109(5)');go('pres','pres');}],
+      ['14 दिन से ज़्यादा रोककर रखें','',()=>{L('राज्यसभा ने इसे 14 दिनों में नहीं लौटाया');L('लोकसभा ने जिस रूप में पारित किया, उसी रूप में दोनों सदनों से पारित माना गया','अनु. 109(5)');go('pres','pres');}],
+      ['अस्वीकार करें','',null,'अनुमति नहीं: राज्यसभा धन विधेयक को अस्वीकार नहीं कर सकती']]};
+    if(cab)return {where:H(h),title:'मतदान: '+H(h),ctx:'हर सदन को इसे अलग-अलग विशेष बहुमत से पारित करना होता है। संशोधन विधेयक के लिए संयुक्त बैठक नहीं होती।',opts:[
+      ['विशेष बहुमत से पारित','',()=>{L('पारित: '+H(h)+' , विशेष बहुमत से','अनु. 368(2)');if(S.fed)go('states','states');else go('pres','pres');}],
+      ['पराजित','',()=>{L('पराजित: '+H(h));end('dead','संशोधन विफल','संशोधन विधेयक पर सदनों के बीच गतिरोध सुलझाया नहीं जा सकता: अनु. 108 की संयुक्त बैठक लागू नहीं होती।');}],
+      ['संयुक्त बैठक माँगें','',null,'अनुमति नहीं: अनु. 108 संशोधन विधेयकों पर लागू नहीं होता']]};
+    return {where:H(h),title:' '+H(h)+' का फ़ैसला',ctx:'इस विधेयक पर दूसरे सदन के पास बराबर शक्ति है।',opts:[
+      ['जैसा है वैसा पारित करें','',()=>{L('पारित: '+H(h)+' , बिना बदलाव के');go('pres','pres');}],
+      ['संशोधनों के साथ पारित करें','',()=>{L('पारित: '+H(h)+' , संशोधनों के साथ; वापस भेजा गया: '+H(o));go('amend','h1');}],
+      ['अस्वीकार करें','',()=>{L('अस्वीकृत: '+H(h),'अनु. 108(1)(क)');go('dead');}],
+      ['छह महीने तक कोई कार्रवाई न करें','',()=>{L('कोई कार्रवाई नहीं: '+H(h)+' , छह महीने से अधिक','अनु. 108(1)(ग)');go('dead');}]]};}
+  case 'amend':return {where:H(o),title:'क्या '+H(o)+' संशोधन स्वीकार करेगी?',ctx:'असहमत होने पर सदनों के बीच गतिरोध होगा (अनु. 108(1)(ख))।',opts:[
+    ['संशोधन मान लें','',()=>{L(' '+H(o)+' ने संशोधन मान लिए: दोनों सदनों से पारित');go('pres','pres');}],
+    ['असहमत हों','',()=>{L(' '+H(o)+' ने संशोधन नहीं माने','अनु. 108(1)(ख)');go('dead');}]]};
+  case 'lsrec':return {where:'लोकसभा',title:'लोकसभा सिफ़ारिशों पर विचार करती है',ctx:'दोनों ही स्थितियों में विधेयक दोनों सदनों से पारित माना जाता है।',opts:[
+    ['कुछ सिफ़ारिशें मानें','',()=>{L('लोकसभा ने कुछ सिफ़ारिशें मानीं; दोनों सदनों से पारित माना गया','अनु. 109(3)');go('pres','pres');}],
+    ['सभी सिफ़ारिशें अस्वीकार करें','',()=>{L('लोकसभा ने सभी सिफ़ारिशें अस्वीकार कीं; मूल रूप में पारित माना गया','अनु. 109(4)');go('pres','pres');}]]};
+  case 'dead':return {where:'गतिरोध',title:'क्या राष्ट्रपति संयुक्त बैठक बुलाएँगे?',ctx:'राष्ट्रपति दोनों सदनों को एक साथ बैठक के लिए बुला सकते हैं। अध्यक्ष पीठासीन होते हैं, और आम तौर पर लोकसभा की बड़ी संख्या ही परिणाम तय करती है।',opts:[
+    ['संयुक्त बैठक बुलाएँ','',()=>{L('राष्ट्रपति ने दोनों सदनों की संयुक्त बैठक अधिसूचित की','अनु. 108(1)');S.joint=true;go('joint','joint');}],
+    ['विधेयक को ख़त्म होने दें','',()=>{L('संयुक्त बैठक नहीं बुलाई गई');end('dead','गतिरोध में विधेयक ख़त्म','संयुक्त बैठक के बिना, जिस विधेयक पर दोनों सदन असहमत हों, वह क़ानून नहीं बन सकता।');}]]};
+  case 'joint':return {where:'संयुक्त बैठक',title:'दोनों सदनों का एक साथ मतदान',ctx:'दोनों सदनों के उपस्थित और मतदान करने वाले कुल सदस्यों के बहुमत से पारित (अनु. 108(4))। नए संशोधन केवल असहमति वाले बिंदुओं पर ही हो सकते हैं।',opts:[
+    ['पारित','',()=>{L('संयुक्त बैठक में पारित','अनु. 108(4)');go('pres','pres');}],
+    ['पराजित','',()=>{L('संयुक्त बैठक में पराजित');end('dead','विधेयक गिर गया','संयुक्त बैठक ने इसे गिरा दिया।');}]]};
+  case 'states':return {where:'राज्य विधानमंडल',title:'आधे राज्यों का अनुसमर्थन ज़रूरी',ctx:'यह संशोधन संघीय प्रावधानों (जैसे सातवीं अनुसूची या राष्ट्रपति का निर्वाचन) को छूता है, इसलिए कम से कम आधे राज्य विधानमंडलों को साधारण बहुमत से इसका अनुसमर्थन करना होगा। इसकी कोई समय-सीमा नहीं है।',opts:[
+    ['आधे या अधिक राज्य अनुसमर्थन करें','',()=>{L('कम से कम आधे राज्य विधानमंडलों ने अनुसमर्थन किया','अनु. 368(2) परंतुक');go('pres','pres');}],
+    ['बहुत कम राज्य अनुसमर्थन करें','',()=>{L('अभी आधे राज्यों का अनुसमर्थन नहीं');end('wait','राज्यों के पास अटका','जब तक आधे राज्य अनुसमर्थन न करें, यह राष्ट्रपति के पास नहीं जा सकता। कोई समय-सीमा नहीं है, इसलिए यह लंबित रहता है।');}]]};
+  case 'pres':{
+    if(cab)return {where:'राष्ट्रपति',title:'राष्ट्रपति को स्वीकृति देनी होगी',ctx:'24वें संशोधन (1971) के बाद से राष्ट्रपति संशोधन विधेयक पर स्वीकृति रोक नहीं सकते और न उसे लौटा सकते हैं (अनु. 368(2))।',opts:[
+      ['स्वीकृति दें','',()=>{L('राष्ट्रपति ने स्वीकृति दी','अनु. 368(2)');end('ok','संविधान संशोधित हुआ','यह संविधान (संशोधन) अधिनियम के रूप में लागू होता है।');}],
+      ['स्वीकृति रोकें','',null,'24वें संशोधन के बाद अनुमति नहीं'],['लौटाएँ','',null,'24वें संशोधन के बाद अनुमति नहीं']]};
+    if(money)return {where:'राष्ट्रपति',title:'राष्ट्रपति का निर्णय',ctx:'धन विधेयक पुनर्विचार के लिए नहीं लौटाया जा सकता। यह राष्ट्रपति की अपनी सिफ़ारिश पर पेश हुआ था, इसलिए स्वीकृति सामान्यतः दी जाती है (अनु. 111)।',opts:[
+      ['स्वीकृति दें','',()=>{L('राष्ट्रपति ने स्वीकृति दी','अनु. 111');end('ok','विधेयक अब अधिनियम है','यह राजपत्र में प्रकाशित होकर लागू होता है।');}],
+      ['स्वीकृति रोकें','',()=>{L('राष्ट्रपति ने स्वीकृति रोकी (आत्यंतिक वीटो)','अनु. 111');end('dead','वीटो हुआ','क़ानूनन संभव, पर धन विधेयक के लिए बहुत दुर्लभ।');}],
+      ['पुनर्विचार के लिए लौटाएँ','',null,'धन विधेयक के लिए अनुमति नहीं']]};
+    return {where:'राष्ट्रपति',title:'राष्ट्रपति का निर्णय',ctx:'अनुच्छेद 111 तीन विकल्प देता है। संविधान कोई समय-सीमा तय नहीं करता, जिससे जेबी वीटो संभव होता है।',opts:[
+      ['स्वीकृति दें','',()=>{L('राष्ट्रपति ने स्वीकृति दी','अनु. 111');end('ok','विधेयक अब अधिनियम है','यह राजपत्र में प्रकाशित होकर लागू होता है।');}],
+      ['स्वीकृति रोकें','',()=>{L('राष्ट्रपति ने स्वीकृति रोकी (आत्यंतिक वीटो)','अनु. 111');end('dead','आत्यंतिक वीटो','विधेयक समाप्त। आम तौर पर निजी सदस्यों के विधेयकों पर, या जब नई सरकार पिछली सरकार का विधेयक छोड़ देती है।');}],
+      ['पुनर्विचार के लिए लौटाएँ','',()=>{L('राष्ट्रपति ने पुनर्विचार के लिए लौटाया (निलंबनकारी वीटो)','अनु. 111 परंतुक');S.returned=true;go('recon','recon');},S.returned?'केवल एक बार लौटाया जा सकता है':null],
+      ['अनिश्चित काल तक लंबित रखें','',()=>{L('राष्ट्रपति ने बिना निर्णय के लंबित रखा (जेबी वीटो)');end('wait','जेबी वीटो','समय-सीमा न होने से विधेयक हमेशा पड़ा रह सकता है, जैसा राष्ट्रपति ज़ैल सिंह ने 1986 में भारतीय डाकघर (संशोधन) विधेयक के साथ किया।');}]]};}
+  case 'recon':return {where:'दोनों सदन',title:'संसद पुनर्विचार करती है',ctx:'अगर दोनों सदन इसे फिर से पारित कर दें, बदलाव के साथ या बिना, तो राष्ट्रपति को स्वीकृति देनी होगी।',opts:[
+    ['दोनों सदन फिर से पारित करें','',()=>{L('दोनों सदनों ने फिर से पारित किया','अनु. 111 परंतुक');go('pres2','pres');}],
+    ['विधेयक छोड़ दें','',()=>{L('संसद ने विधेयक छोड़ दिया');end('dead','विधेयक छोड़ दिया गया','संसद ने इसे फिर से पारित न करने का निर्णय लिया।');}]]};
+  case 'pres2':return {where:'राष्ट्रपति',title:'अब राष्ट्रपति को स्वीकृति देनी होगी',ctx:'पुनर्विचार के बाद राष्ट्रपति के पास कोई और विकल्प नहीं।',opts:[
+    ['स्वीकृति दें','',()=>{L('राष्ट्रपति ने स्वीकृति दी');end('ok','विधेयक अब अधिनियम है','निलंबनकारी वीटो ने इसे केवल टाला।');}],
+    ['फिर से लौटाएँ','',null,'अनुमति नहीं: विधेयक केवल एक बार लौटाया जा सकता है']]};
+  }
+}
+function lapse(){
+  const st=S.stage,o=S.origin;let dies,why;
+  if(st==='intro'){return;}
+  if(st==='pres'||st==='pres2'||st==='states'){dies=false;why='दोनों सदनों से पारित और स्वीकृति या अनुसमर्थन की प्रतीक्षा में, इसलिए व्यपगत नहीं होता।';}
+  else if(st==='recon'){dies=false;why='दोनों सदनों से पारित और राष्ट्रपति द्वारा पुनर्विचार के लिए लौटाया गया विधेयक व्यपगत नहीं होता।';}
+  else if(st==='joint'){dies=false;why='राष्ट्रपति ने भंग होने से पहले संयुक्त बैठक अधिसूचित कर दी थी, इसलिए यह व्यपगत नहीं होता।';}
+  else if(st==='h1'&&o==='RS'){dies=false;why='राज्यसभा में लंबित और लोकसभा से अभी पारित न हुआ विधेयक व्यपगत नहीं होता।';}
+  else if(st==='h1'){dies=true;why='लोकसभा में लंबित विधेयक भंग होने पर व्यपगत हो जाता है।';}
+  else if(st==='h2'&&o==='LS'){dies=true;why='लोकसभा से पारित पर राज्यसभा में लंबित विधेयक व्यपगत हो जाता है।';}
+  else if(st==='h2'){dies=true;why='राज्यसभा से पारित और लोकसभा में लंबित विधेयक व्यपगत हो जाता है।';}
+  else {dies=true;why='विधेयक सदनों के बीच लंबित है और कोई संयुक्त बैठक अधिसूचित नहीं हुई, इसलिए व्यपगत हो जाता है।';}
+  L('लोकसभा भंग');S.dissolved=true;
+  if(dies)end('dead','विधेयक व्यपगत',why);else{S.log[S.log.length-1][1]='विधेयक बचा रहता है। '+why;S.survived=true;S.note='लोकसभा भंग हुई, पर विधेयक बचा रहता है। '+why+' नई लोकसभा इसे यहीं से आगे बढ़ाएगी।';}
+}
+/* route map */
+const NODES={draft:['मसौदा',0,0],h1:['पहला सदन',1,0],h2:['दूसरा सदन',2,0],joint:['संयुक्त बैठक',2.5,1],states:['राज्यों का अनुसमर्थन',2.5,-1],pres:['राष्ट्रपति',3,0],recon:['पुनर्विचार',3.5,-1],act:['अधिनियम',4,0]};
+function drawMap(){
+  const svg=$('m'),W=svg.clientWidth,Hh=svg.clientHeight,vert=W<600;
+  const pos=k=>{const n=NODES[k];if(!vert){const x=60+n[1]*(W-120)/4,y=Hh/2+n[2]*90;return [x,y];}const y=40+n[1]*(Hh-80)/4,x=W/2-30+n[2]*-Math.min(110,W/2-70);return [x,y];};
+  const o=S.origin,t=S.type;
+  const name=k=>k==='h1'?(o?H(o):'पहला सदन'):k==='h2'?(o?H(other(o)):'दूसरा सदन'):NODES[k][0];
+  const colr=k=>k==='h1'?(o==='RS'?'var(--rs)':'var(--ls)'):k==='h2'?(o==='RS'?'var(--ls)':'var(--rs)'):k==='pres'||k==='act'?'var(--pr)':k==='draft'?'var(--ink)':'var(--br)';
+  const showJ=t==='ord'||t==='fin',showS=t==='cab'&&S.fed,showR=t==='ord'||t==='fin';
+  const seg=(a,b,c,w,dash)=>{const p=pos(a),q=pos(b);let d;if(!vert)d='M'+p[0]+' '+p[1]+(p[1]!==q[1]?'L'+(p[0]+(q[1]!==p[1]?Math.min(30,Math.abs(q[0]-p[0])):0))+' '+p[1]+'L'+(q[0]-0)+' '+q[1]:'L'+q[0]+' '+q[1]);else d='M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1];return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="2 10"':'')+'/>';};
+  let s='';
+  const main=['draft','h1','h2','pres','act'];
+  for(let i=0;i<main.length-1;i++)s+=seg(main[i],main[i+1],'var(--line)',12);
+  if(showJ){s+=seg('h2','joint','var(--line)',8)+seg('joint','pres','var(--line)',8);}
+  if(showS){s+=seg('h2','states','var(--line)',8)+seg('states','pres','var(--line)',8);}
+  if(showR){s+=seg('pres','recon','var(--line)',8,true);}
+  /* travelled */
+  const v=S.visited;
+  const tr=(a,b,w)=>v.has(a)&&v.has(b)?seg(a,b,colr(b),w):'';
+  s+=tr('draft','h1',12)+tr('h1','h2',12);
+  if(v.has('joint')){s+=tr('h2','joint',8);if(v.has('pres'))s+=tr('joint','pres',8);}else if(v.has('states')){s+=tr('h2','states',8);if(v.has('pres'))s+=tr('states','pres',8);}else s+=tr('h2','pres',12);
+  if(v.has('recon'))s+=seg('pres','recon',colr('recon'),8);
+  s+=tr('pres','act',12);
+  const ks=main.concat(showJ?['joint']:[],showS?['states']:[],showR?['recon']:[]);
+  const cur={intro:'draft',h1:'h1',h2:'h2',amend:'h1',lsrec:'h1',dead:'h2',joint:'joint',states:'states',pres:'pres',recon:'recon',pres2:'pres'}[S.stage];
+  ks.forEach(k=>{const p=pos(k),on=v.has(k),isC=k===cur&&!S.out;s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(isC?16:12)+'" fill="'+(on?'var(--bg)':'var(--bg)')+'" stroke="'+(on?colr(k):'var(--line)')+'" stroke-width="'+(isC?6:4)+'"/>';if(isC)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="var(--acc)"/>';
+    const nm=name(k),side=NODES[k][2];
+    if(!vert)s+='<text x="'+p[0]+'" y="'+(side>0?p[1]+38:p[1]-26)+'" text-anchor="middle">'+nm+'</text>';
+    else s+=side!==0?'<text x="'+p[0]+'" y="'+(p[1]+34)+'" text-anchor="middle">'+nm+'</text>':'<text x="'+(p[0]+26)+'" y="'+(p[1]+5)+'" text-anchor="start">'+nm+'</text>';});
+  if(S.out&&S.out[0]!=='ok'){const p=pos(cur);s+='<path d="M'+(p[0]-9)+' '+(p[1]-9)+'l18 18M'+(p[0]+9)+' '+(p[1]-9)+'l-18 18" stroke="var(--rs)" stroke-width="5" stroke-linecap="round"/>';}
+  if(S.stage==='amend'||S.stage==='lsrec'){const a=pos('h2'),b=pos('h1');s+=vert?'':'<path d="M'+(a[0]-20)+' '+(a[1]+22)+'Q'+((a[0]+b[0])/2)+' '+(a[1]+70)+' '+(b[0]+20)+' '+(b[1]+22)+'" stroke="var(--br)" stroke-width="4" fill="none" stroke-dasharray="6 6"/><text class="s" x="'+((a[0]+b[0])/2)+'" y="'+(a[1]+70)+'" text-anchor="middle">वापस भेजा</text>';}
+  svg.innerHTML=s;
+}
+const romap=new ResizeObserver(()=>drawMap());
+/* render */
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const CH=[
+ ['संयुक्त बैठक से क़ानून पारित कराएँ','साधारण विधेयक, गतिरोध, फिर संयुक्त बैठक।',()=>S.out&&S.out[0]==='ok'&&S.visited.has('joint')],
+ ['निलंबनकारी वीटो लगाएँ और फिर भी अधिनियम बनवाएँ','विधेयक लौटाएँ, फिर उसे दोबारा पारित कराएँ।',()=>S.out&&S.out[0]==='ok'&&S.visited.has('recon')],
+ ['ऐसा धन विधेयक पारित कराएँ जिस पर राज्यसभा चुप रही','14 दिन बीत जाने दें।',()=>S.type==='money'&&S.log.some(l=>l[0].includes('नहीं लौटाया'))&&S.out&&S.out[0]==='ok'],
+ ['किसी संघीय प्रावधान में संशोधन करें','आधे राज्यों को साथ लाएँ।',()=>S.type==='cab'&&S.fed&&S.out&&S.out[0]==='ok'],
+ ['विधेयक को भंग होने से बचाएँ','लोकसभा ऐसे समय भंग करें जब विधेयक बच जाए।',()=>!!S.survived],
+ ['जेबी वीटो लगाएँ','इसे राष्ट्रपति की मेज़ पर पड़ा रहने दें।',()=>S.out&&S.out[1]==='जेबी वीटो']];
+function render(){
+  const st=S.out?null:stage();
+  if(S.out){$('now').innerHTML='<div class="res '+S.out[0]+'"><b>'+S.out[1]+'</b>'+S.out[2]+'</div>';}
+  else{$('now').innerHTML='<div class="now">'+(S.note?'<p style="color:var(--ls);font-weight:700;margin-bottom:8px">'+S.note+'</p>':'')+'<div class="where">अभी यहाँ: '+st.where+'</div><h2>'+st.title+'</h2><p class="ctx">'+st.ctx+'</p><div class="opts">'+st.opts.map((q,i)=>'<button data-i="'+i+'"'+(q[3]?' disabled':'')+'><span>'+q[0]+'</span>'+(q[3]?'<small>'+q[3]+'</small>':'')+'</button>').join('')+'</div></div>';
+    $('now').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const q=st.opts[+b.dataset.i];if(q[2]){S.note='';q[2]();render();}});}
+  $('log').innerHTML=S.log.length?S.log.map(l=>'<li><div>'+l[0]+(l[1]?'<small>'+l[1]+'</small>':'')+'</div></li>').join(''):'<li><div>अभी कुछ नहीं<small>विधेयक पेश करने के लिए कोई सदन चुनिए।</small></div></li>';
+  $('types').innerHTML=Object.keys(TYPES).map(k=>'<button data-t="'+k+'" aria-pressed="'+(S.type===k)+'">'+TYPES[k][0]+'<small>'+TYPES[k][1]+'</small></button>').join('')+(S.type==='cab'?'<button id="fed" aria-pressed="'+S.fed+'" style="grid-column:1/-1">'+(S.fed?'संघीय प्रावधानों को छूता है: राज्यों का अनुसमर्थन ज़रूरी':'संघीय प्रावधानों को नहीं छूता')+'<small>बदलने के लिए टैप करें</small></button>':'');
+  $('types').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{reset(b.dataset.t);});
+  if($('fed'))$('fed').onclick=()=>{const f=!S.fed;reset('cab');S.fed=f;render();};
+  $('dissolve').disabled=!!S.out||S.stage==='intro';
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+  drawMap();
+}
+function reset(t){Object.assign(S,{type:t||S.type,origin:null,stage:'intro',log:[],out:null,returned:false,joint:false,visited:new Set(['draft']),survived:false,dissolved:false,note:''});if(t!=='cab')S.fed=false;render();}
+$('restart').onclick=()=>reset();
+$('dissolve').onclick=()=>{lapse();render();};
+/* majority checker */
+function maj(){
+  const T=+$('mT').value||0,V=+$('mV').value||0,P=+$('mP').value||0,A=+$('mA').value||0;
+  const row=(n,need,ok,use)=>'<tr><td>'+n+'</td><td>'+need+'</td><td class="'+(ok?'y':'n')+'">'+(ok?'हाँ':'नहीं')+'</td><td>'+use+'</td></tr>';
+  const half=Math.floor(T/2)+1,eff=Math.floor((T-V)/2)+1,tw=Math.ceil(P*2/3);
+  $('mres').innerHTML=[
+    row('साधारण','उपस्थित और मतदान करने वालों के आधे से अधिक: '+(Math.floor(P/2)+1),A>P/2,'साधारण और धन विधेयक, प्रस्ताव'),
+    row('पूर्ण','कुल सदस्य संख्या के आधे से अधिक: '+half,A>T/2,'अकेले कम ही; विशेष बहुमत का हिस्सा'),
+    row('प्रभावी','रिक्तियाँ घटाकर सदस्य संख्या के आधे से अधिक: '+eff,A>(T-V)/2,'उपराष्ट्रपति, अध्यक्ष या उपाध्यक्ष को हटाना'),
+    row('विशेष (अनु. 249)','उपस्थित और मतदान करने वालों का दो-तिहाई: '+tw,A>=P*2/3,'राज्यसभा द्वारा संसद को राज्य सूची के विषय पर क़ानून बनाने देना'),
+    row('विशेष (अनु. 368)','पूर्ण बहुमत और उपस्थित व मतदान करने वालों का दो-तिहाई',A>T/2&&A>=P*2/3,'ज़्यादातर संविधान संशोधन; न्यायाधीशों को हटाना, अनु. 124(4) के साथ')].join('');
+}
+['mT','mV','mP','mA'].forEach(id=>$(id).addEventListener('input',maj));
+romap.observe($('map'));
+maj();render();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'विधेयक से क़ानून लैब',
+ picture:'#map',
+ start:1,peek:'clamp(230px,46dvh,420px)',
+ tabs:[
+  {label:'विधेयक का प्रकार',icon:'layers',title:'विधेयक का प्रकार चुनिए',items:['#types']},
+  {label:'अगला क़दम',icon:'target',title:'विधेयक अभी कहाँ है',items:['main.lab>div:first-child']},
+  {label:'यात्रा',icon:'calendar',items:['main.lab>.card']},
+  {label:'बहुमत',icon:'scale',items:['.band2 .wrap']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>#map{padding:6px 4px}#pa .pa-pane #types{grid-template-columns:minmax(0,1fr)}`
+});
+</script><!--/PHONE-->
+</body>
+</html>
