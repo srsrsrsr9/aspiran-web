@@ -5,6 +5,10 @@
 // "unlock/<where>"; an email gets the welcome mail with the way into the app), and this browser remembers it
 // (localStorage "aspiran-member", read in BaseLayout before paint), so every locked item opens on this device.
 // It is a soft lock: the text is in the page (search engines see it, marked as not free in the JSON-LD).
+// Conversion pass (7 Dec 2026): Chotu's join bar steps aside while the gate is on screen (one ask at a time), the
+// consent tick sits above the button on phones, a "gate_view" event counts who saw it (so views → unlocks is measurable),
+// and after unlocking, a short note says it worked and offers the app as the next step.
+import PlayLink from './PlayLink.astro';
 import { joinUrl } from '../lib/links';
 import type { Lang } from '../lib/content';
 interface Props { lang: Lang; where: string; what?: 'page' | 'lab' | 'short'; more?: string }
@@ -12,31 +16,49 @@ const { lang, where, what = 'page', more } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const H = {
-  page: T('Read the rest free. Just join.', 'बाक़ी हिस्सा फ़्री में पढ़िए। बस जुड़िए।'),
-  lab: T('Play this lab free. Just join.', 'यह लैब फ़्री में खेलिए। बस जुड़िए।'),
-  short: T('Watch this one free. Just join.', 'यह वीडियो फ़्री में देखिए। बस जुड़िए।'),
+  page: T('Read the rest. It is free.', 'बाक़ी हिस्सा पढ़िए। फ़्री है।'),
+  lab: T('Play this lab. It is free.', 'यह लैब खेलिए। फ़्री है।'),
+  short: T('Watch this video. It is free.', 'यह वीडियो देखिए। फ़्री है।'),
 }[what];
 ---
-<aside class="gate" data-where={where}>
+<aside class="gate" data-where={where} data-no-dock>
   <p class="kick">🔒 {T('Free with a sign-up', 'फ़्री, बस साइन-अप')}</p>
   <h2>{H}</h2>
-  <p>{more ?? T('Leave your email or WhatsApp number and everything on this site opens on this device: every note, answer frame, case, lab and video. No card, no fee.',
-    'अपना ईमेल या WhatsApp नंबर दीजिए, और इस डिवाइस पर साइट का सब कुछ खुल जाएगा: हर नोट, आंसर फ़्रेम, केस, लैब और वीडियो। न कार्ड, न फ़ीस।')}</p>
+  <p>{more ?? T('Give your email or WhatsApp number. Every note, answer, case and video on this site opens on this device. No card. No fee.',
+    'अपना ईमेल या WhatsApp नंबर दीजिए। इस डिवाइस पर साइट का हर नोट, आंसर, केस और वीडियो खुल जाएगा। न कार्ड, न फ़ीस।')}</p>
   <form class="gate-form" novalidate>
     <input name="contact" type="text" inputmode="email" autocomplete="email" required aria-label={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} placeholder={T('Email or WhatsApp number', 'ईमेल या WhatsApp नंबर')} />
     <input name="company" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
     <button class="btn primary" type="submit">{T('Open it free', 'फ़्री में खोलिए')}</button>
-    <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep. I can stop it any time.', 'Aspiran मेरी तैयारी के बारे में मुझे मैसेज कर सकता है। मैं कभी भी बंद कर सकता/सकती हूँ।')}</label>
+    <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep (3 short tips in a week). I can stop any time.', 'Aspiran मेरी तैयारी पर मुझे मैसेज कर सकता है (एक हफ़्ते में 3 छोटी टिप्स)। मैं कभी भी रोक सकता/सकती हूँ।')}</label>
     <p class="gate-out small" aria-live="polite"></p>
   </form>
-  <p class="small mute">{T('Want the full app too (revision, answer marking, your pod)?', 'पूरा ऐप भी चाहिए (रिवीज़न, आंसर जाँच, पॉड)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
+  <p class="small mute">{T('Want the full app (revision, answer checking)?', 'पूरा ऐप चाहिए (रिवीज़न, आंसर जाँच)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
 </aside>
+<div class="gate-done" hidden role="status">
+  <p class="kick">✓ {T('Opened on this device', 'इस डिवाइस पर खुल गया')}</p>
+  <p>{T('Everything on this site is open for you now. Next: join the free app. What you read here comes back as short questions, just before you forget it.',
+    'इस साइट का सब कुछ अब आपके लिए खुला है। अगला क़दम: फ़्री ऐप में जुड़िए। जो यहाँ पढ़ेंगे, वो भूलने से ठीक पहले छोटे सवाल बनकर लौटेगा।')}</p>
+  <div class="ctas">
+    <a class="btn primary" href={joinUrl(`unlocked-${where}`, lang)} data-cta="join" data-where={`unlocked-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')}</a>
+    <PlayLink lang={lang} where={`unlocked-${where}`} />
+  </div>
+</div>
 
 <script>
   const HI = document.documentElement.lang === 'hi';
   const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
   const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://app.aspiran.in';
   const ph = (name: string, props: Record<string, unknown> = {}) => (window as any).posthog?.capture?.(name, props);
+  // Count a gate once it is half on screen, once per page, for people who have not joined yet.
+  if (!document.documentElement.classList.contains('member') && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      ph('gate_view', { where: (e.target as HTMLElement).dataset.where });
+    }), { threshold: 0.5 });
+    document.querySelectorAll('.gate').forEach((g) => seen.observe(g));
+  }
   document.querySelectorAll<HTMLFormElement>('.gate-form').forEach((f) => f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const where = f.closest<HTMLElement>('.gate')?.dataset.where ?? 'page';
@@ -58,6 +80,8 @@ const H = {
     ph('site_unlock', { where });
     document.documentElement.classList.add('member');
     window.dispatchEvent(new CustomEvent('aspiran-member'));
-    if (document.getElementById('feed-data')) location.reload();
+    if (document.getElementById('feed-data')) { location.reload(); return; }
+    const done = f.closest('.gate')?.nextElementSibling;
+    if (done instanceof HTMLElement && done.classList.contains('gate-done')) done.hidden = false;
   }));
 </script>
