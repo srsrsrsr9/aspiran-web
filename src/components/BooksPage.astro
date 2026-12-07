@@ -5,21 +5,24 @@
 // copies and PIN go in the source tag ("print/…"), so staff see each request in Admin → Website leads. Nothing is charged
 // here: we message the visitor with the price and delivery time first. The rest of the series is listed as "next", with a
 // "tell me when it's ready" tick in the same form.
+// 7 Dec 2026 (owner): list every book plus the pipeline; open only two (Polity, Ethics) as readable web pages at
+// /books/read/<id>-<lang>.html (made by scripts/book-read.py); every PDF is asked for on WhatsApp, which gives us a lead.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import type { Lang } from '../lib/content';
+import { waUrl } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const P = hi ? '/hi' : '';
 const BOOKS = [
-  { id: 'polity-workbook', pages: [155, 152], mb: [3.5, 4.2],
+  { id: 'polity-workbook', pages: [155, 152], mb: [3.5, 4.2], open: true,
     en: ['Polity: the workbook you fill in', 'Twelve chapters, from the making of the Constitution to the basic structure. Fill-in notes, blank diagrams to complete, UPSC-style questions with a "because" line, one Mains answer per chapter, and a news log that keeps growing until the exam.'],
     hi: ['राजव्यवस्था: वह वर्कबुक जिसे आप भरते हैं', 'बारह अध्याय, संविधान निर्माण से मूल ढाँचे तक। भरने वाले नोट्स, पूरे करने वाले ख़ाली चित्र, "क्योंकि" वाली लाइन के साथ UPSC जैसे सवाल, हर अध्याय में एक मेन्स उत्तर, और एग्ज़ाम तक बढ़ता न्यूज़ लॉग।'] },
   { id: 'syllabus-companion', pages: [99, 99], mb: [3.0, 3.3],
     en: ['Syllabus Companion: the whole syllabus as a workbook', 'Every line of the UPSC CSE syllabus as a map you shade as you go, a PYQ tracker, a mistake log, a news log by paper, Mains planning pages and a revision calendar. Works with whatever books you already use.'],
     hi: ['सिलेबस कंपैनियन: पूरा सिलेबस एक वर्कबुक में', 'UPSC CSE सिलेबस की हर लाइन एक नक़्शे की तरह, जिसे आप आगे बढ़ते हुए रंगते हैं। PYQ ट्रैकर, ग़लतियों का लॉग, पेपर के हिसाब से न्यूज़ लॉग, मेन्स प्लानिंग पेज और रिवीज़न कैलेंडर। जो भी किताबें आप पढ़ते हैं, उनके साथ चलती है।'] },
-  { id: 'ethics-workbook', pages: [67, 67], mb: [1.3, 1.6], first: true,
+  { id: 'ethics-workbook', pages: [67, 67], mb: [1.3, 1.6], first: true, open: true,
     en: ['Ethics (GS4): the workbook you fill in', 'Six chapters for GS4, from what ethics is to solving case studies. Fill the gaps, draw the diagrams, sort and recall, explain why, and write one Mains answer in every chapter. The last chapter is a method for case studies, which are half the paper.'],
     hi: ['नीतिशास्त्र (GS4): वह वर्कबुक जिसे आप भरते हैं', 'GS4 के छह अध्याय, नीतिशास्त्र क्या है से लेकर केस स्टडी हल करने तक। ख़ाली जगह भरिए, चित्र बनाइए, छाँटिए, याद कीजिए, "क्यों" समझाइए, और हर अध्याय में एक मेन्स उत्तर लिखिए। आख़िरी अध्याय केस स्टडी का तरीक़ा है, जो आधा पेपर हैं।'] },
   { id: 'economy-workbook', pages: [67, 66], mb: [1.3, 1.6], first: true,
@@ -36,25 +39,36 @@ const BOOKS = [
     hi: ['भूगोल: वह वर्कबुक जिसे आप भरते हैं', 'GS1 और प्रीलिम्स के छह अध्याय: स्थलरूप, जलवायु और भारतीय मानसून, महासागर, भारत का भौतिक स्वरूप और अपवाह, संसाधन और कृषि, और जनसंख्या और बस्तियाँ। रेखा-मानचित्र और चित्र भरिए, छाँटिए, याद कीजिए, और हर अध्याय में एक मेन्स उत्तर लिखिए।'] },
 ];
 const CODE: Record<string, string> = { 'polity-workbook': 'pol', 'syllabus-companion': 'syl', 'ethics-workbook': 'eth', 'economy-workbook': 'eco', 'environment-workbook': 'env', 'history-workbook': 'his', 'geography-workbook': 'geo' };
-const NEXT: [string, string, string][] = [];
-const title = T('Free UPSC workbooks: Polity, Ethics, Economy, Environment, Modern History, Geography and the Syllabus Companion', 'फ़्री UPSC वर्कबुक: राजव्यवस्था, नीतिशास्त्र, अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन');
+// In the pipeline (not written yet): shown as "coming soon" with a "tell me when it's ready" tick.
+const NEXT: [string, string, string, string, string][] = [
+  ['ancient-medieval', 'Ancient and Medieval History', 'प्राचीन और मध्यकालीन इतिहास', 'GS1 and Prelims, from the Indus Valley to the Mughals.', 'GS1 और प्रीलिम्स, सिंधु घाटी से मुग़लों तक।'],
+  ['art-culture', 'Art and Culture', 'कला और संस्कृति', 'Architecture, painting, music, dance and literature, for GS1 and Prelims.', 'स्थापत्य, चित्रकला, संगीत, नृत्य और साहित्य, GS1 और प्रीलिम्स के लिए।'],
+  ['ir', 'International Relations', 'अंतरराष्ट्रीय संबंध', 'India and its neighbours, groupings and institutions, for GS2.', 'भारत और पड़ोसी, समूह और संस्थाएँ, GS2 के लिए।'],
+  ['science-tech', 'Science and Technology', 'विज्ञान और प्रौद्योगिकी', 'Space, biotech, IT and defence, for GS3 and Prelims.', 'अंतरिक्ष, बायोटेक, IT और रक्षा, GS3 और प्रीलिम्स के लिए।'],
+];
+const ORDER = [...BOOKS.filter((b) => b.open), ...BOOKS.filter((b) => !b.open)];
+const readUrl = (id: string, l: string) => `/books/read/${id}-${l}.html`;
+const pdfAsk = (b: (typeof BOOKS)[number], l: 'en' | 'hi') => waUrl(l === 'hi'
+  ? `नमस्ते Aspiran! कृपया मुझे "${b.hi[0]}" की PDF भेजिए (हिंदी).`
+  : `Hi Aspiran! Please send me the "${b.en[0]}" PDF (English).`);
+const title = T('Free UPSC workbooks: read Polity and Ethics online, get every PDF on WhatsApp', 'फ़्री UPSC वर्कबुक: राजव्यवस्था और नीतिशास्त्र ऑनलाइन पढ़िए, हर PDF WhatsApp पर');
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: T('Books', 'किताबें') }];
 const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type': 'Book', name: b[l][0], inLanguage: l === 'hi' ? 'hi-IN' : 'en-IN', numberOfPages: b.pages[k], bookFormat: 'https://schema.org/EBook',
-  isAccessibleForFree: true, url: `https://aspiran.in/books/${b.id}-${l}.pdf`, publisher: { '@id': 'https://aspiran.in/#org' } })));
+  isAccessibleForFree: true, url: b.open ? `https://aspiran.in${readUrl(b.id, l)}` : `https://aspiran.in${l === 'hi' ? '/hi' : ''}/books/`, publisher: { '@id': 'https://aspiran.in/#org' } })));
 ---
-<SiteLayout title={`${title} | Aspiran`} description={T('Seven UPSC workbooks you fill in, free to download and print, in English and Hindi: Polity, Ethics (GS4), Economy, Environment, Modern History, Geography and the Syllabus Companion. Ask for a printed copy.',
-  'सात UPSC वर्कबुक जिन्हें आप भरते हैं, डाउनलोड और प्रिंट के लिए फ़्री, हिंदी और इंग्लिश में: राजव्यवस्था, नीतिशास्त्र (GS4), अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन। छपी हुई कॉपी भी मँगा सकते हैं।')}
+<SiteLayout title={`${title} | Aspiran`} description={T('Seven free UPSC workbooks you fill in, in English and Hindi: Polity, Ethics (GS4), Economy, Environment, Modern History, Geography and the Syllabus Companion. Read Polity and Ethics online; get any PDF on WhatsApp, or ask for a printed copy.',
+  'सात फ़्री UPSC वर्कबुक जिन्हें आप भरते हैं, हिंदी और इंग्लिश में: राजव्यवस्था, नीतिशास्त्र (GS4), अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन। राजव्यवस्था और नीतिशास्त्र ऑनलाइन पढ़िए; कोई भी PDF WhatsApp पर पाइए, या छपी कॉपी मँगाइए।')}
   lang={lang} alternates={{ en: '/books/', hi: '/hi/books/' }} crumbs={crumbs} jsonLd={ld} current="free" where="books"
   chotu={T('Print a chapter and fill it in with a pencil. Then come and check it in the app.', 'एक अध्याय प्रिंट कीजिए और पेंसिल से भरिए। फिर ऐप में आकर जाँचिए।')}>
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
-      <p class="kick">{T('Free to download · English and हिंदी · printed copies on request', 'फ़्री डाउनलोड · हिंदी और English · छपी कॉपी माँगने पर')}</p>
+      <p class="kick">{T('Free · English and हिंदी · two to read here, every PDF on WhatsApp', 'फ़्री · हिंदी और English · दो यहीं पढ़िए, हर PDF WhatsApp पर')}</p>
       <h1>{T("Books you don't just read. You fill them in.", 'किताबें जो सिर्फ़ पढ़ी नहीं जातीं। भरी जाती हैं।')}</h1>
       <p class="lede">{T('A textbook is worth the same on exam day as the day you bought it. A workbook is worth more every week, because it fills up with your own notes, mistakes and examples. Read your main book, close it, fill these in from memory.',
         'पाठ्यपुस्तक एग्ज़ाम के दिन भी उतनी ही काम की होती है जितनी ख़रीदने के दिन। वर्कबुक हर हफ़्ते ज़्यादा काम की होती जाती है, क्योंकि उसमें आपके अपने नोट्स, ग़लतियाँ और उदाहरण भरते जाते हैं। अपनी मुख्य किताब पढ़िए, बंद कीजिए, फिर इन्हें याद से भरिए।')}</p>
     </header>
 
-    {BOOKS.map((b) => (
+    {ORDER.map((b) => (
       <section class="book card">
         <div class="book-pics">
           <img class="book-cover" src={`/books/covers/${b.id}-${lang}.webp`} alt={T(`Cover: ${b.en[0]}`, `कवर: ${b.hi[0]}`)} width="595" height="842" loading="lazy" decoding="async" />
@@ -65,13 +79,27 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
           <h2>{b[lang][0]}</h2>
           <p>{b[lang][1]}</p>
           <p class="ctas">
-            <a class="btn primary" href={`/books/${b.id}-${lang}.pdf`} download data-cta="book" data-where={`book-${b.id}-${lang}`}>⬇ {T(`Download free (PDF, ${b.pages[0]} pages, ${b.mb[0]} MB)`, `फ़्री डाउनलोड (PDF, ${b.pages[1]} पेज, ${b.mb[1]} MB)`)}</a>
-            <a class="btn ghost" href={`/books/${b.id}-${hi ? 'en' : 'hi'}.pdf`} download data-cta="book" data-where={`book-${b.id}-${hi ? 'en' : 'hi'}`} lang={hi ? 'en' : 'hi'}>{hi ? `English PDF (${b.pages[0]} pages)` : `हिंदी PDF (${b.pages[1]} पेज)`}</a>
+            {b.open && <a class="btn primary" href={readUrl(b.id, lang)} data-cta="book-read" data-where={`book-${b.id}-${lang}`}>{T(`Read it free, here (${b.pages[0]} pages)`, `यहीं फ़्री पढ़िए (${b.pages[1]} पेज)`)}</a>}
+            <a class={b.open ? 'btn ghost' : 'btn primary'} href={pdfAsk(b, lang)} target="_blank" rel="noopener" data-cta="book-wa" data-where={`book-${b.id}-${lang}`}>{T('Get the PDF on WhatsApp', 'PDF WhatsApp पर पाइए')}</a>
+            <a class="btn ghost" href={b.open ? readUrl(b.id, hi ? 'en' : 'hi') : pdfAsk(b, hi ? 'en' : 'hi')} {...(b.open ? {} : { target: '_blank', rel: 'noopener' })} data-cta={b.open ? 'book-read' : 'book-wa'} data-where={`book-${b.id}-${hi ? 'en' : 'hi'}`} lang={hi ? 'en' : 'hi'}>{hi ? 'English' : 'हिंदी'}</a>
           </p>
-          <p class="small mute">{T('A4. Print it at any shop, or ask us for a printed copy below.', 'A4 साइज़। किसी भी दुकान पर प्रिंट कराइए, या नीचे से छपी कॉपी मँगाइए।')}</p>
+          <p class="small mute">{b.open
+            ? T('Free to read on any phone. For the A4 PDF to print, message us on WhatsApp and we send it there.', 'किसी भी फ़ोन पर फ़्री पढ़िए। प्रिंट के लिए A4 PDF चाहिए तो WhatsApp कीजिए, हम वहीं भेज देंगे।')
+            : T(`Free. Message us on WhatsApp and we send the A4 PDF there (${b.pages[0]} pages). Or ask for a printed copy below.`, `फ़्री। WhatsApp कीजिए, हम A4 PDF (${b.pages[1]} पेज) वहीं भेज देंगे। या नीचे से छपी कॉपी मँगाइए।`)}</p>
         </div>
       </section>
     ))}
+
+    <section class="coming">
+      <p class="kick">{T('Coming next · in the pipeline', 'आगे आ रही हैं · तैयारी में')}</p>
+      <h2>{T('More workbooks on the way', 'और वर्कबुक आ रही हैं')}</h2>
+      <div class="coming-grid">
+        {NEXT.map(([, en, h, den, dhi]) => (
+          <div class="card coming-card"><span class="chip">{T('Coming soon', 'जल्द आ रही है')}</span><h3>{hi ? h : en}</h3><p class="mute small">{hi ? dhi : den}</p></div>
+        ))}
+      </div>
+      <p class="small mute">{T('Want one when it is ready? Tick it in the form below.', 'तैयार होने पर चाहिए? नीचे के फ़ॉर्म में टिक कीजिए।')}</p>
+    </section>
 
     <section class="card print-req" id="print">
       <p class="kick">{T('Printed copies', 'छपी हुई कॉपी')}</p>
@@ -114,6 +142,11 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
   .book-pics img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: var(--shadow); }
   .book-inside { position: absolute; right: 0; bottom: -10px; width: 48% !important; transform: rotate(4deg); border: 1px solid var(--line); }
   .book-text h2 { margin-top: 0; font-size: clamp(22px, 3vw, 30px); }
+    .coming { margin: 34px 0; }
+  .coming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 12px 0; }
+  .coming-card { padding: 18px; }
+  .coming-card h3 { margin: 8px 0 4px; font-size: 19px; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--haldi); color: var(--ink); }
   .print-req { padding: 24px; margin: 34px 0; border: 2px solid var(--haldi); }
   .print-req fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .print-req legend { font-weight: 700; padding: 0 6px; }

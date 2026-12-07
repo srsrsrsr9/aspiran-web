@@ -45,7 +45,7 @@ const sections = () => [
   `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
   `- [Study guides](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR, current affairs method and optionals`,
   `- [All 48 UPSC optional subjects](${u('/optionals/')}): syllabus by paper and unit, where to start, books and written topic notes`,
-  `- [Free workbooks (PDF)](${u('/books/')}): Polity workbook, Syllabus Companion, Ethics and Economy workbooks, English and Hindi`,
+  `- [Free workbooks](${u('/books/')}): Polity, Ethics, Economy, Environment, Modern History, Geography and the Syllabus Companion, English and Hindi. Polity and Ethics can be read online (${u('/books/read/polity-workbook-en.html')}, ${u('/books/read/ethics-workbook-en.html')}); the PDFs are sent on WhatsApp`,
   `- [Marks Back](${u('/marks-back/')}): answer marking out of 10 with the lab that wins the lost marks back`,
   `- [All free material](${u('/free/')}) · [How Aspiran works](${u('/how-it-works/')}) · [हिंदी में Aspiran](${u('/hi/')})`,
   `- [Full page list for AI tools](${u('/llms-full.txt')})`,
