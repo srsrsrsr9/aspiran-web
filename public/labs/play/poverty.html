@@ -219,9 +219,9 @@ const CH=[
  ['Count 50 crore poor','With a higher line.',()=>M.n>=50]];
 L3.cards([
  ['Official lines','Tendulkar (2009) estimated 21.9% poor in 2011–12 (₹27 a day rural, ₹33 urban). The Rangarajan Committee (2014) raised the lines and estimated 29.5%. No official line has been set since.',()=>set('ten')],
- ['After 2011','Using HCES 2022–23, NITI Aayog and others estimate a sharp fall in consumption poverty; the World Bank puts extreme poverty ($2.15 a day, 2017 PPP) near 2–5% in 2022–23, down from over 16% in 2011–12.',()=>set('now')],
+ ['After 2011','Using HCES 2022–23, NITI Aayog and others estimate a sharp fall in consumption poverty; the World Bank puts extreme poverty ($2.15 a day, 2017 PPP) near 2–5% in 2022–23, down from over 16% in 2011–12. On the 2021 PPP line it adopted in June 2025 ($3.00 a day), the figures are 5.3% in 2022–23 and 27.1% in 2011–12.',()=>set('now')],
  ['Multidimensional poverty','NITI Aayog\'s MPI uses 12 indicators of health, education and living standards. It estimates about 25 crore people left multidimensional poverty between 2013–14 and 2022–23.',null],
- ['Higher lines','The World Bank\'s lower-middle-income line ($3.65 a day, 2017 PPP) counts a much larger share as poor, a reminder that escaping extreme poverty is not prosperity.',()=>set('wb')],
+ ['Higher lines','The World Bank\'s lower-middle-income line ($3.65 a day, 2017 PPP; $4.20 on the 2021 PPP line used since June 2025) counts a much larger share as poor, a reminder that escaping extreme poverty is not prosperity.',()=>set('wb')],
  ['Growth and distribution','Poverty falls fastest when growth is broad-based. Rising inequality reduces how much growth lowers poverty.',()=>set('uneq')]]);
 function set(k){Object.assign(S,PRE[k][1]);S.pre=k;render();}
 L3.presets(PRE,set);

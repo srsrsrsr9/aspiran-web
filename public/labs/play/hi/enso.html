@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>एल नीनो लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool from the Aspiran lab series, exact and calm
+   IDEA an oceanographer's equatorial cross-section, Africa to Peru, that you can push into El Niño or La Niña
+   PICTURE sky with Walker cells and clouds over a sliced ocean showing warm pool, thermocline and upwelling, live
+   COLOUR sea-surface temperature ramp blue to red over deep ocean blue, vermilion accent shared with the series
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: wide cross-section full width under the title, controls and impacts in columns below; phone: title, readout, section, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a171e);--ink:light-dark(#0f1f28,#e6edf1);--mute:light-dark(#4f616b,#9fb2bc);--panel:light-dark(#f1f5f6,#10232c);--line:light-dark(#d5dfe3,#244452);--acc:#e0532b;--sea:#16496b;--seaink:light-dark(#16496b,#7cc0e4);--wet:light-dark(#1f6fb0,#6fb8ee);--dry:light-dark(#b4561c,#f0a065)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(20px,2.3vw,27px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.ro .cat{color:var(--acc);font-weight:600}
+.stage{position:relative;width:100%;aspect-ratio:1000/520;border-radius:14px;overflow:hidden;background:#0c2a44}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#x text{fill:#fff;paint-order:stroke;stroke:rgba(6,20,36,.85);stroke-width:var(--halo,3px);stroke-linejoin:round;font-family:Mukta,Inter,sans-serif;font-weight:600}
+#x .dim{fill:#d4e9f6;font-weight:500}
+#x .ink{fill:#16303f;stroke:rgba(255,255,255,.75)}
+.sstkey{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.sstkey i{display:inline-block;width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2b5fa8,#2aa3b8,#9ed27a,#f2d04b,#f08a3c,#d6402b)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:20px;padding-block:18px 28px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--seaink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.go{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#3d7cc0,#c9d3d8 50%,#d6402b)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#3d7cc0,#c9d3d8 50%,#d6402b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.grp h3{margin-bottom:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.ctl output{font-weight:500;color:var(--mute);text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-6px}
+.imp{list-style:none;margin:0;padding:0}
+.imp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.imp small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.chip{font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;align-self:start}
+.chip.wet{background:color-mix(in srgb,var(--wet) 18%,transparent);color:var(--wet)}
+.chip.dry{background:color-mix(in srgb,var(--dry) 18%,transparent);color:var(--dry)}
+.chip.nor{background:var(--line);color:var(--mute)}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:8px 36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute)}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bcd9ea;max-width:70ch;margin:8px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.concept{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.concept p{font-size:15px;color:#d5e7f1;flex:1}
+.concept button{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.concept button:hover{background:rgba(255,255,255,.12)}
+.qs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+a{color:var(--seaink)}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lab .grp:last-child{grid-column:1/-1}header.top{grid-template-columns:minmax(0,1fr)}.ro{position:sticky;top:0;z-index:5}.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.lab{grid-template-columns:minmax(0,1fr)}.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro>div{padding:8px 10px}.ro b{font-size:19px}.stage{aspect-ratio:4/5}}
+
+/* mobile pass: compact sticky readouts */
+@media(max-width:620px){.ro{box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.ro>div{padding:6px 8px}.ro span{font-size:12px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ro b{font-size:18px;margin:1px 0}.ro b~span:not(:has(.cat,.bad)){display:none}}
+.foot a{display:inline-block;padding:11px 0;margin:-11px 0}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>एल नीनो लैब</h1>
+    <p>अफ़्रीका से पेरू तक भूमध्य रेखा के साथ महासागर को काटकर देखिए। व्यापारिक पवनों को कमज़ोर या प्रबल कीजिए, हिंद महासागर के एक हिस्से को गर्म कीजिए, और देखिए कि गर्म जल कुंड, थर्मोक्लाइन, वॉकर परिसंचरण और दुनिया की वर्षा कैसे बदलती है।</p>
+  </div>
+  <div class="ro" aria-live="polite">
+    <div><span>नीनो 3.4</span><b id="rN34">0.0°C</b><span id="rPhase" class="cat">तटस्थ</span></div>
+    <div><span>SOI</span><b id="rSoi">0</b><span id="rSoiT">ताहिती ≈ डार्विन</span></div>
+    <div><span>IOD सूचकांक</span><b id="rDmi">0.0°C</b><span id="rIodT">तटस्थ</span></div>
+    <div><span>भारत जून–सित</span><b id="rInd">100%</b><span id="rIndT">LPA का</span></div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stage" id="stage"><svg id="x" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="भूमध्यरेखीय हिंद और प्रशांत महासागरों का अनुप्रस्थ काट, ऊपर वॉकर परिसंचरण के साथ"></svg></div>
+  <div class="sstkey"><span>समुद्र की सतह</span><span>22°C</span><i></i><span>30°C</span><span>· डैश रेखा: थर्मोक्लाइन, यानी गर्म सतही जल और ठंडे गहरे जल के बीच की सीमा</span></div>
+</section>
+
+<main class="wrap lab">
+  <div class="grp">
+    <h3>प्रशांत</h3>
+    <div class="ctl"><label for="enso">ENSO स्थिति <output id="oEnso">तटस्थ</output></label><input type="range" id="enso" min="-2.5" max="2.5" step="0.1" value="0"><div class="ends"><span>ला नीना</span><span>एल नीनो</span></div></div>
+    <div class="seg"><button id="fEP" aria-pressed="true">पूर्वी प्रशांत प्रकार</button><button id="fCP" aria-pressed="false">मध्य प्रशांत (मोडोकी)</button></div>
+    <button class="go" id="play">एल नीनो वर्ष चलाएँ</button>
+  </div>
+  <div class="grp">
+    <h3>हिंद महासागर</h3>
+    <div class="ctl"><label for="iod">हिंद महासागर द्विध्रुव <output id="oIod">तटस्थ</output></label><input type="range" id="iod" min="-2" max="2" step="0.1" value="0"><div class="ends"><span>ऋणात्मक</span><span>धनात्मक</span></div></div>
+    <h3 style="margin-top:8px">वास्तविक घटनाएँ</h3>
+    <div class="seg" id="presets"></div>
+  </div>
+  <div class="grp">
+    <h3>दुनिया भर में इसका असर</h3>
+    <ul class="imp" id="imp"></ul>
+  </div>
+</main>
+
+<section class="wrap row3">
+  <div class="card"><h2>महासागर ऐसा क्यों दिखता है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="sub"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: आठ विचार जो यह लैब दिखाती है</h2>
+    <p>हर बटन लैब को उस स्थिति पर ले जाता है जहाँ विचार सबसे साफ़ दिखता है।</p>
+    <div class="cgrid" id="concepts"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<p class="foot wrap">एक शिक्षण मॉडल। वास्तविक घटनाओं के सूचकांक मान पूर्णांकित चरम मान हैं (नीनो 3.4 / ONI और द्विध्रुव मोड सूचकांक); प्रभाव सामान्य प्रवृत्तियाँ हैं, निश्चितताएँ नहीं, और भारत का आँकड़ा वही सरल नियम अपनाता है जो <a href="/labs/monsoon/" target="_top">मानसून लैब</a>में है। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const svg=$('x'),stage=$('stage');
+const S={e:0,i:0,cp:false,done:new Set()};
+let VW=1000,VH=520,fs=13,small=false,phase=0;
+/* longitude 35E..285E mapped across */
+const L0=35,L1=285;
+let SURF=270,DEEP=500;
+const X=l=>(l-L0)/(L1-L0)*VW;
+const f1=v=>v.toFixed(1);
+const gauss=(x,m,s)=>Math.exp(-(((x-m)/s)**2));
+let KE=1,KC=1;{let a=0,b=0,n=0;for(let l=190;l<=240;l+=2){a+=0.95*gauss(l,240,38)+0.25*gauss(l,190,30);b+=0.9*gauss(l,200,26);n++;}KE=a/n;KC=b/n;}
+/* SST anomaly and absolute */
+function anom(l){
+  let a=0;
+  if(l>=119){
+    if(!S.cp)a=S.e*(0.95*gauss(l,240,38)+0.25*gauss(l,190,30))/KE;
+    else a=S.e*(0.9*gauss(l,200,26))/KC-Math.max(0,S.e)*0.35*(gauss(l,140,14)+gauss(l,270,14));
+  }
+  if(l<119)a=S.i*0.55*(gauss(l,60,14)-gauss(l,100,10));
+  return a;
+}
+function sstBase(l){if(l<119)return 28.2+0.6*gauss(l,95,20);if(l<180)return 29.6;return 29.6-5.4*clamp((l-180)/100,0,1)**1.3;}
+const sst=l=>sstBase(l)+anom(l);
+const STOP=[[22,'#2b5fa8'],[24.5,'#2aa3b8'],[26.5,'#9ed27a'],[28,'#f2d04b'],[29.3,'#f08a3c'],[30.5,'#d6402b']].map(s=>[s[0],[1,3,5].map(i=>parseInt(s[1].slice(i,i+2),16))]);
+function col(t){if(t<=STOP[0][0])return 'rgb('+STOP[0][1]+')';for(let i=1;i<STOP.length;i++)if(t<=STOP[i][0]){const a=STOP[i-1],b=STOP[i],k=(t-a[0])/(b[0]-a[0]);return 'rgb('+a[1].map((v,j)=>Math.round(v+k*(b[1][j]-v))).join(',')+')';}return 'rgb('+STOP[STOP.length-1][1]+')';}
+/* thermocline depth in metres */
+function thermo(l){
+  if(l<119)return 100+S.i*28*((110-l)/75)-S.i*30*gauss(l,100,12);
+  const e=S.e,tilt=clamp(1-0.38*e,0.05,1.9);
+  const w=150*tilt+ (e>0?40:0)*0;
+  const mean=95,amp=70*tilt;
+  let d=mean+amp*Math.cos(Math.PI*clamp((l-130)/150,0,1));
+  if(S.cp)d+= -e*18*gauss(l,200,30)+e*10;
+  return clamp(d,12,240);
+}
+const depthY=m=>SURF+m/300*(DEEP-SURF);
+/* convection centres */
+function risers(){
+  const R=[];
+  // Pacific: warm-pool centre follows warmest water
+  let sw=0,sl=0,bt=0;for(let l=125;l<=280;l+=2){const t=sst(l),w=Math.max(0,t-28.6);sw+=w;sl+=w*l;bt=Math.max(bt,t);}const best=sw>0?sl/sw:160;
+  R.push(['pac',best,sst(best)]);
+  // Indian Ocean
+  const wIO=sst(60),eIO=sst(100);
+  R.push(['io',S.i>0.4?62:S.i<-0.4?100:92,Math.max(wIO,eIO)]);
+  return R;
+}
+function txt(x,y,t,cls,anc){return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(cls?' class="'+cls+'"':'')+' text-anchor="'+(anc||'middle')+'">'+t+'</text>';}
+function arrow(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=w*3;return '<path d="M'+f1(x1)+' '+f1(y1)+'L'+f1(x2)+' '+f1(y2)+'M'+f1(x2-h*Math.cos(a-0.5))+' '+f1(y2-h*Math.sin(a-0.5))+'L'+f1(x2)+' '+f1(y2)+'L'+f1(x2-h*Math.cos(a+0.5))+' '+f1(y2-h*Math.sin(a+0.5))+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';}
+function cloud(x,y,s,rain){let c='<g opacity=".95">';[[0,0,1],[-.9,.25,.7],[.9,.25,.75],[-.4,-.45,.75],[.45,-.4,.7]].forEach(q=>{c+='<circle cx="'+f1(x+q[0]*s)+'" cy="'+f1(y+q[1]*s)+'" r="'+f1(q[2]*s)+'" fill="#eef4f8"/>';});c+='<rect x="'+f1(x-1.5*s)+'" y="'+f1(y+.2*s)+'" width="'+f1(3*s)+'" height="'+f1(.7*s)+'" fill="#eef4f8"/>';if(rain)for(let k=-2;k<=2;k++)c+='<path d="M'+f1(x+k*s*.55)+' '+f1(y+1.1*s)+'l'+f1(-s*.25)+' '+f1(s*.9)+'" stroke="#9fd0f5" stroke-width="2.4" stroke-linecap="round"/>';return c+'</g>';}
+function loop(xr,xs,top,bot,dir,dots){
+  const cx=(xr+xs)/2,rx=Math.abs(xs-xr)/2,cy=(top+bot)/2,ry=(bot-top)/2;
+  let d='';for(let i=0;i<=48;i++){const t=i/48*2*Math.PI;d+=(i?'L':'M')+f1(cx+rx*Math.cos(t))+' '+f1(cy+ry*Math.sin(t));}
+  let s='<path d="'+d+'Z" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>';
+  // rising at xr: at angle where x=xr (cos=sign)
+  const sgn=xr<xs?-1:1; // xr on left if sgn=-1 -> angle PI
+  for(let j=0;j<6;j++){
+    // anticlockwise visual direction such that at riser it moves up
+    const base=sgn<0?Math.PI:0;
+    const dirv=sgn<0?1:-1; // at angle PI, increasing t moves y down? y=cy+ry sin t, d/dt sin at PI = -1 => moving up. so +1 for left riser
+    const t=base+dirv*phase+j*Math.PI/3;
+    s+='<circle cx="'+f1(cx+rx*Math.cos(t))+'" cy="'+f1(cy+ry*Math.sin(t))+'" r="'+f1(fs*.3)+'" fill="#fff"/>';
+  }
+  return s;
+}
+function layout(){
+  const w=stage.clientWidth,h=stage.clientHeight;small=w<560;
+  VW=1000;VH=small?1250:520;
+  svg.setAttribute('viewBox','0 0 '+VW+' '+VH);
+  SURF=small?640:270;DEEP=VH-20;
+  const k=w/VW;fs=13.5/k;svg.style.fontSize=fs+'px';svg.style.setProperty('--halo',(3.2/k)+'px');
+}
+function draw(){
+  let s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2c4a"/><stop offset="1" stop-color="#2c6a98"/></linearGradient><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#103f68"/><stop offset="1" stop-color="#06172a"/></linearGradient></defs>';
+  s+='<rect width="'+VW+'" height="'+SURF+'" fill="url(#sky)"/>';
+  s+='<rect y="'+SURF+'" width="'+VW+'" height="'+(VH-SURF)+'" fill="url(#deep)"/>';
+  /* warm layer above thermocline coloured by SST */
+  let top='',th='';const pts=[];
+  for(let l=L0;l<=L1;l+=2.5)pts.push([X(l),depthY(thermo(l)),sst(l),l]);
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];s+='<path d="M'+f1(a[0])+' '+SURF+'L'+f1(b[0]+.6)+' '+SURF+'L'+f1(b[0]+.6)+' '+f1(b[1])+'L'+f1(a[0])+' '+f1(a[1])+'Z" fill="'+col(a[2])+'" fill-opacity=".9"/>';}
+  /* surface strip stronger */
+  for(let i=0;i<pts.length-1;i++){s+='<rect x="'+f1(pts[i][0])+'" y="'+(SURF-1)+'" width="'+f1(pts[i+1][0]-pts[i][0]+.6)+'" height="'+f1(fs*.6)+'" fill="'+col(pts[i][2])+'"/>';}
+  s+='<path d="M'+pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="8 6"/>';
+  /* land */
+  const land=(a,b,hgt,c)=>{const x1=X(a),x2=X(b);return '<path d="M'+f1(x1)+' '+VH+'V'+f1(SURF-hgt*0.3)+'Q'+f1((x1+x2)/2)+' '+f1(SURF-hgt)+' '+f1(x2)+' '+f1(SURF-hgt*0.3)+'V'+VH+'Z" fill="'+(c||'#8a7a55')+'"/>';};
+  s+=land(L0-5,43,SURF*0.16);
+  s+='<path d="M'+f1(X(101))+' '+VH+'V'+f1(SURF-fs*.6)+'Q'+f1(X(105))+' '+f1(SURF-fs*2.4)+' '+f1(X(109))+' '+f1(SURF-fs*.8)+'Q'+f1(X(114))+' '+f1(SURF-fs*2)+' '+f1(X(119))+' '+f1(SURF-fs*.6)+'V'+VH+'Z" fill="#7d8f52"/>';
+  s+=land(278,L1+8,SURF*0.42,'#7a6a48');
+  /* upwelling off Peru and Sumatra */
+  const upP=clamp(1-0.45*S.e,0,1.8);
+  if(upP>0.15){for(let k=0;k<3;k++){const x=X(268-k*6),y1=depthY(thermo(268)+60),y2=SURF+fs;s+=arrow(x,y1,x,y2+k*fs*.6,'#bfe9ff',2*upP+0.6);}}
+  if(S.i>0.4){const x=X(102);s+=arrow(x,depthY(150),x,SURF+fs,'#bfe9ff',2.4);}
+  /* Walker circulation */
+  const R=risers(),pac=R[0],io=R[1];
+  const aTop=small?SURF*0.18:SURF*0.12,aBot=SURF-fs*1.2;
+  const sinkP=S.cp&&S.e>0.5?272:265;
+  const strength=clamp(1-0.35*S.e,0.15,1.8);
+  s+='<g opacity="'+clamp(0.35+0.4*strength,0.3,1)+'">'+loop(X(pac[1]),X(sinkP),aTop,aBot,1,true)+'</g>';
+  if(S.cp&&S.e>0.5)s+='<g opacity=".8">'+loop(X(pac[1]),X(135),aTop+fs*2,aBot,1,true)+'</g>';
+  {const rI=io[1],sI=rI<80?100:50;s+=loop(X(rI),X(sI),aTop+fs*2.5,aBot,1,true);}
+  /* clouds and dry air */
+  s+=cloud(X(pac[1]),aTop+fs*0.4,fs*1.4,true);
+  if(S.i>0.4)s+=cloud(X(62),aTop+fs*2.6,fs*1.1,true);
+  else if(io[1]===92||S.i<-0.4)s+=cloud(X(100),aTop+fs*2.6,fs*1.2,true);
+  /* trade winds */
+  const tw=clamp(1-0.42*S.e,-0.4,1.8);
+  for(let l=255;l>=150;l-=30){const x=X(l);const len=fs*3*Math.abs(tw)+fs*.5;if(Math.abs(tw)<0.08)continue;s+=tw>0?arrow(x,SURF-fs*.6,x-len,SURF-fs*.6,'#ffffff',fs*.18):arrow(x-len,SURF-fs*.6,x,SURF-fs*.6,'#ffd2c2',fs*.18);}
+  if(S.e>1.4)s+=txt(X(170),SURF-fs*1.8,'पछुआ पवन के झोंके','',null);
+  const iw=S.i;{const len=fs*2.2*Math.abs(iw)+fs*.5;const x=X(80);if(Math.abs(iw)>0.15)s+=iw>0?arrow(x+len/2,SURF-fs*.6,x-len/2,SURF-fs*.6,'#fff',fs*.18):arrow(x-len/2,SURF-fs*.6,x+len/2,SURF-fs*.6,'#fff',fs*.18);}
+  /* Niño 3.4 box */
+  const nx1=X(190),nx2=X(240);
+  s+='<rect x="'+f1(nx1)+'" y="'+f1(SURF+fs*0.9)+'" width="'+f1(nx2-nx1)+'" height="'+f1(fs*1.6)+'" fill="none" stroke="#fff" stroke-dasharray="4 3"/>'+txt((nx1+nx2)/2,SURF+fs*2.15,'नीनो 3.4','',null);
+  /* labels */
+  const ly=SURF+(DEEP-SURF)*0.86;
+  s+=txt(fs*.4,SURF-SURF*0.2,'अफ़्रीका','','start')+txt(X(282),SURF-SURF*0.46,'द. अमेरिका','','end');
+  s+=txt(X(110),SURF-fs*3.2,'इंडोनेशिया','',null);
+  s+=txt(X(72),ly,'हिंद महासागर','dim')+txt(X(205),ly,'प्रशांत महासागर','dim');
+  s+=txt(X(pac[1]),aTop-fs*0.9+(small?fs*3:0),pac[1]<175?'ऊपर उठती हवा, भारी वर्षा':'वर्षा पूर्व की ओर खिसकती है','',null);
+  s+=txt(VW-fs*.6,aTop+fs*3,'नीचे बैठती, शुष्क हवा','','end');
+  if(!small)s+=txt(X(205),depthY(thermo(205))+fs*1.6,'थर्मोक्लाइन','dim');
+  if(upP>0.15)s+=small?txt(VW-fs*.6,depthY(thermo(262)+70)+fs*1.2,'उत्प्रवाह (अपवेलिंग)','dim','end'):txt(X(262),depthY(thermo(262)+70)+fs*1.2,'ठंडा उत्प्रवाह','dim');
+  s+=txt(X(150),depthY(thermo(150))-fs*1.2,'गर्म जल कुंड','',null);
+  const tl=small?'':'वॉकर परिसंचरण';if(tl)s+=txt(X((pac[1]+sinkP)/2),aTop+fs*1.4,tl,'dim');
+  /* scale */
+  [100,200].forEach(m=>{const y=depthY(m),x0=X(122);s+='<path d="M'+f1(x0)+' '+f1(y)+'h'+f1(fs*1)+'" stroke="#fff" stroke-opacity=".6"/>'+txt(x0+fs*1.3,y+fs*.35,m+' m','dim','start');});
+  svg.innerHTML=s;
+}
+
+/* derived */
+function n34(){let s=0,n=0;for(let l=190;l<=240;l+=2){s+=anom(l);n++;}return s/n;}
+function dmi(){return anom(60)-anom(100);}
+function indiaPct(){const e=n34(),d=dmi();return 100-(e>0?7:4.5)*e*(S.cp?1.4:1)+8.5*d/1.1;}
+const phaseName=v=>v>=1.5?'प्रबल एल नीनो':v>=0.5?'एल नीनो':v<=-1.5?'प्रबल ला नीना':v<=-0.5?'ला नीना':'तटस्थ';
+const iodName=v=>v>=0.4?'धनात्मक IOD':v<=-0.4?'ऋणात्मक IOD':'तटस्थ';
+function impacts(){
+  const e=n34(),d=dmi(),ip=indiaPct(),out=[];
+  const t=(v,th)=>v>th?['wet','अधिक गीला']:v<-th?['dry','अधिक शुष्क']:['nor','लगभग सामान्य'];
+  out.push(['भारत, जून–सित मानसून',...(ip<96?['dry','अधिक शुष्क']:ip>104?['wet','अधिक गीला']:['nor','लगभग सामान्य']),Math.round(ip)+'% LPA का। एल नीनो इसे कमज़ोर करता है; धनात्मक IOD इस कमी की भरपाई कर सकता है।']);
+  out.push(['इंडोनेशिया और मलेशिया',...t(-e+0.5*-d,0.5),e>0.5?'सूखा और जंगल की आग; पूरे दक्षिण-पूर्व एशिया में धुंध।':e<-0.5?'भारी वर्षा और बाढ़।':'सामान्य वर्षा ऋतु।']);
+  out.push(['पूर्वी ऑस्ट्रेलिया',...t(-e,0.5),e>0.5?'सूखा और झाड़ियों में आग का ख़तरा।':e<-0.5?'बाढ़, जैसे 2010–11 में।':'लगभग सामान्य।']);
+  out.push(['पेरू और इक्वाडोर का तट',...t(e,0.7),e>0.7?'तटीय बाढ़; उत्प्रवाह कमज़ोर पड़ता है और एंचोवी मछली की पकड़ ढह जाती है।':e<-0.5?'ठंडा, शुष्क, भरपूर मछली।':'उत्प्रवाह समृद्ध मत्स्य क्षेत्रों को पोषित करता है।']);
+  out.push(['पूर्वी अफ़्रीका, अक्टू–दिस वर्षा',...t(d+0.4*e,0.4),d>0.4?'बाढ़, जैसे 2019 में।':d<-0.4?'सूखे का ख़तरा।':'लगभग सामान्य।']);
+  out.push(['दक्षिणी अफ़्रीका',...t(-e,0.6),e>0.6?'गर्मियों में सूखे की संभावना।':'लगभग सामान्य।']);
+  out.push(['अटलांटिक हरिकेन',e>0.5?'dry':e<-0.5?'wet':'nor',e>0.5?'कम':e<-0.5?'अधिक':'लगभग सामान्य','अटलांटिक के ऊपर ऊपरी पवनें '+(e>0.5?'तूफ़ानों को चीर देती हैं':'शांत रहती हैं')+'.']);
+  return out;
+}
+function whyList(){
+  const e=S.e,L=[];
+  if(Math.abs(e)<0.5)L.push('सामान्य: व्यापारिक पवनें गर्म सतही जल को पश्चिम की ओर धकेलती हैं, जिससे इंडोनेशिया के पास गर्म जल कुंड जमा होता है, जहाँ हवा उठती है और वर्षा होती है। पेरू के पास नीचे से ठंडा पानी ऊपर आता है, इसलिए थर्मोक्लाइन पश्चिम में गहरी और पूर्व में उथली होकर झुकी रहती है। ठंडे पूर्वी प्रशांत पर हवा नीचे बैठती है और वॉकर परिसंचरण पूरा होता है।');
+  if(e>=0.5)L.push('एल नीनो: व्यापारिक पवनें कमज़ोर पड़ती हैं (कभी-कभी पछुआ झोंकों में उलट भी जाती हैं), गर्म पानी पूर्व की ओर खिसकता है, थर्मोक्लाइन सपाट होती है और पेरू के पास उत्प्रवाह रुक जाता है। ऊपर उठती हवा और वर्षा गर्म पानी के पीछे मध्य और पूर्वी प्रशांत चली जाती हैं, इसलिए नीचे बैठने वाली शाखा अब इंडोनेशिया, ऑस्ट्रेलिया और भारत पर होती है।');
+  if(e<=-0.5)L.push('ला नीना: अधिक प्रबल व्यापारिक पवनें और भी ज़्यादा गर्म पानी पश्चिम की ओर धकेलती हैं। थर्मोक्लाइन और तीखी झुकती है, उत्प्रवाह बढ़ता है और पूर्वी प्रशांत और ठंडा हो जाता है। वॉकर परिसंचरण तेज़ होता है और इंडोनेशिया व ऑस्ट्रेलिया पर वर्षा बढ़ती है।');
+  if(Math.abs(e)>=0.5)L.push('यह ब्येर्कनेस प्रतिपुष्टि है: कमज़ोर व्यापारिक पवनें पूर्व को गर्म करती हैं, जिससे वह दाब अंतर घटता है जो इन पवनों को चलाता है, और पूर्व और गर्म होता है। महासागर और वायुमंडल एक-दूसरे को बढ़ाते हैं, जब तक घटना दिसंबर के आसपास चरम पर पहुँचकर क्षीण नहीं होती।');
+  if(S.cp&&e>=0.5)L.push('मोडोकी (मध्य प्रशांत) एल नीनो: सबसे ज़्यादा गर्मी अंतरराष्ट्रीय तिथि रेखा के पास होती है और दोनों ओर पानी ठंडा रहता है, जिससे दो वॉकर कोष्ठ बनते हैं। अध्ययन बताते हैं कि यह पूर्वी प्रकार से भी ज़्यादा भारतीय मानसून को नुक़सान पहुँचा सकता है।');
+  if(S.i>=0.4)L.push('धनात्मक IOD: पश्चिमी हिंद महासागर पूर्व से अधिक गर्म होता है। भूमध्य रेखा के साथ पूर्वी पवनें सुमात्रा के पास ठंडा पानी ऊपर लाती हैं, और ऊपर उठती हवा पूर्वी अफ़्रीका और अरब सागर की ओर खिसक जाती है, जो भारत के मानसून को पोषित करती है।');
+  if(S.i<=-0.4)L.push('ऋणात्मक IOD: गर्म पानी इंडोनेशिया के पास जमा होता है, संवहन पूर्व की ओर खिसकता है, और भारत व पूर्वी अफ़्रीका में प्रायः कम वर्षा होती है।');
+  return L;
+}
+const CH=[
+ ['ला नीना बनाइए','व्यापारिक पवनों को प्रबल कीजिए।',()=>n34()<=-0.5],
+ ['पेरू का उत्प्रवाह बंद कीजिए','पूर्वी प्रशांत को क्या गर्म करता है?',()=>S.e>=2.2],
+ ['वर्षा को तिथि रेखा तक ले जाइए','एल नीनो का दूसरा प्रकार आज़माइए।',()=>S.cp&&S.e>=1],
+ ['एल नीनो वर्ष में भारत को बचाइए','नीनो 3.4 को 1 से ऊपर रखिए और मानसून को 96% तक लाइए।',()=>n34()>=1&&indiaPct()>=96],
+ ['पूर्वी अफ़्रीका में बाढ़ लाइए','पश्चिमी हिंद महासागर को गर्म कीजिए।',()=>dmi()>=0.6]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+function render(){
+  draw();
+  const e=n34(),d=dmi(),ip=indiaPct();
+  $('rN34').textContent=(e>=0?'+':'')+e.toFixed(1)+'°C';$('rPhase').textContent=phaseName(e);
+  const soi=Math.round(-9*S.e);$('rSoi').textContent=(soi>0?'+':'')+soi;$('rSoiT').textContent=soi<=-7?'डार्विन में दाब ऊँचा':soi>=7?'ताहिती में दाब ऊँचा':'ताहिती ≈ डार्विन';
+  $('rDmi').textContent=(d>=0?'+':'')+d.toFixed(1)+'°C';$('rIodT').textContent=iodName(d);
+  $('rInd').textContent=Math.round(ip)+'%';$('rIndT').textContent=ip<90?'कम':ip<96?'सामान्य से कम':ip<=104?'सामान्य':ip<=110?'सामान्य से अधिक':'अधिक';
+  $('enso').value=S.e;$('iod').value=S.i;
+  $('oEnso').textContent=phaseName(S.e)+' ('+(S.e>=0?'+':'')+S.e.toFixed(1)+')';$('oIod').textContent=iodName(S.i*1.1);
+  $('fEP').setAttribute('aria-pressed',!S.cp);$('fCP').setAttribute('aria-pressed',S.cp);
+  $('imp').innerHTML=impacts().map(r=>'<li><span>'+r[0]+'</span><span class="chip '+r[1]+'">'+r[2]+'</span><small>'+r[3]+'</small></li>').join('');
+  $('why').innerHTML=whyList().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+$('enso').oninput=e=>{S.e=+e.target.value;stopPlay();render();};
+$('iod').oninput=e=>{S.i=+e.target.value;render();};
+$('fEP').onclick=()=>{S.cp=false;render();};
+$('fCP').onclick=()=>{S.cp=true;render();};
+const PRE=[['1997–98: एल नीनो + धनात्मक IOD',{e:2.4,i:1.8,cp:false}],['2015–16: प्रबल एल नीनो',{e:2.5,i:0.6,cp:false}],['2010–11: ला नीना',{e:-1.6,i:-0.6,cp:false}],['2019: प्रबल धनात्मक IOD',{e:0.5,i:2,cp:false}],['2009: मध्य प्रशांत एल नीनो',{e:1.6,i:0.3,cp:true}]];
+$('presets').innerHTML=PRE.map((p,i)=>'<button data-p="'+i+'">'+p[0]+'</button>').join('');
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{stopPlay();Object.assign(S,PRE[+b.dataset.p][1]);render();});
+/* play */
+let timer=null,mo=0;
+const MN=['मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस','जन','फ़र','मार्च','अप्रै','मई','जून'];
+function stopPlay(){if(timer){clearInterval(timer);timer=null;$('play').textContent='एल नीनो वर्ष चलाएँ';}}
+$('play').onclick=()=>{if(timer){stopPlay();return;}mo=0;S.cp=false;timer=setInterval(()=>{S.e=+(mo<=9?2.2*Math.sin(Math.PI/2*mo/9):2.2*Math.max(0,1-(mo-9)/6)).toFixed(2);$('play').textContent='रोकें · '+MN[mo];render();mo++;if(mo>15)stopPlay();},700);};
+const CON=[
+ ['वॉकर परिसंचरण','भूमध्य रेखा के साथ हवा का पूर्व–पश्चिम चक्र: गर्म पश्चिमी प्रशांत पर ऊपर उठती, ठंडे पूर्व पर नीचे बैठती।',{e:0,i:0}],
+ ['थर्मोक्लाइन और उत्प्रवाह','व्यापारिक पवनें थर्मोक्लाइन को झुकाती हैं; जहाँ यह उथली होती है, वहाँ पोषक तत्वों से भरपूर ठंडा पानी ऊपर आता है और मत्स्य क्षेत्रों को पोषित करता है।',{e:-1.5,i:0}],
+ ['एल नीनो','व्यापारिक पवनें कमज़ोर, गर्म पानी और वर्षा पूर्व की ओर, पेरू का उत्प्रवाह रुक जाता है।',{e:2,i:0}],
+ ['ला नीना','सामान्य स्थिति का बढ़ा-चढ़ा रूप: प्रबल व्यापारिक पवनें, ठंडा पूर्वी प्रशांत।',{e:-2,i:0}],
+ ['दक्षिणी दोलन सूचकांक','ताहिती और डार्विन के बीच वायुदाब का झूला; एल नीनो के दौरान यह काफ़ी ऋणात्मक रहता है।',{e:2,i:0}],
+ ['एल नीनो मोडोकी','सबसे गर्म पानी तिथि रेखा के पास, दोनों ओर ठंडा, दो वॉकर कोष्ठ।',{e:1.5,i:0,cp:true}],
+ ['हिंद महासागर द्विध्रुव','हिंद महासागर में पश्चिम–पूर्व तापमान अंतर, जिसे द्विध्रुव मोड सूचकांक से मापा जाता है।',{e:0,i:1.8}],
+ ['ENSO, IOD और भारत','धनात्मक IOD एल नीनो की भरपाई कर सकता है, जैसे 1997 में; दोनों मिलकर कई मानसून वर्षों का भाग्य तय करते हैं।',{e:2.4,i:1.8}]];
+$('concepts').innerHTML=CON.map((c,i)=>'<div class="concept"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+i+'">दिखाइए</button></div>').join('');
+document.querySelectorAll('#concepts button').forEach(b=>b.onclick=()=>{stopPlay();const c=CON[+b.dataset.k][2];S.e=c.e;S.i=c.i;S.cp=!!c.cp;render();stage.scrollIntoView({behavior:'smooth',block:'center'});});
+$('qs').innerHTML=['एल नीनो भारतीय मानसून को कैसे प्रभावित करता है, और यह हमेशा सूखा क्यों नहीं लाता?','पेरू की एंचोवी मत्स्य पालन में थर्मोक्लाइन की भूमिका समझाइए।','हिंद महासागर द्विध्रुव क्या है, और यह ENSO से कैसे अलग है?'].map(q=>'<div><h3 style="color:#fff">अभ्यास प्रश्न</h3><p>'+q+'</p></div>').join('');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastT=0;function anim(t){if(!reduce&&t-lastT>50){lastT=t;phase+=0.04;draw();}requestAnimationFrame(anim);}
+const ro=new ResizeObserver(()=>{layout();draw();});ro.observe(stage);
+layout();render();requestAnimationFrame(anim);
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#stage',ro:'.ro',zone:'.grp'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'एल नीनो लैब',
+ picture:'#stage',
+ float:['.ro','.sstkey'],floatAt:'top',
+ bar:'.lab .grp:nth-of-type(1) .ctl',
+ reveal:'#concepts button,#presets button',
+ tabs:[
+  {label:'प्रशांत',icon:'globe',items:['.lab .grp:nth-of-type(1)']},
+  {label:'हिंद',icon:'sliders',items:['.lab .grp:nth-of-type(2)']},
+  {label:'प्रभाव',icon:'chart',items:['.lab .grp:nth-of-type(3)']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens']}
+ ],
+ css:`#pa .pa-float .sstkey{color:#e6eef4;font-size:12px;gap:6px}#pa .pa-float .sstkey i{width:110px}#pa .pa-float .sstkey span:last-child{display:none}`
+});
+</script><!--/PHONE-->
+</body>
+</html>
