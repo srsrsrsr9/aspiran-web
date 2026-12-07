@@ -2,14 +2,29 @@
 // The free UPSC tools (/tools/, 5 Dec 2026): the site's own header, footer and join links around each tool.
 // Tools need no sign-up and keep nothing a visitor types; their scripts are plain files in public/tools/assets/.
 import SiteLayout from './SiteLayout.astro';
+import AppBox, { type Feature } from '../components/AppBox.astro';
 import '../styles/tools.css';
 interface Props { title: string; description: string; path: string; where: string; crumbs: { name: string; href?: string }[]; jsonLd?: unknown[]; scripts?: string[]; inline?: string[] }
 const { title, description, path, where, crumbs, jsonLd = [], scripts = [], inline = [] } = Astro.props;
+// The next step after each tool (conversion pass, 7 Dec 2026): before this, a tool ended with no way on but the header.
+// One app box, pitched to what the visitor just worked out. The tool itself stays sign-up free.
+const NEXT: Record<string, { feature: Feature; title: string }> = {
+  'tool-study-planner': { feature: 'revise', title: 'You have the plan. Now keep what you study.' },
+  'tool-am-i-eligible': { feature: 'pyq', title: 'Eligible? Start where UPSC starts: its own questions.' },
+  'tool-my-chances': { feature: 'pyq', title: 'The numbers are the past. Your prep starts with real PYQs.' },
+  'tool-can-i-do-this': { feature: 'revise', title: 'Start small: 15 minutes a day.' },
+  'tool-upsc-exam-explained': { feature: 'pyq', title: 'Now see what the exam actually asks.' },
+  'tool-compare-services': { feature: 'play', title: 'Try the job before you pick the service.' },
+  'tool-civil-servants': { feature: 'play', title: 'Sit in their chair for a minute.' },
+  hub: { feature: 'revise', title: 'When you are ready to start preparing' },
+};
+const next = NEXT[where];
 ---
 <SiteLayout title={title} description={description} lang="en" alternates={{ en: path }} crumbs={crumbs} jsonLd={jsonLd} current="tools" where={where}
   chotu="Free tools: no sign-up, and nothing you type leaves your phone.">
   <div class="wrap tk">
     <slot />
+    {next && <AppBox lang="en" where={`${where}-next`} feature={next.feature} title={next.title} compact />}
     <p class="tk-foot">These tools are free, need no sign-up and keep nothing you type: it all stays in your browser. Aspiran is not connected to UPSC or the Government of India.
       {path !== '/tools/' && <> <a href="/tools/">All free tools</a> ·</>} <a href="/free/">All free material</a></p>
   </div>

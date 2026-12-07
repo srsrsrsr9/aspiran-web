@@ -16,6 +16,9 @@ import LabsBand from './LabsBand.astro';
 import GameBand from './GameBand.astro';
 import NotAlone from './NotAlone.astro';
 import SeriesTeaser from './SeriesTeaser.astro';
+import PlayLink from './PlayLink.astro';
+import GetApp from './GetApp.astro';
+import { PHONE_FAQ } from '../lib/play';
 import { LABS } from '../data/labs';
 import { NOT_ALONE } from '../data/notalone';
 import '../styles/labs.css';
@@ -128,14 +131,14 @@ const faq = hi ? [
   ['मैं कोचिंग जाता/जाती हूँ, या YouTube से पढ़ता/पढ़ती हूँ। फिर यह क्यों?', 'कोचिंग एक बार पढ़ाती है। Aspiran उसे याद रखवाता है: जो पढ़ चुके हैं उस पर रोज़ 15 मिनट का रिवीज़न, और आंसर राइटिंग जिसकी जाँच मिनटों में हो। कोचिंग के साथ चलता है, उसकी जगह नहीं लेता।'],
   ['हिंदी मीडियम के लिए ठीक है?', 'हाँ। ऐप, नोट्स, प्रैक्टिस, करंट अफ़ेयर्स और आंसर की जाँच, सब हिंदी में, साथ में इंग्लिश–हिंदी शब्दकोश। कुछ वीडियो अभी इंग्लिश में हैं।'],
   ['आंसर कैसे जाँचे जाते हैं?', 'पहले आप ख़ुद नंबर देते हैं। फिर Aspiran का मार्कर आपके आंसर को UPSC के अच्छे नंबर वाले आंसर से मिलाकर 5 हिस्सों पर बताता है कि आप कहाँ हैं, और हर हिस्से का एक सुधार देता है। ग़लत भी हो सकता है, इसीलिए पहले आप ख़ुद जाँचते हैं।'],
-  ['फ़ोन पर चलेगा?', 'हाँ। किसी भी फ़ोन या लैपटॉप के ब्राउज़र में चलता है, कुछ इंस्टॉल नहीं करना। Android ऐप भी जल्द Play Store पर।'],
+  ['फ़ोन पर चलेगा?', PHONE_FAQ.hi],
   ['Plus का पेमेंट कैसे?', 'ऐप में Plus खोलिए: UPI, कार्ड या नेट बैंकिंग। एक बार का पेमेंट, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड।'],
 ] : [
   ['Is it really free?', 'Yes, for good, not a trial. Daily revision, current affairs, notes, PYQs, your pod, 3 answers checked a week and 1 mock a month are free. No card asked. Plus (₹3,999 a year) adds unlimited answer checking and all mocks.'],
   ['I already go to coaching, or study from YouTube. Why this too?', 'Coaching teaches it once. Aspiran makes it stay: 15 minutes a day of revision on what you have already studied, and answer writing checked in minutes. It works alongside coaching, not instead of it.'],
   ['Does it work for Hindi medium?', 'Yes. The app, notes, practice, current affairs and answer checking are all in Hindi, with an English–Hindi glossary. Some videos are in English for now.'],
   ['How are answers marked?', "You mark your own first. Then Aspiran's marker compares it with a well-scoring UPSC answer and tells you, on 5 parts, where you stand, with one fix for each. It can be wrong, which is why you mark yours first."],
-  ['Does it work on my phone?', 'Yes. It runs in the browser on any phone or laptop, nothing to install. An Android app is coming to the Play Store soon.'],
+  ['Does it work on my phone?', PHONE_FAQ.en],
   ['How do I pay for Plus?', 'Open Plus in the app: UPI, card or net banking. One payment, no auto-renewal, refund within 7 days.'],
 ];
 const faqLd = { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -161,6 +164,7 @@ const description = T(
           'भूलने से पहले लौटता रिवीज़न, मिनटों में मेन्स आंसर की जाँच, हर PYQ, और साथ पढ़ने को एक पॉड। हिंदी और इंग्लिश में।')}</p>
         <div class="ctas">
           <a class="btn primary big" href={join('hero')} data-cta="join" data-where="hero">{T('Join free', 'फ़्री में जुड़ें')}</a>
+          <PlayLink lang={lang} where="hero" size="big" />
           <a class="btn ghost big" href={tourUrl('hero', lang)} data-cta="tour" data-where="hero">▶ {T('Watch the 6-min tour', '6 मिनट का टूर देखिए')}</a>
         </div>
         <ul class="ticks">{(hi ? ['हमेशा फ़्री', 'कोई कार्ड नहीं', 'हिंदी और English', 'किसी भी फ़ोन पर'] : ['Free forever', 'No card', 'English and हिंदी', 'On any phone']).map((x) => <li>{x}</li>)}</ul>
@@ -260,7 +264,8 @@ const description = T(
           <p class="amount">₹0</p>
           <ul class="ticks-list">{(hi ? ['रोज़ का रिवीज़न और करंट अफ़ेयर्स', 'सारे नोट्स, PYQ और वीडियो', 'हफ़्ते में 3 आंसर की जाँच, महीने में 1 मॉक', 'आपका पॉड और स्टडी रूम', 'डाउट के लिए छोटू']
             : ['Daily revision and current affairs', 'All notes, PYQs and videos', '3 answers checked a week, 1 mock a month', 'Your pod and study room', 'Chotu for everyday doubts']).map((x) => <li>{x}</li>)}</ul>
-          <a class="btn primary big" href={join('price-free')} data-cta="join" data-where="price">{T('Join free', 'फ़्री में जुड़ें')}</a>
+          <div class="ctas" style="margin-top:auto"><a class="btn primary big" href={join('price-free')} data-cta="join" data-where="price">{T('Join free', 'फ़्री में जुड़ें')}</a>
+          <PlayLink lang={lang} where="price" size="big" /></div>
           <p class="small" style="margin-top:10px">{T('No card. Takes a minute.', 'कोई कार्ड नहीं। एक मिनट लगेगा।')}</p>
         </div>
         <div class="card">
@@ -276,6 +281,9 @@ const description = T(
       </div>
     </div>
   </section>
+
+  <!-- 7 Dec 2026: the Android app, with a QR code on computers (GetApp renders nothing if Play is switched off). -->
+  <GetApp lang={lang} />
 
   <section class="sec" data-say={T("Two minutes each, and every one is on the syllabus. Careful, they're hard to stop.", 'हर एक दो मिनट का, और हर एक सिलेबस से। ध्यान रहे, रुकना मुश्किल है।')}>
     <div class="wrap">
@@ -326,6 +334,7 @@ const description = T(
       <h2>{T('Your prep, remembered till exam day.', 'आपकी तैयारी, एग्ज़ाम के दिन तक याद।')}</h2>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary big" href={join('end')} data-cta="join" data-where="end">{T('Join free', 'फ़्री में जुड़ें')}</a>
+        <PlayLink lang={lang} where="end" size="big" />
         <a class="btn ghost big" href={tourUrl('end', lang)} data-cta="tour" data-where="end">▶ {T('6-min tour', '6 मिनट का टूर')}</a>
       </div>
       <p class="small">{T('Free forever · no card · English and हिंदी', 'हमेशा फ़्री · कोई कार्ड नहीं · हिंदी और English')}</p>
