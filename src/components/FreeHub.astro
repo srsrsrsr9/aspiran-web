@@ -24,10 +24,11 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
   lang={lang} alternates={{ en: '/free/', hi: '/hi/free/' }} crumbs={crumbs} current="free">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
-      <p class="kick">{T('Free · PYQs and current affairs open to all · the rest with a free sign-up', 'फ़्री · PYQ और करंट अफ़ेयर्स सबके लिए · बाक़ी फ़्री साइन-अप से')}</p>
+      <p class="kick">{T('Free · on any phone · English and Hindi', 'फ़्री · किसी भी फ़ोन पर · हिंदी और इंग्लिश')}</p>
       <h1>{title}</h1>
-      <p class="lede">{T('Everything here is free, on any phone. Every PYQ, every day of current affairs and every lab is open to all; for notes, frames, cases and videos the best are open and the rest open with a free sign-up (🔒). It is the same material that is inside the Aspiran app. The app adds the part a website can\'t: bringing it back before you forget, and checking what you write.',
-        'यहाँ सब कुछ फ़्री है, किसी भी फ़ोन पर। हर PYQ, हर दिन के करंट अफ़ेयर्स और हर लैब सबके लिए खुले हैं; नोट्स, फ़्रेम, केस और वीडियो में सबसे अच्छे खुले हैं, बाक़ी फ़्री साइन-अप से (🔒)। यह वही सामग्री है जो Aspiran ऐप में है। ऐप वह जोड़ता है जो वेबसाइट नहीं कर सकती: भूलने से पहले वापस लाना, और आपका लिखा जाँचना।')}</p>
+      <p class="lede">{T('Every PYQ, every day of current affairs and every lab is open to all. Notes, answer frames, cases and videos: the best are open, the rest need a free sign-up (🔒).',
+        'हर PYQ, हर दिन के करंट अफ़ेयर्स और हर लैब सबके लिए खुले हैं। नोट्स, आंसर फ़्रेम, केस और वीडियो: सबसे अच्छे खुले हैं, बाक़ी के लिए फ़्री साइन-अप (🔒)।')}</p>
+      <p class="sci">{T('Reading once is not enough: most of it is gone in a week. The free Aspiran app asks you short questions on what you read, just before you forget. ', 'एक बार पढ़ना काफ़ी नहीं: ज़्यादातर एक हफ़्ते में भूल जाते हैं। फ़्री Aspiran ऐप भूलने से ठीक पहले, पढ़े हुए पर छोटे सवाल पूछता है। ')}<b>{T('Why it works:', 'यह क्यों काम करता है:')}</b> {T('students who tested themselves remembered 61% after a week, against 40% for re-reading.', 'ख़ुद को टेस्ट करने वालों को एक हफ़्ते बाद 61% याद रहा, दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
     </header>
     <div class="narrow"><BiteDoor lang={lang} where="free-hub" /></div>
 
@@ -57,42 +58,42 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <Art seed="hub-tools" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T('New · 7 free tools', 'नया · 7 फ़्री टूल')}</p>
         <h3>{T('UPSC tools: eligibility, chances, study plan', 'UPSC टूल: पात्रता, संभावना, स्टडी प्लान')}</h3>
-        <p class="mute">{T("Check your age and attempts, see real odds from UPSC's own data, make a week-by-week timetable, and compare IAS, IPS and IFS.", 'उम्र और अटेम्प्ट जाँचिए, UPSC के अपने आँकड़ों से असली संभावना देखिए, हफ़्ते-दर-हफ़्ते टाइमटेबल बनाइए, और IAS, IPS, IFS की तुलना कीजिए। (अभी इंग्लिश में)')}</p>
+        <p class="mute">{T("Can you sit the exam? What are your real odds? Make a week-by-week plan. Compare IAS, IPS and IFS.", 'उम्र और अटेम्प्ट जाँचिए, UPSC के अपने आँकड़ों से असली संभावना देखिए, हफ़्ते-दर-हफ़्ते टाइमटेबल बनाइए, और IAS, IPS, IFS की तुलना कीजिए। (अभी इंग्लिश में)')}</p>
         <span class="more">{T('Try them', 'आज़माइए')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/books/`}>
         <img src={`/books/covers/polity-workbook-${lang}.webp`} alt="" width="595" height="842" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('Free · 7 workbooks', 'फ़्री · 7 वर्कबुक')}</p>
         <h3>{T('Workbooks you fill in', 'वर्कबुक जिन्हें आप भरते हैं')}</h3>
-        <p class="mute">{T('Read Polity and Ethics free, right here. Economy, Environment, Modern History, Geography and the Syllabus Companion come as PDFs on WhatsApp. English and Hindi.', 'राजव्यवस्था और नीतिशास्त्र यहीं फ़्री पढ़िए। अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन की PDF WhatsApp पर। हिंदी और इंग्लिश में।')}</p>
+        <p class="mute">{T('Read Polity and Ethics here. Get the other five as PDFs on WhatsApp. English and Hindi.', 'राजव्यवस्था और नीतिशास्त्र यहीं फ़्री पढ़िए। अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन की PDF WhatsApp पर। हिंदी और इंग्लिश में।')}</p>
         <span class="more">{T('See the books', 'किताबें देखिए')} →</span>
       </a>
       <a class="card hub-card" href="/guides/">
         <Art seed="hub-guides" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · 22 guides', 'नया · 22 गाइड')}</p>
         <h3>{T('Study guides', 'स्टडी गाइड')}</h3>
-        <p class="mute">{T('The essay paper, GS4, world history, IR, CSAT, the qualifying papers, and starter modules for the Geography and PSIR optionals.', 'एसे पेपर, GS4, विश्व इतिहास, IR, CSAT, क्वालिफ़ाइंग पेपर, और भूगोल व PSIR ऑप्शनल के शुरुआती मॉड्यूल। (अभी इंग्लिश में)')}</p>
+        <p class="mute">{T('Essay, GS4, world history, IR, CSAT, the language papers, and starters for Geography and PSIR.', 'एसे पेपर, GS4, विश्व इतिहास, IR, CSAT, क्वालिफ़ाइंग पेपर, और भूगोल व PSIR ऑप्शनल के शुरुआती मॉड्यूल। (अभी इंग्लिश में)')}</p>
         <span class="more">{T('Read', 'पढ़िए')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/optionals/`}>
         <Art seed="hub-optionals" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · all 48 optionals', 'नया · सभी 48 ऑप्शनल')}</p>
         <h3>{T('Optional subjects', 'ऑप्शनल विषय')}</h3>
-        <p class="mute">{T('Every UPSC optional, from Geography and PSIR to Maths and Tamil literature: both papers, where to start, books, questions, and topic notes for the six most chosen.', 'हर UPSC ऑप्शनल, भूगोल और PSIR से गणित और तमिल साहित्य तक: दोनों पेपर, कहाँ से शुरू करें, किताबें, सवाल, और सबसे ज़्यादा चुने जाने वाले छह के टॉपिक नोट्स।')}</p>
+        <p class="mute">{T('All 48 optionals: both papers, where to start, books and questions. Topic notes for the six most chosen.', 'हर UPSC ऑप्शनल, भूगोल और PSIR से गणित और तमिल साहित्य तक: दोनों पेपर, कहाँ से शुरू करें, किताबें, सवाल, और सबसे ज़्यादा चुने जाने वाले छह के टॉपिक नोट्स।')}</p>
         <span class="more">{T('Pick yours', 'अपना चुनिए')} →</span>
       </a>
       <a class="card hub-card" href="/labs/">
         <img src="/labs/shots/floor.webp" alt="" width="400" height="560" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('New · 108 labs', 'नया · 108 लैब')}</p>
         <h3>{T('Interactive labs', 'इंटरैक्टिव लैब')}</h3>
-        <p class="mute">{T('Run a floor test, set the repo rate, drive the monsoon, crack CSAT puzzles. Play on any phone.', 'फ़्लोर टेस्ट करवाइए, रेपो रेट तय कीजिए, मानसून चलाइए, CSAT पहेलियाँ सुलझाइए। किसी भी फ़ोन पर। (लैब अभी इंग्लिश में हैं)')}</p>
+        <p class="mute">{T('Run a floor test. Set the repo rate. Drive the monsoon. On any phone, no sign-up.', 'फ़्लोर टेस्ट करवाइए, रेपो रेट तय कीजिए, मानसून चलाइए, CSAT पहेलियाँ सुलझाइए। किसी भी फ़ोन पर। (लैब अभी इंग्लिश में हैं)')}</p>
         <span class="more">{T('Play', 'खेलिए')} →</span>
       </a>
       <a class="card hub-card" href={pyqHome(lang)}>
         <Art seed="hub-pyq" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T(`${pyqCount.toLocaleString('en-IN')} questions · UPSC's keys`, `${pyqCount.toLocaleString('en-IN')} सवाल · UPSC की आंसर-की`)}</p>
         <h3>{T('UPSC PYQs, 2016 to 2026', 'UPSC PYQ, 2016 से 2026')}</h3>
-        <p class="mute">{T("Prelims and Mains, word for word. Answer on the page, say how sure you were, and see UPSC's key and why.",
+        <p class="mute">{T("Prelims and Mains, word for word. Answer, say how sure you are, then see UPSC's key and why.",
           'प्रीलिम्स और मेन्स, जैसे UPSC ने पूछे। पेज पर जवाब दीजिए, बताइए कितने पक्के थे, और देखिए UPSC की आंसर-की और वजह।')}</p>
         <span class="more">{T('Open', 'खोलिए')} →</span>
       </a>
@@ -100,7 +101,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <span class="hub-binge-pics" aria-hidden="true">{starters(lang).slice(0, 3).map((s) => <img src={cut(s, lang).poster} alt="" loading="lazy" width="720" height="1280" />)}</span>
         <p class="kick">{T(`${shortsIn(lang).length} two-minute stories`, `दो मिनट की ${shortsIn(lang).length} कहानियाँ`)}</p>
         <h3>{T('Binge: UPSC in short videos', 'बिंज: छोटे वीडियो में UPSC')}</h3>
-        <p class="mute">{T("Illustrated stories from the syllabus, each ending with one quick question. Sound only when you turn it on.",
+        <p class="mute">{T("Short illustrated stories from the syllabus. Each ends with one quick question.",
           'सिलेबस की चित्र-कहानियाँ, हर एक के अंत में एक छोटा सवाल। आवाज़ तभी जब आप चालू करें।')}</p>
         <span class="more">{T('Watch', 'देखिए')} ▶</span>
       </a>
@@ -108,7 +109,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <Art seed="hub-learn" motif="leaf" shape="thumb" class="card-art" />
         <p class="kick">{T('228 topics', '228 टॉपिक')}</p>
         <h3>{T('The UPSC syllabus, topic by topic', 'UPSC सिलेबस, टॉपिक दर टॉपिक')}</h3>
-        <p class="mute">{T('Every line of the syllabus in UPSC\'s own words, how often it has been asked, and the PYQs on it.',
+        <p class="mute">{T('Every syllabus line in UPSC\'s words, how often it was asked, and its PYQs.',
           'सिलेबस की हर लाइन UPSC के अपने शब्दों में, कितनी बार पूछी गई, और उस पर आए PYQ।')}</p>
         <span class="more">{T('Open', 'खोलिए')} →</span>
       </a>

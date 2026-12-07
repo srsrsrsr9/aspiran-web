@@ -78,7 +78,7 @@ const rows: Row[] = [
       T('Your sure-but-wrong answers come back first. 35 full mocks with −⅓.', 'पक्के-पर-ग़लत जवाब सबसे पहले लौटते हैं। −⅓ वाले 35 फ़ुल मॉक।')],
     sci: [T('Mistakes you were sure about are the ones people correct best, once they see the right answer.', 'जिन ग़लतियों पर आप पक्के थे, सही जवाब देखने के बाद वही सबसे अच्छे से सुधरती हैं।'),
       'Butterfield & Metcalfe, 2001', 'https://doi.org/10.1037/0278-7393.27.6.1491'],
-    say: T('A lucky guess is risky in the exam. The app keeps a list of your guesses and asks them again.', 'एग्ज़ाम में तुक्का ख़तरनाक है। ऐप आपके तुक्कों की लिस्ट रखता है और उन्हें फिर पूछता है।'),
+    say: T('A lucky guess is risky in the exam. The app keeps a list of your guesses and asks them again.', 'Exam में तुक्का ख़तरनाक है। ऐप आपके तुक्कों की लिस्ट रखता है और उन्हें फिर पूछता है।'),
     link: [pyqHome(lang), T('Solve PYQs free here', 'यहीं PYQ फ़्री में हल कीजिए')] },
   { shot: 'gov', pain: T('"Polity feels like reading a dictionary."', '"पॉलिटी पढ़ना डिक्शनरी पढ़ने जैसा लगता है।"'),
     h: T('Learn by doing, not only reading', 'सिर्फ़ पढ़िए मत, करके सीखिए'),
@@ -92,7 +92,7 @@ const rows: Row[] = [
     h: T('Current affairs in 10 minutes a day', 'करंट अफ़ेयर्स, रोज़ 10 मिनट में'),
     pts: [T('3 short cards each morning. Each one linked to the syllabus, with one question.', 'हर सुबह 3 छोटे कार्ड। हर एक सिलेबस से जुड़ा, एक सवाल के साथ।'),
       T('Facts you save come back before Prelims.', 'जो तथ्य आप रखें, वो प्रीलिम्स से पहले लौटते हैं।')],
-    sci: [T('Small doses spread over months are remembered far better than one big read the week before.', 'महीनों में थोड़ा-थोड़ा पढ़ा, एग्ज़ाम से पहले एक बार में पढ़े से कहीं ज़्यादा याद रहता है।'),
+    sci: [T('Small doses spread over months are remembered far better than one big read the week before.', 'महीनों में थोड़ा-थोड़ा पढ़ा, Exam से पहले एक बार में पढ़े से कहीं ज़्यादा याद रहता है।'),
       'Cepeda et al., 2006', 'https://pubmed.ncbi.nlm.nih.gov/16719566/'],
     say: T('10 minutes in the morning. The important facts come back before Prelims.', 'सुबह 10 मिनट। ज़रूरी तथ्य प्रीलिम्स से पहले लौटते हैं।'),
     link: [sectionUrl('current-affairs', lang), T("Read today's cards free", 'आज के कार्ड फ़्री में पढ़िए')] },
@@ -183,7 +183,7 @@ const description = T(
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kick">{T('UPSC CSE · Prelims · Mains · Interview', 'UPSC CSE · प्रीलिम्स · मेन्स · इंटरव्यू')}</p>
-        <h1>{hi ? <>एक बार पढ़िए।<br /><span class="hl">एग्ज़ाम हॉल तक याद रहेगा।</span></> : <>Study once.<br /><span class="hl">Remember it</span> on exam day.</>}</h1>
+        <h1>{hi ? <>एक बार पढ़िए।<br /><span class="hl">Exam हॉल तक याद रहेगा।</span></> : <>Study once.<br /><span class="hl">Remember it</span> on exam day.</>}</h1>
         <p class="lede">{T('Most of what you read is gone in a week. Aspiran asks you short questions before you forget. It checks your Mains answers in minutes. Every PYQ is here. English and Hindi.',
           'जो पढ़ते हैं, ज़्यादातर एक हफ़्ते में भूल जाते हैं। Aspiran भूलने से पहले छोटे सवाल पूछता है। मेन्स आंसर मिनटों में जाँचता है। हर PYQ यहाँ है। हिंदी और इंग्लिश में।')}</p>
         <div class="ctas">
@@ -213,7 +213,7 @@ const description = T(
     <div class="wrap">
       <div class="sec-head center">
         <p class="kick">{T('Your problems. What we do. Why it works.', 'आपकी दिक़्क़त। हमारा हल। यह क्यों काम करता है।')}</p>
-        <h2>{T('The whole exam, in one app', 'पूरा एग्ज़ाम, एक ऐप में')}</h2>
+        <h2>{T('The whole exam, in one app', 'पूरा Exam, एक ऐप में')}</h2>
       </div>
       {rows.map((r, i) => (
         <article class={`feat ${i % 2 ? 'flip' : ''}`} data-say={r.say}>
@@ -267,7 +267,7 @@ const description = T(
     </div>
   </section>
 
-  <section class="sec" data-say={T('Keep your coaching. I help you remember it till exam day.', 'कोचिंग चालू रखिए। मैं एग्ज़ाम तक याद रखने में मदद करता हूँ।')}>
+  <section class="sec" data-say={T('Keep your coaching. I help you remember it till exam day.', 'कोचिंग चालू रखिए। मैं Exam तक याद रखने में मदद करता हूँ।')}>
     <div class="wrap">
       <div class="sec-head"><h2>{T('Keep your coaching. Add Aspiran to remember it.', 'कोचिंग चालू रखिए। याद रखने के लिए Aspiran जोड़िए।')}</h2></div>
       <div class="table" role="table" aria-label={T('Aspiran next to coaching and YouTube', 'कोचिंग और YouTube के साथ Aspiran')}>
@@ -356,7 +356,7 @@ const description = T(
     <div class="wrap narrow" style="text-align:center">
       <div class="end-chotu"><ChotuFace size={110} /></div>
       <p class="end-say">{T('"Join free. I will help you remember."', '"फ़्री में जुड़िए। याद रखवाने का काम मेरा।"')}</p>
-      <h2>{T('Remember what you study, till exam day.', 'जो पढ़ें, एग्ज़ाम के दिन तक याद रहे।')}</h2>
+      <h2>{T('Remember what you study, till exam day.', 'जो पढ़ें, Exam के दिन तक याद रहे।')}</h2>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary big" href={join('end')} data-cta="join" data-where="end">{T('Join free', 'फ़्री में जुड़ें')}</a>
         <PlayLink lang={lang} where="end" size="big" />

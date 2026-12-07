@@ -58,6 +58,7 @@ html.on-android .dock-acts .btn { padding: 8px 12px; }
 .pl-text { font-size: 15px; font-weight: 600; color: var(--chai-2); }
 .getapp { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
 html:not(.on-desk) .getapp { grid-template-columns: 1fr; }
+@media (max-width: 600px) { .getapp { grid-template-columns: 1fr; } .getapp figure { display: none !important; } }
 .getapp figure { margin: 0; text-align: center; max-width: 200px; }
 .getapp figure svg { display: block; width: 184px; height: 184px; background: #fff; border-radius: 12px; border: 1px solid var(--line-2); margin: 0 auto 8px; }
 `;

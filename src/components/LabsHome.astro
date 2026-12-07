@@ -31,8 +31,10 @@ const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemL
 
   <div class="labs-tools" id="all">
     <div class="wrap" role="group" aria-label="Filter labs">
+      <div class="chip-row">
       <button class="chip" type="button" data-f="all" aria-pressed="true">All <b>{LABS.length}</b></button>
       {GROUPS.map((g) => <button class="chip" type="button" data-f={g.id} aria-pressed="false">{g.name} <b>{LABS.filter((l) => l.group === g.id).length}</b></button>)}
+      </div>
       <input class="labs-search" type="search" placeholder="Search: repo rate, cyclone, Article 356…" aria-label="Search labs" />
     </div>
   </div>

@@ -8,8 +8,8 @@ const ph = (n: string, p: Record<string, unknown> = {}) => (window as any).posth
 
 const LINES = {
   rightSure: t("Right, and you knew it. In the app I'd still bring it back in a few weeks, so it stays that way.", 'सही, और आपको पक्का पता था। ऐप में मैं इसे कुछ हफ़्तों बाद फिर पूछूँगा, ताकि ऐसा ही रहे।'),
-  rightGuess: t("Right, but it was a guess. Guesses don't hold up on exam day. Join free and I'll make it a sure one.", 'सही, पर तुक्का था। तुक्के एग्ज़ाम में साथ नहीं देते। फ़्री में जुड़िए, मैं इसे पक्का करवा दूँगा।'),
-  wrongSure: t('Sure, and wrong: exactly what negative marking punishes. Aspiran finds these for you before the exam does.', 'पक्का था, पर ग़लत: नेगेटिव मार्किंग यही पकड़ती है। Aspiran ये सवाल एग्ज़ाम से पहले ढूँढकर देता है।'),
+  rightGuess: t("Right, but it was a guess. Guesses don't hold up on exam day. Join free and I'll make it a sure one.", 'सही, पर तुक्का था। तुक्के Exam में साथ नहीं देते। फ़्री में जुड़िए, मैं इसे पक्का करवा दूँगा।'),
+  wrongSure: t('Sure, and wrong: exactly what negative marking punishes. Aspiran finds these for you before the exam does.', 'पक्का था, पर ग़लत: नेगेटिव मार्किंग यही पकड़ती है। Aspiran ये सवाल Exam से पहले ढूँढकर देता है।'),
   wrongGuess: t("No harm, it was a guess, and now you know. Join free and I'll ask you again in 3 days.", 'कोई बात नहीं, अंदाज़ा था, अब पता चल गया। फ़्री में जुड़िए, मैं 3 दिन बाद फिर पूछूँगा।'),
   right: t('Correct! Want three like this with your chai every morning? Join free.', 'सही! रोज़ सुबह चाय के साथ ऐसे तीन सवाल चाहिए? फ़्री में जुड़िए।'),
   wrong: t('Missed it. In the app, a missed fact comes back tomorrow, and again, until it sticks.', 'चूक गए। ऐप में छूटा हुआ तथ्य कल फिर आता है, और फिर, जब तक याद न हो जाए।'),

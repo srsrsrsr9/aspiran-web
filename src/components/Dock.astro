@@ -61,6 +61,12 @@ const first = line ?? T("Hi, I'm Chotu. Join free. I will help you remember what
     .dock[data-state="min"] { left: auto; right: 12px; bottom: 12px; border-radius: 999px; border-width: 1.5px; }
     .dock-line { font-size: 14.5px; min-height: 0; margin-bottom: 6px; }
     html.dock-open .foot { padding-bottom: 150px; }
+    /* 7 Dec 2026 (owner: Chotu covered the page on phones): smaller, and out of the way while you read. It slides away
+       as you scroll down and comes back when you scroll up. */
+    .dock[data-state="min"] { padding: 4px; }
+    .dock[data-state="min"] .dock-chotu { width: 44px; height: 44px; }
+    .dock[data-state="min"] .dock-chotu svg { width: 32px; height: 40px; }
+    .dock.tuck[data-state="min"] { transform: translateY(160%); opacity: 0; pointer-events: none; }
   }
 </style>
 
@@ -91,7 +97,13 @@ const first = line ?? T("Hi, I'm Chotu. Join free. I will help you remember what
   // Small unless they opened it this visit.
   const show = () => { if (shown) return; shown = true; setState(ss.get('dock-open') ? 'on' : 'min'); wake(); ph('dock_shown', { where: dock.dataset.where }); };
   // Shows after the first screen (or straight away on short pages), and steps aside for any big Join section on screen.
-  const onScroll = () => { if (scrollY > innerHeight * 0.6 || document.body.scrollHeight < innerHeight * 1.6) show(); };
+  const phone = matchMedia('(max-width: 640px)');
+  let lastY = scrollY;
+  const onScroll = () => {
+    if (scrollY > innerHeight * 0.6 || document.body.scrollHeight < innerHeight * 1.6) show();
+    const dy = scrollY - lastY;
+    if (Math.abs(dy) > 6) { dock.classList.toggle('tuck', phone.matches && dy > 0 && scrollY > 80); lastY = scrollY; }
+  };
   addEventListener('scroll', onScroll, { passive: true }); setTimeout(onScroll, 1200);
   const quiet = new Set<Element>();
   const io = new IntersectionObserver((es) => {

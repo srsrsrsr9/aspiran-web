@@ -160,9 +160,19 @@ html[lang="hi"] .sh-sec h2 { line-height: 1.4; font-weight: 700; }
 .sh-never.ok li { text-decoration: none; color: var(--ink); }
 .sh-never.ok li::before { content: "✓"; color: var(--ok); }
 .sh-steps { margin: 8px 0 0; padding-left: 22px; } .sh-steps li { margin: 0 0 10px; } .sh-steps b { display: block; } .sh-steps span { color: var(--mute); }
-.sh-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; max-width: 760px; }
+.sh-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; max-width: 760px; }
 .sh-form label { display: grid; gap: 6px; font-size: 16px; color: var(--mute); }
 .sh-form input, .sh-form select { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); padding: 0 12px; font: 17px var(--sans); }
 .sh-form select option { background: var(--card); }
 .sh-form .sh-btn, .sh-form .sh-small, .sh-form .sh-out { grid-column: 1 / -1; justify-self: start; }
-@media (max-width: 640px) { .sh-form { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .sh-form { grid-template-columns: minmax(0, 1fr); } }
+.sh-form label { min-width: 0; }
+.sh-form input, .sh-form select { width: 100%; min-width: 0; box-sizing: border-box; }
+.sh-why { font-size: 15px; color: var(--mute); border-left: 3px solid var(--saffron); padding-left: 12px; max-width: 40em; }
+.sh-btn.sm { white-space: nowrap; }
+@media (max-width: 400px) {
+  .sh-nav { gap: 8px; }
+  .sh-nav-r { gap: 10px; font-size: 14px; }
+  .sh-nav-r .sh-btn.sm { padding: 8px 12px; font-size: 14px; min-height: 38px; }
+  .sh-brand b { display: none; }
+}

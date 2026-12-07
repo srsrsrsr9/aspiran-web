@@ -23,7 +23,9 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
   <div class="phones-stage">
     <figure class="ph side l" aria-hidden="true"><img src={items[items.length - 1].src} alt="" width="520" height="961" decoding="async" /></figure>
     <figure class="ph main" aria-live="polite">
-      {items.map((it, i) => <img src={it.src} alt={it.name} width="520" height="961" decoding="async" loading={i < 2 ? 'eager' : 'lazy'} class={i === 0 ? 'on' : ''} />)}
+      {items.map((it, i) => i < 2 || i === items.length - 1
+        ? <img src={it.src} alt={it.name} width="520" height="961" decoding="async" class={i === 0 ? 'on' : ''} />
+        : <img data-src={it.src} alt={it.name} width="520" height="961" decoding="async" />)}
     </figure>
     <figure class="ph side r" aria-hidden="true"><img src={items[1].src} alt="" width="520" height="961" decoding="async" /></figure>
   </div>
@@ -49,6 +51,16 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
   .phones-chips button { font: 600 14px var(--sans); border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .phones-chips button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   @media (max-width: 860px) { .phones-stage { max-width: 360px; } }
+  /* Phones (7 Dec 2026, owner: the chips wrapped into a three-row cloud that looked half built): one row you swipe,
+     with the screen's name always in view, and a swipe on the phones changes the screen too. */
+  @media (max-width: 600px) {
+    .phones { width: 100%; gap: 10px; }
+    .phones-cap { min-height: 2.9em; font-size: 16px; padding: 0 8px; }
+    .phones-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; width: 100%; padding: 2px 16px 6px; scroll-snap-type: x proximity; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); }
+    .phones-chips::-webkit-scrollbar { display: none; }
+    .phones-chips button { flex: none; scroll-snap-align: center; white-space: nowrap; padding: 8px 14px; }
+  }
   @media (prefers-reduced-motion: reduce) { .ph.main img { transition: none; } }
 </style>
 
@@ -60,18 +72,32 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
     const cap = root.querySelector<HTMLElement>('.phones-cap')!;
     const n = imgs.length;
     let i = 0, timer = 0 as unknown as ReturnType<typeof setInterval>;
+    // Screens after the first two load only when they are next up (7 Dec 2026, PageSpeed: all eight loaded at once).
+    const load = (k: number) => { const im = imgs[(k + n) % n]; if (im.dataset.src && !im.src) im.src = im.dataset.src; };
     const show = (k: number, user = false) => {
       i = (k + n) % n;
+      load(i); load(i + 1);
       imgs.forEach((im, j) => im.classList.toggle('on', j === i));
       chips.forEach((c, j) => c.setAttribute('aria-selected', String(j === i)));
       l.src = chips[(i - 1 + n) % n].dataset.src!; r.src = chips[(i + 1) % n].dataset.src!;
       cap.textContent = chips[i].dataset.line!;
+      const row = chips[i].parentElement!;
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: chips[i].offsetLeft - (row.clientWidth - chips[i].offsetWidth) / 2, behavior: user ? 'smooth' : 'auto' });
       if (user) { clearInterval(timer); dispatchEvent(new CustomEvent('chotu', { detail: { say: chips[i].dataset.line } })); (window as any).posthog?.capture?.('site_screen', { s: i }); }
     };
     chips.forEach((c, j) => c.addEventListener('click', () => show(j, true)));
     root.querySelector('.ph.main')!.addEventListener('click', () => show(i + 1, true));
     root.querySelector('.ph.side.l')!.addEventListener('click', () => show(i - 1, true));
     root.querySelector('.ph.side.r')!.addEventListener('click', () => show(i + 1, true));
+    root.querySelector('.phones-chips')!.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+    // A sideways swipe on the phones moves to the next or previous screen.
+    let x0 = 0, y0 = 0;
+    const stage = root.querySelector<HTMLElement>('.phones-stage')!;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!document.hidden) show(i + 1); }, 3200);
   });
 </script>

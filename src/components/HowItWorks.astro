@@ -1,0 +1,134 @@
+---
+// /how-it-works/ and /hi/how-it-works/ (7 Dec 2026). Replaces the long dark "rooms" page (HomePage.astro), which on phones
+// had Chotu's question bubbles covering half the screen and copy that took a while to get to the point. Owner's copy rules:
+// be direct, short sentences, common words; sell benefits backed by research, and name the source.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { joinUrl, tourUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const title = T('How Aspiran works: six ideas from memory research', 'Aspiran कैसे काम करता है: याददाश्त की रिसर्च से छह बातें');
+const description = T(
+  'Reading feels like learning, but most of it is gone in a week. Aspiran asks you short questions before you forget, marks your Mains answers in minutes, and keeps you studying with others. The research behind each part, with sources.',
+  'पढ़ना सीखने जैसा लगता है, पर ज़्यादातर एक हफ़्ते में भूल जाता है। Aspiran भूलने से पहले छोटे सवाल पूछता है, मेन्स उत्तर मिनटों में जाँचता है, और आपको दूसरों के साथ पढ़ने देता है। हर हिस्से के पीछे की रिसर्च, स्रोत के साथ।',
+);
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('How it works', 'कैसे काम करता है') }];
+
+const ideas: { h: string; p: string; sci: string; src: [string, string] }[] = [
+  {
+    h: T("Recall. Don't re-read.", 'याद कीजिए। दोबारा मत पढ़िए।'),
+    p: T('After you read, the app asks short questions on it. You answer from memory, then check.', 'पढ़ने के बाद ऐप उस पर छोटे सवाल पूछता है। आप याद से जवाब देते हैं, फिर जाँचते हैं।'),
+    sci: T('Students who tested themselves remembered 61% after a week. Students who re-read remembered 40%.', 'ख़ुद को टेस्ट करने वाले छात्रों को एक हफ़्ते बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।'),
+    src: ['Roediger & Karpicke, 2006', 'https://pubmed.ncbi.nlm.nih.gov/16507066/'],
+  },
+  {
+    h: T('Just before you forget', 'भूलने से ठीक पहले'),
+    p: T('Each question comes back after 3 days, then 1 week, then 1 month. About 15 minutes a day. Then you are done.', 'हर सवाल 3 दिन, फिर 1 हफ़्ते, फिर 1 महीने बाद लौटता है। रोज़ लगभग 15 मिनट। फिर छुट्टी।'),
+    sci: T('Small doses spread over time are remembered far better than one long session.', 'समय में फैलाकर थोड़ा-थोड़ा पढ़ा, एक लंबी बैठक से कहीं ज़्यादा याद रहता है।'),
+    src: ['Cepeda et al., 2006', 'https://pubmed.ncbi.nlm.nih.gov/16719566/'],
+  },
+  {
+    h: T('Say how sure you are', 'बताइए कितने पक्के हैं'),
+    p: T('Before each PYQ answer, tap Guessing, Fairly sure or Certain. The ones you were sure of and got wrong come back first.', 'हर PYQ के जवाब से पहले चुनिए: तुक्का, काफ़ी पक्का, या पूरा पक्का। जिन पर आप पक्के थे और ग़लत निकले, वे पहले लौटते हैं।'),
+    sci: T('Mistakes you were sure about are the ones people correct best, once they see the right answer.', 'जिन ग़लतियों पर आप पक्के थे, सही जवाब देखने के बाद वही सबसे अच्छे से सुधरती हैं।'),
+    src: ['Butterfield & Metcalfe, 2001', 'https://doi.org/10.1037/0278-7393.27.6.1491'],
+  },
+  {
+    h: T('Answers marked in minutes', 'मिनटों में उत्तर की जाँच'),
+    p: T('Write your Mains answer on paper and take a photo. Get marks out of 10 and one fix for each part. Rewrite it and check again.', 'मेन्स उत्तर काग़ज़ पर लिखिए और फ़ोटो लीजिए। 10 में से अंक और हर हिस्से के लिए एक सुधार पाइए। दोबारा लिखिए, फिर जाँचिए।'),
+    sci: T('Feedback helps most when it is quick and says exactly what to fix.', 'सुधार तब सबसे काम आता है जब जल्दी मिले और साफ़ बताए क्या ठीक करना है।'),
+    src: ['Hattie & Timperley, 2007', 'https://doi.org/10.3102/003465430298487'],
+  },
+  {
+    h: T("Do it. Don't just read it.", 'करके सीखिए। सिर्फ़ पढ़िए मत।'),
+    p: T('108 labs. Be the Governor in a hung assembly. Set the repo rate. Guess first, then see what happens.', '108 लैब। त्रिशंकु विधानसभा में राज्यपाल बनिए। रेपो रेट तय कीजिए। पहले अंदाज़ा लगाइए, फिर देखिए क्या होता है।'),
+    sci: T('Guessing before you learn helps you remember more than just reading the answer.', 'सीखने से पहले अंदाज़ा लगाने से, सिर्फ़ जवाब पढ़ने के मुक़ाबले ज़्यादा याद रहता है।'),
+    src: ['Kornell, Hays & Bjork, 2009', 'https://pubmed.ncbi.nlm.nih.gov/19586265/'],
+  },
+  {
+    h: T('Never prep alone', 'अकेले तैयारी नहीं'),
+    p: T('A study room with other aspirants. Ask doubts. Explain what you know. No ranks, no leaderboards.', 'दूसरे अभ्यर्थियों के साथ एक स्टडी रूम। डाउट पूछिए। जो आता है, समझाइए। न रैंक, न लीडरबोर्ड।'),
+    sci: T('Explaining a topic to someone else helps you learn it better yourself.', 'किसी और को टॉपिक समझाने से आप ख़ुद उसे बेहतर सीखते हैं।'),
+    src: ['Fiorella & Mayer, 2013', 'https://alexandria.ucsb.edu/lib/ark:/48907/f3ms3qvb'],
+  },
+];
+
+const day = hi
+  ? [['15 मिनट', 'रोज़ का रिवीज़न'], ['3 कार्ड', 'आज के करंट अफ़ेयर्स'], ['1 उत्तर', 'मेन्स, जँचा हुआ'], ['0', 'स्ट्रीक का डर']]
+  : [['15 min', 'daily review'], ['3 cards', "today's current affairs"], ['1 answer', 'Mains, marked'], ['0', 'streaks to fear']];
+
+const never = hi
+  ? ['स्ट्रीक, जिसके टूटने का डर लगे', 'लीडरबोर्ड और सबके सामने रैंक', '"आपके चयन की संभावना: 73%"', '"सिर्फ़ 4 सीटें बचीं" वाली उलटी गिनती', 'पीछा करती नोटिफ़िकेशन', 'आपका नंबर किसी कॉल सेंटर को बेचना']
+  : ['Streaks you are scared to break', 'Leaderboards and public ranks', '"Your selection chance: 73%"', '"Only 4 seats left" countdowns', 'Notifications that chase you', 'Your number sold to a call centre'];
+---
+
+<SiteLayout {title} {description} {lang} alternates={{ en: '/how-it-works/', hi: '/hi/how-it-works/' }} {crumbs} current="how" where="how"
+  chotu={T('Six ideas, each with the research behind it. Join free to try them.', 'छह बातें, हर एक के पीछे की रिसर्च के साथ। आज़माने के लिए फ़्री में जुड़िए।')}>
+  <div class="wrap hw">
+    <header class="sec-head hw-head">
+      <p class="kick">{T('How Aspiran works', 'Aspiran कैसे काम करता है')}</p>
+      <h1>{T('Reading feels like learning. Most of it is gone in a week.', 'पढ़ना सीखने जैसा लगता है। ज़्यादातर एक हफ़्ते में भूल जाता है।')}</h1>
+      <p class="lede">{T('Aspiran is built on what memory research says works. Here are the six ideas, what the app does with each, and the study behind it.',
+        'Aspiran वैसे बना है जैसा याददाश्त की रिसर्च कहती है। ये हैं छह बातें, ऐप हर एक के साथ क्या करता है, और उसके पीछे की रिसर्च।')}</p>
+      <div class="ctas">
+        <a class="btn primary big" href={joinUrl('how-hero', lang)} data-cta="join" data-where="how-hero">{T('Join free', 'फ़्री में जुड़ें')}</a>
+        <a class="btn ghost big" href={tourUrl('how-hero', lang)} data-cta="tour" data-where="how-hero">▶ {T('See one topic in 6 min', '6 मिनट में एक टॉपिक')}</a>
+      </div>
+    </header>
+
+    <ol class="hw-ideas">
+      {ideas.map((x, i) => (
+        <li class="card" data-say={x.p}>
+          <span class="hw-n">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{x.h}</h2>
+          <p>{x.p}</p>
+          <p class="sci"><b>{T('Why it works', 'यह क्यों काम करता है')}:</b> {x.sci} <a href={x.src[1]} target="_blank" rel="noopener">{x.src[0]}</a></p>
+        </li>
+      ))}
+    </ol>
+
+    <section class="sec hw-day">
+      <h2>{T('A normal day in the app', 'ऐप में एक आम दिन')}</h2>
+      <ul class="hw-nums">{day.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}</ul>
+    </section>
+
+    <section class="sec hw-never" style="padding-top:0">
+      <h2>{T("What you won't find here", 'यहाँ क्या नहीं मिलेगा')}</h2>
+      <ul>{never.map((n) => <li>{n}</li>)}</ul>
+    </section>
+
+    <section class="sec center hw-end" data-no-dock>
+      <h2>{T('Try it on one topic. Free.', 'एक टॉपिक पर आज़माइए। फ़्री।')}</h2>
+      <p class="mute">{T('No card. English and Hindi. Any phone.', 'कोई कार्ड नहीं। हिंदी और इंग्लिश। किसी भी फ़ोन पर।')}</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn primary big" href={joinUrl('how-end', lang)} data-cta="join" data-where="how-end">{T('Join free', 'फ़्री में जुड़ें')}</a>
+        <a class="btn ghost big" href={`${P}/free/`}>{T('Read free first', 'पहले फ़्री में पढ़िए')}</a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .hw-head h1 { max-width: 16em; }
+  .hw-head .ctas { margin-top: 18px; }
+  .hw-ideas { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .hw-ideas li { position: relative; padding: 22px 22px 6px; }
+  .hw-ideas h2 { font-size: clamp(22px, 2.4vw, 26px); line-height: 1.2; margin: 6px 0 8px; }
+  .hw-ideas p { margin: 0 0 14px; }
+  .hw-n { font: 700 14px/1 var(--sans); color: var(--chai-2); letter-spacing: .06em; }
+  .hw-nums { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .hw-nums li { display: flex; flex-direction: column; border-left: 3px solid var(--haldi); padding-left: 12px; }
+  .hw-nums b { font: 800 28px/1.15 var(--serif); }
+  .hw-never ul { columns: 2; column-gap: 32px; padding-left: 20px; margin: 10px 0 0; }
+  .hw-never li { margin: 0 0 8px; text-decoration: line-through; text-decoration-color: var(--chai); color: var(--ink-2); break-inside: avoid; }
+  .hw-end { text-align: center; }
+  @media (max-width: 760px) {
+    .hw-ideas { grid-template-columns: minmax(0, 1fr); }
+    .hw-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hw-never ul { columns: 1; }
+  }
+</style>

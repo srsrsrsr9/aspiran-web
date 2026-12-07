@@ -8,7 +8,9 @@ const HI = document.documentElement.lang === 'hi';
 const t = (en: string, hi: string) => (HI ? hi : en);
 const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
 
-(() => {
+// Built only when the band comes near the screen (7 Dec 2026, PageSpeed: building ~1,000 SVG nodes was the page's
+// longest first-party task on a phone). Bloom positions are read in one pass, then written, so the browser lays out once.
+const build = () => {
   const frame = $('#garden-frame'), wrap = $('#garden-wrap'), month = $('#garden-month'), tip = $('#garden-tip');
   if (!frame || !wrap || !month || !tip) return;
   const vines = vinesOf(papersFor(null), nodeId, () => 'none', false);
@@ -24,10 +26,11 @@ const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
   });
   // "Can use in an answer" is a marigold at the leaf's tip, as in the app.
   const NS = 'http://www.w3.org/2000/svg';
-  leaves.filter((l) => l.use < 2).forEach((l) => {
+  const boxes = leaves.filter((l) => l.use < 2).map((l) => {
     const leafPath = l.el.querySelector('path');
-    if (!leafPath) return;
-    const bb = leafPath.getBBox();
+    return leafPath ? { l, bb: leafPath.getBBox() } : null;
+  }).filter(Boolean) as { l: (typeof leaves)[number]; bb: DOMRect }[];
+  boxes.forEach(({ l, bb }) => {
     const size = Math.max(2.2, Math.min(bb.width, 14) * 0.3);
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'vine-bloom');
@@ -75,5 +78,10 @@ const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
     const l = leaves.find((x) => x.el === el);
     if (l) tip.textContent = `${paperOf[l.node] ?? ''} · ${l.line}: ${label[l.state]}`;
   });
-})();
+};
+const host = $('#garden-wrap');
+if (host && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); build(); } }, { rootMargin: '600px 0px' });
+  io.observe(host);
+} else build();
 export {};
