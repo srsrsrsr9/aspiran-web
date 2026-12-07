@@ -75,6 +75,7 @@
 .lab-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin: 6px 0 18px; }
 .lab-head h1 { margin: 0; font-size: clamp(32px, 4.6vw, 50px); line-height: 1.1; }
 .lab-head .lede { margin-top: 8px; }
+.lab-frame[hidden] { display: none; }
 .lab-frame { width: 100%; height: min(86vh, 980px); min-height: 640px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); display: block; }
 .lab-after { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; margin: 26px 0 10px; }
 .lab-after .card h2 { font-size: 24px; margin: 0 0 8px; }
@@ -155,3 +156,13 @@ html.lab-full-open .dock { display: none; }
 .lab-stage[data-locked] .lab-poster span { background: var(--haldi); color: #1E1A16; }
 .lab-stage.inline .lab-poster { display: none; }
 .lab-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Phones (7 Dec 2026): the sticky filter bar wrapped into six rows and covered half the screen while scrolling.
+   Now the subjects are one row you swipe, with the search on its own line under them. */
+.chip-row { display: contents; }
+@media (max-width: 640px) {
+  .labs-tools .wrap { display: block; }
+  .labs-tools .chip-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 8px; padding: 0 20px 2px; }
+  .labs-tools .chip-row::-webkit-scrollbar { display: none; }
+  .labs-tools .chip { flex: none; white-space: nowrap; }
+  .labs-search { display: block; width: 100%; max-width: none; box-sizing: border-box; }
+}

@@ -52,3 +52,6 @@
 @media (max-width: 860px) { .mb-desk { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mb-sheet-head, .mb-q, .mb-lines { padding-left: 56px; } .mb-sheet::before { left: 44px; } .mb-mk { left: 0; } .mb-hand { font-size: 18px; } .mb-stamp { width: 86px; height: 86px; } .mb-stamp b { font-size: 28px; } }
 .mb-result { scroll-margin-top: 80px; }
+
+.mb-why { font-size: 15px; line-height: 1.45; margin: 14px 0 0; padding-left: 12px; border-left: 3px solid currentColor; max-width: 34em; }
+.mb-why a { color: inherit; font-size: 13px; }

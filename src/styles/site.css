@@ -510,3 +510,7 @@ html:not(.member) .locked-body.short-text { max-height: 7.5em; }
 .gate-cover img { display: block; width: 100%; height: auto; filter: saturate(.85); }
 .gate-cover::after { content: "🔒"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 46px; background: rgba(21, 23, 31, .35); }
 .ltile .lock-badge { left: auto; right: 8px; top: auto; bottom: 8px; }
+
+/* "Why it works" line with its source (7 Dec 2026 copy rules: benefits backed by research, with the source named). */
+.sci { font-size: 15px; line-height: 1.5; color: var(--ink-2); border-left: 3px solid var(--haldi); padding: 4px 0 4px 12px; margin: 0 0 18px; max-width: 46em; }
+.sci a { color: var(--ink-3); font-size: 13px; white-space: nowrap; }

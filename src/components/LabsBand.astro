@@ -26,7 +26,7 @@ const csat = LABS.filter((l) => l.group === 'csat').length;
           <li><b>{LABS.length}</b><span>{T('labs', 'लैब')}</span></li>
           <li><b>{GROUPS.length - 1}</b><span>{T('GS subjects', 'GS विषय')}</span></li>
           <li><b>{csat}</b><span>{T('for CSAT', 'CSAT के लिए')}</span></li>
-          <li><b>{FREE_LABS.size}</b><span>{T('open, no sign-up', 'बिना साइन-अप खुले')}</span></li>
+          {FREE_LABS.size < LABS.length && <li><b>{FREE_LABS.size}</b><span>{T('open, no sign-up', 'बिना साइन-अप खुले')}</span></li>}
         </ul>
         <div class="ctas">
           <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs">{T(`Open all ${LABS.length} labs`, `सभी ${LABS.length} लैब खोलिए`)}</a>

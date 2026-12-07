@@ -18,7 +18,7 @@ const P = hi ? '/hi' : '';
 const BOOKS = [
   { id: 'polity-workbook', pages: [155, 152], mb: [3.5, 4.2], open: true,
     en: ['Polity: the workbook you fill in', 'Twelve chapters, from the making of the Constitution to the basic structure. Fill-in notes, blank diagrams to complete, UPSC-style questions with a "because" line, one Mains answer per chapter, and a news log that keeps growing until the exam.'],
-    hi: ['राजव्यवस्था: वह वर्कबुक जिसे आप भरते हैं', 'बारह अध्याय, संविधान निर्माण से मूल ढाँचे तक। भरने वाले नोट्स, पूरे करने वाले ख़ाली चित्र, "क्योंकि" वाली लाइन के साथ UPSC जैसे सवाल, हर अध्याय में एक मेन्स उत्तर, और एग्ज़ाम तक बढ़ता न्यूज़ लॉग।'] },
+    hi: ['राजव्यवस्था: वह वर्कबुक जिसे आप भरते हैं', 'बारह अध्याय, संविधान निर्माण से मूल ढाँचे तक। भरने वाले नोट्स, पूरे करने वाले ख़ाली चित्र, "क्योंकि" वाली लाइन के साथ UPSC जैसे सवाल, हर अध्याय में एक मेन्स उत्तर, और Exam तक बढ़ता न्यूज़ लॉग।'] },
   { id: 'syllabus-companion', pages: [99, 99], mb: [3.0, 3.3],
     en: ['Syllabus Companion: the whole syllabus as a workbook', 'Every line of the UPSC CSE syllabus as a map you shade as you go, a PYQ tracker, a mistake log, a news log by paper, Mains planning pages and a revision calendar. Works with whatever books you already use.'],
     hi: ['सिलेबस कंपैनियन: पूरा सिलेबस एक वर्कबुक में', 'UPSC CSE सिलेबस की हर लाइन एक नक़्शे की तरह, जिसे आप आगे बढ़ते हुए रंगते हैं। PYQ ट्रैकर, ग़लतियों का लॉग, पेपर के हिसाब से न्यूज़ लॉग, मेन्स प्लानिंग पेज और रिवीज़न कैलेंडर। जो भी किताबें आप पढ़ते हैं, उनके साथ चलती है।'] },
@@ -65,7 +65,7 @@ const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type'
       <p class="kick">{T('Free · English and हिंदी · two to read here, every PDF on WhatsApp', 'फ़्री · हिंदी और English · दो यहीं पढ़िए, हर PDF WhatsApp पर')}</p>
       <h1>{T("Books you don't just read. You fill them in.", 'किताबें जो सिर्फ़ पढ़ी नहीं जातीं। भरी जाती हैं।')}</h1>
       <p class="lede">{T('A textbook is worth the same on exam day as the day you bought it. A workbook is worth more every week, because it fills up with your own notes, mistakes and examples. Read your main book, close it, fill these in from memory.',
-        'पाठ्यपुस्तक एग्ज़ाम के दिन भी उतनी ही काम की होती है जितनी ख़रीदने के दिन। वर्कबुक हर हफ़्ते ज़्यादा काम की होती जाती है, क्योंकि उसमें आपके अपने नोट्स, ग़लतियाँ और उदाहरण भरते जाते हैं। अपनी मुख्य किताब पढ़िए, बंद कीजिए, फिर इन्हें याद से भरिए।')}</p>
+        'पाठ्यपुस्तक Exam के दिन भी उतनी ही काम की होती है जितनी ख़रीदने के दिन। वर्कबुक हर हफ़्ते ज़्यादा काम की होती जाती है, क्योंकि उसमें आपके अपने नोट्स, ग़लतियाँ और उदाहरण भरते जाते हैं। अपनी मुख्य किताब पढ़िए, बंद कीजिए, फिर इन्हें याद से भरिए।')}</p>
     </header>
 
     {ORDER.map((b) => (

@@ -37,14 +37,15 @@ const lost = [
       <div>
         <p class="kick">New · Mains answer writing · English and हिन्दी</p>
         <h1>Every mark you lose,<br />you can win back.</h1>
-        <p class="lede">Snap your handwritten answer. See where each mark went, play the lab that fixes it, rewrite, and watch the marks come back.</p>
-        <p class="ctas"><a class="btn primary big" href="#try" data-cta="marksback-try">Mark my answer, free</a>
-          <a class="btn ghost big" href={joinUrl('marksback-hero', 'en')} data-cta="join" data-where="marksback-hero">Join free</a></p>
+        <p class="lede">Write your Mains answer on paper. Take a photo. In minutes, see your marks out of 10 and where each lost mark went. Fix it, rewrite, and get the marks back.</p>
+        <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-hero', 'en')} data-cta="join" data-where="marksback-hero">Mark my answer, free</a>
+          <a class="btn ghost big" href="#sample" data-cta="marksback-sample">See a marked answer</a></p>
+        <p class="mb-why"><b>Why it works:</b> Feedback helps most when it is quick and says exactly what to fix. <a href="https://doi.org/10.3102/003465430298487" target="_blank" rel="noopener">Hattie &amp; Timperley, 2007</a></p>
       </div>
     </div>
   </div>
 
-  <div class="wrap mb-desk">
+  <div class="wrap mb-desk" id="sample">
     <article class="mb-sheet" aria-label="A sample answer sheet with marks in the margin">
       <div class="mb-sheet-head"><span><b>GS2</b> · 10 marks · 150 words</span><span>Examiner's copy</span></div>
       <div class="mb-q">Q. {QS[0].q}</div>
@@ -65,17 +66,17 @@ const lost = [
   <section class="wrap mb-try" id="try">
     <div class="mb-panel mb-cta">
       <h2>Get your own answer marked</h2>
-      <p class="lede">Write on paper, as in the exam. Join free, open Answer Studio, and send one clear photo of the page, or type what you wrote. English or Hindi. 3 answers a week are free, and marking each rewrite is free too.</p>
+      <p class="lede">Write on paper, like the exam. Join free and open Answer Studio. Send one clear photo, or type it. English or Hindi. 3 answers a week are free. Rewrites are marked free too.</p>
       <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-try', 'en')} data-cta="join" data-where="marksback-try">Join free and mark my answer</a></p>
     </div>
   </section>
 
   <section class="wrap mb-steps">
     <ol>
-      <li><b>Write by hand</b>Mains is handwritten, so practise that way. 150 or 250 words, a timer if you like.</li>
-      <li><b>Get your marks</b>Marks out of 10 across five parts: the directive word, structure, content, examples and data, the conclusion.</li>
-      <li><b>Win them back</b>Each part that fell short points to the lab that teaches what was missing, plus two quick checks.</li>
-      <li><b>Rewrite</b>In the app, mark the rewrite free and see how many marks came back.</li>
+      <li><b>Write by hand</b>Mains is on paper, so practise on paper. 150 or 250 words. Use a timer if you like.</li>
+      <li><b>Get your marks</b>Out of 10, on five parts: the question word, structure, content, examples, conclusion.</li>
+      <li><b>Win them back</b>Each weak part links to a lab that teaches what was missing, and two quick checks.</li>
+      <li><b>Rewrite</b>Rewrite it in the app. It is marked free. See how many marks came back.</li>
     </ol>
     <p class="ctas"><a class="btn primary big" href={joinUrl('marksback-steps', 'en')} data-cta="join" data-where="marksback-steps">Join free and rewrite it</a></p>
   </section>
