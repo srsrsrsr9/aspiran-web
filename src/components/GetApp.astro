@@ -11,22 +11,22 @@ const T = (en: string, hi: string) => (lang === 'hi' ? hi : en);
 const q = PLAY_QR[lang];
 ---
 {PLAY_LIVE && (
-  <section class="sec" id="app" data-say={T('Join free here, then use the same account on your phone.', 'यहाँ फ़्री में जुड़िए, फिर फ़ोन पर इसी अकाउंट से चलाइए।')}>
+  <section class="sec" id="app" data-say={T('Join free here, then use the same account on your phone.', 'यहाँ फ़्री में जुड़िए, फिर phone पर इसी account से चलाइए।')}>
     <div class="wrap getapp">
       <div>
-        <p class="kick">{T('On your phone', 'आपके फ़ोन पर')}</p>
-        <h2>{T('Get the app', 'ऐप लीजिए')}</h2>
-        <p class="lede">{T('Study on your phone or your computer. One free account works on both.', 'फ़ोन या कंप्यूटर पर पढ़िए। एक ही फ़्री अकाउंट दोनों पर चलता है।')}</p>
+        <p class="kick">{T('On your phone', 'आपके phone पर')}</p>
+        <h2>{T('Study on the bus. Or in the mess queue.', 'Bus में पढ़िए। या mess की line में।')}</h2>
+        <p class="lede">{T('Phone or computer. One free account works on both.', 'Phone हो या computer। एक ही फ़्री account दोनों पर चलता है।')}</p>
         <div class="ctas">
-          <a class="btn primary big" href={joinUrl('app', lang)} data-cta="join" data-where="app">{T('Join free', 'फ़्री में जुड़ें')}</a>
+          <a class="btn primary big" href={joinUrl('app', lang)} data-cta="join" data-where="app">{T('Start free', 'फ़्री में शुरू करें')}</a>
           <PlayLink lang={lang} where="app" size="big" />
         </div>
         <div class="pl-desk"><PlayLink lang={lang} where="app-text" kind="text" /></div>
-        <div class="pl-other"><p class="small">{T('On iPhone, Aspiran runs in your browser. Nothing to install.', 'iPhone पर Aspiran ब्राउज़र में चलता है। कुछ इंस्टॉल नहीं करना।')}</p></div>
+        <div class="pl-other"><p class="small">{T('On iPhone, Aspiran runs in your browser. Nothing to install.', 'iPhone पर Aspiran browser में चलता है। कुछ install नहीं करना।')}</p></div>
       </div>
       <figure class="pl-desk">
         <svg viewBox={`-2 -2 ${q.n + 4} ${q.n + 4}`} role="img" aria-label={T('QR code for the Android app on Google Play', 'Google Play पर Android ऐप का QR कोड')} shape-rendering="crispEdges"><path d={q.d} fill="#1E1A16" /></svg>
-        <figcaption class="small">{T('Scan with an Android phone', 'Android फ़ोन से स्कैन कीजिए')}</figcaption>
+        <figcaption class="small">{T('Scan with an Android phone', 'Android phone से scan कीजिए')}</figcaption>
       </figure>
     </div>
   </section>

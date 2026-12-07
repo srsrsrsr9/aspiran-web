@@ -40,16 +40,16 @@ const P = hi ? '/hi' : '';
 const other = hi ? alternates?.en : alternates?.hi;
 const app = (w: string) => joinUrl(w, lang);
 const nav = [
-  { id: 'current-affairs', href: sectionUrl('current-affairs', lang), label: T('Current affairs', 'करंट अफ़ेयर्स') },
+  { id: 'current-affairs', href: sectionUrl('current-affairs', lang), label: T('Current affairs', 'Current affairs') },
   { id: 'pyq', href: pyqHome(lang), label: 'PYQs' },
-  { id: 'binge', href: `${P}/binge/`, label: T('Binge ▶', 'बिंज ▶') },
-  { id: 'labs', href: '/labs/', label: T('Labs', 'लैब') },
-  { id: 'tools', href: '/tools/', label: T('Free tools', 'फ़्री टूल') },
-  { id: 'notes', href: sectionUrl('notes', lang), label: T('Notes', 'नोट्स') },
-  { id: 'game', href: hi ? '/dispatch/?lang=hi' : '/dispatch/', label: T('Game 🎮', 'गेम 🎮') },
-  { id: 'mains-answer-writing', href: sectionUrl('mains-answer-writing', lang), label: T('Answer writing', 'आंसर राइटिंग') },
-  { id: 'optionals', href: `${P}/optionals/`, label: T('Optionals', 'ऑप्शनल') },
-  { id: 'free', href: `${P}/free/`, label: T('All free material', 'सारा फ़्री मटीरियल') },
+  { id: 'binge', href: `${P}/binge/`, label: T('Binge ▶', 'Binge ▶') },
+  { id: 'labs', href: '/labs/', label: T('Labs', 'Labs') },
+  { id: 'tools', href: '/tools/', label: T('Free tools', 'फ़्री tools') },
+  { id: 'notes', href: sectionUrl('notes', lang), label: T('Notes', 'Notes') },
+  { id: 'game', href: hi ? '/dispatch/?lang=hi' : '/dispatch/', label: T('Game 🎮', 'Game 🎮') },
+  { id: 'mains-answer-writing', href: sectionUrl('mains-answer-writing', lang), label: T('Answer writing', 'Answer writing') },
+  { id: 'optionals', href: `${P}/optionals/`, label: T('Optionals', 'Optionals') },
+  { id: 'free', href: `${P}/free/`, label: T('All free material', 'सारा फ़्री material') },
   { id: 'how', href: `${P}/how-it-works/`, label: T('How Aspiran works', 'Aspiran कैसे काम करता है') },
 ];
 const site = 'https://aspiran.in';
@@ -63,10 +63,10 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
 ---
 
 <BaseLayout title={title} description={description} lang={lang} alternates={alternates} jsonLd={ld} ogType={ogType} ogImage={ogImage}>
-  <a class="skip" href="#main">{T('Skip to the page', 'सीधे पेज पर')}</a>
+  <a class="skip" href="#main">{T('Skip to the page', 'सीधे page पर')}</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href={`${P}/`} aria-label={T('Aspiran home', 'Aspiran होम')}>
+      <a class="brand" href={`${P}/`} aria-label={T('Aspiran home', 'Aspiran home')}>
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40">
           <path d="M14 3c-2 3 2 4 0 7M20 2c-2 3 2 4 0 8M26 3c-2 3 2 4 0 7" fill="none" stroke="#E08A55" stroke-width="2" stroke-linecap="round"></path>
           <path d="M5 15h30l-4.5 20.5a3 3 0 0 1-3 2.5H12.5a3 3 0 0 1-3-2.5z" fill="#B4502A"></path>
@@ -82,14 +82,14 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
         {hi
           ? <a class="lang" href={other ?? '/'} hreflang="en" lang="en">English</a>
           : <a class="lang" href={other ?? '/hi/'} hreflang="hi" lang="hi">हिंदी</a>}
-        <a class="btn primary sm" href={app('nav')} data-cta="join" data-where="nav">{T('Join free', 'फ़्री में जुड़ें')}</a>
+        <a class="btn primary sm" href={app('nav')} data-cta="join" data-where="nav">{T('Join free', 'फ़्री में जुड़िए')}</a>
         <details class="menu">
-          <summary>{T('Menu', 'मेन्यू')}</summary>
+          <summary>{T('Menu', 'Menu')}</summary>
           <div class="menu-list">
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-            <a href={`${P}/for-coaching/`}>{T('For coaching institutes', 'कोचिंग इंस्टिट्यूट के लिए')}</a>
-            <a href={app('login')} data-cta="login" data-where="menu">{T('Log in', 'लॉग इन')}</a>
-            <a href={app('menu')} data-cta="join" data-where="menu"><b>{T('Join free', 'फ़्री में जुड़ें')}</b></a>
+            <a href={`${P}/for-coaching/`}>{T('For coaching centres', 'Coaching centres के लिए')}</a>
+            <a href={app('login')} data-cta="login" data-where="menu">{T('Log in', 'Log in')}</a>
+            <a href={app('menu')} data-cta="join" data-where="menu"><b>{T('Join free', 'फ़्री में जुड़िए')}</b></a>
           </div>
         </details>
       </div>
@@ -111,31 +111,31 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
         <div>
           <a class="brand" href={`${P}/`}>Aspiran</a>
           <p style="margin-top:12px">{T(
-            'The UPSC prep app for self-study, coaching students and working aspirants. Daily revision, answer checking, current affairs and a small study pod. English and Hindi.',
-            'सेल्फ़-स्टडी, कोचिंग और जॉब के साथ तैयारी करने वालों के लिए UPSC ऐप। रोज़ का रिवीज़न, आंसर की जाँच, करंट अफ़ेयर्स और एक छोटा स्टडी पॉड। हिंदी और इंग्लिश में।')}</p>
-          <p><a class="btn primary sm" href={app('footer')} data-cta="join" data-where="footer">{T('Join free', 'फ़्री में जुड़ें')}</a></p>
+            'The UPSC app that makes you remember what you study. For self-study, coaching students and working aspirants. From Patna to Puducherry. Hindi and English.',
+            'वो UPSC ऐप जो पढ़ा हुआ याद रखवाता है। Self-study हो, coaching हो या job के साथ तैयारी। पटना से पुदुचेरी तक। हिंदी और English में।')}</p>
+          <p><a class="btn primary sm" href={app('footer')} data-cta="join" data-where="footer">{T('Join free', 'फ़्री में जुड़िए')}</a></p>
           <p><a href="mailto:hello@aspiran.in">hello@aspiran.in</a></p>
         </div>
         <div>
           <h3>{T('Study free', 'फ़्री में पढ़िए')}</h3>
           <ul>
-            <li><a href={sectionUrl('current-affairs', lang)}>{T("Today's current affairs", 'आज के करंट अफ़ेयर्स')}</a></li>
+            <li><a href={sectionUrl('current-affairs', lang)}>{T("Today's current affairs", 'आज के current affairs')}</a></li>
             {SECTIONS.map((s) => <li><a href={sectionUrl(s.id, lang)}>{s.name[lang]}</a></li>)}
-            <li><a href="https://app.aspiran.in/learn">{T('Syllabus, topic by topic', 'सिलेबस, टॉपिक दर टॉपिक')}</a></li>
+            <li><a href="https://app.aspiran.in/learn">{T('Syllabus, topic by topic', 'Syllabus, topic by topic')}</a></li>
           </ul>
         </div>
         <div>
           <h3>{T(`UPSC PYQs (${pyqCount.toLocaleString('en-IN')})`, `UPSC PYQ (${pyqCount.toLocaleString('en-IN')})`)}</h3>
           <ul>
             {pyqYears.slice(0, 6).map((y) => <li><a href={`${pyqHome(lang)}#y${y}`}>{T(`PYQs ${y}`, `PYQ ${y}`)}</a></li>)}
-            <li><a href={pyqHome(lang)}>{T('All years, 2016–2026', 'सभी साल, 2016–2026')}</a></li>
-            <li><a href={`${P}/binge/`}>{T('Binge: 2-minute stories', 'बिंज: 2 मिनट की कहानियाँ')}</a></li>
-            <li><a href="/labs/">{T('Labs: 108 simulators', 'लैब: 108 सिम्युलेटर')}</a></li>
-            <li><a href={hi ? '/dispatch/?lang=hi' : '/dispatch/'}>{T('District Dispatch: the UPSC game', 'डिस्ट्रिक्ट डिस्पैच: UPSC गेम')}</a></li>
-            <li><a href="/tools/">{T('Free UPSC tools: eligibility, chances, planner', 'फ़्री UPSC टूल: पात्रता, संभावना, प्लानर')}</a></li>
-            <li><a href={`${P}/books/`}>{T('Free workbooks', 'फ़्री वर्कबुक')}</a></li>
-            <li><a href="/guides/">{T('Study guides', 'स्टडी गाइड')}</a></li>
-            <li><a href={`${P}/optionals/`}>{T('All 48 optionals', 'सभी 48 ऑप्शनल')}</a></li>
+            <li><a href={pyqHome(lang)}>{T('All years, 2016–2026', 'सारे साल, 2016–2026')}</a></li>
+            <li><a href={`${P}/binge/`}>{T('Binge: 2-minute stories', 'Binge: 2 मिनट की कहानियाँ')}</a></li>
+            <li><a href="/labs/">{T('Labs: 108 games from the syllabus', 'Labs: syllabus से बने 108 games')}</a></li>
+            <li><a href={hi ? '/dispatch/?lang=hi' : '/dispatch/'}>{T('District Dispatch: the UPSC game', 'District Dispatch: UPSC game')}</a></li>
+            <li><a href="/tools/">{T('Free UPSC tools: eligibility, chances, planner', 'फ़्री UPSC tools: eligibility, chances, planner')}</a></li>
+            <li><a href={`${P}/books/`}>{T('Free workbooks', 'फ़्री workbooks')}</a></li>
+            <li><a href="/guides/">{T('Study guides', 'Study guides')}</a></li>
+            <li><a href={`${P}/optionals/`}>{T('All 48 optionals', 'सारे 48 optionals')}</a></li>
           </ul>
         </div>
         <div>
@@ -143,17 +143,17 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
           <ul>
             <li><a href={`${P}/how-it-works/`}>{T('How it works', 'कैसे काम करता है')}</a></li>
             <li><a href={`${P}/#price`}>{T('Free and Plus', 'फ़्री और Plus')}</a></li>
-            <li><a href={`${P}/for-coaching/`}>{T('For coaching institutes', 'कोचिंग इंस्टिट्यूट के लिए')}</a></li>
-            <li><a href={app('footer-login')}>{T('Log in', 'लॉग इन')}</a></li>
-            <li><a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a></li>
-            <li><a href="/terms">{T('Terms', 'शर्तें')}</a></li>
+            <li><a href={`${P}/for-coaching/`}>{T('For coaching centres', 'Coaching centres के लिए')}</a></li>
+            <li><a href={app('footer-login')}>{T('Log in', 'Log in')}</a></li>
+            <li><a href="/privacy">{T('Privacy', 'Privacy')}</a></li>
+            <li><a href="/terms">{T('Terms', 'Terms')}</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-base">
         <span>{T('© 2026 SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC. Answer marks and Chotu\'s replies can be wrong: check what matters.',
-          '© 2026 SnapSkill LLP, मोहाली, पंजाब। UPSC से जुड़ा नहीं। आंसर के नंबर और छोटू के जवाब ग़लत हो सकते हैं: ज़रूरी बातें ख़ुद जाँच लें।')}</span>
-        <button class="theme-switch" type="button" id="theme-switch">{T('Light / dark', 'लाइट / डार्क')}</button>
+          '© 2026 SnapSkill LLP, मोहाली, पंजाब। UPSC से कोई लेना-देना नहीं। Answer के marks और छोटू के जवाब ग़लत हो सकते हैं: ज़रूरी चीज़ें ख़ुद check कर लीजिए।')}</span>
+        <button class="theme-switch" type="button" id="theme-switch">{T('Light / dark', 'Light / dark')}</button>
       </div>
     </div>
   </footer>

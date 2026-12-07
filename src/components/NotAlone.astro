@@ -13,13 +13,13 @@ const secs = (n: number) => `0:${String(n).padStart(2, '0')}`;
 const list = NOT_ALONE.map((m) => ({ src: motiSrc(m, lang), t: m[lang] }));
 ---
 {variant === 'band' ? (
-<section class="sec na-band" id="not-alone" data-say={T("Some days are hard. These are for those days. Under a minute each.", 'कुछ दिन मुश्किल होते हैं। ये उन्हीं दिनों के लिए हैं। हर एक एक मिनट से कम।')}>
+<section class="sec na-band" id="not-alone" data-say={T("Some days are hard. These are for those days. Under a minute each.", 'कुछ दिन भारी होते हैं। ये उन्हीं दिनों के लिए हैं। हर एक, 1 मिनट से कम।')}>
   <div class="wrap">
     <div class="sec-head">
-      <p class="kick">{T(`Not alone · ${NOT_ALONE.length} shorts for the hard days`, `अकेले नहीं · मुश्किल दिनों के लिए ${NOT_ALONE.length} शॉर्ट्स`)}</p>
-      <h2>{T('For the 1 a.m. moments.', 'रात 1 बजे वाले पलों के लिए।')}</h2>
-      <p>{T('The burnout, the comparison, the call from Maa, the night before Prelims. Under a minute each, music and no voice, in English and Hindi.',
-        'बर्नआउट, तुलना, माँ का फ़ोन, प्रीलिम्स से पहले की रात। हर एक एक मिनट से कम, सिर्फ़ संगीत, हिंदी और इंग्लिश में।')}</p>
+      <p class="kick">{T(`Not alone · ${NOT_ALONE.length} shorts for the hard days`, `अकेले नहीं · भारी दिनों के लिए ${NOT_ALONE.length} shorts`)}</p>
+      <h2>{T('For the 1 a.m. moments.', 'रात 1 बजे वाले दिमाग़ के लिए।')}</h2>
+      <p>{T('The burnout. Sharma ji\'s son. The call from Maa. The night before Prelims. Under a minute each, music only, in Hindi and English.',
+        'Burnout। शर्मा जी का बेटा। मम्मी का phone। Prelims से पहले की रात। हर एक 1 मिनट से कम, सिर्फ़ music, हिंदी और English में।')}</p>
     </div>
     <div class="na-row" data-na-list={JSON.stringify(list)}>
       {NOT_ALONE.map((m, i) => (
@@ -29,13 +29,13 @@ const list = NOT_ALONE.map((m) => ({ src: motiSrc(m, lang), t: m[lang] }));
         </button>
       ))}
     </div>
-    <p class="mute" style="margin-top:14px">{T("And when it's 1 a.m. and you need people, not videos: a pod of up to 8 aspirants at your stage.", 'और जब रात 1 बजे वीडियो नहीं, लोग चाहिए: आपके स्टेज के 8 तक साथियों का पॉड। ')}
-      <a href={joinUrl('not-alone', lang)} data-cta="join" data-where="not-alone" style="color:#F2B42C;font-weight:700">{T('Join free', 'फ़्री में जुड़ें')} →</a></p>
+    <p class="mute" style="margin-top:14px">{T("And when it's 1 a.m. and you need people, not videos: a group of up to 8 aspirants at your stage. ", 'और जब रात 1 बजे videos नहीं, लोग चाहिए: आपकी stage के 8 तक aspirants का group। ')}
+      <a href={joinUrl('not-alone', lang)} data-cta="join" data-where="not-alone" style="color:#F2B42C;font-weight:700">{T('Join free', 'फ़्री में जुड़िए')} →</a></p>
   </div>
 </section>
 ) : (
 <section class="shelf na-light" id="not-alone">
-  <div class="shelf-head"><h2>{T('Not alone', 'अकेले नहीं')}</h2><p class="mute">{T('Under a minute, for the hard days', 'एक मिनट से कम, मुश्किल दिनों के लिए')}</p></div>
+  <div class="shelf-head"><h2>{T('Not alone', 'अकेले नहीं')}</h2><p class="mute">{T('Under a minute, for the hard days', '1 मिनट से कम, भारी दिनों के लिए')}</p></div>
   <div class="na-row" data-na-list={JSON.stringify(list)}>
     {NOT_ALONE.map((m, i) => (
       <button class="na-tile" type="button" data-na={i}>
@@ -52,7 +52,7 @@ const list = NOT_ALONE.map((m) => ({ src: motiSrc(m, lang), t: m[lang] }));
     <button class="na-prev" type="button" aria-label={T('Previous', 'पिछला')}>‹</button>
     <button class="na-next" type="button" aria-label={T('Next', 'अगला')}>›</button>
     <button class="na-x" type="button">{T('Close ✕', 'बंद ✕')}</button>
-    <p class="na-cap"><span></span> · <a href={joinUrl('not-alone-player', lang)} data-cta="join" data-where="not-alone-player">{T('Find your pod: join free', 'अपना पॉड ढूँढिए: फ़्री में जुड़ें')}</a></p>
+    <p class="na-cap"><span></span> · <a href={joinUrl('not-alone-player', lang)} data-cta="join" data-where="not-alone-player">{T('Find your group: join free', 'अपना group ढूँढिए: फ़्री में जुड़िए')}</a></p>
   </div>
 </dialog>
 <script>

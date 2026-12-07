@@ -8,14 +8,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
 const ORDER: [Shot, string, string][] = [
-  ['gov', "Sit in the Governor's chair and decide. Federalism you won't forget.", 'राज्यपाल की कुर्सी पर बैठकर फ़ैसला लीजिए। ऐसा फ़ेडरलिज़्म जो भूलेगा नहीं।'],
-  ['desk', 'Write an answer, take a photo, get it marked on 5 parts in minutes.', 'आंसर लिखिए, फ़ोटो लीजिए, मिनटों में 5 हिस्सों पर जाँच पाइए।'],
-  ['pyq', 'Real PYQs, and "how sure are you?" before every answer.', 'असली PYQ, और हर जवाब से पहले "कितने पक्के हैं?"'],
-  ['gst', 'Play the GST Council vote. Then the Prelims question is easy.', 'GST काउंसिल का वोट खेलिए। फिर प्रीलिम्स का सवाल आसान।'],
-  ['cards', 'What you read comes back as quick cards, right before you forget.', 'जो पढ़ा, वो छोटे कार्ड बनकर लौटता है, भूलने से ठीक पहले।'],
-  ['sort', 'Sort the Union, State and Concurrent lists with your thumb.', 'संघ, राज्य और समवर्ती सूची अंगूठे से छाँटिए।'],
-  ['essay', 'Essay: skeleton, outline, first page, each one checked.', 'एसे: ढाँचा, आउटलाइन, पहला पेज, हर क़दम की जाँच।'],
-  ['pods', 'A pod of up to 8 aspirants at your stage. Never prep alone.', 'आपके स्टेज के 8 तक साथियों का पॉड। अकेले तैयारी नहीं।'],
+  ['gov', "Sit in the Governor's chair and decide. Federalism you won't forget.", 'Governor की कुर्सी पर बैठिए, फ़ैसला लीजिए। ऐसा Federalism जो कभी नहीं भूलेगा।'],
+  ['desk', 'Write an answer. Click a photo. Get marks on 5 parts in minutes.', 'Answer लिखिए, photo खींचिए। मिनटों में 5 हिस्सों पर marks।'],
+  ['pyq', 'Real PYQs. And before every answer: "How sure are you?"', 'असली PYQ। और हर जवाब से पहले: "कितने sure हो?"'],
+  ['gst', 'Play the GST Council vote. Then the Prelims question is easy.', 'GST Council का vote खेलिए। फिर Prelims का सवाल आसान।'],
+  ['cards', 'What you read comes back as quick cards, just before you forget.', 'जो पढ़ा, वो छोटे cards बनकर लौटता है, भूलने से ठीक पहले।'],
+  ['sort', 'Sort the Union, State and Concurrent lists with your thumb.', 'Union, State और Concurrent list, अंगूठे से छाँटिए।'],
+  ['essay', 'Essay: skeleton, outline, first page. Each one checked.', 'Essay: ढाँचा, outline, पहला page। हर step check होता है।'],
+  ['pods', 'A study group of up to 8 aspirants at your stage. Never prep alone.', 'आपकी stage के 8 तक aspirants का group। अकेले तैयारी नहीं।'],
 ];
 const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAME[s][lang], say: hi ? h : en }));
 ---
@@ -30,7 +30,7 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
     <figure class="ph side r" aria-hidden="true"><img src={items[1].src} alt="" width="520" height="961" decoding="async" /></figure>
   </div>
   <p class="phones-cap" id="phones-cap">{items[0].say}</p>
-  <div class="phones-chips" role="tablist" aria-label={hi ? 'ऐप के स्क्रीन' : 'Screens from the app'}>
+  <div class="phones-chips" role="tablist" aria-label={hi ? 'ऐप की screens' : 'Screens from the app'}>
     {items.map((it, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i} data-line={it.say} data-src={it.src}>{it.name}</button>)}
   </div>
 </div>

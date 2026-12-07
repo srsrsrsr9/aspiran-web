@@ -26,24 +26,24 @@ const items = [...feedOrder.filter(shortFree), ...feedOrder.filter((s) => !short
 const openN = feedOrder.filter(shortFree).length;
 const hours = Math.round(all.reduce((t, s) => t + cut(s, lang).dur, 0) / 360) / 10;
 const fan = first.slice(0, 3);
-const title = T('Binge UPSC: 100 two-minute stories', 'UPSC बिंज: दो मिनट की 100 कहानियाँ');
-const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Binge', 'बिंज') }];
+const title = T('Binge UPSC: 100 two-minute stories', 'UPSC Binge: 2 मिनट की 100 कहानियाँ');
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Binge', 'Binge') }];
 const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 30).map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(shortUrl(s, lang), 'https://aspiran.in').toString(), name: cut(s, lang).title })) };
 ---
 
 <SiteLayout title={`${title} | Aspiran`} description={T(`Short illustrated videos on the UPSC syllabus: an emperor who regretted a war, a pillar that hasn't rusted, gold on a plane. ${all.length} stories, about two minutes each, free, in English and Hindi.`,
   `UPSC सिलेबस पर छोटे चित्र-वीडियो: युद्ध पर पछताने वाला सम्राट, कभी न जंग लगने वाला स्तंभ, विमान में सोना। ${all.length} कहानियाँ, लगभग दो-दो मिनट, फ़्री, हिंदी और इंग्लिश में।`)}
   lang={lang} alternates={{ en: '/binge/', hi: '/hi/binge/' }} crumbs={crumbs} jsonLd={[ld]} current="binge"
-  chotu={T("Go on, watch one. Each is about two minutes, and each ends with one quick question.", 'चलिए, एक देखिए। हर एक लगभग दो मिनट का है, और आख़िर में एक छोटा सवाल।')}>
+  chotu={T("Go on, watch one. About two minutes each, with one quick question at the end.", 'चलिए, एक देख ही लीजिए। लगभग 2 मिनट, और आख़िर में एक छोटा सवाल।')}>
   <div class="wrap">
     <header class="binge-hero">
       <div class="binge-hero-text">
-        <p class="kick">{T(`${openN} open to all · the rest free with a sign-up · sound off until you want it`, `${openN} सबके लिए खुले · बाक़ी फ़्री साइन-अप से · आवाज़ तभी जब आप चाहें`)}</p>
-        <h1>{T('Binge. But it counts.', 'बिंज कीजिए। पर काम का।')}</h1>
-        <p class="lede">{T(`${all.length} illustrated stories from the UPSC syllabus, about two minutes each. The emperor who regretted a war. The pillar that hasn't rusted in 1,600 years. The radio that broadcast from hiding in 1942. Watch like it's your feed; it's quietly Prelims and Mains.`,
-          `UPSC सिलेबस की ${all.length} चित्र-कहानियाँ, हर एक लगभग दो मिनट की। युद्ध पर पछताने वाला सम्राट। 1,600 साल से बिना जंग का स्तंभ। 1942 में छिपकर चलने वाला रेडियो। अपनी फ़ीड की तरह देखिए; असल में ये प्रीलिम्स और मेन्स है।`)}</p>
+        <p class="kick">{T(`${openN} open to all · the rest free with a sign-up · sound off until you want it`, `${openN} सबके लिए खुले · बाक़ी फ़्री sign-up से · आवाज़ तभी जब आप चाहें`)}</p>
+        <h1>{T('Binge-watch. Without the guilt.', 'Binge कीजिए। बिना guilt के।')}</h1>
+        <p class="lede">{T(`${all.length} illustrated stories from the UPSC syllabus, about two minutes each. The emperor who regretted a war. The pillar that hasn't rusted in 1,600 years. The radio that broadcast from hiding in 1942. Scroll like it's Instagram. Secretly, it's Prelims and Mains.`,
+          `UPSC syllabus की ${all.length} चित्र-कहानियाँ, हर एक लगभग 2 मिनट की। युद्ध पर पछताने वाला सम्राट। 1,600 साल से बिना जंग लगा स्तंभ। 1942 में छिपकर चलने वाला radio। Instagram की तरह scroll कीजिए। अंदर से ये Prelims और Mains है।`)}</p>
         <p class="ctas"><button class="btn primary" type="button" data-feed-start>▶ {T('Start watching', 'देखना शुरू करें')}</button>
-          <a class="btn ghost" href="#shelves">{T('Browse the shelves', 'शेल्फ़ देखिए')}</a></p>
+          <a class="btn ghost" href="#shelves">{T('Browse the shelves', 'सारी shelves देखिए')}</a></p>
         <ul class="binge-facts">
           <li><b>{all.length}</b> {T('stories', 'कहानियाँ')}</li>
           <li><b>{hours}</b> {T('hours', 'घंटे')}</li>
@@ -56,7 +56,7 @@ const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 3
       </div>
     </header>
 
-    <section class="shelf" data-say={T("Start anywhere. These have the best openings.", 'कहीं से भी शुरू कीजिए। इनकी शुरुआत सबसे दमदार है।')}>
+    <section class="shelf" data-say={T("Start anywhere. These have the best openings.", 'कहीं से भी शुरू कीजिए। इनकी शुरुआत सबसे धमाकेदार है।')}>
       <div class="shelf-head"><h2>{T('Start with these', 'इनसे शुरू कीजिए')}</h2></div>
       <div class="shelf-row">{first.map((s, i) => <ShortTile s={s} lang={lang} eager={i < 4} />)}</div>
     </section>
@@ -74,13 +74,13 @@ const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 3
       ) : null;
     })}
 
-    <section class="binge-why" data-say={T("Watching is the easy part. In the app, I turn every video into three quick questions that come back over the next month.", 'देखना आसान हिस्सा है। ऐप में मैं हर वीडियो को तीन छोटे सवालों में बदलता हूँ, जो अगले महीने भर लौटते हैं।')}>
+    <section class="binge-why" data-say={T("Watching is the easy part. In the app, I turn every video into three quick questions that come back over the next month.", 'देखना तो आसान है। ऐप में मैं हर video को 3 छोटे सवालों में बदल देता हूँ, जो अगले महीने भर लौटते रहते हैं।')}>
       <div><p class="kick">{T('Why this works', 'ये काम क्यों करता है')}</p>
         <h2>{T('A story sticks. A story you are quizzed on, sticks for the exam.', 'कहानी याद रहती है। जिस कहानी पर सवाल पूछा जाए, वो Exam तक याद रहती है।')}</h2></div>
       <ol class="binge-steps">
-        <li><b>{T('Watch', 'देखिए')}</b><span>{T('Two minutes, a real story, captions on.', 'दो मिनट, असली कहानी, कैप्शन के साथ।')}</span></li>
-        <li><b>{T('Answer one', 'एक जवाब')}</b><span>{T('Every short ends with a quick question.', 'हर शॉर्ट एक छोटे सवाल पर ख़त्म।')}</span></li>
-        <li><b>{T('Get it back', 'फिर याद')}</b><span>{T('In the app, its facts return in 3 days, a week, a month.', 'ऐप में उसके तथ्य 3 दिन, हफ़्ते, महीने बाद लौटते हैं।')}</span></li>
+        <li><b>{T('Watch', 'देखिए')}</b><span>{T('Two minutes, a real story, captions on.', '2 मिनट, असली कहानी, captions के साथ।')}</span></li>
+        <li><b>{T('Answer one', 'एक जवाब')}</b><span>{T('Every short ends with a quick question.', 'हर short एक छोटे सवाल पर ख़त्म।')}</span></li>
+        <li><b>{T('Get it back', 'फिर याद')}</b><span>{T('In the app, its facts come back after 3 days, 1 week, 1 month.', 'ऐप में उसकी बातें 3 दिन, 1 हफ़्ते, 1 महीने बाद फिर आती हैं।')}</span></li>
       </ol>
     </section>
 
@@ -91,7 +91,7 @@ const ld = { '@type': 'ItemList', name: title, itemListElement: order.slice(0, 3
       </section>
     )}
 
-    <div class="narrow"><AppBox lang={lang} where="binge" feature="play" title={T('400+ videos like these, and they come back to you.', 'ऐसे 400+ वीडियो, और ये आपके पास लौटकर आते हैं।')} /></div>
+    <div class="narrow"><AppBox lang={lang} where="binge" feature="play" title={T('400+ videos like these, and they come back to you.', 'ऐसे 400+ videos, और ये आपके पास लौटकर आते हैं।')} /></div>
     <p class="small mute" style="text-align:center">{T('Updated', 'अपडेट')} {new Date(shortsAt).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
   </div>
   <BingeFeed lang={lang} items={items} />
