@@ -5,7 +5,7 @@
 // is what Chotu (Dock.astro) says while the box is on screen.
 import { joinUrl, tourUrl, shot, type Shot } from '../lib/links';
 import PlayLink from './PlayLink.astro';
-import type { Lang } from '../lib/content';
+import { type Lang, pyqCount } from '../lib/content';
 export type Feature = 'revise' | 'mark' | 'pyq' | 'ca' | 'play' | 'essay' | 'ethics' | 'pod';
 interface Props { lang: Lang; where: string; feature?: Feature; title?: string; text?: string; button?: string; compact?: boolean }
 const { lang, where, feature = 'revise', title, text, button, compact = false } = Astro.props;
@@ -18,8 +18,8 @@ const F: Record<Feature, { shot: Shot; en: [string, string[], string]; hi: [stri
     en: ['Write this answer. Get it marked in minutes.', ['Write on paper and take a photo, or type, in Hindi or English', 'Marks on 5 parts and one fix for each, then rewrite', '3 answers a week free · unlimited on Plus'], "Reading frames won't get you marks. Writing will. Write this one in the app and I'll mark it in minutes."],
     hi: ['यह आंसर लिखिए। मिनटों में जाँच पाइए।', ['काग़ज़ पर लिखकर फ़ोटो लीजिए, या टाइप कीजिए, हिंदी या इंग्लिश में', '5 हिस्सों पर नंबर और हर एक का सुधार, फिर दोबारा लिखिए', 'हफ़्ते में 3 आंसर फ़्री · Plus में अनलिमिटेड'], 'फ़्रेम पढ़ने से नंबर नहीं आते, लिखने से आते हैं। ऐप में लिखिए, मैं मिनटों में जाँच दूँगा।'] },
   pyq: { shot: 'pyq',
-    en: ['Every PYQ, and you learn where you guess.', ["1,797 PYQs from 2016 to 2026 with UPSC's keys", '"How sure are you?" before every answer, so negative marking stops surprising you', '35 full mocks with the −⅓'], "PYQs show what UPSC likes to ask. In the app I keep track of the ones you guessed, and bring those back."],
-    hi: ['हर PYQ, और पता चले कि कहाँ तुक्का लग रहा है।', ['2016 से 2026 तक 1,797 PYQ, UPSC की आंसर-की के साथ', 'हर जवाब से पहले "कितने पक्के हैं?", ताकि नेगेटिव मार्किंग चौंकाए नहीं', '35 फ़ुल मॉक टेस्ट, −⅓ के साथ'], 'PYQ बताते हैं UPSC क्या पूछता है। ऐप में मैं याद रखता हूँ कौन-से तुक्के थे, और वही दोबारा पूछता हूँ।'] },
+    en: ['Every PYQ, and you learn where you guess.', [`${pyqCount.toLocaleString('en-IN')} PYQs from 2016 to 2026 with UPSC's keys`, '"How sure are you?" before every answer, so negative marking stops surprising you', '35 full mocks with the −⅓'], "PYQs show what UPSC likes to ask. In the app I keep track of the ones you guessed, and bring those back."],
+    hi: ['हर PYQ, और पता चले कि कहाँ तुक्का लग रहा है।', [`2016 से 2026 तक ${pyqCount.toLocaleString('en-IN')} PYQ, UPSC की आंसर-की के साथ`, 'हर जवाब से पहले "कितने पक्के हैं?", ताकि नेगेटिव मार्किंग चौंकाए नहीं', '35 फ़ुल मॉक टेस्ट, −⅓ के साथ'], 'PYQ बताते हैं UPSC क्या पूछता है। ऐप में मैं याद रखता हूँ कौन-से तुक्के थे, और वही दोबारा पूछता हूँ।'] },
   ca: { shot: 'read',
     en: ['Three cards with your morning chai.', ['Every story tied to a syllabus line, with a question', 'The facts you mark come back in revision before Prelims', 'No 40-page monthly PDF'], "Current affairs slip away by Prelims. In the app the facts come back to you. Join free, it's 10 minutes a morning."],
     hi: ['सुबह की चाय के साथ तीन कार्ड।', ['हर ख़बर सिलेबस की लाइन से जुड़ी, एक सवाल के साथ', 'जो तथ्य आप चुनें, प्रीलिम्स से पहले रिवीज़न में लौटते हैं', '40 पेज की मंथली PDF नहीं'], 'करंट अफ़ेयर्स प्रीलिम्स तक भूल जाते हैं। ऐप में तथ्य ख़ुद लौटकर आते हैं। फ़्री में जुड़िए, सुबह बस 10 मिनट।'] },

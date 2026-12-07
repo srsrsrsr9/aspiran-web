@@ -9,6 +9,8 @@
 import PlayLink from './PlayLink.astro';
 import { PLAY_LIVE, PLAY_TM } from '../lib/play';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pyqCount } from '../lib/content';
+import { waUrl } from '../i18n';
 import '@fontsource/martel/latin-800.css';
 import '../styles/short.css';
 
@@ -97,8 +99,8 @@ const steps = hi ? [
         <h2 id="gets-h">{T('What your centre gets', 'आपके संस्थान को क्या मिलता है')}</h2>
         <div class="sh-grid">{gets.map(([h, p]) => <div class="sh-card"><h3>{h}</h3><p>{p}</p></div>)}</div>
         <p class="sh-note">{T(
-          'Plus everything Aspiran gives every student: the daily review, 1,797 PYQs on UPSC\'s keys, 2,000+ practice questions, 400+ short videos and 25+ hours of audio notes, most of it in Hindi too.',
-          'साथ में वह सब जो Aspiran हर छात्र को देता है: रोज़ का रिव्यू, UPSC की आंसर-की के साथ 1,797 PYQ, 2,000+ प्रैक्टिस सवाल, 400+ छोटे वीडियो और 25+ घंटे के ऑडियो नोट्स, ज़्यादातर हिंदी में भी।')}</p>
+          `Plus everything Aspiran gives every student: the daily review, ${pyqCount.toLocaleString('en-IN')} PYQs on UPSC's keys, 2,000+ practice questions, 400+ short videos and 25+ hours of audio notes, most of it in Hindi too.`,
+          `साथ में वह सब जो Aspiran हर छात्र को देता है: रोज़ का रिव्यू, UPSC की आंसर-की के साथ ${pyqCount.toLocaleString('en-IN')} PYQ, 2,000+ प्रैक्टिस सवाल, 400+ छोटे वीडियो और 25+ घंटे के ऑडियो नोट्स, ज़्यादातर हिंदी में भी।`)}</p>
       </section>
 
       <section class="sh-sec" aria-labelledby="prom-h">
@@ -116,7 +118,8 @@ const steps = hi ? [
 
       <section class="sh-sec" id="talk" aria-labelledby="talk-h">
         <h2 id="talk-h">{T('Talk to us', 'हमसे बात कीजिए')}</h2>
-        <p class="sh-note" style="margin-top:0">{T('We reply within two working days. Or write to ', 'हम दो कामकाजी दिनों में जवाब देते हैं। या लिखिए ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+        <p class="sh-note" style="margin-top:0">{T('Leave your details and we reply within two working days. Or write to ', 'अपना विवरण छोड़िए, हम दो कामकाजी दिनों में जवाब देते हैं। या लिखिए ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+        <p style="margin:0 0 16px"><a class="sh-btn ghost" href={waUrl(T("Hi Aspiran! I run a UPSC coaching centre / study library and I'd like to know about the free 30-day pilot.", 'Hi Aspiran! मैं UPSC कोचिंग / स्टडी लाइब्रेरी चलाता/चलाती हूँ, 30 दिन के मुफ़्त पायलट के बारे में जानना है।'))} target="_blank" rel="noopener" data-cta="whatsapp" data-where="coaching-talk">{T('Rather talk now? WhatsApp us', 'अभी बात करनी है? WhatsApp कीजिए')}</a></p>
         <form class="sh-card sh-form" id="centre" novalidate>
           <label>{T('Your name', 'आपका नाम')}<input name="name" maxlength="80" autocomplete="name" /></label>
           <label>{T('Your role', 'आपकी भूमिका')}<select name="role">
