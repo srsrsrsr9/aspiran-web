@@ -494,8 +494,6 @@ html.feed-open { overflow: hidden; }
 .gate-done p { margin: 0 0 10px; }
 .gate-done .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 html.member .gate, html.member .lock-badge, html.member .lock-note { display: none !important; }
-/* Copy that differs for guests and for people who joined free (7 Dec 2026, conversion pass). */
-html.member .if-guest, html:not(.member) .if-member { display: none !important; }
 html:not(.member) .locked-body .toc { display: none; }
 html:not(.member) .locked-body { max-height: 950px; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); pointer-events: none; user-select: none; }
 html:not(.member) .locked-hide { display: none !important; }

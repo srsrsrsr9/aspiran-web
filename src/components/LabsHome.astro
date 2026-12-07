@@ -13,7 +13,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Labs' }];
 const monsoon = LABS.find((l) => l.slug === 'monsoon')!;
 const ld = { '@type': 'ItemList', name: title, numberOfItems: LABS.length, itemListElement: LABS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in/labs/${l.slug}/`, name: `${l.title} Lab` })) };
 ---
-<SiteLayout title={`${title} | Aspiran`} description={`Play the UPSC syllabus: be the Governor in a hung assembly, set the repo rate, drive the monsoon, crack CSAT puzzles. ${LABS.length} free interactive labs for Prelims, Mains and CSAT: ${FREE_LABS.size} open to all, the rest with a free sign-up.`}
+<SiteLayout title={`${title} | Aspiran`} description={`Play the UPSC syllabus: be the Governor in a hung assembly, set the repo rate, drive the monsoon, crack CSAT puzzles. ${LABS.length} free interactive labs for Prelims, Mains and CSAT. No sign-up.`}
   lang="en" alternates={{ en: '/labs/' }} crumbs={crumbs} jsonLd={[ld]} current="labs"
   chotu="Pick any lab and press things. Nothing breaks. That's the point.">
   <div class="wrap">

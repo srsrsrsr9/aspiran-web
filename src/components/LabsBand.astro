@@ -26,11 +26,10 @@ const csat = LABS.filter((l) => l.group === 'csat').length;
           <li><b>{LABS.length}</b><span>{T('labs', 'लैब')}</span></li>
           <li><b>{GROUPS.length - 1}</b><span>{T('GS subjects', 'GS विषय')}</span></li>
           <li><b>{csat}</b><span>{T('for CSAT', 'CSAT के लिए')}</span></li>
-          <li class="if-guest"><b>{FREE_LABS.size}</b><span>{T('open, no sign-up', 'बिना साइन-अप खुले')}</span></li>
-          <li class="if-member"><b>{LABS.length}</b><span>{T('open to you', 'आपके लिए खुले')}</span></li>
+          <li><b>{FREE_LABS.size}</b><span>{T('open, no sign-up', 'बिना साइन-अप खुले')}</span></li>
         </ul>
         <div class="ctas">
-          <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs"><span class="if-guest">{T(`Play ${FREE_LABS.size} labs free`, `${FREE_LABS.size} लैब फ़्री में खेलिए`)}</span><span class="if-member">{T(`Open all ${LABS.length} labs`, `सभी ${LABS.length} लैब खोलिए`)}</span></a>
+          <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs">{T(`Open all ${LABS.length} labs`, `सभी ${LABS.length} लैब खोलिए`)}</a>
           <a class="btn ghost big" style="color:var(--night-ink);border-color:#3A3D4A" href={joinUrl('home-labs', lang)} data-cta="join" data-where="home-labs">{T('Join free', 'फ़्री में जुड़ें')}</a>
         </div>
       </div>
