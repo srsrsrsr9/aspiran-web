@@ -222,6 +222,7 @@ h1,h2,h3{font-family:Martel,Georgia,serif;font-weight:800;line-height:1.08;margi
     <div class="hrow">
       <div class="badge"><div class="dm">DM</div><div><b>Suryapur District</b><span id="clock">Day 1 · 9:00 AM</span></div></div>
             <button class="ibtn" id="helpBtn" aria-label="How to play" style="font:800 20px Mukta;color:#fff">?</button>
+            <button class="ibtn" id="exitBtn" aria-label="Leave the game" title="Leave the game" style="font:800 20px Mukta;color:#fff;width:auto;min-width:44px;padding:0 10px">✕</button>
             <button class="ibtn" id="muteBtn" aria-label="Sound"><svg viewBox="0 0 20 20"><path d="M3 8h3l5-4v12l-5-4H3z" fill="#fff"/><path id="mwave" d="M14 6q3 4 0 8" stroke="#fff" stroke-width="2" fill="none"/></svg></button>
     </div>
     <div class="meters m4">
@@ -1337,6 +1338,7 @@ function finale(won){
   <img class="shot" alt="Your result card" src="${img}">
   <div class="row2"><button class="big" id="shareB">Share</button><button class="big alt" id="copyB">Copy text</button></div>
   <button class="big alt" id="againB">Take charge again</button>
+  <button class="big alt" id="leaveB" style="margin-top:8px">${HI_ON?'गेम बंद करें':'Close the game'}</button>
   <div class="cta"><b>${HI_ON?(won?'आपने एक हफ़्ता ज़िला चलाया। अब असली परीक्षा की तैयारी कीजिए।':'हर अफ़सर पहली बार डगमगाता है। तैयारी से ही टिकते हैं।'):(won?'You ran a district for a week. Now prepare for the real exam.':'Every officer stumbles once. Preparation is what makes them last.')}</b>
   <p style="margin:6px 0 10px;font-size:14.5px;color:#cfd3e6">${HI_ON?'इस गेम का हर फ़्लैशबैक असली UPSC टॉपिक है। Aspiran पर हर PYQ, रोज़ का करंट अफ़ेयर्स और पढ़ाई के साथी (पॉड) मुफ़्त हैं, हिंदी और इंग्लिश में।':'Every flashback in this game is a real UPSC topic. On Aspiran, every PYQ, daily current affairs and a study pod are free, in English and Hindi.'}</p>
   <a href="${appUrl(won?'report':'transfer')}" data-cta="${won?'report':'transfer'}" target="_blank" rel="noopener">${HI_ON?'Aspiran पर मुफ़्त तैयारी शुरू करें':'Start preparing free on Aspiran'}</a>
@@ -1347,7 +1349,22 @@ function finale(won){
   $('#copyB').onclick=()=>{ev('game_share',{how:'copy',role:G.role});copy(txt)};
   $('#shareB').onclick=async()=>{ev('game_share',{how:'share',role:G.role});try{const bl=await (await fetch(img)).blob();const file=new File([bl],'district-dispatch.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}copy(txt)};
   $('#againB').onclick=()=>{b.classList.remove('on');begin(G.name)};
+  $('#leaveB').onclick=()=>leaveGame('end');
 }
+// Leaving (Pooja, 8 Dec 2026: there was no way out but closing the tab). The ✕ in the top bar asks once more mid-game,
+// then goes back to the page the player came from on aspiran.in, or the home page.
+function leaveGame(where){
+  try{ev('game_exit',{where,role:G&&G.role,day:G?G.day+1:0})}catch(e){}
+  let back=null;try{const r=new URL(document.referrer);if(r.host===location.host&&!r.pathname.startsWith('/dispatch'))back=r.href}catch(e){}
+  location.href=back||(HI_ON?'/hi/':'/');
+}
+(()=>{const x=$('#exitBtn');let armed=0;x.addEventListener('click',()=>{
+  const mid=G&&G.dayRunning&&!G.over;
+  if(!mid||armed)return leaveGame(mid?'mid':'menu');
+  armed=1;x.textContent=HI_ON?'छोड़ें?':'Leave?';x.style.background='#C2412F';
+  toast(HI_ON?'छोड़ने के लिए ✕ फिर दबाइए। यह खेल सेव नहीं होगा।':'Tap again to leave. This run won’t be saved.');
+  setTimeout(()=>{armed=0;x.textContent='✕';x.style.background=''},3500);
+})})();
 function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it in the batch group.','good'),()=>toast('Long-press the card to save it'))}catch(e){toast('Long-press the card to save it')}}
 function shareCard(won,g,gl,ttl){
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
