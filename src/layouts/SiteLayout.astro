@@ -82,7 +82,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
         {hi
           ? <a class="lang" href={other ?? '/'} hreflang="en" lang="en">English</a>
           : <a class="lang" href={other ?? '/hi/'} hreflang="hi" lang="hi">हिंदी</a>}
-        <a class="btn primary sm" href={app('nav')} data-cta="join" data-where="nav">{T('Join free', 'फ़्री में जुड़िए')}</a>
+        <a class={`btn ${where === 'home' ? 'ghost' : 'primary'} sm`} href={app('nav')} data-cta="join" data-where="nav">{T('Join free', 'फ़्री में जुड़िए')}</a>
         <details class="menu">
           <summary>{T('Menu', 'Menu')}</summary>
           <div class="menu-list">
