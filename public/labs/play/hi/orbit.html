@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कक्षाएँ और अभियान लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for science and technology prep, exact numbers, calm
+   IDEA a mission-control screen: orbit display, telemetry strip and a mission timeline you step through
+   PICTURE 1 Earth with a live satellite and orbit you shape; PICTURE 2 Chandrayaan-3's spiral from Earth to the Moon; PICTURE 3 Lagrange points
+   COLOUR night-sky field #070d1a, Earth blue-green, orbit cyan, vermilion accent for burns and the craft, white text on the screens
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: screen left, controls right, mission below the same way; phone stacks screen then controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a171e);--ink:light-dark(#0f1f28,#e6edf1);--mute:light-dark(#4f616b,#9fb2bc);--panel:light-dark(#f1f5f6,#10232c);--line:light-dark(#d5dfe3,#244452);--acc:#e0532b;--sea:#16496b;--seaink:light-dark(#16496b,#7cc0e4);--sky:#070d1a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.5vw,30px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(18px,2.1vw,25px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding-bottom:30px}
+.screen{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0f1d36,var(--sky) 70%)}
+.screen canvas,.screen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen .cls{position:absolute;left:12px;top:10px;color:#fff;font:700 15px Mukta,"Inter Tight",sans-serif;background:rgba(7,13,26,.65);padding:4px 10px;border-radius:6px}
+.screen .warp{position:absolute;right:12px;top:10px;color:#cfe0f2;font-size:13px;background:rgba(7,13,26,.65);padding:4px 8px;border-radius:6px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--seaink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.deck{display:flex;flex-direction:column;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.ctl output{font-weight:700;white-space:nowrap}
+.ctl small{display:block;color:var(--mute);font-size:13px;margin-top:-6px}
+.note{font-size:15px;margin-top:8px}
+.band2{background:var(--panel);border-block:1px solid var(--line);padding-block:clamp(28px,4vw,52px)}
+.mis{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.steps{display:flex;gap:8px;margin-top:12px}
+.steps button{flex:1}
+.stp .n{font-size:14px;color:var(--mute);font-weight:600}
+.stp h3{font-size:22px;margin:2px 0 6px;letter-spacing:-.02em}
+.stp .orb{font:700 16px Mukta,"Inter Tight",sans-serif;margin-bottom:8px}
+.tl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;font-size:14px;padding:4px 6px;border-radius:6px;cursor:pointer}
+.tl li.on{background:var(--bg);font-weight:700}
+.tl li span:first-child{color:var(--mute);white-space:nowrap}
+.lg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding-block:36px}
+.lgfig{position:relative;width:100%;aspect-ratio:2/1;border-radius:14px;overflow:hidden;background:var(--sky)}
+.lgfig svg{position:absolute;inset:0;width:100%;height:100%}
+.lgfig text{font:600 14px Mukta,Inter,sans-serif;fill:#fff}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.sub{font-size:14px;color:var(--mute)}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){header.top,.lab,.mis,.lg{grid-template-columns:minmax(0,1fr)}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.deck{display:flex}.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro>div{padding:8px 10px}.screen{aspect-ratio:1/1}.lgfig{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>कक्षाएँ और अभियान लैब</h1>
+    <p>किसी उपग्रह को किसी भी ऊँचाई और झुकाव पर रखिए और देखिए कि केप्लर के नियम उसकी गति और परिक्रमण काल कैसे तय करते हैं। फिर चंद्रयान-3 को एक-एक इंजन फ़ायरिंग के साथ पृथ्वी से चंद्रमा तक ले जाइए, और देखिए कि लाग्रांज बिंदु कहाँ स्थित हैं।</p>
+  </div>
+  <div class="ro" aria-live="polite">
+    <div><span>ऊँचाई</span><b id="rAlt">35,786 किमी</b><span id="rCls">भूस्थिर</span></div>
+    <div><span>एक परिक्रमा में लगते हैं</span><b id="rT">23 घं 56 मि</b><span id="rRev">दिन में 1 परिक्रमा</span></div>
+    <div><span>गति</span><b id="rV">3.07 किमी/से</b><span id="rKmh">11,070 किमी/घं</span></div>
+    <div><span>झुकाव (आनति)</span><b id="rI">0°</b><span id="rIt">भूमध्य रेखा के ऊपर</span></div>
+  </div>
+</header>
+
+<main class="wrap lab">
+  <section>
+    <div class="screen" id="scr"><canvas id="cv" aria-label="कक्षा में उपग्रह के साथ पृथ्वी" role="img"></canvas><div class="cls" id="cls">भूस्थिर कक्षा</div><div class="warp" id="warp">1 से = 1 घंटा</div></div>
+  </section>
+  <aside class="deck">
+    <div class="grp">
+      <h3>वास्तविक उपग्रह</h3>
+      <div class="seg" id="pre"></div>
+      <p class="note" id="pnote"></p>
+    </div>
+    <div class="grp">
+      <h3>अपनी कक्षा बनाइए</h3>
+      <div class="ctl"><label for="alt">ऊँचाई <output id="oAlt"></output></label><input type="range" id="alt" min="0" max="1000" step="1"><small>लघुगणकीय पैमाना, 200 किमी से 40,000 किमी</small></div>
+      <div class="ctl"><label for="inc">झुकाव (आनति) <output id="oInc"></output></label><input type="range" id="inc" min="0" max="110" step="0.5"><small>0° भूमध्य रेखा के ऊपर, 90° ध्रुवों के ऊपर, 90° से अधिक उल्टी दिशा में</small></div>
+      <div class="seg" style="margin-top:8px"><button id="sso">सूर्य-तुल्यकाली बनाइए</button></div>
+    </div>
+    <div class="grp">
+      <h3>समय</h3>
+      <div class="seg" id="warpS"><button data-w="60">1 से = 1 मिनट</button><button data-w="600">1 से = 10 मिनट</button><button data-w="3600">1 से = 1 घंटा</button></div>
+    </div>
+  </aside>
+</main>
+
+<section class="band2">
+  <div class="wrap">
+    <h2>चंद्रयान-3 को चंद्रमा तक ले जाइए</h2>
+    <p class="sub" style="margin-top:6px;max-width:70ch">रॉकेट यान को सीधे चंद्रमा तक नहीं फेंक सकता था, इसलिए उसने अपनी कक्षा चरणों में ऊपर उठाई; हर इंजन फ़ायरिंग पृथ्वी के सबसे निकट बिंदु (भू-समीपक) के पास की गई, जहाँ एक धक्का सबसे अधिक लाभ देता है।</p>
+    <div class="mis">
+      <div>
+        <div class="screen" style="aspect-ratio:16/10"><svg id="ms" role="img" aria-label="चंद्रयान-3 का पथ"></svg></div>
+        <div class="steps"><button id="prev">पिछला</button><button class="go" id="next">अगली फ़ायरिंग</button></div>
+      </div>
+      <div class="stp" id="stp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap lg">
+  <div><div class="lgfig"><svg id="lgs" role="img" aria-label="सूर्य-पृथ्वी लाग्रांज बिंदु"></svg></div></div>
+  <div>
+    <h2>लाग्रांज बिंदु: अंतरिक्ष में पार्किंग स्थल</h2>
+    <p class="sub" style="margin:6px 0 10px">जहाँ सूर्य और पृथ्वी का खिंचाव परिक्रमा की गति के साथ संतुलित होता है, वहाँ अंतरिक्ष यान दोनों के सापेक्ष टिका रह सकता है। किसी बिंदु पर टैप कीजिए।</p>
+    <div class="seg" id="lgb"></div>
+    <p class="note" id="lgn"></p>
+  </div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: अभ्यास प्रश्न</h2>
+    <div class="qs">
+      <div><h3>GSO और SSO</h3><p>संचार उपग्रह भूस्थिर कक्षा में क्यों रखे जाते हैं, जबकि सुदूर संवेदन उपग्रह सूर्य-तुल्यकाली ध्रुवीय कक्षाओं का उपयोग क्यों करते हैं?</p></div>
+      <div><h3>NavIC</h3><p>भारत की क्षेत्रीय नौवहन प्रणाली भारत को कवर करने के लिए भूस्थिर और झुकी भू-तुल्यकाली कक्षाओं के उपग्रहों का उपयोग कैसे करती है?</p></div>
+      <div><h3>अभियान की रचना</h3><p>अपोलो लगभग तीन दिन में चंद्रमा पहुँचा, तो चंद्रयान-3 को लगभग 40 दिन क्यों लगे?</p></div>
+      <div><h3>आदित्य-L1</h3><p>भारत की सौर वेधशाला के लिए सूर्य–पृथ्वी L1 बिंदु क्यों चुना गया?</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">कक्षाएँ केप्लर के तीसरे नियम से वृत्ताकार कक्षाएँ मानकर निकाली गई हैं (μ = 398,600 किमी³/से²)। अभियान के आँकड़े चंद्रयान-3 पर ISRO की विज्ञप्तियों से पूर्णांकित हैं (प्रक्षेपण 14 जुलाई 2023, अवतरण 23 अगस्त 2023)। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const MU=398600,RE=6371,SID=86164;
+const fmtT=s=>{const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+' घं '+(m<10?'0':'')+m+' मि':m+' मिनट';};
+const S={alt:35786,inc:0,warp:3600,pre:'gsat'};
+const PRE={iss:['ISS',420,51.6,'अंतरराष्ट्रीय अंतरिक्ष स्टेशन लगभग हर 92 मिनट में पृथ्वी की परिक्रमा करता है, और इतना पास है कि नंगी आँखों से दिख जाता है। निम्न भू-कक्षा (LEO) लगभग 2,000 किमी से नीचे है।'],
+ sso:['कार्टोसैट (SSO)',505,97.4,'सूर्य-तुल्यकाली कक्षाएँ लगभग ध्रुवीय और थोड़ी उल्टी दिशा वाली होती हैं। पृथ्वी का उभार कक्षा को साल में एक बार पूरा घुमा देता है, इसलिए उपग्रह हर स्थान के ऊपर एक ही स्थानीय समय पर गुज़रता है, जिससे चित्र लेने के लिए एक जैसी रोशनी मिलती है।'],
+ navic:['NavIC (IGSO)',35786,29,'भारत की नौवहन प्रणाली में तीन उपग्रह भूस्थिर कक्षा में और चार 29° झुकी भू-तुल्यकाली कक्षाओं में हैं, जो भारत के ऊपर आठ के आकार के पथ बनाते हैं।'],
+ gps:['GPS (MEO)',20200,55,'GPS उपग्रह मध्यम भू-कक्षा में लगभग 20,200 किमी ऊपर रहते हैं और दिन में दो बार परिक्रमा करते हैं।'],
+ gsat:['GSAT (GEO)',35786,0,'भूमध्य रेखा के ऊपर 35,786 किमी पर एक परिक्रमा में एक नाक्षत्र दिवस (23 घं 56 मिनट) लगता है, ठीक उतना जितना पृथ्वी को अपनी धुरी पर घूमने में। उपग्रह आकाश में स्थिर लटका लगता है, इसलिए डिश एंटीना को कभी घुमाना नहीं पड़ता।']};
+/* log slider mapping */
+const toAlt=v=>Math.round(200*Math.pow(200,v/1000));
+const fromAlt=a=>Math.log(a/200)/Math.log(200)*1000;
+function derived(){const a=RE+S.alt,T=2*Math.PI*Math.sqrt(a**3/MU),v=Math.sqrt(MU/a);return {a,T,v};}
+function cls(){const al=S.alt,{T}=derived();if(al<2000)return 'निम्न भू-कक्षा';if(Math.abs(T-SID)<600)return S.inc<1?'भूस्थिर कक्षा':'भू-तुल्यकाली कक्षा (झुकी हुई)';if(al<35000)return 'मध्यम भू-कक्षा';return 'उच्च भू-कक्षा';}
+function ssoInc(){const a=RE+S.alt;const c=-Math.pow(a/12352,3.5);return c<-1?null:Math.acos(c)*180/Math.PI;}
+/* canvas */
+const cv=$('cv'),cx=cv.getContext('2d'),scr=$('scr');let W=0,H=0,DPR=1;
+function size(){const r=scr.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+let simT=0,last=0;
+const TILT=0.38;
+function proj(x,y,z){return [x,-z*Math.cos(TILT)+y*Math.sin(TILT),y*Math.cos(TILT)+z*Math.sin(TILT)];}
+function frame(now){
+  const dt=last?Math.min(0.05,(now-last)/1000):0;last=now;
+  if(!reduce)simT+=dt*S.warp;
+  const {a,T}=derived();
+  const maxR=Math.max(a,RE+36000)*1.04,sc=Math.min(W,H)/2/maxR*0.95,cxp=W/2,cyp=H/2+H*0.02;
+  const P=(x,y,z)=>{const p=proj(x,y,z);return [cxp+p[0]*sc,cyp+p[1]*sc,p[2]];};
+  cx.clearRect(0,0,W,H);
+  /* stars */
+  cx.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<70;i++){const s=(i*7919)%997/997,t=(i*104729)%991/991;cx.fillRect(s*W,t*H,1.2,1.2);}
+  const inc=S.inc*Math.PI/180;
+  const orb=th=>{const x=a*Math.cos(th),y0=a*Math.sin(th);return [x,y0*Math.cos(inc),y0*Math.sin(inc)];};
+  /* GEO reference ring */
+  const ring=(r,col,w,dash,front)=>{cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();let st=false;for(let i=0;i<=120;i++){const th=i/120*2*Math.PI;const p=P(r*Math.cos(th),r*Math.sin(th),0);const vis=front===undefined||((p[2]<0)===front);if(vis){st?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);st=true;}else st=false;}cx.stroke();cx.setLineDash([]);};
+  const orbit=(front)=>{cx.strokeStyle='#5ad1ff';cx.lineWidth=2;cx.beginPath();let st=false;for(let i=0;i<=180;i++){const th=i/180*2*Math.PI;const q=orb(th),p=P(q[0],q[1],q[2]);const behind=p[2]>0&&Math.hypot(p[0]-cxp,p[1]-cyp)<RE*sc;const vis=front?(!behind):(behind);if(vis){st?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);st=true;}else st=false;}cx.stroke();};
+  ring(RE+35786,'rgba(255,255,255,.18)',1,[4,6]);
+  orbit(false);
+  /* Earth */
+  const er=RE*sc,g=cx.createRadialGradient(cxp-er*.35,cyp-er*.35,er*.1,cxp,cyp,er);g.addColorStop(0,'#5fb0e8');g.addColorStop(.7,'#1f6aa5');g.addColorStop(1,'#0d3558');
+  cx.fillStyle=g;cx.beginPath();cx.arc(cxp,cyp,er,0,2*Math.PI);cx.fill();
+  const rot=simT/SID*2*Math.PI;
+  /* meridians and India marker */
+  cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=1;
+  for(let k=0;k<6;k++){const lo=rot+k*Math.PI/6;cx.beginPath();let st=false;for(let j=-90;j<=90;j+=6){const la=j*Math.PI/180;const x=RE*Math.cos(la)*Math.cos(lo),y=RE*Math.cos(la)*Math.sin(lo),z=RE*Math.sin(la);const p=P(x,y,z);if(p[2]<=0){st?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);st=true;}else st=false;}cx.stroke();}
+  ring(RE,'rgba(255,255,255,.35)',1,null,true);
+  const il=rot+80*Math.PI/180-Math.PI/2,ila=22*Math.PI/180;const ip=P(RE*Math.cos(ila)*Math.cos(il),RE*Math.cos(ila)*Math.sin(il),RE*Math.sin(ila));
+  if(ip[2]<=0){cx.fillStyle='#ffb347';cx.beginPath();cx.arc(ip[0],ip[1],4,0,7);cx.fill();cx.font='600 13px Mukta,Inter,sans-serif';cx.fillStyle='#fff';cx.fillText('भारत',ip[0]+7,ip[1]+4);}
+  orbit(true);
+  /* satellite */
+  const th=simT/T*2*Math.PI-Math.PI/2+80*Math.PI/180;const q=orb(th),sp=P(q[0],q[1],q[2]);
+  const hidden=sp[2]>0&&Math.hypot(sp[0]-cxp,sp[1]-cyp)<er;
+  if(!hidden){cx.fillStyle='#e0532b';cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(sp[0],sp[1],6,0,7);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='600 13px Mukta,Inter,sans-serif';const nm=PRE[S.pre]?PRE[S.pre][0]:'आपका उपग्रह',tw=cx.measureText(nm).width;cx.fillText(nm,sp[0]+10+tw>W-6?sp[0]-10-tw:sp[0]+10,sp[1]-8);}
+  /* GEO label */
+  const gl=P(RE+35786,0,0);cx.fillStyle='rgba(255,255,255,.55)';cx.font='500 12px Mukta,Inter,sans-serif';cx.fillText('GEO वलय',Math.min(gl[0]+4,W-64),gl[1]+18);
+  requestAnimationFrame(frame);
+}
+/* controls */
+function render(){
+  const {T,v}=derived();
+  $('alt').value=fromAlt(S.alt);$('alt').style.setProperty('--p',(fromAlt(S.alt)/10)+'%');
+  $('inc').value=S.inc;$('inc').style.setProperty('--p',(S.inc/110*100)+'%');
+  $('oAlt').textContent=S.alt.toLocaleString('en-IN')+' किमी';$('oInc').textContent=S.inc.toFixed(1)+'°';
+  $('rAlt').textContent=S.alt.toLocaleString('en-IN')+' किमी';$('rCls').textContent=cls();$('cls').textContent=cls();
+  $('rT').textContent=fmtT(T);const rev=86400/T;$('rRev').textContent=rev>=1.5?rev.toFixed(1)+' परिक्रमाएँ प्रतिदिन':rev>0.95?'दिन में लगभग 1 परिक्रमा':(1/rev).toFixed(1)+' दिन प्रति परिक्रमा';
+  $('rV').textContent=v.toFixed(2)+' किमी/से';$('rKmh').textContent=Math.round(v*3600).toLocaleString('en-IN')+' किमी/घं';
+  $('rI').textContent=S.inc.toFixed(1)+'°';const si=ssoInc();
+  $('rIt').textContent=S.inc<1?'भूमध्य रेखा के ऊपर':S.inc>85&&S.inc<95?'ध्रुवीय':si&&Math.abs(S.inc-si)<0.6?'सूर्य-तुल्यकाली':S.inc>90?'उल्टी दिशा (प्रतिगामी)':'झुकी हुई';
+  $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.pre));
+  $('pnote').textContent=PRE[S.pre]?PRE[S.pre][3]:'अपनी कक्षा। निचली कक्षाएँ तेज़ होती हैं: गति दूरी के वर्गमूल के साथ घटती है, और परिक्रमण काल दूरी की घात 1.5 के साथ बढ़ता है (केप्लर का तीसरा नियम)।';
+  $('warpS').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===S.warp));
+  $('warp').textContent=S.warp===60?'1 से = 1 मिनट':S.warp===600?'1 से = 10 मिनट':'1 से = 1 घंटा';
+  const sb=$('sso');sb.disabled=si===null;sb.textContent=si===null?'सूर्य-तुल्यकाली के लिए बहुत ऊँचा':'सूर्य-तुल्यकाली बनाइए ('+si.toFixed(1)+'°)';
+}
+$('pre').innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.k];S.alt=p[1];S.inc=p[2];S.pre=b.dataset.k;S.warp=p[1]<2000?60:p[1]<30000?600:3600;render();});
+$('alt').oninput=e=>{S.alt=toAlt(+e.target.value);S.pre='';render();};
+$('inc').oninput=e=>{S.inc=+e.target.value;S.pre='';render();};
+$('sso').onclick=()=>{const si=ssoInc();if(si){S.inc=+si.toFixed(1);S.pre='';render();}};
+$('warpS').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.warp=+b.dataset.w;render();});
+
+/* mission */
+const M=[
+ ['14 जुलाई 2023','LVM3 से प्रक्षेपण','पृथ्वी की पार्किंग कक्षा, लगभग 170 × 36,500 किमी','ISRO के सबसे भारी रॉकेट LVM3 ने श्रीहरिकोटा से 3,900 किग्रा के यान को पृथ्वी के चारों ओर एक लंबी (दीर्घवृत्ताकार) कक्षा में रखा।',{e:[170,36500]}],
+ ['15 जुलाई','पृथ्वी-कक्षा फ़ायरिंग 1','लगभग 173 × 41,800 किमी','भू-समीपक के पास पाँच इंजन फ़ायरिंग में से पहली। निचले बिंदु पर हर धक्का कक्षा के दूर वाले बिंदु को ऊपर उठाता है।',{e:[173,41800]}],
+ ['17–20 जुलाई','फ़ायरिंग 2 से 4','भू-दूरक लगभग 71,350 किमी तक उठा','हर फ़ायरिंग छोटी होती है; फिर यान अगली फ़ायरिंग से पहले एक पूरी परिक्रमा बिना इंजन के करता है। इससे एक बड़े धक्के की तुलना में ईंधन बचता है।',{e:[233,71350]}],
+ ['25 जुलाई','फ़ायरिंग 5','लगभग 236 × 127,600 किमी','पृथ्वी-कक्षा की अंतिम फ़ायरिंग। अब कक्षा चंद्रमा की ओर एक तिहाई दूरी तक पहुँचती है।',{e:[236,127600]}],
+ ['1 अगस्त','चंद्र-पारगमन प्रक्षेपण (TLI)','लगभग 288 × 369,300 किमी','भू-समीपक पर एक लंबी फ़ायरिंग कक्षा को खींचकर चंद्रमा तक पहुँचाती है। यान पृथ्वी की कक्षा छोड़कर लगभग चार दिन बिना इंजन के चलता है।',{tli:true}],
+ ['5 अगस्त','चंद्र कक्षा प्रवेश','चंद्र कक्षा लगभग 164 × 18,074 किमी','चंद्रमा के पास गति की उल्टी दिशा में फ़ायरिंग यान को इतना धीमा कर देती है कि चंद्रमा का गुरुत्व उसे पकड़ ले।',{lo:[164,18074]}],
+ ['6–16 अगस्त','कक्षा घटाना','लगभग 153 × 163 किमी तक नीचे','चार और फ़ायरिंग कक्षा को सतह के पास वृत्ताकार बना देती हैं।',{lo:[153,163]}],
+ ['17–20 अगस्त','अलगाव और कक्षा घटाना (डीबूस्ट)','लैंडर लगभग 25 × 134 किमी पर','विक्रम लैंडर प्रणोदन मॉड्यूल से अलग होकर अपनी कक्षा ख़ुद घटाता है।',{lo:[25,134]}],
+ ['23 अगस्त','दक्षिणी ध्रुव के पास अवतरण','लगभग 69.4° द, शिव शक्ति बिंदु','शाम 6:04 बजे IST पर संचालित अवरोहण से विक्रम उतरता है; प्रज्ञान रोवर बाहर निकलता है। भारत चंद्रमा के दक्षिणी ध्रुव के पास उतरने वाला पहला देश बना।',{land:true}]];
+let ms=0;
+function ell(cx0,cy0,rp,ra,k,ang){const a=(rp+ra)/2,c=a-rp,b=Math.sqrt(a*a-c*c);return '<ellipse cx="'+(cx0-c*k*Math.cos(ang)).toFixed(1)+'" cy="'+(cy0+c*k*Math.sin(ang)).toFixed(1)+'" rx="'+(a*k).toFixed(1)+'" ry="'+(b*k).toFixed(1)+'" transform="rotate('+(-ang*180/Math.PI)+' '+(cx0-c*k*Math.cos(ang)).toFixed(1)+' '+(cy0+c*k*Math.sin(ang)).toFixed(1)+')"';}
+function mdraw(){
+  const svg=$('ms'),w=svg.clientWidth,h=svg.clientHeight,st=M[ms][4];
+  const ex=w*0.14,ey=h*0.6,mx=w*0.88,my=h*0.36,dist=Math.hypot(mx-ex,my-ey),k=dist/384400,ang=Math.atan2(-(my-ey),mx-ex);
+  let s='';for(let i=0;i<60;i++){s+='<circle cx="'+((i*7919)%997/997*w).toFixed(1)+'" cy="'+((i*104729)%991/991*h).toFixed(1)+'" r=".8" fill="#fff" opacity=".5"/>';}
+  /* past orbits */
+  for(let i=0;i<=ms&&i<4;i++){const e=M[i][4].e;s+=ell(ex,ey,RE+e[0],RE+e[1],k,ang+Math.PI)+' fill="none" stroke="#5ad1ff" stroke-opacity="'+(i===ms?1:.3)+'" stroke-width="'+(i===ms?2.5:1.2)+'"/>';}
+  if(ms>=4){s+='<path d="M'+(ex+ (RE+288)*k*Math.cos(Math.PI+ang)).toFixed(1)+' '+(ey).toFixed(1)+'Q'+((ex+mx)/2).toFixed(1)+' '+(Math.min(ey,my)-h*0.32).toFixed(1)+' '+(mx-12).toFixed(1)+' '+(my+6).toFixed(1)+'" fill="none" stroke="#5ad1ff" stroke-width="'+(ms===4?2.5:1.2)+'" stroke-opacity="'+(ms===4?1:.35)+'" stroke-dasharray="6 5"/>';}
+  /* earth and moon */
+  s+='<circle cx="'+ex+'" cy="'+ey+'" r="'+Math.max(8,RE*k)+'" fill="#2a7bc0"/><text x="'+ex+'" y="'+(ey+Math.max(8,RE*k)+18)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">पृथ्वी</text>';
+  const mr=Math.max(6,1737*k);
+  s+='<circle cx="'+mx+'" cy="'+my+'" r="'+mr+'" fill="#c9c9c9"/><text x="'+mx+'" y="'+(my-mr-10)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">चंद्रमा</text>';
+  if(st.lo||st.land){const z=Math.min(w,h)*0.22,lo=st.lo||[0,0],kk=Math.min(z*0.42/1737,w*0.2/(1737+lo[1]),h*0.3/Math.sqrt((1737+lo[0])*(1737+lo[1]))),zr=1737*kk,zx=w*0.6,zy=h*0.72;s+='<path d="M'+mx+' '+(my+mr)+'L'+zx+' '+(zy-zr)+'" stroke="#fff" stroke-opacity=".3"/><circle cx="'+zx+'" cy="'+zy+'" r="'+zr.toFixed(1)+'" fill="#c9c9c9"/>';
+    if(st.lo){const a=(1737*2+lo[0]+lo[1])/2*kk,bb=Math.sqrt(((1737+lo[0])*kk)*((1737+lo[1])*kk));s+='<ellipse cx="'+(zx+(lo[1]-lo[0])/2*kk).toFixed(1)+'" cy="'+zy+'" rx="'+a.toFixed(1)+'" ry="'+bb.toFixed(1)+'" fill="none" stroke="#5ad1ff" stroke-width="2"/>';}
+    if(st.land){const lx=zx+zr*Math.cos(Math.PI*0.6),ly=zy+zr*Math.sin(Math.PI*0.6)*0.98;s+='<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="6" fill="#e0532b" stroke="#fff" stroke-width="2"/><text x="'+(lx+10).toFixed(1)+'" y="'+(ly+16).toFixed(1)+'" fill="#fff" font-size="13" font-weight="600">विक्रम, दक्षिणी ध्रुव के पास</text>';}
+    s+='<text x="'+zx+'" y="'+(zy-zr-10)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">'+(st.land?'अवतरण':'चंद्र कक्षा, बड़ा करके')+'</text>';}
+  /* burn marker at perigee */
+  if(ms<=4){const px=ex+(RE+200)*k*Math.cos(ang+Math.PI)-6,py=ey+6;s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="6" fill="#e0532b" stroke="#fff" stroke-width="2"/><text x="'+(px-6).toFixed(1)+'" y="'+(py-14).toFixed(1)+'" text-anchor="start" fill="#ffd2c2" font-size="13" font-weight="600">भू-समीपक पर फ़ायरिंग</text>';}
+  svg.innerHTML=s;
+  const m=M[ms];
+  $('stp').innerHTML='<div class="n">चरण '+(ms+1)+' / '+M.length+' · '+m[0]+'</div><h3>'+m[1]+'</h3><div class="orb">'+m[2]+'</div><p>'+m[3]+'</p><ol class="tl">'+M.map((x,i)=>'<li data-i="'+i+'" class="'+(i===ms?'on':'')+'"><span>'+x[0]+'</span><span>'+x[1]+'</span></li>').join('')+'</ol>';
+  $('stp').querySelectorAll('li').forEach(li=>li.onclick=()=>{ms=+li.dataset.i;mdraw();});
+  $('prev').disabled=ms===0;$('next').disabled=ms===M.length-1;$('next').textContent=ms>=4?'अगला क़दम':'अगली फ़ायरिंग';
+}
+$('prev').onclick=()=>{ms=Math.max(0,ms-1);mdraw();};
+$('next').onclick=()=>{ms=Math.min(M.length-1,ms+1);mdraw();};
+/* lagrange */
+const LG={L1:['L1, सूर्य और पृथ्वी के बीच','सूर्य की ओर लगभग 15 लाख किमी। बिना किसी ग्रहण के सूर्य का निरंतर दृश्य: भारत के आदित्य-L1 का घर, जो 6 जनवरी 2024 को अपनी हेलो कक्षा में पहुँचा, और SOHO का भी।'],
+ L2:['L2, पृथ्वी के पीछे','सूर्य से दूर की ओर लगभग 15 लाख किमी। सूर्य, पृथ्वी और चंद्रमा सब एक ओर रहते हैं, इसलिए दूरबीन ठंडी और अँधेरे में रह सकती है: जेम्स वेब अंतरिक्ष दूरबीन यहीं काम करती है।'],
+ L3:['L3, सूर्य के पीछे','पृथ्वी के ठीक उल्टी ओर, हमेशा सूर्य के पीछे छिपा। अस्थिर और अप्रयुक्त।'],
+ L4:['L4, पृथ्वी से 60° आगे','स्थिर: यहाँ पिंड जमा हो जाते हैं, जैसे ट्रोजन क्षुद्रग्रह। सौर तूफ़ानों को बगल से देखने के लिए अच्छी जगह।'],
+ L5:['L5, पृथ्वी से 60° पीछे','L4 की तरह स्थिर। भविष्य के अंतरिक्ष-मौसम अभियानों के लिए प्रस्तावित।']};
+let lp='L1';
+function ldraw(){
+  const svg=$('lgs'),w=svg.clientWidth,h=svg.clientHeight,cx0=w*0.42,cy0=h/2,R=Math.min(w*0.34,h*0.42);
+  const pt={L1:[cx0+R*0.8,cy0],L2:[cx0+R*1.2,cy0],L3:[cx0-R,cy0],L4:[cx0+R*Math.cos(Math.PI/3),cy0-R*Math.sin(Math.PI/3)],L5:[cx0+R*Math.cos(Math.PI/3),cy0+R*Math.sin(Math.PI/3)]};
+  let s='<circle cx="'+cx0+'" cy="'+cy0+'" r="'+R+'" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="4 6"/>';
+  s+='<circle cx="'+cx0+'" cy="'+cy0+'" r="'+(R*0.16)+'" fill="#ffc94d"/><text x="'+cx0+'" y="'+(cy0+R*0.16+18)+'" text-anchor="middle">सूर्य</text>';
+  s+='<circle cx="'+(cx0+R)+'" cy="'+cy0+'" r="8" fill="#2a7bc0"/><text x="'+(cx0+R)+'" y="'+(cy0+26)+'" text-anchor="middle">पृथ्वी</text>';
+  Object.keys(pt).forEach(k=>{const p=pt[k],on=k===lp;s+='<g data-k="'+k+'" style="cursor:pointer"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?9:6)+'" fill="'+(on?'#e0532b':'#fff')+'"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle">'+k+'</text></g>';});
+  svg.innerHTML=s;
+  svg.querySelectorAll('g').forEach(g=>g.onclick=()=>{lp=g.dataset.k;ldraw();});
+  $('lgb').innerHTML=Object.keys(LG).map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===lp)+'">'+k+'</button>').join('');
+  $('lgb').querySelectorAll('button').forEach(b=>b.onclick=()=>{lp=b.dataset.k;ldraw();});
+  $('lgn').innerHTML='<b>'+LG[lp][0]+'.</b> '+LG[lp][1];
+}
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ro=new ResizeObserver(()=>{size();mdraw();ldraw();});ro.observe(scr);ro.observe($('ms'));ro.observe($('lgs'));
+size();render();mdraw();ldraw();requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#scr',ro:'.ro',zone:'.deck'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'कक्षाएँ और अभियान लैब',
+ picture:'#scr',
+ float:['.ro'],
+ tabs:[
+  {label:'उपग्रह',icon:'globe',items:['.deck .grp:nth-of-type(1)']},
+  {label:'आपकी कक्षा',icon:'sliders',items:['.deck .grp:nth-of-type(2)','.deck .grp:nth-of-type(3)']},
+  {label:'चंद्र यात्रा',icon:'target',title:'चंद्रयान-3 को चंद्रमा तक ले जाइए',picture:'.mis .screen',items:['.mis .steps','#stp',()=>document.querySelector('.band2 .wrap')]},
+  {label:'लाग्रांज',icon:'scale',picture:'.lgfig',items:[()=>document.querySelector('.lg>div:last-child')]},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.lens','.foot']}
+ ],
+ css:`#pa .pa-stage>.screen{aspect-ratio:auto!important}#pa .pa-pane .steps{display:flex;gap:8px}#pa .pa-pane .steps button{flex:1}
+#pa .pa-pane .band2 .wrap>h2,#pa .pa-pane .wrap>.mis{display:none}`
+});
+</script><!--/PHONE-->
+</body>
+</html>

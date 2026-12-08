@@ -199,7 +199,7 @@ function draw(){
   s+=L3.t(bx+bw/2,bot+16,'Irrigation per ha',{fs:11.5,a:'middle',op:.8});
   /* litres per kg */
   const cx=bx+bw+(W-bx-bw)*0.32;s+=L3.t(cx,top+20,fmt(Math.round(M.ipk/10)*10),{fs:wide?34:28,a:'middle',w:800,c:'#1d4f7a'})+L3.t(cx,top+42,'litres of irrigation',{fs:12,a:'middle'})+L3.t(cx,top+58,'per kg of '+M.c[0].toLowerCase(),{fs:12,a:'middle'});
-  s+=L3.t(cx,top+90,'₹'+M.rupees.toFixed(1)+' of crop',{fs:15,a:'middle',w:800,c:'#2d7d46'})+L3.t(cx,top+108,'per m³ of water',{fs:12,a:'middle'});
+  s+=L3.t(cx,top+90,(isFinite(M.rupees)?'₹'+M.rupees.toFixed(1):'–')+' of crop',{fs:15,a:'middle',w:800,c:'#2d7d46'})+L3.t(cx,top+108,'per m³ of water',{fs:12,a:'middle'});
   /* gauge */
   const gx=bx+bw+(W-bx-bw)*0.78,gh=bot-top-40,gy=bot,gm=250,gv=Math.min(gm,M.stage);
   s+='<rect x="'+(gx-14)+'" y="'+(gy-gh)+'" width="28" height="'+gh+'" fill="#fff" stroke="#9aa6b2" rx="4"/>';
@@ -219,7 +219,7 @@ function render(){
   L3.why([
     M.c[0]+' needs about '+fmt(M.et)+' mm of water; rain supplies '+fmt(Math.min(M.et,S.rn*0.5))+' mm, so irrigation must deliver '+fmt(M.use)+' mm to the roots.',
     ({flood:'Flooding fields',spr:'Sprinklers',drip:'Drip lines'})[S.md]+' get '+Math.round(EF[S.md]*100)+'% of the water to the crop'+(S.pw==='free'?'; with free power, farmers run pumps longer than needed, wasting a further 20%':'')+'. So '+fmt(M.app)+' mm must be pumped.',
-    'That is about '+fmt(Math.round(M.ipk/10)*10)+' litres of irrigation water per kg, earning ₹'+M.rupees.toFixed(1)+' per cubic metre.',
+    'That is about '+fmt(Math.round(M.ipk/10)*10)+' litres of irrigation water per kg, earning '+(isFinite(M.rupees)?'₹'+M.rupees.toFixed(1):'–')+' per cubic metre.',
     'With this crop on '+S.sh+'% of the land, pumping equals '+Math.round(M.stage)+'% of what rain and canals recharge. '+(M.stage>100?'Above 100% the water table falls year after year, as in much of Punjab, Haryana and Rajasthan.':'The aquifer can keep up.')]);
   L3.checks(CH);draw();
 }

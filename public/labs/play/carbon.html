@@ -232,7 +232,7 @@ const CH=[
 const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
 const CARDS=[
  ['Paris Agreement goals','Hold warming "well below 2°C" and pursue efforts to limit it to 1.5°C. Countries submit Nationally Determined Contributions (NDCs), reviewed through a global stocktake every five years.',()=>set('p15')],
- ['India\'s commitments','Net zero by 2070 (announced at COP26, Glasgow, 2021). The updated NDC (2022) aims to cut the emissions intensity of GDP by 45% from 2005 levels by 2030, and for about 50% of electric power capacity to come from non-fossil sources by 2030.',()=>set('pl')],
+ ['India\'s commitments','Net zero by 2070 (announced at COP26, Glasgow, 2021). The updated NDC (2022) aims to cut the emissions intensity of GDP by 45% from 2005 levels by 2030, and for about 50% of electric power capacity to come from non-fossil sources by 2030. India reached that share in mid-2025, five years early.',()=>set('pl')],
  ['Equity and CBDR','India emits about 2 tonnes of CO₂ per person a year, under half the world average, and about 3% of historical emissions. That is the basis of its call for Common But Differentiated Responsibilities.',()=>set('cur')],
  ['Carbon markets','Article 6 of the Paris Agreement allows trading of emission reductions. India notified a Carbon Credit Trading Scheme in 2023 to build a domestic market.',()=>set('fast')]];
 $('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-i="'+k+'">Show me</button></div>').join('');

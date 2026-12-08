@@ -226,7 +226,7 @@ function arrive(type,D){
 }
 /* drawing */
 const svg=$('e'),stage=$('stage');let fs=13,CX=300,CY=292,RP=228;
-function layout(){const k=stage.clientWidth/600;fs=13.5/k;svg.style.fontSize=fs+'px';svg.style.setProperty('--halo',(3.2/k)+'px');}
+function layout(){const k=stage.clientWidth/600;if(!k)return;fs=13.5/k;svg.style.fontSize=fs+'px';svg.style.setProperty('--halo',(3.2/k)+'px');}
 const pos=(r,a)=>[CX+r/RE*RP*Math.sin(a),CY-r/RE*RP*Math.cos(a)];
 function txt(x,y,t,c,anc){return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(c?' class="'+c+'"':'')+' text-anchor="'+(anc||'middle')+'">'+t+'</text>';}
 function arcPath(r,a1,a2){const p1=pos(r,a1),p2=pos(r,a2);const large=Math.abs(a2-a1)>Math.PI?1:0;return 'M'+f1(p1[0])+' '+f1(p1[1])+'A'+f1(r/RE*RP)+' '+f1(r/RE*RP)+' 0 '+large+' '+(a2>a1?1:0)+' '+f1(p2[0])+' '+f1(p2[1]);}

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ग्रहीय पवनें लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool from the Aspiran lab series, exact and calm
+   IDEA the textbook globe of pressure belts and three cells, made to turn, tilt and spin
+   PICTURE a large globe with belts, deflected surface winds, live circulation cells on its limb, the sun and Coriolis tracks
+   COLOUR deep atmosphere blue field, cloud cyan for lows, desert sand for highs, vermilion accent shared with Monsoon Lab
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: picture 60% left with month scrubber, controls and readouts right; phone: title, readout, globe, scrubber, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a171e);--ink:light-dark(#0f1f28,#e6edf1);--mute:light-dark(#4f616b,#9fb2bc);--panel:light-dark(#f1f5f6,#10232c);--line:light-dark(#d5dfe3,#244452);--acc:#e0532b;--sea:#16496b;--seaink:light-dark(#16496b,#7cc0e4);--low:#8fd3f4;--high:#e7c37f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(20px,2.4vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-bottom:28px}
+.stage{position:relative;width:100%;aspect-ratio:10/7;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#17406a,#0a1d33 70%);touch-action:manipulation}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#g text{fill:#fff;paint-order:stroke;stroke:rgba(6,20,36,.85);stroke-width:var(--halo,3px);stroke-linejoin:round;font-family:Mukta,Inter,sans-serif;font-weight:600}
+#g .dim{fill:#cfe6f5;font-weight:500}
+#g .hi{fill:#ffe3a8}
+#g .lo{fill:#c9efff}
+.stage .tip{position:absolute;left:12px;bottom:10px;font-size:13px;color:#cfe6f5;background:rgba(6,20,36,.6);padding:4px 8px;border-radius:6px;pointer-events:none}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:2px}
+.months span{text-align:center}
+.months .on{color:var(--ink);font-weight:700}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--seaink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+#play{width:48px;height:48px;border-radius:50%;padding:0;background:var(--acc);border-color:var(--acc);color:#fff;display:grid;place-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.deck{display:flex;flex-direction:column;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ctl{margin-top:6px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.ctl output{font-weight:500;color:var(--mute);text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-6px}
+select{font:500 16px Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:10px}
+.strip div{height:34px;border-radius:4px;display:grid;place-items:center;font-size:13px;font-weight:600;color:#10202a}
+.strip div.cur{outline:3px solid var(--acc);outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.climate{margin-top:10px;font-size:15px}
+.climate b{font-family:Mukta,"Inter Tight",sans-serif;font-size:19px;display:block;letter-spacing:-.01em}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:8px 36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute)}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bcd9ea;max-width:70ch;margin:8px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.concept{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.concept p{font-size:15px;color:#d5e7f1;flex:1}
+.concept button{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.concept button:hover{background:rgba(255,255,255,.12)}
+.qs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+a{color:var(--seaink)}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}header.top{grid-template-columns:minmax(0,1fr)}.ro{position:sticky;top:0;z-index:5}.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.deck{display:flex}.ro>div{padding:8px 10px}.ro b{font-size:19px}.stage{aspect-ratio:1/1}}
+
+/* mobile pass: compact sticky readouts */
+@media(max-width:620px){.ro{box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.ro>div{padding:6px 8px}.ro span{font-size:12px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ro b{font-size:18px;margin:1px 0}.ro b~span:not(:has(.cat,.bad)){display:none}}
+.foot a{display:inline-block;padding:11px 0;margin:-11px 0}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>ग्रहीय पवनें लैब</h1>
+    <p>पृथ्वी को तेज़ घुमाइए या रोक दीजिए, उसका झुकाव बदलिए, और वर्ष भर चलाइए। देखिए कि वायुदाब पेटियाँ, तीनों कोष्ठ और विक्षेपित पवनें कैसे फिर से जमती हैं, फिर देखिए कि इससे किसी वास्तविक स्थान की जलवायु पर क्या असर होता है।</p>
+  </div>
+  <div class="ro" aria-live="polite">
+    <div><span>सिर के ठीक ऊपर सूर्य</span><b id="rSun">0°</b><span id="rDate">21 मार्च</span></div>
+    <div><span>ITCZ लगभग</span><b id="rItcz">0°</b><span>तापीय भूमध्य रेखा</span></div>
+    <div><span>प्रति गोलार्ध कोष्ठ</span><b id="rCells">3</b><span id="rHad">हैडली कोष्ठ 30° तक</span></div>
+  </div>
+</header>
+
+<main class="lab wrap">
+  <section>
+    <div class="stage" id="stage">
+      <svg id="g" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="वायुदाब पेटियाँ, सतही पवनें और परिसंचरण कोष्ठ दिखाता ग्लोब। वायु का एक पार्सल छोड़ने के लिए ग्लोब पर टैप कीजिए।"></svg>
+      <div class="tip">वायु पार्सल छोड़ने के लिए ग्लोब पर टैप कीजिए</div>
+    </div>
+    <div class="scrub">
+      <button id="play" aria-label="वर्ष चलाएँ"><svg width="20" height="20" viewBox="0 0 20 20" id="playIco"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div>
+        <input type="range" id="day" min="0" max="364" step="1" value="196" aria-label="वर्ष का दिन">
+        <div class="months" id="months"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="deck">
+    <div class="grp">
+      <h3>ग्रह</h3>
+      <div class="ctl"><label for="rot">घूर्णन की गति <output id="oRot">पृथ्वी (24 घंटे का दिन)</output></label><input type="range" id="rot" min="0" max="3" step="0.25" value="1"><div class="ends"><span>घूर्णन नहीं</span><span>3× तेज़</span></div></div>
+      <div class="ctl"><label for="tilt">अक्षीय झुकाव <output id="oTilt">23.4°</output></label><input type="range" id="tilt" min="0" max="45" step="0.5" value="23.4"><div class="ends"><span>सीधा, कोई ऋतु नहीं</span><span>45°</span></div></div>
+      <div class="seg" style="margin-top:8px"><button id="earth">पृथ्वी पर वापस</button></div>
+    </div>
+    <div class="grp">
+      <h3>दिखाएँ</h3>
+      <div class="seg" id="layers">
+        <button data-l="belts" aria-pressed="true">वायुदाब पेटियाँ</button>
+        <button data-l="winds" aria-pressed="true">सतही पवनें</button>
+        <button data-l="cells" aria-pressed="true">कोष्ठ</button>
+        <button data-l="jets" aria-pressed="false">जेट धाराएँ</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>वर्ष भर एक स्थान</h3>
+      <label for="place" class="sub">कोई स्थान चुनिए और देखिए कि हर महीने उस पर कौन-सी पेटी रहती है</label>
+      <select id="place"></select>
+      <div class="strip" id="strip"></div>
+      <div class="key" id="key"></div>
+      <div class="climate" id="climate"></div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap row3">
+  <div class="card">
+    <h2>ग्लोब ऐसा क्यों दिखता है</h2>
+    <ul class="why" id="why"></ul>
+  </div>
+  <div class="card">
+    <h2>चुनौतियाँ <span id="chN" class="sub"></span></h2>
+    <ul class="ch" id="ch"></ul>
+  </div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: आठ विचार जो यह लैब दिखाती है</h2>
+    <p>हर बटन लैब को उस क्षण पर ले जाता है जब विचार सबसे साफ़ दिखता है।</p>
+    <div class="cgrid" id="concepts"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<p class="foot wrap">आंचलिक-औसत परिसंचरण का एक शिक्षण मॉडल: पेटियाँ सूर्य के लगभग एक महीने बाद उसका पीछा करती हैं और उसकी क्रांति के आधे से कम खिसकती हैं, और कोष्ठों की संख्या घूर्णन से तय होती है, जैसा घूमते तरल के सरलीकृत चित्र में होता है। वास्तविक पेटियाँ महाद्वीपों पर कोष्ठों में टूट जाती हैं, और एशियाई मानसून ITCZ को कहीं ज़्यादा उत्तर खींच लेता है; देखिए <a href="/labs/monsoon/" target="_top">मानसून लैब</a>। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const MD=[0,31,59,90,120,151,181,212,243,273,304,334,365];
+const MN=['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस'];
+const S={day:196,rot:1,tilt:23.4,L:{belts:true,winds:true,cells:true,jets:false},place:3,done:new Set(),fired:{n:false,s:false}};
+const PLACES=[['सिंगापुर',1.3],['कानो, नाइजीरिया',12],['इन सालाह, सहारा',27.2],['रोम',41.9],['लंदन',51.5],['ट्रोम्सो, नॉर्वे',69.6],['केप टाउन',-33.9],['पर्थ',-31.95],['दिल्ली',28.6]];
+const g=$('g'),stage=$('stage');
+let VW=800,VH=560,CX=330,CY=280,R=200,H=70,fs=14;
+
+/* model */
+function decl(day,tilt){return tilt*Math.sin(2*Math.PI*(day-79)/365);}
+function shift(){return decl((S.day+335)%365,S.tilt)*0.45;}
+function ncell(){return S.rot<0.05?1:Math.max(1,Math.round(3*Math.sqrt(S.rot)));}
+/* boundaries north: [δ, b1..bn=90]; south: [δ, -b1..-90] */
+function bounds(){const d=shift(),n=ncell(),N=[],So=[];for(let k=0;k<=n;k++){N.push(d+(90-d)*k/n);So.push(d-(90+d)*k/n);}return {d,n,N,So};}
+const isLow=k=>k%2===0;
+function zoneAt(lat,day){
+  const save=S.day;S.day=day;const B=bounds();S.day=save;
+  if(Math.abs(lat-B.d)<=12)return 'itcz';
+  const arr=lat>=B.d?B.N:B.So;
+  for(let k=1;k<arr.length-1;k++)if(Math.abs(lat-arr[k])<=7)return isLow(k)?'low':'high';
+  if(Math.abs(Math.abs(lat)-90)<=7&&B.n%2===1)return 'polar';
+  for(let k=0;k<arr.length-1;k++){const a=arr[k],b=arr[k+1];if((lat-a)*(lat-b)<=0)return k===0?'trades':(k%2===1?'west':'east');}
+  return 'east';
+}
+const ZC={itcz:['#5fc4f0','ITCZ, ऊपर उठती हवा'],low:['#9bd9f5','उपध्रुवीय निम्न दाब'],west:['#b9e3c6','पछुआ पवनें'],trades:['#f1dca8','व्यापारिक पवनें'],high:['#e7b866','उपोष्ण उच्च दाब'],east:['#d9dde6','ध्रुवीय पूर्वी पवनें'],polar:['#eef1f5','ध्रुवीय उच्च दाब']};
+const WET=new Set(['itcz','low','west']);
+
+/* geometry */
+const P=(lat,lon)=>{const f=rad(lat),l=rad(lon);return [CX+R*Math.cos(f)*Math.sin(l),CY-R*Math.sin(f)];};
+const L=(lat,r)=>{const f=rad(lat);return [CX+r*Math.cos(f),CY-r*Math.sin(f)];};
+const f1=v=>v.toFixed(1);
+function txt(x,y,t,cls,anc){return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(cls?' class="'+cls+'"':'')+' text-anchor="'+(anc||'middle')+'">'+t+'</text>';}
+function arrow(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=w*3.2;return '<path d="M'+f1(x1)+' '+f1(y1)+'L'+f1(x2)+' '+f1(y2)+'M'+f1(x2-h*Math.cos(a-0.5))+' '+f1(y2-h*Math.sin(a-0.5))+'L'+f1(x2)+' '+f1(y2)+'L'+f1(x2-h*Math.cos(a+0.5))+' '+f1(y2-h*Math.sin(a+0.5))+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';}
+function layout(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  const sq=w/h<1.2;
+  VW=sq?640:800;VH=sq?640:560;
+  g.setAttribute('viewBox','0 0 '+VW+' '+VH);
+  R=sq?210:200;H=sq?62:70;CX=sq?VW/2-50:370;CY=VH/2;
+  const k=Math.min(w/VW,h/VH);fs=13.5/k;
+  g.style.fontSize=fs+'px';g.style.setProperty('--halo',(3.2/k)+'px');
+}
+
+/* animated cell dots + parcels */
+let phase=0,tracks=[];
+function cellsSVG(B,dots){
+  let s='';const n=B.n;
+  [B.N,B.So].forEach(arr=>{
+    for(let k=0;k<n;k++){
+      const a=arr[k],b=arr[k+1],mid=(a+b)/2,w=Math.abs(b-a)/2*0.78,rm=R+H/2,hh=H/2*0.72;
+      const upper=a>b?a:b; // higher latitude edge
+      const upperIsLow=(upper===a?isLow(k):isLow(k+1));
+      const dir=upperIsLow?1:-1;
+      let d='';for(let i=0;i<=40;i++){const t=i/40*2*Math.PI,q=L(mid+w*Math.cos(t),rm+hh*Math.sin(t));d+=(i?'L':'M')+f1(q[0])+' '+f1(q[1]);}
+      s+='<path d="'+d+'Z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.6"/>';
+      if(dots)for(let j=0;j<5;j++){const t=dir*phase+j*2*Math.PI/5,q=L(mid+w*Math.cos(t),rm+hh*Math.sin(t));s+='<circle cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" r="'+(fs*.28).toFixed(1)+'" fill="#fff"/>';}
+      if(n===3&&arr===B.N){const nm=['हैडली','फ़ेरल','ध्रुवीय'][k];const q=L(mid,R+H+fs*0.9);s+=txt(q[0]+fs*0.2,q[1]+fs*.35,nm,'dim','start');}
+      if(n===1&&arr===B.N){const q=L(mid,R+H+fs*0.9);s+=txt(q[0],q[1],'एक विशाल कोष्ठ','dim','start');}
+    }
+  });
+  return s;
+}
+function draw(){
+  const B=bounds(),dc=decl(S.day,S.tilt),n=B.n;
+  let s='<defs><radialGradient id="oc" cx="35%" cy="40%" r="75%"><stop offset="0" stop-color="#2d7fb8"/><stop offset="1" stop-color="#123d63"/></radialGradient><clipPath id="disc"><circle cx="'+CX+'" cy="'+CY+'" r="'+R+'"/></clipPath></defs>';
+  /* atmosphere shell */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(R+H)+'" fill="#7cc0e4" fill-opacity=".07"/>';
+  /* sun rays */
+  const sp=L(dc,-R);const sx=CX-R*Math.cos(rad(dc)),sy=CY-R*Math.sin(rad(dc));
+  for(let i=-2;i<=2;i++){const off=i*fs*2.2;const ex=sx,ey=sy+off,bx=ex-R*0.55,by=ey;const lat=deg(Math.asin(clamp((CY-ey)/R,-1,1)));const hx=CX-R*Math.cos(rad(lat));s+=arrow(Math.max(0,CX-R-75),ey,hx-4,ey,'#ffd166',2.2);}
+  const sunX=Math.max(fs*2,CX-R-100);s+='<circle cx="'+f1(sunX)+'" cy="'+f1(sy)+'" r="'+f1(fs*1.6)+'" fill="#ffd166"/>';
+  /* globe */
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="url(#oc)"/>';
+  s+='<g clip-path="url(#disc)">';
+  if(S.L.belts){
+    [B.N,B.So].forEach((arr,hi)=>arr.forEach((b,k)=>{if(hi===1&&k===0)return;if(Math.abs(b)>=89.9&&n%2===0)return;const lo=isLow(k);const y1=CY-R*Math.sin(rad(clamp(b+6,-90,90))),y2=CY-R*Math.sin(rad(clamp(b-6,-90,90)));s+='<rect x="'+(CX-R)+'" y="'+f1(y1)+'" width="'+(2*R)+'" height="'+f1(y2-y1)+'" fill="'+(lo?'#8fd3f4':'#e7c37f')+'" fill-opacity="'+(lo?.45:.55)+'"/>';}));
+  }
+  for(let lat=-60;lat<=60;lat+=30){const y=CY-R*Math.sin(rad(lat));const hw=R*Math.cos(rad(lat));s+='<path d="M'+f1(CX-hw)+' '+f1(y)+'H'+f1(CX+hw)+'" stroke="#fff" stroke-opacity="'+(lat===0?.55:.22)+'" stroke-dasharray="'+(lat===0?'0':'3 5')+'"/>';}
+  [-90,-45,0,45,90].forEach(lon=>{let d='';for(let lat=-90;lat<=90;lat+=6){const q=P(lat,lon);d+=(lat===-90?'M':'L')+f1(q[0])+' '+f1(q[1]);}s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".12"/>';});
+  /* tropics */
+  [23.44,-23.44].forEach(t=>{const y=CY-R*Math.sin(rad(t)),hw=R*Math.cos(rad(t));s+='<path d="M'+f1(CX-hw)+' '+f1(y)+'H'+f1(CX+hw)+'" stroke="#ffd166" stroke-opacity=".35" stroke-dasharray="2 4"/>';});
+  /* subsolar latitude */
+  const ys=CY-R*Math.sin(rad(dc)),hws=R*Math.cos(rad(dc));
+  s+='<path d="M'+f1(CX-hws)+' '+f1(ys)+'H'+f1(CX+hws)+'" stroke="#ffd166" stroke-width="2.5" stroke-opacity=".9"/>';
+  /* winds */
+  if(S.L.winds){
+    const al=Math.atan(S.rot*1.7);
+    [[B.N,1],[B.So,-1]].forEach(([arr,hs])=>{for(let k=0;k<n;k++){const a=arr[k],b=arr[k+1],mid=(a+b)/2;
+      if(Math.abs(mid)>84)continue;
+      const lowEdgeEq=isLow(k); // equatorward edge low => surface flow equatorward
+      let v=lowEdgeEq?-hs:hs,u=0; // north component
+      const ca=Math.cos(al),sa=Math.sin(al);
+      let uu,vv;if(hs>0){uu=u*ca+v*sa;vv=-u*sa+v*ca;}else{uu=u*ca-v*sa;vv=u*sa+v*ca;}
+      [-62,-28,28,62].forEach(lon=>{const f=rad(mid),l=rad(lon);const p=P(mid,lon);
+        const ex=[Math.cos(l),0],ny=[-Math.sin(f)*Math.sin(l),-Math.cos(f)];
+        const len=Math.max(fs*2.2,Math.abs(a-b)*R/180*1.3);
+        const dx=(uu*ex[0]+vv*ny[0])*len,dy=(uu*ex[1]+vv*ny[1])*len;
+        s+=arrow(p[0]-dx/2,p[1]-dy/2,p[0]+dx/2,p[1]+dy/2,'#ffffff',fs*.17);});
+      let nm='';if(n===3){nm=k===0?(hs>0?'उ.पू. व्यापारिक पवनें':'द.पू. व्यापारिक पवनें'):k===1?(hs>0?'पछुआ (द.प.)':'पछुआ (उ.प.)'):'ध्रुवीय पूर्वी पवनें';}else if(n===1)nm=S.rot<0.05?'सीधे भूमध्य रेखा की ओर':'व्यापारिक पवनें';
+      if(nm&&Math.abs(mid)<66&&!(fs>20&&k>0)){const q=P(mid,0);s+=txt(q[0],q[1]+fs*.35,nm,'dim');}
+    }});
+  }
+  /* belt labels */
+  if(S.L.belts){
+    const names=n===3?['ITCZ (डोलड्रम)','उपोष्ण उच्च दाब (अश्व अक्षांश)','उपध्रुवीय निम्न दाब','']:null;
+    [B.N,B.So].forEach((arr,hi)=>arr.forEach((b,k)=>{if(hi===1&&k===0)return;if(Math.abs(b)>80)return;let t=names?names[k]:(isLow(k)?'निम्न':'उच्च');if(fs>20&&names)t=['ITCZ','उपोष्ण उच्च दाब','उपध्रुवीय निम्न दाब',''][k];if(!t)return;const y=CY-R*Math.sin(rad(b));s+=txt(CX,y+fs*.35,t,isLow(k)?'lo':'hi');}));
+  }
+  /* parcel tracks */
+  tracks.forEach(t=>{let d='',on=false;t.pts.forEach(p=>{const vis=Math.abs(p[1])<90;const q=P(p[0],p[1]);if(vis){d+=(on?'L':'M')+f1(q[0])+' '+f1(q[1]);on=true;}else on=false;});s+='<path d="'+d+'" fill="none" stroke="#e0532b" stroke-width="'+f1(fs*.28)+'" stroke-linecap="round"/>';const l=t.pts[t.pts.length-1];if(Math.abs(l[1])<90){const q=P(l[0],l[1]);s+='<circle cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" r="'+f1(fs*.4)+'" fill="#e0532b" stroke="#fff" stroke-width="2"/>';}});
+  s+='</g>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="#bfe3f7" stroke-opacity=".5"/>';
+  /* axis */
+  s+='<path d="M'+CX+' '+(CY-R-fs*1.6)+'V'+(CY+R+fs*1.6)+'" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 4"/>'+txt(CX,CY-R-fs*2,'N','dim')+txt(CX,CY+R+fs*2.8,'S','dim');
+  /* cells on limb */
+  if(S.L.cells)s+=cellsSVG(B,true);
+  if(S.L.jets){
+    [B.N,B.So].forEach(arr=>{for(let k=1;k<n;k++){const q=L(arr[k],R+H*0.95);s+='<circle cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" r="'+f1(fs*.6)+'" fill="#e0532b" stroke="#fff" stroke-width="2"/><path d="M'+f1(q[0]-fs*.35)+' '+f1(q[1]-fs*.35)+'L'+f1(q[0]+fs*.35)+' '+f1(q[1]+fs*.35)+'M'+f1(q[0]+fs*.35)+' '+f1(q[1]-fs*.35)+'L'+f1(q[0]-fs*.35)+' '+f1(q[1]+fs*.35)+'" stroke="#fff" stroke-width="2"/>';
+      if(n===3&&arr===B.N){s+=txt(q[0]+fs*1,q[1]-fs*.8,k===1?'उपोष्ण जेट':'ध्रुवीय वाताग्र जेट','','start');}}});
+  }
+  s+=txt(Math.max(fs*2,CX-R-100),sy+fs*3,'सूर्य','hi');
+  g.innerHTML=s;
+}
+
+/* parcels: Coriolis integration */
+function launch(lat,lon){
+  const sp=0.9,t={pts:[[lat,lon]],u:0,v:lat>=0?-sp:sp,lat,lon,age:0,hem:lat>=0?'n':'s'};
+  tracks.push(t);if(tracks.length>4)tracks.shift();
+  if(S.rot>0.5)S.fired[t.hem]=true;
+}
+function stepParcels(){
+  tracks.forEach(t=>{if(t.age>260)return;for(let i=0;i<2;i++){const f=S.rot*0.06*Math.sin(rad(t.lat));const u=t.u,v=t.v;t.u=u+f*v;t.v=v-f*u;const m=Math.hypot(t.u,t.v);t.u*=0.9/m;t.v*=0.9/m;t.lat=clamp(t.lat+t.v*0.5,-85,85);t.lon+=t.u*0.5/Math.max(0.2,Math.cos(rad(t.lat)));if(t.lon>180)t.lon-=360;if(t.lon<-180)t.lon+=360;t.age++;}t.pts.push([t.lat,t.lon]);});
+}
+g.addEventListener('click',e=>{
+  const r=g.getBoundingClientRect(),k=Math.min(r.width/VW,r.height/VH);
+  const x=(e.clientX-r.left-(r.width-VW*k)/2)/k,y=(e.clientY-r.top-(r.height-VH*k)/2)/k;
+  const dx=x-CX,dy=CY-y;if(dx*dx+dy*dy>R*R)return;
+  const lat=deg(Math.asin(dy/R)),lon=deg(Math.asin(clamp(dx/(R*Math.cos(rad(lat))),-1,1)));
+  if(Math.abs(lat)<3)return;
+  launch(lat,lon);render();
+});
+
+/* place panel */
+function placePanel(){
+  const p=PLACES[S.place],lat=p[1];
+  const z=MN.map((_,m)=>zoneAt(lat,MD[m]+14));
+  const cm=MD.findIndex(v=>v>S.day)-1;
+  $('strip').innerHTML=z.map((k,i)=>'<div style="background:'+ZC[k][0]+'"'+(i===cm?' class="cur"':'')+' title="'+MN[i]+': '+ZC[k][1]+'">'+MN[i][0]+'</div>').join('');
+  const used=[...new Set(z)];
+  $('key').innerHTML=used.map(k=>'<span><i style="background:'+ZC[k][0]+'"></i>'+ZC[k][1]+(WET.has(k)?', गीला':', शुष्क')+'</span>').join('');
+  const earth=Math.abs(S.rot-1)<0.01&&Math.abs(S.tilt-23.4)<0.6;
+  const wet=z.map(k=>WET.has(k));const W=wet.filter(Boolean).length;
+  const winter=lat>=0?[11,0,1]:[5,6,7],summer=lat>=0?[4,5,6,7,8]:[10,11,0,1,2];
+  let t,d;
+  if(z.every(k=>k==='itcz')){t='विषुवतीय वर्षावन (Af)';d='ITCZ पूरे वर्ष सिर के ऊपर रहता है, इसलिए उठती हवा लगभग हर दोपहर संवहनीय वर्षा लाती है।';}
+  else if(z.some(k=>k==='itcz')&&!z.some(k=>k==='west')){t='उष्णकटिबंधीय आर्द्र और शुष्क, सवाना (Aw)';d='वर्षा तब होती है जब गर्मियों में ITCZ सूर्य के पीछे इस गोलार्ध में आता है; बाक़ी वर्ष शुष्क व्यापारिक पवनें चलती हैं।';}
+  else if(W===0&&Math.abs(lat)<38){t='उष्ण मरुस्थल (BWh)';d='पूरे वर्ष उपोष्ण उच्च दाब की नीचे बैठती, गर्म होती हवा और शुष्क व्यापारिक पवनें, इसलिए बादल शायद ही बनते हैं।';}
+  else if(winter.every(m=>wet[m])&&summer.filter(m=>!wet[m]).length>=2){t='भूमध्यसागरीय (Cs)';d='पछुआ पवनें और उनके अवदाब सर्दियों में वर्षा लाते हैं; गर्मियों में उपोष्ण उच्च दाब इस स्थान पर आ जाता है और मौसम शुष्क हो जाता है।';}
+  else if(Math.abs(lat)>60){t='उपआर्कटिक से टुंड्रा';d='उपध्रुवीय निम्न दाब गर्मियों में तूफ़ान लाता है; सर्दियों में ठंडा, शुष्क ध्रुवीय उच्च दाब छा जाता है।';}
+  else if(W===12){t='पश्चिमी तटीय समुद्री (Cfb)';d='पछुआ पवनें और उपध्रुवीय निम्न दाब हर महीने वर्षा लाते हैं; महासागर सर्दियों को हल्का रखता है।';}
+  else{t=W+' गीले महीने';d='वर्ष भर में कई पेटियाँ इस स्थान से गुज़रती हैं।';}
+  if(!earth){t='इस काल्पनिक ग्रह पर: '+t;}
+  if(p[0]==='दिल्ली')d+=' वास्तविक दिल्ली मरुस्थल नहीं है: एशिया का गर्म होना जुलाई में ITCZ को मानसून द्रोणी के रूप में लगभग 25°उ तक खींच लेता है, जो इस आंचलिक मॉडल की सीमा से बहुत आगे है।';
+  $('climate').innerHTML='<b>'+t+'</b>'+d;
+}
+
+/* explain */
+function why(){
+  const B=bounds(),n=B.n,dc=decl(S.day,S.tilt),L=[];
+  if(S.rot<0.05)L.push('घूर्णन के बिना कोरिऑलिस बल नहीं होता। हवा गर्म भूमध्य रेखा पर उठती है, ऊपर-ऊपर ध्रुवों तक जाती है और सतह के साथ लौटती है: हर गोलार्ध में एक विशाल कोष्ठ, जैसा हैली और हैडली ने सबसे पहले सोचा था। सतही पवनें सीधे भूमध्य रेखा की ओर चलती हैं।');
+  else if(n===3)L.push('पृथ्वी पर भूमध्य रेखा पर उठती हवा ठंडी होकर लगभग 30° पर नीचे बैठती है और उपोष्ण उच्च दाब बनाती है। कुछ हवा व्यापारिक पवनों के रूप में लौटती है (हैडली कोष्ठ), कुछ पछुआ पवनों के रूप में ध्रुव की ओर जाती है (फ़ेरल कोष्ठ), और ठंडी ध्रुवीय हवा ध्रुवीय पूर्वी पवनों के रूप में फैलती है (ध्रुवीय कोष्ठ)।');
+  else L.push('ग्रह को '+(S.rot>1?'तेज़':'धीमा')+' घुमाने से कोरिऑलिस बल बदलता है। ध्रुव की ओर जाती हवा के मुड़ने की दूरी बदल जाती है, इसलिए हर कोष्ठ '+(S.rot>1?'संकरा होता है और कोष्ठ ज़्यादा बनते हैं':'चौड़ा होता है और कोष्ठ कम बनते हैं')+': '+n+' प्रति गोलार्ध, यहाँ। 10 घंटे से कम में घूमने वाला बृहस्पति कई पट्टियाँ दिखाता है।');
+  if(S.rot>0.05)L.push('फ़ेरल का नियम: कोरिऑलिस बल चलती हवा को उत्तरी गोलार्ध में दाईं ओर और दक्षिणी गोलार्ध में बाईं ओर मोड़ता है। इसीलिए व्यापारिक पवनें सीधे उत्तर और दक्षिण से नहीं, उत्तर-पूर्व और दक्षिण-पूर्व से चलती हैं। भूमध्य रेखा पर यह बल शून्य होता है, और यही एक कारण है कि उसके 5° के भीतर चक्रवात शायद ही बनते हैं।');
+  if(S.tilt<1)L.push('झुकाव न हो तो सूर्य भूमध्य रेखा के ऊपर ही रहता है, पेटियाँ कभी नहीं खिसकतीं और कोई ऋतु नहीं होती।');
+  else L.push('सूर्य ठीक सिर के ऊपर है: '+Math.abs(dc).toFixed(1)+'°'+(dc>=0?'उ':'द')+'। पेटियाँ देरी से और उससे कम खिसककर इसका पीछा करती हैं (यहाँ लगभग '+Math.abs(B.d).toFixed(1)+'°)। दो पेटियों के किनारे के स्थानों में मौसमी जलवायु होती है: भूमध्यसागरीय गर्मियाँ उपोष्ण उच्च दाब के नीचे पड़ती हैं, और सवाना की गर्मियाँ ITCZ के नीचे।');
+  return L;
+}
+
+/* challenges */
+const CH=[
+ ['हर गोलार्ध में एक विशाल कोष्ठ बनाइए','ग्रह का घूमना रोकिए।',()=>S.rot<0.05],
+ ['ऋतुएँ हटाइए','पेटियों का खिसकना रुक जाना चाहिए।',()=>S.tilt<1],
+ ['वायु पार्सल को दाईं ओर मुड़ते देखिए','उत्तरी गोलार्ध में एक छोड़िए।',()=>S.fired.n],
+ ['वायु पार्सल को बाईं ओर मुड़ते देखिए','अब दक्षिणी गोलार्ध आज़माइए।',()=>S.fired.s],
+ ['वह महीना खोजिए जब रोम शुष्क हो जाता है','रोम चुनिए और तिथि बदलिए।',()=>PLACES[S.place][0]==='रोम'&&zoneAt(41.9,S.day)==='high'],
+ ['हर गोलार्ध में पाँच कोष्ठ वाला ग्रह बनाइए','ज़्यादा घूर्णन, संकरे कोष्ठ।',()=>ncell()>=5]];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+
+/* render */
+function render(){
+  const B=bounds(),dc=decl(S.day,S.tilt),n=B.n,m=MD.findIndex(v=>v>S.day)-1;
+  draw();
+  const ns=v=>Math.abs(v).toFixed(1)+'°'+(v>=0.05?'उ':v<=-0.05?'द':'');
+  $('rSun').textContent=ns(dc);$('rItcz').textContent=ns(B.d);$('rCells').textContent=n;
+  $('rDate').textContent=(S.day-MD[m]+1)+' '+MN[m];
+  $('rHad').textContent=n===1?'हैडली कोष्ठ ध्रुव तक पहुँचता है':'हैडली कोष्ठ लगभग '+Math.round(B.N[1])+'°उ तक';
+  $('months').innerHTML=MN.map((x,i)=>'<span'+(i===m?' class="on"':'')+'>'+(stage.clientWidth<560?x[0]:x)+'</span>').join('');
+  const dr=$('day');dr.value=S.day;dr.style.setProperty('--p',(S.day/364*100)+'%');
+  $('rot').value=S.rot;$('rot').style.setProperty('--p',(S.rot/3*100)+'%');
+  $('tilt').value=S.tilt;$('tilt').style.setProperty('--p',(S.tilt/45*100)+'%');
+  $('oRot').textContent=S.rot<0.05?'घूर्णन नहीं':Math.abs(S.rot-1)<0.01?'पृथ्वी (24 घंटे का दिन)':S.rot+'× पृथ्वी ('+(24/S.rot).toFixed(1)+' घंटे का दिन)';
+  $('oTilt').textContent=S.tilt.toFixed(1)+'°'+(Math.abs(S.tilt-23.4)<0.6?' (पृथ्वी)':'');
+  document.querySelectorAll('#layers button').forEach(b=>b.setAttribute('aria-pressed',!!S.L[b.dataset.l]));
+  placePanel();
+  $('why').innerHTML=why().map(t=>'<li>'+t+'</li>').join('');
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+
+/* controls */
+$('place').innerHTML=PLACES.map((p,i)=>'<option value="'+i+'">'+p[0]+' ('+Math.abs(p[1]).toFixed(1)+'°'+(p[1]>=0?'N':'S')+')</option>').join('');
+$('place').value=S.place;
+$('place').onchange=e=>{S.place=+e.target.value;render();};
+$('day').oninput=e=>{S.day=+e.target.value;render();};
+$('rot').oninput=e=>{S.rot=+e.target.value;tracks=[];render();};
+$('tilt').oninput=e=>{S.tilt=+e.target.value;render();};
+$('earth').onclick=()=>{S.rot=1;S.tilt=23.4;tracks=[];render();};
+document.querySelectorAll('#layers button').forEach(b=>b.onclick=()=>{S.L[b.dataset.l]=!S.L[b.dataset.l];render();});
+const CON=[
+ ['त्रिकोष्ठीय मॉडल','हैडली, फ़ेरल और ध्रुवीय कोष्ठ और उनसे बनने वाली चार वायुदाब पेटियाँ।',{day:79}],
+ ['कोरिऑलिस बल और फ़ेरल का नियम','भूमध्य रेखा के दोनों ओर पार्सल छोड़िए और मोड़ की तुलना कीजिए।',{day:79,launch:true}],
+ ['वायुदाब पेटियों का खिसकना','पेटियाँ जून में उत्तर और दिसंबर में दक्षिण की ओर सिर के ऊपर के सूर्य का पीछा करती हैं।',{day:172,L:{belts:true}}],
+ ['डोलड्रम और अश्व अक्षांश','शांत पेटियाँ, जहाँ हवा मुख्यतः ऊपर उठती है (ITCZ) या नीचे बैठती है (लगभग 30°)।',{day:79,L:{winds:true}}],
+ ['भूमध्यसागरीय जलवायु','उपोष्ण उच्च दाब के नीचे शुष्क गर्मी, पछुआ पवनों में गीली सर्दी।',{day:196,place:3}],
+ ['सवाना जलवायु','ITCZ केवल ऊँचे सूर्य वाली ऋतु में वर्षा लाता है।',{day:200,place:1}],
+ ['जेट धाराएँ','कोष्ठों की सीमाओं के ऊपर क्षोभसीमा के पास तेज़ पछुआ पवनें।',{day:20,L:{jets:true}}],
+ ['गरजता चालीसा','खुले दक्षिणी महासागरों पर प्रबल पछुआ पवनें, जिन्हें धीमा करने के लिए वहाँ बहुत कम स्थल है।',{day:196,place:6}]];
+$('concepts').innerHTML=CON.map((c,i)=>'<div class="concept"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+i+'">दिखाइए</button></div>').join('');
+document.querySelectorAll('#concepts button').forEach(b=>b.onclick=()=>{const c=CON[+b.dataset.k][2];S.rot=1;S.tilt=23.4;tracks=[];S.day=c.day;if(c.L)Object.assign(S.L,c.L);if(c.place!==undefined){S.place=c.place;$('place').value=c.place;}if(c.launch){launch(40,-40);launch(-40,-10);}render();stage.scrollIntoView({behavior:'smooth',block:'center'});});
+$('qs').innerHTML=['उत्तरी गोलार्ध में व्यापारिक पवनें सीधे उत्तर से न चलकर उत्तर-पूर्व से क्यों चलती हैं?','समझाइए कि अधिकांश उष्ण मरुस्थल 20° और 30° अक्षांशों के बीच महाद्वीपों के पश्चिमी किनारों पर क्यों हैं।','वायुदाब पेटियों का मौसमी खिसकाव भूमध्यसागरीय जलवायु को कैसे समझाता है?'].map(q=>'<div><h3 style="color:#fff">अभ्यास प्रश्न</h3><p>'+q+'</p></div>').join('');
+
+/* loop */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=false,last=0,lastF=0;
+function loop(t){
+  let dirty=false;
+  if(playing&&t-last>80){last=t;S.day=(S.day+3)%365;render();}
+  if(!reduce&&t-lastF>40){lastF=t;phase+=0.05;stepParcels();if(!playing)draw();}
+  requestAnimationFrame(loop);
+}
+$('play').onclick=()=>{playing=!playing;$('play').setAttribute('aria-label',playing?'रोकें':'वर्ष चलाएँ');$('playIco').innerHTML=playing?'<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z" fill="currentColor"/>':'<path d="M5 3l12 7-12 7z" fill="currentColor"/>';};
+if(reduce){setInterval(()=>{if(tracks.some(t=>t.age<260)){for(let i=0;i<10;i++)stepParcels();draw();}},300);}
+const ro=new ResizeObserver(()=>{layout();render();});
+ro.observe(stage);
+layout();render();requestAnimationFrame(loop);
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#stage',ro:'.ro',zone:'.deck'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'ग्रहीय पवनें लैब',
+ picture:'#stage',
+ float:['.ro'],floatAt:'top',
+ bar:'.scrub',
+ reveal:'#concepts button',
+ tabs:[
+  {label:'ग्रह',icon:'globe',items:['.deck .grp:nth-of-type(1)']},
+  {label:'दिखाएँ',icon:'layers',items:['.deck .grp:nth-of-type(2)']},
+  {label:'स्थान',icon:'chart',items:['.deck .grp:nth-of-type(3)']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens']}
+ ]
+});
+</script><!--/PHONE-->
+</body>
+</html>
