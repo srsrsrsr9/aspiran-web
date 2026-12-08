@@ -7,7 +7,6 @@
 // Rules kept: no "AI" labels and never a claim that a person marked something; no toppers, testimonials or promised
 // results; ₹3,999 a year; sound off. English and Hindi side by side (T), the Hindi in everyday words.
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Phones from './Phones.astro';
 import Garden from './Garden.astro';
 import PyqCard from './PyqCard.astro';
 import ChotuFace from './ChotuFace.astro';
@@ -177,23 +176,37 @@ const description = T(
 ---
 
 <SiteLayout title={title} description={description} lang={lang} alternates={{ en: '/', hi: '/hi/' }} jsonLd={[appLd, faqLd]} where="home"
-  chotu={T("Hi, I'm Chotu, a cup of chai. Swipe the phone to see the app. Or join free. Takes 1 minute.", 'नमस्ते, मैं छोटू। Chai का कप, और आपका study buddy। Phone को swipe करके ऐप देखिए। या फ़्री में जुड़िए, 1 मिनट लगेगा।')}>
+  chotu={T("Hi, I'm Chotu, a cup of chai. Press play and I'll show you the app in 6 minutes. No sign-up.", 'नमस्ते, मैं छोटू। Chai का कप, और आपका study buddy। Play दबाइए, 6 मिनट में पूरा ऐप दिखाता हूँ। कोई sign-up नहीं।')}>
 
+  <!-- Hero (8 Dec 2026, owner: "the demo is super powerful and we are not showing it enough. Make it the thing people do
+       first ... mobile screens can have a big play button, the only prominent call to action, and it opens the demo").
+       The tour's own start screen, drawn here as a player: one big Play that opens it. Start free stays, as a quiet link. -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kick">{T('UPSC CSE · Prelims · Mains · Interview', 'UPSC CSE · Prelims · Mains · Interview')}</p>
         <h1>{hi ? <>एक बार पढ़िए।<br /><span class="hl">Exam hall तक याद रहेगा।</span></> : <>Read it once.<br /><span class="hl">Remember it</span> in the exam hall.</>}</h1>
-        <p class="lede">{T('Everyone forgets. Even toppers. Aspiran asks you small questions just before you forget, so it stays. Your Mains answers get checked in minutes. Every PYQ is here. Hindi or English. And yes, it is free. Really free.',
-          'भूलना normal है, topper भी भूलते हैं। Aspiran भूलने से ठीक पहले छोटे सवाल पूछता है, तो बात दिमाग़ में टिक जाती है। Mains answer की checking मिनटों में। सारे PYQ यहीं। हिंदी या English। और हाँ, फ़्री है। सच में फ़्री।')}</p>
-        <div class="ctas">
-          <a class="btn primary big" href={join('hero')} data-cta="join" data-where="hero">{T('Start free', 'फ़्री में शुरू करें')}</a>
-          <PlayLink lang={lang} where="hero" size="big" />
-          <a class="btn ghost big" href={tourUrl('hero', lang)} data-cta="tour" data-where="hero">▶ {T('See the app first (6 min)', 'पहले ऐप देखिए (6 मिनट)')}</a>
+        <p class="lede">{T("Don't take our word for it. Press play and see the app teach one real topic in 6 minutes: Federalism, start to end. No sign-up.",
+          'हमारी बात मत मानिए, ख़ुद देखिए। Play दबाइए और 6 मिनट में देखिए ऐप एक असली topic कैसे पढ़ाता है: Federalism, शुरू से आख़िर तक। कोई sign-up नहीं।')}</p>
+        <div class="ctas hero-ctas">
+          <a class="btn primary big hero-play-btn" href={tourUrl('hero', lang)} data-cta="tour" data-where="hero">
+            <span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+            {T('Play the 6-minute tour', '6 मिनट का tour चलाइए')}</a>
         </div>
+        <p class="hero-alt">{T('Seen enough?', 'देख लिया?')} <a href={join('hero')} data-cta="join" data-where="hero">{T('Start free', 'फ़्री में शुरू करें')} →</a> <PlayLink lang={lang} where="hero" kind="text" /></p>
         <ul class="ticks">{(hi ? ['हमेशा फ़्री, trial नहीं', 'Card नहीं चाहिए', 'हिंदी और English', 'किसी भी phone पर'] : ['Free forever, not a trial', 'No card needed', 'Hindi and English', 'Any phone']).map((x) => <li>{x}</li>)}</ul>
       </div>
-      <Phones lang={lang} />
+      <a class="player" href={tourUrl('hero-player', lang)} data-cta="tour" data-where="hero-player"
+        aria-label={T('Play the 6-minute tour of the app', 'ऐप का 6 मिनट का tour चलाइए')}>
+        <span class="pl-shots" aria-hidden="true">
+          {(['gov', 'desk', 'gst'] as Shot[]).map((s, i) => <img src={shot(s, lang)} alt="" width="520" height="961" decoding="async" fetchpriority={i === 1 ? 'high' : undefined} class={`pl-s${i}`} />)}
+        </span>
+        <span class="pl-top" aria-hidden="true"><span class="pl-live">{T('Free tour · no account', 'फ़्री tour · बिना account')}</span><span class="pl-len">6:00</span></span>
+        <span class="pl-title" aria-hidden="true">{hi ? <>एक topic।<br />पक्का करने के <em>ग्यारह तरीक़े</em>।</> : <>One topic.<br /><em>Eleven ways</em> to make it stick.</>}</span>
+        <span class="pl-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+        <span class="pl-cap" aria-hidden="true">{T('Tap to play · sound on', 'Play के लिए tap कीजिए · आवाज़ के साथ')}</span>
+        <span class="pl-bar" aria-hidden="true"><i></i></span>
+      </a>
     </div>
   </section>
 
@@ -378,11 +391,53 @@ const description = T(
     .hero { padding: 40px 0 36px; overflow: hidden; background:
       radial-gradient(900px 420px at 85% 10%, color-mix(in srgb, var(--haldi) 18%, transparent), transparent 70%),
       radial-gradient(700px 380px at 0% 100%, color-mix(in srgb, var(--chai) 12%, transparent), transparent 70%); }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
     .hero h1 { font-size: clamp(40px, 5.8vw, 66px); }
     .hero .lede { font-size: 20px; max-width: 30em; }
     .btn.big { font-size: 18px; padding: 15px 24px; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-text { text-align: left; } .hero .lede { font-size: 18px; } }
+    .hero-play-btn { font-size: 19px; padding: 14px 26px 14px 14px; border-radius: 999px; }
+    .hp-ic { width: 34px; height: 34px; border-radius: 50%; background: #FFF8F0; color: var(--chai); display: grid; place-items: center; }
+    .hero-alt { margin: 0 0 14px; font-size: 16.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+    .hero-alt a { font-weight: 700; }
+
+    /* The player: the tour's start screen, as a big video you can't miss. The whole card is the link. */
+    .player { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
+      aspect-ratio: 16 / 11; padding: 28px 22px 34px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #F3ECE0; isolation: isolate;
+      background: radial-gradient(120% 90% at 50% 110%, #5A2E16 0%, transparent 60%), linear-gradient(160deg, #1B1C2B, #0E0F17 70%);
+      box-shadow: 0 30px 70px -30px rgba(20, 16, 12, .7), 0 0 0 1px rgba(255, 255, 255, .06) inset; }
+    .player:hover, .player:focus-visible { color: #F3ECE0; }
+    .pl-shots { position: absolute; inset: 0; z-index: -1; opacity: .2; }
+    .pl-shots img { position: absolute; width: 24%; height: auto; border-radius: 14px; top: 16%; filter: saturate(.7); }
+    .pl-s0 { left: 4%; transform: rotate(-9deg); } .pl-s1 { left: 38%; top: 50% !important; transform: rotate(3deg); } .pl-s2 { right: 4%; transform: rotate(8deg); }
+    .pl-top { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; font: 800 12.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #E9B13A; }
+    .pl-len { color: #CFC6B8; letter-spacing: 0; font-weight: 700; background: rgba(0, 0, 0, .45); padding: 3px 8px; border-radius: 6px; }
+    .pl-title { font: 800 clamp(24px, 3vw, 36px)/1.12 var(--serif); max-width: 15ch; text-wrap: balance; }
+    .pl-title em { font-style: normal; color: #FFC66B; }
+    .pl-btn { width: 92px; height: 92px; border-radius: 50%; background: #F0A04B; color: #2A1B12; display: grid; place-items: center;
+      box-shadow: 0 0 0 10px rgba(240, 160, 75, .18), 0 18px 40px rgba(240, 160, 75, .4); transition: transform .2s ease; }
+    .pl-btn svg { width: 44px; height: 44px; margin-left: 6px; }
+    .player:hover .pl-btn, .player:focus-visible .pl-btn { transform: scale(1.07); }
+    .pl-cap { font: 700 15px var(--sans); color: #CFC6B8; }
+    .pl-bar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+    .pl-bar i { display: block; width: 0; height: 100%; background: #F0A04B; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-btn { animation: plBeat 2.4s ease-in-out infinite; }
+      @keyframes plBeat { 50% { box-shadow: 0 0 0 20px rgba(240, 160, 75, .07), 0 18px 40px rgba(240, 160, 75, .4); } }
+    }
+    @media (prefers-reduced-motion: reduce) { .pl-btn { transition: none; } .player:hover .pl-btn { transform: none; } }
+    @media (max-width: 860px) {
+      .hero { padding-top: 22px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      /* Phones: title, then the player straight away (the one big thing to press), then a line on what it is. */
+      .hero-text { display: contents; }
+      .hero-text .kick { order: 1; margin-bottom: -10px; } .hero h1 { order: 2; font-size: clamp(34px, 9vw, 48px); margin: 0; }
+      .player { order: 3; aspect-ratio: auto; min-height: min(72vw, 420px); padding: 44px 18px 40px; }
+      .hero .lede { order: 4; font-size: 17px; margin: 0; }
+      .hero-ctas { display: none; }
+      .hero-alt { order: 5; } .hero .ticks { order: 6; }
+      .pl-btn { width: 112px; height: 112px; } .pl-btn svg { width: 54px; height: 54px; }
+      .pl-shots img { width: 30%; }
+    }
 
     .nums { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
     .nums ul { list-style: none; margin: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
