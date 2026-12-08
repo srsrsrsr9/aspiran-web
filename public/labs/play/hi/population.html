@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>जनसंख्या लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA India's population pyramid rolled forward: fertility and longevity reshape it, opening and closing the demographic dividend
+   PICTURE an age-sex pyramid (men left, women right), working ages highlighted, with a small line of the working-age share over time */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:22px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:600 16px Mukta,Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:9px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.ro b{font:800 21px/1.2 Mukta,"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{padding:7px 10px}.ro b{font-size:18px}.ro small{font-size:12px}h1{font-size:27px}header.top p{font-size:15px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:8px 28px;align-items:start}
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,5/4);border-radius:14px;overflow:hidden;background:var(--sbg,var(--panel));touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Mukta,Inter,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px;color:var(--mute)}
+.lg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{margin-top:10px}
+.bar .scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.play{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--acc);border-color:var(--acc);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .ro{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.grp .sl+.sl{margin-top:2px}
+.grp .seg+.sl,.grp .sl+.seg{margin-top:8px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.kv .t{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tb td,table.tb th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tb th{font-size:13px;color:var(--mute);font-weight:600}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+
+.stage{--sbg:#fbfaf6}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">भारत की जनसंख्या का आकार कैसे बदलेगा?</h1>
+  <p>2011 की जनगणना से शुरू कीजिए और आगे बढ़िए। कम जन्म पिरामिड के आधार को पतला करते हैं; लंबी आयु शीर्ष को चौड़ा करती है; बीच में कामकाजी आयु के लोगों का उभार जनसांख्यिकीय लाभांश है। प्रजनन दर और जीवन प्रत्याशा तय कीजिए और दशकों को बीतते देखिए।</p>
+  <div class="pre" id="pre"></div>
+</header>
+
+<section class="wrap main">
+  <div class="pic">
+    <div class="stage" style="--ar:1/1"><svg id="v" role="img" aria-label="आयु और लिंग के अनुसार जनसंख्या पिरामिड"></svg></div>
+    <div class="lg"><span style="--c:#2a6fb0">पुरुष</span><span style="--c:#c2412d">महिलाएँ</span><span style="--c:#e9e2c9">कामकाजी आयु 15–64</span></div>
+    <div class="bar"><div class="scrub"><button class="play" id="play" aria-label="चलाएँ"></button><div class="sl"><label for="yi">वर्ष</label><output id="oY"></output><input type="range" id="yi" min="0" max="18" step="1"></div></div></div>
+  </div>
+  <div class="side">
+    <div class="ro" id="ro"></div>
+    <div class="grp" data-tab="जन्म" data-icon="sliders">
+      <h3>जन्म</h3>
+      <div class="sl"><label for="tfr">कुल प्रजनन दर</label><output id="oTfr"></output><input type="range" id="tfr" min="1" max="6.5" step="0.1"><span class="d">एक महिला के जीवनकाल में बच्चे। 2.1 प्रतिस्थापन स्तर है</span></div>
+      <div class="sl"><label for="srb">प्रति 100 लड़कियों पर जन्मे लड़के</label><output id="oSrb"></output><input type="range" id="srb" min="103" max="118" step="1"><span class="d">प्राकृतिक रूप से लगभग 105। अधिक मान का अर्थ है लिंग-चयनात्मक गर्भपात</span></div>
+    </div>
+    <div class="grp" data-tab="जीवनकाल" data-icon="target">
+      <h3>मृत्यु</h3>
+      <div class="sl"><label for="e0">जन्म के समय जीवन प्रत्याशा</label><output id="oE0"></output><input type="range" id="e0" min="35" max="85" step="1"></div>
+      <p class="note" id="stage"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>क्या हो रहा है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="cap"></span></h2><ul class="ch" id="chl"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>अभ्यास प्रश्न</h3><p>भारत की TFR घटकर 2.0 हो गई है, फिर भी उसकी जनसंख्या दशकों तक बढ़ती रहेगी। जनसंख्या संवेग (मोमेंटम) को समझाइए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>"जनसांख्यिकीय लाभांश एक अवसर की खिड़की है, निश्चित लाभ नहीं।" भारत के श्रम बाज़ार के संदर्भ में चर्चा कीजिए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>जन्म के समय विषम लिंगानुपात के सामाजिक और आर्थिक परिणाम क्या हैं?</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">यह एक शिक्षण प्रक्षेपण है। पाँच-वर्षीय आयु समूहों में शुरुआती जनसंख्या 2011 की जनगणना से पूर्णांकित है (लगभग 121 करोड़)। हर कदम लोगों की आयु पाँच वर्ष बढ़ाता है, चुनी गई जीवन प्रत्याशा से मेल खाती एक सरल मॉडल जीवन तालिका से मृत्यु दरें लगाता है, और 15–49 वर्ष की महिलाओं से चुनी गई प्रजनन दर पर जन्म जोड़ता है। प्रवास को नहीं गिना गया है और सेटिंग स्थिर रखी गई हैं, इसलिए यह पूर्वानुमान नहीं है। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+/* Aspiran lab runtime: small helpers shared by batch-3 labs */
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const L3={
+  done:new Set(),
+  ro(items){$('ro').innerHTML=items.map(x=>'<div><small>'+x[0]+'</small><b'+(x[2]?' class="bad"':'')+'>'+x[1]+'</b></div>').join('');},
+  why(list){$('why').innerHTML=list.filter(Boolean).map(t=>'<li>'+t+'</li>').join('');},
+  checks(CH){CH.forEach((c,k)=>{try{if(c[2]())L3.done.add(k);}catch(e){}});
+    $('chl').innerHTML=CH.map((c,k)=>'<li class="'+(L3.done.has(k)?'done':'')+'">'+tick(L3.done.has(k))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+    $('chN').textContent=CH.length+' में से '+L3.done.size+' पूरे';},
+  presets(PRE,apply,cur){const el=$('pre');if(!el)return;el.innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{apply(b.dataset.k);});},
+  mark(id,attr,val){const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)));},
+  cards(CARDS){$('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]?'<button data-i="'+k+'">दिखाइए</button>':'')+'</div>').join('');
+    $('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();if(!document.documentElement.classList.contains('pa-on'))document.querySelector('.main').scrollIntoView({behavior:'smooth'});});},
+  slider(id,on){const el=$(id);el.addEventListener('input',()=>on(+el.value));},
+  seg(id,attr,on){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset[attr]));},
+  out(id,v){const el=$(id);if(el)el.textContent=v;},
+  set(id,v){const el=$(id);if(el&&+el.value!==+v)el.value=v;},
+  dims(id,min=340,max=560){const r=$(id).getBoundingClientRect();const w=r.width||500,h=r.height||400;const W=Math.round(clamp(w,min,max));return [W,Math.round(clamp(W*h/w,W*0.45,W*1.6))];},
+  onSize(id,fn){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(fn,30);}).observe($(id));},
+  svg(id,w,h,inner){const s=$(id);s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=inner;},
+  t(x,y,s,o={}){return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||15)+'"'+(o.w?' font-weight="'+o.w+'"':'')+' fill="'+(o.c||'currentColor')+'"'+(o.halo?' paint-order="stroke" stroke="'+o.halo+'" stroke-width="4" stroke-linejoin="round"':'')+(o.op?' opacity="'+o.op+'"':'')+'>'+s+'</text>';},
+  play(btn,step,ms=60){let tm=null;const ico=on=>btn.innerHTML=on?'<svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg>':'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>';
+    ico(false);const stop=()=>{clearInterval(tm);tm=null;ico(false);btn.setAttribute('aria-label','चलाएँ');};
+    btn.onclick=()=>{if(tm){stop();return;}ico(true);btn.setAttribute('aria-label','रोकें');tm=setInterval(()=>{if(step()===false)stop();},ms);};return {stop};}
+};
+
+{
+const P0=[112,126,132,121,111,103,89,84,72,63,51,40,35,26,18,9,9];/* millions, 2011 */
+const AG=['0–4','5–9','10–14','15–19','20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–64','65–69','70–74','75–79','80+'];
+const S={tfr:2.0,e0:70,srb:108,yi:4,pre:'now'};
+const PRE={now:['आज का भारत',{tfr:2.0,e0:70,srb:108}],high:['उच्च प्रजनन, जैसे बिहार',{tfr:3.0,e0:69,srb:108}],kerala:['निम्न प्रजनन, जैसे केरल',{tfr:1.6,e0:75,srb:105}],japan:['बहुत निम्न, जैसे जापान',{tfr:1.3,e0:84,srb:105}],pre:['संक्रमण से पहले',{tfr:6,e0:35,srb:105}],skew:['प्रबल पुत्र वरीयता',{tfr:2,e0:70,srb:116}]};
+function lifeTable(e0){
+  /* hazard: infant term + Gompertz. find alpha so that e0 matches */
+  const beta=clamp((80-e0)/45,0,1)*0.06+0.003;
+  const ex=a=>{let l=1,e=0;for(let x=0;x<110;x++){const mu=(x<1?beta*1.8:x<5?beta*0.25:0)+a*Math.exp(0.088*x);const q=1-Math.exp(-mu);e+=l*(1-q/2);l*=1-q;}return e;};
+  let lo=1e-7,hi=0.05;for(let i=0;i<50;i++){const m=Math.sqrt(lo*hi);if(ex(m)>e0)lo=m;else hi=m;}const a=Math.sqrt(lo*hi);
+  const l=[1];for(let x=0;x<115;x++){const mu=(x<1?beta*1.8:x<5?beta*0.25:0)+a*Math.exp(0.088*x);l.push(l[x]*Math.exp(-mu));}
+  const L=g=>{let s=0;for(let x=g*5;x<(g===16?115:g*5+5);x++)s+=(l[x]+l[x+1])/2;return s;};
+  const Ls=AG.map((_,g)=>L(g));const surv=Ls.map((v,g)=>g<16?(g===15?Ls[16]/(Ls[15]+Ls[16]):Ls[g+1]/v):Ls[16]/(Ls[15]+Ls[16]));
+  return {surv,sb:Ls[0]/5};
+}
+function project(){
+  const lt=lifeTable(S.e0);const fM=0.515,fF=0.485;
+  let m=P0.map(v=>v*fM),f=P0.map(v=>v*fF);const out=[{m:m.slice(),f:f.slice()}];
+  const asfr=[0,0,0,0.11,0.30,0.29,0.18,0.08,0.03,0.01];/* shares of TFR by group 15-19..45-49, sums 1 with index offset */
+  const pb=100/(100+S.srb);
+  for(let t=1;t<=18;t++){
+    /* births over five years */
+    let B=0;for(let g=3;g<=9;g++){const w=(f[g]+(g>3?0:0));B+=w*S.tfr*asfr[g]/5*5;}
+    /* use mid-period women: average of start and survivors */
+    const nm=new Array(17).fill(0),nf=new Array(17).fill(0);
+    for(let g=0;g<16;g++){const s=lt.surv[g];if(g===15){nm[16]+=(m[15]+m[16])*s;nf[16]+=(f[15]+f[16])*s;}else{nm[g+1]=m[g]*s;nf[g+1]=f[g]*s;}}
+    nm[0]=B*(1-pb)*lt.sb*0.98;nf[0]=B*pb*lt.sb*0.98;
+    m=nm;f=nf;out.push({m:m.slice(),f:f.slice()});
+  }
+  return out;
+}
+let PR,M;
+function stats(p){const tot=p.m.reduce((a,b)=>a+b,0)+p.f.reduce((a,b)=>a+b,0);const sum=(a,b)=>{let s=0;for(let g=a;g<=b;g++)s+=p.m[g]+p.f[g];return s;};
+  const kid=sum(0,2),work=sum(3,12),old=sum(13,16);let c=0,med=0;for(let g=0;g<17;g++){const v=p.m[g]+p.f[g];if(c+v>=tot/2){med=g*5+5*(tot/2-c)/v;break;}c+=v;}
+  return {tot,kid,work,old,dep:(kid+old)/work*100,ws:work/tot*100,med,sr:p.f.reduce((a,b)=>a+b,0)/p.m.reduce((a,b)=>a+b,0)*1000,cr:p.f.slice(0,2).reduce((a,b)=>a+b,0)/p.m.slice(0,2).reduce((a,b)=>a+b,0)*1000};}
+function draw(){
+  const [W,H]=L3.dims('v');const p=PR[S.yi];const top=48,bot=H-26,rowH=(bot-top)/17,cx=W/2,lab=30;
+  const mx=Math.max(70,...p.m,...p.f,...PR[0].m,...PR[0].f);const sc=(W/2-lab-14)/mx;
+  let s='<rect width="'+W+'" height="'+H+'" fill="#fbfaf6"/>';
+  s+='<rect x="0" y="'+(top+rowH*(16-12))+'" width="'+W+'" height="'+(rowH*10)+'" fill="#e9e2c9" opacity=".6"/>';
+  for(let g=0;g<17;g++){const y=top+rowH*(16-g);const wm=p.m[g]*sc,wf=p.f[g]*sc;
+    s+='<rect x="'+(cx-lab-wm).toFixed(1)+'" y="'+(y+1).toFixed(1)+'" width="'+wm.toFixed(1)+'" height="'+(rowH-2).toFixed(1)+'" fill="#2a6fb0"/>';
+    s+='<rect x="'+(cx+lab).toFixed(1)+'" y="'+(y+1).toFixed(1)+'" width="'+wf.toFixed(1)+'" height="'+(rowH-2).toFixed(1)+'" fill="#c2412d"/>';
+    if(g%2===0||rowH>16)s+=L3.t(cx,y+rowH/2+4,g===16?'80+':String(g*5),{fs:Math.min(12.5,rowH*0.8),a:'middle',op:.75});
+    /* 2011 outline */
+    const o=PR[0];s+='<rect x="'+(cx-lab-o.m[g]*sc).toFixed(1)+'" y="'+(y+1).toFixed(1)+'" width="'+(o.m[g]*sc).toFixed(1)+'" height="'+(rowH-2).toFixed(1)+'" fill="none" stroke="#13171c" stroke-opacity=".35" stroke-dasharray="3 2"/><rect x="'+(cx+lab).toFixed(1)+'" y="'+(y+1).toFixed(1)+'" width="'+(o.f[g]*sc).toFixed(1)+'" height="'+(rowH-2).toFixed(1)+'" fill="none" stroke="#13171c" stroke-opacity=".35" stroke-dasharray="3 2"/>';}
+  s+=L3.t(12,22,'पुरुष',{fs:14,w:700,c:'#2a6fb0'})+L3.t(W-12,22,'महिलाएँ',{fs:14,w:700,c:'#c2412d',a:'end'})+L3.t(cx,22,String(2011+S.yi*5),{fs:20,w:800,a:'middle'})+L3.t(cx,38,'धराशायी रेखा: 2011',{fs:11.5,a:'middle',op:.6});
+  const st=mx>300?200:mx>150?100:mx>90?50:25;[0,st,st*2].forEach(v=>{if(v*sc>W/2-lab-10)return;s+=L3.t(cx-lab-v*sc,bot+16,v?v+'m':'0',{fs:11.5,a:'middle',op:.6})+L3.t(cx+lab+v*sc,bot+16,v?v+'m':'0',{fs:11.5,a:'middle',op:.6});});
+  /* sparkline of working-age share */
+  const gx=W-112,gy=top+4,gw=96,gh=34;const ws=PR.map(q=>stats(q).ws);const lo=50,hi=72;
+  s+='<rect x="'+(gx-6)+'" y="'+(gy-4)+'" width="'+(gw+12)+'" height="'+(gh+22)+'" rx="6" fill="#fff" stroke="#e2ddcc"/>';
+  let d='';ws.forEach((v,i)=>d+=(i?'L':'M')+(gx+gw*i/18).toFixed(1)+' '+(gy+gh*(1-(clamp(v,lo,hi)-lo)/(hi-lo))).toFixed(1));s+='<path d="'+d+'" fill="none" stroke="#7a6a3a" stroke-width="2"/><circle cx="'+(gx+gw*S.yi/18)+'" cy="'+(gy+gh*(1-(clamp(ws[S.yi],lo,hi)-lo)/(hi-lo)))+'" r="3.5" fill="#e0532b"/>'+L3.t(gx,gy+gh+13,'कामकाजी आयु का हिस्सा',{fs:11,op:.75});
+  L3.svg('v',W,H,s);
+}
+function render(){
+  PR=project();const st=stats(PR[S.yi]),s0=stats(PR[0]);M=st;M.series=PR.map(stats);
+  const peakI=M.series.reduce((b,x,i,a)=>x.tot>a[b].tot?i:b,0);M.peakYear=2011+peakI*5;M.peakPop=M.series[peakI].tot;
+  L3.ro([['जनसंख्या',Math.round(st.tot/10)+' करोड़'],['माध्य आयु',st.med.toFixed(1)+' वर्ष'],['निर्भरता अनुपात',Math.round(st.dep)+' प्रति 100 कामगार',st.dep>65],['प्रति 1,000 लड़कों पर लड़कियाँ (0–9)',Math.round(st.cr),st.cr<920]]);
+  const y=2011+S.yi*5;
+  $('title').textContent=S.tfr<2.1&&M.peakYear<2101?'भारत की जनसंख्या लगभग '+M.peakYear+' में '+Math.round(M.peakPop/10)+' करोड़ पर शिखर छूती है':S.tfr>=2.1?S.tfr.toFixed(1)+' प्रजनन दर पर जनसंख्या बढ़ती रहती है':y+': '+Math.round(st.tot/10)+' करोड़ लोग';
+  L3.out('oY',y);L3.out('oTfr',S.tfr.toFixed(1));L3.out('oE0',S.e0+' वर्ष');L3.out('oSrb',S.srb);
+  ['tfr','e0','srb','yi'].forEach(k=>L3.set(k,S[k]));L3.mark('pre','k',S.pre);
+  const stg=S.tfr>=4.5&&S.e0<45?'चरण 1: ऊँची जन्म दर और ऊँची मृत्यु दर, कम वृद्धि':S.tfr>=4&&S.e0>=45?'चरण 2: पहले मृत्यु दर घटती है, जन्म दर ऊँची रहती है: तेज़ वृद्धि':S.tfr>2.2?'चरण 3: जन्म दर घट रही है, वृद्धि धीमी':S.tfr>=1.8?'चरण 4: कम जन्म और कम मृत्यु, स्थिर':'चरण 5: जन्म दर प्रतिस्थापन से नीचे, अंततः गिरावट';
+  $('stage').textContent='जनसांख्यिकीय संक्रमण: '+stg+'.';
+  const winStart=M.series.findIndex(x=>x.dep<50);
+  L3.why([
+    y+' में कामकाजी आयु के हर 100 लोगों पर '+Math.round(st.dep)+' बच्चे और बुज़ुर्ग हैं। यह अनुपात कम हो तो देश में हर आश्रित पर ज़्यादा कमाने वाले होते हैं: यही जनसांख्यिकीय लाभांश है।'+(winStart>=0?' यहाँ यह लगभग '+(2011+winStart*5)+' में 50 से नीचे आता है।':''),
+    S.tfr<2.1?S.tfr.toFixed(1)+' की प्रजनन दर प्रतिस्थापन स्तर (2.1) से नीचे है, फिर भी जनसंख्या कुछ समय तक बढ़ती है: पहले पैदा हुए बड़े समूह अब बच्चों को जन्म दे रहे हैं। यही जनसंख्या संवेग है।':'प्रति महिला '+S.tfr.toFixed(1)+' बच्चों पर हर पीढ़ी पिछली से बड़ी होती है।',
+    st.med>35?'माध्य आयु बढ़कर '+st.med.toFixed(0)+' वर्ष हो जाती है। बूढ़ी होती जनसंख्या का अर्थ है ज़्यादा पेंशन और स्वास्थ्य सेवा, और कम युवा कामगार: भारत के दक्षिणी राज्य इस चरण में सबसे पहले पहुँचेंगे।':null,
+    S.srb>107?'प्रति 100 लड़कियों पर '+S.srb+' लड़के पैदा होने से बाल लिंगानुपात घटकर प्रति 1,000 लड़कों पर '+Math.round(st.cr)+' लड़कियाँ रह जाता है। बीस वर्ष बाद यह दुल्हनों की कमी बन जाता है।':null,
+    S.e0<50?'जीवन प्रत्याशा केवल '+S.e0+' वर्ष होने पर बहुत से बच्चे कम उम्र में मर जाते हैं, इसलिए परिवार ज़्यादा बच्चे पैदा करते हैं: इसीलिए प्रजनन दर मृत्यु दर घटने के बाद ही घटी।':null]);
+  L3.checks(CH);draw();
+}
+const CH=[
+ ['शिखर और गिरावट देखिए','जनसंख्या को 2101 से पहले शिखर पर पहुँचाइए।',()=>M.peakYear<2101&&M.series[18].tot<M.peakPop*0.97],
+ ['संवेग दिखाइए','प्रजनन दर 2.1 से कम, फिर भी 2041 में 2011 से अधिक लोग।',()=>S.tfr<2.1&&M.series[6].tot>M.series[0].tot],
+ ['200 करोड़ के पार','2101 तक।',()=>M.series[18].tot>2000],
+ ['पिरामिड को स्तंभ में बदलिए','माध्य आयु 45 से अधिक।',()=>M.med>45],
+ ['बाल लिंगानुपात 900 से नीचे ले जाइए','',()=>M.cr<900],
+ ['लाभांश की खिड़की खोजिए','दिखाए गए वर्ष में निर्भरता 50 से कम।',()=>M.dep<50]];
+L3.cards([
+ ['प्रतिस्थापन स्तर','लगभग 2.1 की TFR लंबे समय में जनसंख्या को स्थिर रखती है (2 से थोड़ा अधिक, क्योंकि कुछ बच्चों की मृत्यु हो जाती है और लड़के थोड़े अधिक पैदा होते हैं)। NFHS-5 (2019–21) में भारत 2.0 पर पहुँच गया।',()=>set('now')],
+ ['राज्यों में अंतर','बिहार (लगभग 3.0), उत्तर प्रदेश और मेघालय प्रतिस्थापन स्तर से ऊपर हैं; केरल, तमिलनाडु, पंजाब और पश्चिम बंगाल इससे काफ़ी नीचे, लगभग 1.6–1.8 पर हैं।',()=>set('high')],
+ ['जनसांख्यिकीय लाभांश','भारत में कामकाजी आयु का हिस्सा लगभग 2040 के दशक तक ऊँचा रहेगा। लाभ के लिए रोज़गार, कौशल और महिलाओं की भागीदारी चाहिए: विश्व मानकों पर महिला श्रम बल भागीदारी कम है।',null],
+ ['जन्म के समय लिंगानुपात','2011 की जनगणना में बाल लिंगानुपात प्रति 1,000 लड़कों पर 918 लड़कियाँ था। PCPNDT अधिनियम (1994) लिंग चयन पर रोक लगाता है; बेटी बचाओ बेटी पढ़ाओ (2015) सबसे ख़राब अनुपात वाले ज़िलों पर ध्यान देता है।',()=>set('skew')],
+ ['जनसांख्यिकीय संक्रमण मॉडल','चरण 1 में जन्म और मृत्यु दर ऊँची; चरण 2 में मृत्यु दर घटती है; चरण 3 में जन्म दर घटती है; चरण 4 में दोनों कम। भारत चरण 3 से चरण 4 की ओर बढ़ रहा है।',()=>set('pre')]]);
+function set(k){Object.assign(S,PRE[k][1]);S.pre=k;render();}
+L3.presets(PRE,set);
+['tfr','e0','srb','yi'].forEach(k=>L3.slider(k,v=>{S[k]=v;if(k!=='yi')S.pre='';render();}));
+L3.play($('play'),()=>{S.yi=S.yi>=18?0:S.yi+1;render();},450);
+L3.onSize('v',draw);
+render();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})((()=>{const P=window.PA_OVR||{};
+const grps=[...document.querySelectorAll('.side .grp[data-tab]')];
+const tabs=grps.map(e=>({label:e.dataset.tab,icon:e.dataset.icon||'sliders',items:[()=>e]}));
+const pre=document.getElementById('pre');
+if(pre&&pre.children.length&&!P.noPre)tabs.push({label:P.preLabel||'परिदृश्य',icon:'calendar',title:P.preTitle||'वास्तविक मामले और परिदृश्य',items:['#pre']});
+tabs.push({label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']});
+tabs.push({label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']});
+const pic=['.pic .stage'];if(document.querySelector('.pic .lg'))pic.push('.pic .lg');
+return Object.assign({title:document.title,picture:pic,float:['#ro'],floatAt:'strip',bar:document.querySelector('.pic .bar')?'.pic .bar':null,reveal:'#pre button,#cards button',tabs,
+ css:`#pa .pa-stage>.pa-multi{padding:0;gap:0}#pa .pa-stage .stage{aspect-ratio:auto!important;border-radius:0;flex:1 1 0;min-height:0}#pa .pa-stage .lg{flex:0 0 auto!important;padding:4px 12px 6px;margin:0;font-size:12.5px;gap:2px 10px;background:var(--bg)}#pa .pa-pane .pre{margin:0}#pa .pa-bar .bar{margin:0}`+(P.css||'')},P.cfg||{});})());
+</script><!--/PHONE-->
+</body>
+</html>

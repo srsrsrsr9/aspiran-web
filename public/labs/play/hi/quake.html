@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>भूकंप और प्लेट लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool from the Aspiran lab series, exact and calm
+   IDEA a seismologist's cut-away Earth with ray paths, plus a geology textbook block diagram you can assemble
+   PICTURE 1 layered Earth with P and S rays bending, shadow zones lit on the surface; PICTURE 2 a cross-section of two plates meeting
+   COLOUR rock and magma: basalt grey crust, mantle ochre, core orange and gold, deep space ground; vermilion accent for S waves and choices
+   TYPE Inter Tight 800 + Inter
+   LAYOUT laptop: globe left, controls and seismograph table right; plate builder below with picture left, notes right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a171e);--ink:light-dark(#0f1f28,#e6edf1);--mute:light-dark(#4f616b,#9fb2bc);--panel:light-dark(#f1f5f6,#10232c);--line:light-dark(#d5dfe3,#244452);--acc:#e0532b;--sea:#16496b;--seaink:light-dark(#16496b,#7cc0e4);--p:light-dark(#1d6fb8,#8fd3f4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+header.top p{color:var(--mute);max-width:60ch;margin-top:8px}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro>div{background:var(--bg);padding:10px 14px}
+.ro b{display:block;font:800 clamp(19px,2.2vw,26px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ro span{font-size:13px;color:var(--mute)}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding-bottom:28px}
+.stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#13283a,#070f18 75%);touch-action:manipulation}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+svg text{fill:#fff;paint-order:stroke;stroke:rgba(6,14,24,.85);stroke-width:var(--halo,3px);stroke-linejoin:round;font-family:Mukta,Inter,sans-serif;font-weight:600}
+svg .dim{fill:#d9e4ea;font-weight:500}
+.tip{position:absolute;left:12px;bottom:10px;font-size:13px;color:#e0ebf1;background:rgba(6,14,24,.65);padding:4px 8px;border-radius:6px;pointer-events:none}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px}
+.scrub output{font:700 16px Mukta,"Inter Tight",sans-serif;white-space:nowrap;min-width:5.5em;text-align:right}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--seaink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.play{width:48px;height:48px;border-radius:50%;padding:0;background:var(--acc);border-color:var(--acc);color:#fff;display:grid;place-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seaink) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.deck{display:flex;flex-direction:column;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .sh{color:var(--acc);font-weight:600}
+.k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.k i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:3px;margin-right:5px}
+.band2{background:var(--panel);border-block:1px solid var(--line);padding-block:clamp(28px,4vw,52px)}
+.pb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.pstage{position:relative;width:100%;aspect-ratio:1000/430;border-radius:14px;overflow:hidden;background:#cfe4ef}
+.pstage svg{position:absolute;inset:0;width:100%;height:100%}
+.pnote b{font:800 22px/1.15 Mukta,"Inter Tight",sans-serif;display:block;margin-bottom:6px;letter-spacing:-.01em}
+.pnote ul{margin:8px 0 0;padding-left:18px}
+.pnote li{margin-bottom:6px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ex span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:14px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:36px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card h2{margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute)}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:var(--sea);color:#eaf4fa;padding-block:clamp(28px,4vw,56px)}
+.lens .wrap>p{color:#bcd9ea;max-width:70ch;margin:8px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.concept{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.concept p{font-size:15px;color:#d5e7f1;flex:1}
+.concept button{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:40px}
+.concept button:hover{background:rgba(255,255,255,.12)}
+.qs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.lab,.pb{grid-template-columns:minmax(0,1fr)}header.top{grid-template-columns:minmax(0,1fr)}.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ro{position:sticky;top:0;z-index:5}.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.deck{display:flex}.ro>div{padding:8px 10px}.ro b{font-size:18px}.pstage{aspect-ratio:1000/640}}
+
+/* mobile pass: compact sticky readouts */
+@media(max-width:620px){.ro{box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.ro>div{padding:6px 8px}.ro span{font-size:12px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ro b{font-size:18px;margin:1px 0}.ro b~span:not(:has(.cat,.bad)){display:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div>
+    <h1>भूकंप और प्लेट लैब</h1>
+    <p>पृथ्वी पर कहीं भी भूकंप लाइए और उसकी P और S तरंगों को भूपर्पटी, मैंटल और क्रोड से गुज़रते देखिए। फिर कोई भी प्लेट सीमा बनाइए और देखिए कि वह कौन-सी भू-आकृतियाँ बनाती है।</p>
+  </div>
+  <div class="ro" aria-live="polite">
+    <div><span>P-तरंग छाया क्षेत्र</span><b id="rP">103°–142°</b><span>अधिकेंद्र से</span></div>
+    <div><span>S-तरंग छाया क्षेत्र</span><b id="rS">103° से आगे</b><span id="rSt">क्रोड से कोई S नहीं</span></div>
+    <div><span>बीता समय</span><b id="rT">0 मिनट</b><span id="rTt">भूकंप के बाद से</span></div>
+  </div>
+</header>
+
+<main class="lab wrap">
+  <section>
+    <div class="stage" id="stage"><svg id="e" viewBox="0 0 600 600" role="img" aria-label="भूकंपीय किरण पथों के साथ पृथ्वी का अनुप्रस्थ काट। अधिकेंद्र बदलने के लिए सतह पर टैप कीजिए।"></svg><div class="tip">अधिकेंद्र बदलने के लिए पृथ्वी पर कहीं भी टैप कीजिए</div></div>
+    <div class="scrub">
+      <button class="play" id="play" aria-label="तरंगें चलाएँ"><svg width="20" height="20" viewBox="0 0 20 20" id="playIco"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+      <input type="range" id="t" min="0" max="26" step="0.1" value="26" aria-label="भूकंप के बाद के मिनट">
+      <output id="oT">26 मिनट</output>
+    </div>
+  </section>
+  <aside class="deck">
+    <div class="grp">
+      <h3>तरंगें</h3>
+      <div class="seg" id="waves"><button data-w="P" aria-pressed="true">P तरंगें</button><button data-w="S" aria-pressed="true">S तरंगें</button></div>
+      <div class="k"><span><i style="background:#8fd3f4"></i>P: धक्का-खिंचाव, ठोस और द्रव दोनों से होकर</span><span><i style="background:#ff6b3d"></i>S: अपरूपण, केवल ठोस से होकर</span></div>
+    </div>
+    <div class="grp">
+      <h3>पृथ्वी का भीतरी भाग</h3>
+      <div class="seg" id="model"><button data-m="real" aria-pressed="true">वास्तविक पृथ्वी</button><button data-m="solid" aria-pressed="false">बाह्य क्रोड ठोस</button><button data-m="uniform" aria-pressed="false">पूरी पृथ्वी एक ही चट्टान</button></div>
+    </div>
+    <div class="grp">
+      <h3>भूकंपलेखी क्या दर्ज करते हैं</h3>
+      <table><thead><tr><th>दूरी</th><th style="text-align:right">P पहुँचती है</th><th style="text-align:right">S पहुँचती है</th></tr></thead><tbody id="tab"></tbody></table>
+      <p class="sub" style="margin-top:8px">P और S के पहुँचने का अंतर दूरी के साथ बढ़ता है, इसलिए तीन केंद्र मिलकर अधिकेंद्र का पता लगा सकते हैं।</p>
+    </div>
+  </aside>
+</main>
+
+<section class="band2">
+  <div class="wrap">
+    <h2>प्लेट सीमा बनाइए</h2>
+    <div class="seg" id="ptype" style="margin-top:14px"></div>
+    <div class="seg" id="pmove" style="margin-top:8px"></div>
+    <div class="pb">
+      <div class="pstage" id="pstage"><svg id="pl" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="प्लेट सीमा का अनुप्रस्थ काट"></svg></div>
+      <div class="pnote" id="pnote"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>तरंगें ऐसा व्यवहार क्यों करती हैं</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="sub"></span></h2><ul class="ch" id="ch"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से: आठ विचार जो यह लैब दिखाती है</h2>
+    <p>हर बटन लैब को वह विचार दिखाने पर ले जाता है।</p>
+    <div class="cgrid" id="concepts"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<p class="foot wrap">एक शिक्षण मॉडल। तरंगों की गति मानक पृथ्वी मॉडल को सरल सीधी रेखा वाले खंडों में अपनाती है (मैंटल में P लगभग 8 से 13.7 किमी/से, बाह्य क्रोड में 8 से 10.3 किमी/से); भूपर्पटी को दिखाने के लिए असल से मोटा खींचा गया है। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,f1=v=>v.toFixed(1);
+const RE=6371,RC=3480,RI=1221;
+const S={epi:0,t:26,P:true,Sw:true,model:'real',pt:'oc',pm:'con',done:new Set(),moved:false};
+/* velocity models, km/s */
+function vel(r,type){
+  const m=S.model;
+  if(m==='uniform')return type==='P'?10:5.5;
+  if(r>RC){const d=RE-r;if(d<660){const f=d/660;return type==='P'?8+4.2*f:4.5+2.1*f;}const f=(d-660)/(RE-RC-660);return type==='P'?12.2+1.5*f:6.6+0.7*f;}
+  if(r>RI){if(m==='solid')return type==='P'?13.8+0.4*(RC-r)/(RC-RI):7.3;const f=(RC-r)/(RC-RI);return type==='P'?8.0+2.3*f:0;}
+  return type==='P'?11.1:3.6;
+}
+/* trace a ray by conserving the ray parameter p=r sin(i)/v */
+function trace(i0,type){
+  const v0=vel(RE-1,type),p=RE*Math.sin(rad(i0))/v0;
+  let r=RE-1,D=0,t=0,down=true;const pts=[[r,D,0]];
+  for(let n=0;n<20000;n++){
+    const v=vel(r,type),ds=Math.min(25,Math.max(2,r*0.03));
+    if(v<=0)return {pts,stop:true,D,t};
+    let s=p*v/r;
+    if(s>=1){if(down){down=false;s=0.9999;}else s=0.9999;}
+    const c=Math.sqrt(1-s*s);
+    const rn=r+(down?-1:1)*c*ds;
+    /* entering a layer where the ray cannot go (reflection) */
+    const vn=vel(clamp(rn,1,RE),type);
+    if(down&&vn<=0){return {pts,stop:true,D,t};}
+    if(down&&p*vn/Math.max(rn,1)>=1&&rn<RC&&r>=RC){down=false;continue;}
+    D+=s/r*ds;t+=ds/v;r=rn;
+    if(r<=1){r=1;down=false;}
+    pts.push([r,D,t]);
+    if(!down&&r>=RE){pts[pts.length-1][0]=RE;let dd=deg(D)%360;if(dd>180)dd=360-dd;return {pts,stop:false,D:dd,t};}
+  }
+  return {pts,stop:true,D:deg(D),t};
+}
+let RAYS={P:[],S:[]};
+function compute(){
+  RAYS={P:[],S:[]};
+  for(const type of ['P','S']){for(let a=1;a<=88;a+=1.2){const r=trace(a,type);r.a=a;RAYS[type].push(r);}}
+}
+/* shadow zones from arrivals */
+function shadow(type){
+  const arr=RAYS[type].filter(r=>!r.stop).map(r=>r.D).filter(d=>d<=180).sort((a,b)=>a-b);
+  if(!arr.length)return null;
+  let best=null;
+  for(let i=0;i<arr.length-1;i++){const g=arr[i+1]-arr[i];if(g>15&&(!best||g>best[1]-best[0]))best=[arr[i],arr[i+1]];}
+  const mx=arr[arr.length-1];
+  if(mx<165&&(!best||180-mx>best[1]-best[0]))best=[mx,180];
+  return best;
+}
+function arrive(type,D){
+  let best=null;
+  RAYS[type].forEach(r=>{if(r.stop)return;if(Math.abs(r.D-D)<4){const t=r.t;if(!best||t<best)best=t;}});
+  if(best===null){const pts=RAYS[type].filter(r=>!r.stop).sort((a,b)=>a.D-b.D);for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(a.D<=D&&b.D>=D&&b.D-a.D<12){const k=(D-a.D)/(b.D-a.D);const t=a.t+k*(b.t-a.t);if(best===null||t<best)best=t;}}}
+  return best;
+}
+/* drawing */
+const svg=$('e'),stage=$('stage');let fs=13,CX=300,CY=292,RP=228;
+function layout(){const k=stage.clientWidth/600;if(!k)return;fs=13.5/k;svg.style.fontSize=fs+'px';svg.style.setProperty('--halo',(3.2/k)+'px');}
+const pos=(r,a)=>[CX+r/RE*RP*Math.sin(a),CY-r/RE*RP*Math.cos(a)];
+function txt(x,y,t,c,anc){return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(c?' class="'+c+'"':'')+' text-anchor="'+(anc||'middle')+'">'+t+'</text>';}
+function arcPath(r,a1,a2){const p1=pos(r,a1),p2=pos(r,a2);const large=Math.abs(a2-a1)>Math.PI?1:0;return 'M'+f1(p1[0])+' '+f1(p1[1])+'A'+f1(r/RE*RP)+' '+f1(r/RE*RP)+' 0 '+large+' '+(a2>a1?1:0)+' '+f1(p2[0])+' '+f1(p2[1]);}
+function draw(){
+  const e=rad(S.epi);
+  let s='<defs><radialGradient id="mant" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#d77b3a"/><stop offset="1" stop-color="#8e5a3a"/></radialGradient><radialGradient id="oc" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#ffb347"/><stop offset="1" stop-color="#ee7a2a"/></radialGradient></defs>';
+  if(S.model==='uniform')s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RP+'" fill="#8e6a52"/>';
+  else{
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RP+'" fill="#5d6670"/>';
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(RP-9)+'" fill="url(#mant)"/>';
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+f1(RC/RE*RP)+'" fill="'+(S.model==='solid'?'#c98a4a':'url(#oc)')+'"/>';
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+f1(RI/RE*RP)+'" fill="#ffe08a"/>';
+  }
+  /* shadow arcs on surface */
+  const shP=shadow('P'),shS=shadow('S');
+  const arcs=(sh,col,off)=>{if(!sh)return '';let o='';[1,-1].forEach(sd=>{const a1=e+sd*rad(sh[0]),a2=e+sd*rad(sh[1]);o+='<path d="'+arcPath(RE*(1+off),Math.min(a1,a2),Math.max(a1,a2))+'" stroke="'+col+'" stroke-width="'+f1(fs*.55)+'" fill="none" stroke-linecap="round"/>';});return o;};
+  if(S.Sw)s+=arcs(shS,'#ff6b3d',0.075);
+  if(S.P)s+=arcs(shP,'#8fd3f4',0.035);
+  /* rays */
+  const drawRays=(type,col)=>{let o='';RAYS[type].forEach((r,ix)=>{if(ix%2)return;[1,-1].forEach(sd=>{let d='',dd='',head=null;r.pts.forEach((q,i)=>{const p=pos(q[0],e+sd*q[1]);const seg=(i?'L':'M')+f1(p[0])+' '+f1(p[1]);if(q[2]/60<=S.t){d+=seg;head=p;}dd+=seg;});o+='<path d="'+dd+'" stroke="'+col+'" stroke-opacity=".14" fill="none" stroke-width="1"/>';if(d)o+='<path d="'+d+'" stroke="'+col+'" stroke-opacity=".85" fill="none" stroke-width="1.3"/>';if(head&&!(r.pts[r.pts.length-1][2]/60<=S.t&&!r.stop))o+='<circle cx="'+f1(head[0])+'" cy="'+f1(head[1])+'" r="2.4" fill="'+col+'"/>';});});return o;};
+  if(S.Sw)s+=drawRays('S','#ff6b3d');
+  if(S.P)s+=drawRays('P','#8fd3f4');
+  /* layer labels */
+  if(S.model!=='uniform'){
+    const la=e+Math.PI;
+    let p=pos((RC+RE)/2,la);s+=txt(p[0],p[1],'मैंटल','dim');
+    p=pos((RI+RC)/2,la);s+=txt(p[0],p[1],S.model==='solid'?'बाह्य क्रोड (ठोस)':'बाह्य क्रोड (द्रव)','dim');
+    p=pos(0,0);s+=txt(p[0],p[1]+fs*.35,'आंतरिक क्रोड','dim');
+  }
+  /* degree ticks */
+  for(let d=0;d<=180;d+=30)[1,-1].forEach(sd=>{if(sd<0&&(d===0||d===180))return;const a=e+sd*rad(d);const p1=pos(RE,a),p2=pos(RE*1.04,a),pt=pos(RE*1.13,a);s+='<path d="M'+f1(p1[0])+' '+f1(p1[1])+'L'+f1(p2[0])+' '+f1(p2[1])+'" stroke="#fff" stroke-opacity=".6"/>';if(d)s+=txt(pt[0],pt[1]+fs*.35,d+'°','dim');});
+  /* epicentre */
+  const ep=pos(RE,e),eo=pos(RE*1.06,e);
+  s+='<path d="M'+f1(ep[0])+' '+f1(ep[1]-fs*.9)+'l'+f1(fs*.8)+' '+f1(fs*1.5)+'h'+f1(-fs*1.6)+'z" transform="rotate('+S.epi+' '+f1(ep[0])+' '+f1(ep[1])+')" fill="#e0532b" stroke="#fff" stroke-width="1.5"/>';
+  svg.innerHTML=s;
+}
+function fmt(t){if(t===null)return null;const m=Math.floor(t/60),s=Math.round(t%60);return m+' मि '+(s<10?'0':'')+s+' से';}
+function table(){
+  const sh=shadow('P'),shs=shadow('S');
+  $('tab').innerHTML=[30,60,90,120,150,180].map(D=>{const p=arrive('P',D),sv=arrive('S',D);return '<tr><td>'+D+'°<span class="sub"> ('+Math.round(D*111.2).toLocaleString('en-IN')+' किमी)</span></td><td class="n">'+(S.P?(p===null?'<span class="sh">छाया</span>':fmt(p)):'बंद')+'</td><td class="n">'+(S.Sw?(sv===null?'<span class="sh">कोई नहीं</span>':fmt(sv)):'बंद')+'</td></tr>';}).join('');
+}
+function readouts(){
+  const p=shadow('P'),s=shadow('S');
+  $('rP').textContent=p?Math.round(p[0])+'°–'+Math.round(p[1])+'°':'कोई नहीं';
+  $('rS').textContent=s?(s[1]>=179?Math.round(s[0])+'° से आगे':Math.round(s[0])+'°–'+Math.round(s[1])+'°'):'कोई नहीं';
+  $('rSt').textContent=S.model==='real'?'द्रव क्रोड से कोई S नहीं':'S क्रोड पार कर सकती है';
+  $('rT').textContent=S.t.toFixed(0)+' मिनट';$('oT').textContent=S.t.toFixed(1)+' मिनट';
+  const tr=$('t');tr.value=S.t;tr.style.setProperty('--p',(S.t/26*100)+'%');
+}
+function why(){
+  const L=[];
+  if(S.model==='real'){L.push('मैंटल में गहराई के साथ तरंग की गति बढ़ती है, इसलिए किरणें मुड़कर वापस सतह की ओर आती हैं।');L.push('लगभग 2,900 किमी गहराई पर क्रोड–मैंटल सीमा पर P तरंगें द्रव बाह्य क्रोड में घुसते ही काफ़ी धीमी हो जाती हैं और भीतर की ओर मुड़ती हैं। अधिकेंद्र से लगभग 103° और 142° के बीच सतह तक कोई सीधी P तरंग नहीं पहुँचती: यही P-तरंग छाया क्षेत्र है।');L.push('S तरंगें द्रव से होकर नहीं चल सकतीं, इसलिए वे बाह्य क्रोड पर रुक जाती हैं। लगभग 103° से आगे कोई सीधी S तरंग नहीं पहुँचती। यही इस बात का मुख्य प्रमाण है कि बाह्य क्रोड द्रव है।');L.push('छाया क्षेत्र के भीतर की हल्की P तरंगें एक तेज़, ठोस आंतरिक क्रोड से अपवर्तित होती हैं। इंगे लेहमन ने 1936 में इन्हीं से उसकी खोज की।');}
+  if(S.model==='solid')L.push('ठोस बाह्य क्रोड होने पर P तरंगें सीमा पर धीमी नहीं होतीं और S तरंगें पार हो जाती हैं, इसलिए छाया क्षेत्र सिकुड़ जाते हैं या मिट जाते हैं। वास्तविक भूकंपलेखी छाया क्षेत्र दर्ज करते हैं, जिससे ऐसी पृथ्वी की संभावना ख़ारिज हो जाती है।');
+  if(S.model==='uniform')L.push('पूरी तरह एक ही चट्टान से बनी पृथ्वी में तरंगें सीधी रेखाओं में चलकर सतह के हर बिंदु तक पहुँचती हैं। कोई छाया क्षेत्र नहीं होता, इसलिए वास्तविक पृथ्वी परतदार होनी चाहिए।');
+  return L;
+}
+const CH=[
+ ['P-तरंग छाया क्षेत्र खोजिए','केवल P तरंगें दिखाइए और सतह पर ख़ाली हिस्सा खोजिए।',()=>S.P&&!S.Sw],
+ ['सिद्ध कीजिए कि बाह्य क्रोड द्रव है','दो पृथ्वी मॉडलों में S-तरंग छाया की तुलना कीजिए।',()=>S.model==='solid'&&S.done.has(0)],
+ ['हर केंद्र तक भूकंप पहुँचाइए','बदलिए कि पृथ्वी किस चीज़ से बनी है।',()=>S.model==='uniform'],
+ ['भूकंप को दूसरी ओर ले जाइए','ग्लोब पर नया अधिकेंद्र टैप कीजिए।',()=>S.moved],
+ ['हिमालय बनाइए','दो महाद्वीप, एक-दूसरे की ओर बढ़ते हुए।',()=>S.pt==='cc'&&S.pm==='con'],
+ ['जापान जैसा द्वीप चाप बनाइए','दो महासागरीय प्लेटें मिलती हुईं।',()=>S.pt==='oo'&&S.pm==='con']];
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+
+/* plate builder */
+const PT=[['oc','महासागर से महाद्वीप'],['oo','महासागर से महासागर'],['cc','महाद्वीप से महाद्वीप'],['hs','प्लेट के भीतर हॉटस्पॉट']];
+const PM=[['con','पास आती हुईं'],['div','दूर जाती हुईं'],['tr','बगल से खिसकती हुईं']];
+const INFO={
+ 'oc-con':['अधोगमन क्षेत्र: खाई और ज्वालामुखी पर्वत','सघन महासागरीय प्लेट महाद्वीप के नीचे धँसती है। गहराई में वह पिघलती है और मैग्मा ऊपर उठकर स्थल पर ज्वालामुखियों की शृंखला बनाता है। भूकंप धँसती प्लेट के साथ गहराई तक आते हैं (बेनिऑफ़ क्षेत्र)।',['महासागरीय खाई','ज्वालामुखियों सहित वलित पर्वत','गहरे भूकंप'],['एंडीज़, पेरू–चिली खाई','कैस्केड्स, उत्तरी अमेरिका']],
+ 'oo-con':['द्वीप चाप और गहरी खाई','पुरानी, ठंडी महासागरीय प्लेट दूसरी के नीचे धँसती है। मैग्मा समुद्र तल से ऊपर उठकर ज्वालामुखी द्वीपों की एक वक्र शृंखला बनाता है।',['सबसे गहरी खाइयाँ','ज्वालामुखी द्वीप चाप','सुनामी लाने वाले भूकंप'],['जापान','मारियाना खाई (लगभग 11 किमी गहरी)','अंडमान–निकोबार चाप और बैरन द्वीप']],
+ 'cc-con':['वलित पर्वत, कोई ज्वालामुखी नहीं','महाद्वीपीय भूपर्पटी धँसने के लिए बहुत हल्की है, इसलिए दोनों प्लेटें सिकुड़कर एक-दूसरे पर चढ़ जाती हैं। भूपर्पटी लगभग 70 किमी तक मोटी हो जाती है। भूकंप उथले पर बार-बार आते हैं, और ज्वालामुखी गतिविधि बहुत कम होती है।',['वलित पर्वत','मोटी भूपर्पटी और ऊँचा पठार','उथले भूकंप'],['हिमालय और तिब्बत','आल्प्स']],
+ 'oo-div':['मध्य-महासागरीय कटक','प्लेटें अलग होती हैं, मैग्मा ऊपर आता है और ठंडा होकर नया समुद्र तल बनाता है। चट्टानें पृथ्वी के चुंबकीय क्षेत्र को पट्टियों में दर्ज करती हैं, जिससे समुद्र तल प्रसरण सिद्ध हुआ।',['बीच में दरार वाला कटक','नई बेसाल्ट भूपर्पटी','चुंबकीय पट्टियाँ'],['मध्य-अटलांटिक कटक','आइसलैंड','कार्ल्सबर्ग कटक, अरब सागर']],
+ 'cc-div':['महाद्वीपीय भ्रंश घाटी','एक महाद्वीप खिंचकर टूटता है। भ्रंशों के बीच खंड नीचे धँसकर झीलों और ज्वालामुखियों वाली भ्रंश घाटी बनाते हैं। समय के साथ समुद्र भीतर आ जाता है।',['भ्रंश घाटी','झीलें और ज्वालामुखी','भविष्य का महासागर'],['पूर्वी अफ़्रीकी भ्रंश घाटी','लाल सागर (एक युवा महासागर)']],
+ 'oc-div':['निष्क्रिय किनारा, सीमा नहीं','एक ही प्लेट पर स्थित महासागर और महाद्वीप अलग नहीं होते; महाद्वीप के किनारे पर बस एक चौड़ा महाद्वीपीय मग्नतट बनता है। भ्रंशन प्लेट के भीतर होता है, जैसे महाद्वीप–महाद्वीप वाले मामले में।',['महाद्वीपीय मग्नतट','मोटे अवसाद'],['भारत के पश्चिमी तट का मग्नतट','अमेरिका महाद्वीपों का पूर्वी तट']],
+ 'oo-tr':['समुद्र तल पर रूपांतर भ्रंश','प्लेटें एक-दूसरे के बगल से खिसकती हैं। कोई भूपर्पटी न बनती है न नष्ट होती है, इसलिए ज्वालामुखी नहीं होते, केवल उन विभंग क्षेत्रों पर भूकंप आते हैं जो मध्य-महासागरीय कटकों को खिसका देते हैं।',['विभंग क्षेत्र','उथले भूकंप'],['ओवेन विभंग क्षेत्र, अरब सागर','अटलांटिक में कटकों का खिसकाव']],
+ 'oc-tr':['स्थल पर रूपांतर भ्रंश','दो प्लेटें एक लंबे भ्रंश के साथ एक-दूसरे से रगड़ती हुई खिसकती हैं। तनाव जमा होता है और प्रबल, उथले भूकंपों में निकलता है।',['खिसकी हुई नदियाँ और सड़कें','उथले, प्रबल भूकंप'],['सैन एंड्रियास भ्रंश','अल्पाइन भ्रंश, न्यूज़ीलैंड']],
+ 'cc-tr':['नतिलंब-सर्पण भ्रंश क्षेत्र','महाद्वीपीय खंड बड़े भ्रंशों के साथ बगल में खिसकते हैं, जिससे नदियाँ और कटक खिसक जाते हैं।',['खिसकी हुई घाटियाँ','उथले भूकंप'],['उत्तरी अनातोलियन भ्रंश, तुर्की','चमन भ्रंश, पाकिस्तान–अफ़ग़ानिस्तान']],
+ 'hs':['हॉटस्पॉट: सीमाओं से दूर ज्वालामुखी','गर्म मैंटल का एक प्लूम अपनी जगह रहता है जबकि प्लेट उसके ऊपर से खिसकती है, जिससे ज्वालामुखियों की एक रेखा बनती है जो हॉटस्पॉट से दूर जाने पर पुरानी होती जाती है।',['शील्ड ज्वालामुखी','द्वीप शृंखलाएँ','बाढ़ बेसाल्ट'],['हवाई','रियूनियन हॉटस्पॉट और दक्कन ट्रैप']]};
+function key(){return S.pt==='hs'?'hs':S.pt+'-'+S.pm;}
+const pl=$('pl'),pst=$('pstage');let pfs=13,ph=0;
+function pdraw(){if(!pst.clientWidth)return;
+  const narrow=pst.clientWidth<560,VH=narrow?640:430;pl.setAttribute('viewBox','0 0 1000 '+VH);
+  const k=pst.clientWidth/1000;pfs=13.5/k;pl.style.fontSize=pfs+'px';pl.style.setProperty('--halo',(3.2/k)+'px');
+  const SEA=VH*0.42,K=key();
+  const T=(x,y,t,a)=>txt(x,y,t,'',a);
+  let s='<defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#e6f2f8"/></linearGradient><linearGradient id="pm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a4a"/><stop offset="1" stop-color="#a5502a"/></linearGradient></defs>';
+  s+='<rect width="1000" height="'+VH+'" fill="url(#psky)"/>';
+  s+='<rect y="'+f1(SEA+VH*0.18)+'" width="1000" height="'+VH+'" fill="url(#pm)"/>';
+  const L0=SEA+VH*0.18;
+  const ocean=(x1,x2,top)=>'<rect x="'+x1+'" y="'+f1(SEA)+'" width="'+(x2-x1)+'" height="'+f1(top-SEA)+'" fill="#2f78b0"/>';
+  const crustO=(d)=>'<path d="'+d+'" fill="#4a4f58" stroke="#2a2d33" stroke-width="2"/>';
+  const crustC=(d)=>'<path d="'+d+'" fill="#a08a63" stroke="#6d5c40" stroke-width="2"/>';
+  const arr=(x1,y,x2)=>{const a=x2>x1?1:-1;return '<path d="M'+x1+' '+f1(y)+'H'+x2+'M'+(x2-a*pfs*.9)+' '+f1(y-pfs*.6)+'L'+x2+' '+f1(y)+'L'+(x2-a*pfs*.9)+' '+f1(y+pfs*.6)+'" stroke="#fff" stroke-width="'+f1(pfs*.3)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';};
+  const quake=(x,y)=>'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(pfs*.45)+'" fill="#ffd23f" stroke="#7a3b12" stroke-width="1.5"/>';
+  const volc=(x,base,h,hot)=>'<path d="M'+(x-h*1.1)+' '+base+'L'+(x-h*.18)+' '+(base-h)+'H'+(x+h*.18)+'L'+(x+h*1.1)+' '+base+'Z" fill="#6d5c40"/>'+(hot?'<path d="M'+x+' '+(base-h)+'q'+(h*.3)+' '+(-h*.5)+' '+(h*.05)+' '+(-h*.9)+'" stroke="#9aa3ad" stroke-width="'+f1(h*.28)+'" fill="none" stroke-linecap="round" opacity=".8"/>':'');
+  const magma=(x1,y1,x2,y2)=>{y1=+y1;y2=+y2;return '<path d="M'+x1+' '+y1+'Q'+((x1+x2)/2+30)+' '+((y1+y2)/2)+' '+x2+' '+y2+'" stroke="#ff5a1f" stroke-width="'+f1(pfs*.5)+'" fill="none" stroke-dasharray="6 6" stroke-dashoffset="'+f1(-ph*20)+'"/>';};
+  const ct=pfs*2.2,ot=pfs*1.2;
+  if(K==='oc-con'||K==='oo-con'){
+    const cont=K==='oc-con';
+    s+=ocean(0,cont?520:1000,L0);
+    s+=crustO('M0 '+f1(L0-ot)+'H470Q520 '+f1(L0-ot+10)+' 600 '+f1(VH*.95)+'L560 '+f1(VH)+'Q490 '+f1(L0+20)+' 450 '+f1(L0)+'H0Z');
+    if(cont){s+=crustC('M500 '+f1(SEA+8)+'Q560 '+f1(SEA-10)+' 600 '+f1(SEA-40)+'L660 '+f1(SEA-110)+'L720 '+f1(SEA-40)+'Q800 '+f1(SEA-20)+' 1000 '+f1(SEA-15)+'V'+f1(L0+ct)+'H600Q550 '+f1(L0)+' 500 '+f1(SEA+8)+'Z');s+=volc(660,SEA-104,26,true);}
+    else{s+=crustO('M540 '+f1(L0-ot)+'H1000V'+f1(L0)+'H600Q560 '+f1(L0)+' 540 '+f1(L0-ot)+'Z');s+=volc(680,L0-ot,SEA*0.0+70,true);s+=volc(760,L0-ot,50,false);}
+    s+=magma(600,f1(VH*.8),cont?660:680,cont?SEA-60:L0-ot-40);
+    [[520,L0+20],[555,L0+60],[580,L0+110],[600,L0+160],[480,L0+5]].forEach(q=>s+=quake(q[0],Math.min(q[1],VH-10)));
+    s+=arr(150,L0-ot-pfs*1.4,330)+arr(880,(cont?SEA-15:L0-ot)-pfs*1.6,760);
+    s+=T(500,SEA+pfs*1.4+(cont?40:30),'खाई','middle')+T(cont?660:720,cont?SEA-140:L0-ot-120,cont?'ज्वालामुखी पर्वत':'द्वीप चाप','middle')+T(250,L0+pfs*1.6,narrow?'अधोगमन':'महासागरीय भूपर्पटी धँसती है (अधोगमन)','middle');
+  }else if(K==='cc-con'){
+    s+=crustC('M0 '+f1(SEA-10)+'H380Q440 '+f1(SEA-60)+' 470 '+f1(SEA-150)+'L520 '+f1(SEA-200)+'L570 '+f1(SEA-140)+'Q620 '+f1(SEA-60)+' 680 '+f1(SEA-20)+'H1000V'+f1(L0+ct)+'H620Q520 '+f1(L0+ct+110)+' 420 '+f1(L0+ct)+'H0Z');
+    for(let i=0;i<5;i++)s+='<path d="M'+(410+i*25)+' '+f1(SEA-10-i*8)+'q20 -'+(40+i*10)+' 45 0" stroke="#6d5c40" stroke-width="2" fill="none"/>';
+    s+=arr(120,SEA-10-pfs*1.6,300)+arr(880,SEA-20-pfs*1.6,760);
+    [[480,L0-10],[540,L0+20],[600,L0-30]].forEach(q=>s+=quake(q[0],q[1]));
+    s+=T(520,SEA-220,'वलित पर्वत','middle')+T(520,L0+ct+60,'भूपर्पटी लगभग 70 किमी मोटी','middle')+T(150,SEA-10+pfs*2.2,'भारत','middle')+T(860,SEA-20+pfs*2.2,'यूरेशिया','middle');
+  }else if(K==='oo-div'){
+    s+=ocean(0,1000,L0);
+    s+=crustO('M0 '+f1(L0-ot)+'H440Q480 '+f1(L0-ot-60)+' 492 '+f1(L0-ot-70)+'L500 '+f1(L0-ot-40)+'L508 '+f1(L0-ot-70)+'Q520 '+f1(L0-ot-60)+' 560 '+f1(L0-ot)+'H1000V'+f1(L0)+'H0Z');
+    for(let i=-6;i<=6;i++){if(!i)continue;const x=500+i*55;s+='<rect x="'+(x-22)+'" y="'+f1(L0-ot+3)+'" width="44" height="'+f1(ot-6)+'" fill="'+(Math.abs(i)%2?'#2a2d33':'#7d8590')+'" opacity=".55"/>';}
+    s+=magma(500,VH-10,500,L0-ot-40);
+    s+=arr(420,L0-ot-pfs*2.6,250)+arr(580,L0-ot-pfs*2.6,750);
+    s+=quake(500,L0-ot+10);
+    s+=T(500,L0-ot-110,'मध्य-महासागरीय कटक','middle')+T(500,L0+pfs*2.2,'चुंबकीय पट्टियाँ, दोनों ओर दर्पण जैसी','middle');
+  }else if(K==='cc-div'){
+    s+=crustC('M0 '+f1(SEA-20)+'H380L420 '+f1(SEA-20)+'L440 '+f1(SEA+50)+'H560L580 '+f1(SEA-20)+'H1000V'+f1(L0+ct)+'H0Z');
+    s+='<rect x="460" y="'+f1(SEA+30)+'" width="80" height="20" fill="#2f78b0"/>';
+    s+=volc(560,SEA-20,40,true);
+    s+=magma(500,VH-10,500,SEA+60);
+    s+=arr(350,SEA-20-pfs*1.6,180)+arr(650,SEA-20-pfs*1.6,820);
+    s+=quake(430,SEA+80)+quake(570,SEA+90);
+    s+=T(500,SEA+pfs*6,'झील वाली भ्रंश घाटी','middle');
+  }else if(K==='oc-div'){
+    s+=ocean(0,520,L0);s+=crustO('M0 '+f1(L0-ot)+'H520V'+f1(L0)+'H0Z');
+    s+=crustC('M420 '+f1(L0-ot)+'Q520 '+f1(SEA+30)+' 600 '+f1(SEA-15)+'H1000V'+f1(L0+ct)+'H420Z');
+    s+=T(470,SEA+pfs*2,'महाद्वीपीय मग्नतट','middle')+T(500,L0+ct+40,'एक ही प्लेट: यहाँ कोई सीमा नहीं','middle');
+  }else if(K==='hs'){
+    s+=ocean(0,1000,L0);s+=crustO('M0 '+f1(L0-ot)+'H1000V'+f1(L0)+'H0Z');
+    [[700,110,true],[560,80,false],[420,55,false],[280,35,false]].forEach(v=>s+=volc(v[0],L0-ot,v[1],v[2]));
+    s+='<path d="M700 '+(VH)+'Q680 '+f1(L0+60)+' 700 '+f1(L0)+'" stroke="#ff5a1f" stroke-width="'+f1(pfs*2)+'" fill="none" opacity=".75"/>';
+    s+=arr(800,L0-ot-pfs*1.6+0,950);
+    s+=T(700,L0+pfs*5,'स्थिर मैंटल प्लूम','middle')+T(420,L0-ot-90,'पुराने, घिसे हुए ज्वालामुखी','middle');
+  }else{
+    /* transform: plan view */
+    s+='<rect width="1000" height="'+VH+'" fill="'+(S.pt==='oo'?'#2f78b0':'#b7a27a')+'"/>';
+    s+='<rect width="1000" height="'+f1(VH/2)+'" fill="'+(S.pt==='cc'?'#a08a63':'#4a4f58')+'" opacity=".85"/>';
+    const off=(ph*30)%140;
+    for(let i=-1;i<8;i++){const x=i*140+off;s+='<path d="M'+f1(x)+' 30V'+f1(VH/2-6)+'" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>';const x2=i*140-off+70;s+='<path d="M'+f1(x2)+' '+f1(VH/2+6)+'V'+(VH-30)+'" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>';}
+    s+='<path d="M0 '+f1(VH/2)+'H1000" stroke="#ffd23f" stroke-width="5" stroke-dasharray="14 8"/>';
+    s+=arr(300,VH/4,520)+arr(700,VH*3/4,480);
+    [180,420,640,860].forEach(x=>s+=quake(x,VH/2));
+    s+=T(500,VH/2-pfs*1.2,'रूपांतर भ्रंश (ऊपर से)','middle');
+  }
+  pl.innerHTML=s;
+}
+function pinfo(){
+  const I=INFO[key()];
+  $('pnote').innerHTML='<b>'+I[0]+'</b><p>'+I[1]+'</p><ul>'+I[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="ex">'+I[3].map(x=>'<span>'+x+'</span>').join('')+'</div>';
+  $('ptype').innerHTML=PT.map(p=>'<button data-t="'+p[0]+'" aria-pressed="'+(S.pt===p[0])+'">'+p[1]+'</button>').join('');
+  $('pmove').innerHTML=S.pt==='hs'?'':PM.map(p=>'<button data-m="'+p[0]+'" aria-pressed="'+(S.pm===p[0])+'">'+p[1]+'</button>').join('');
+}
+$('ptype').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pt=b.dataset.t;pdraw();pinfo();render();};
+$('pmove').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pm=b.dataset.m;pdraw();pinfo();render();};
+
+function render(){
+  draw();table();readouts();
+  $('why').innerHTML=why().map(t=>'<li>'+t+'</li>').join('');
+  document.querySelectorAll('#waves button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==='P'?S.P:S.Sw));
+  document.querySelectorAll('#model button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.model));
+  CH.forEach((c,i)=>{if(c[2]())S.done.add(i);});
+  $('ch').innerHTML=CH.map((c,i)=>'<li class="'+(S.done.has(i)?'done':'')+'">'+tick(S.done.has(i))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+  $('chN').textContent=CH.length+' में से '+S.done.size+' पूरे';
+}
+document.querySelectorAll('#waves button').forEach(b=>b.onclick=()=>{if(b.dataset.w==='P')S.P=!S.P;else S.Sw=!S.Sw;if(!S.P&&!S.Sw){if(b.dataset.w==='P')S.Sw=true;else S.P=true;}render();});
+document.querySelectorAll('#model button').forEach(b=>b.onclick=()=>{S.model=b.dataset.m;compute();render();});
+$('t').oninput=e=>{S.t=+e.target.value;stop();render();};
+svg.addEventListener('click',e=>{const r=svg.getBoundingClientRect(),k=r.width/600;const x=(e.clientX-r.left)/k-CX,y=CY-(e.clientY-r.top)/k;if(Math.hypot(x,y)<20)return;S.epi=Math.round(deg(Math.atan2(x,y)));if(Math.abs(S.epi)>20)S.moved=true;S.t=0;startPlay();});
+let timer=null;
+function stop(){if(timer){clearInterval(timer);timer=null;}$('playIco').innerHTML='<path d="M5 3l12 7-12 7z" fill="currentColor"/>';}
+function startPlay(){stop();if(S.t>=25.9)S.t=0;$('playIco').innerHTML='<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z" fill="currentColor"/>';timer=setInterval(()=>{S.t=Math.min(26,S.t+0.25);render();if(S.t>=26)stop();},60);}
+$('play').onclick=()=>{if(timer)stop();else startPlay();};
+const CON=[
+ ['P और S तरंगें','P तरंगें धक्का-खिंचाव करती हैं और ठोस, द्रव और गैस, सबसे होकर चलती हैं। S तरंगें बगल में हिलाती हैं और उन्हें ठोस चाहिए।',{model:'real',P:true,Sw:true}],
+ ['P-तरंग छाया क्षेत्र','अधिकेंद्र से लगभग 103° से 142° तक, जहाँ द्रव बाह्य क्रोड तरंगों को दूर मोड़ देता है।',{model:'real',P:true,Sw:false}],
+ ['S-तरंग छाया क्षेत्र','लगभग 103° से आगे हर जगह: S तरंगें द्रव बाह्य क्रोड पार नहीं कर सकतीं।',{model:'real',P:false,Sw:true}],
+ ['परतदार पृथ्वी के प्रमाण','परतें न होतीं तो न छाया क्षेत्र होते, न मुड़े हुए पथ।',{model:'uniform',P:true,Sw:true}],
+ ['अधोगमन','सघन महासागरीय भूपर्पटी हल्की भूपर्पटी के नीचे धँसकर पिघलती है और ज्वालामुखियों को पोषित करती है।',{pt:'oc',pm:'con'}],
+ ['हिमालय: महाद्वीप से महाद्वीप','भारत यूरेशिया में लगभग 5 सेमी प्रति वर्ष धँस रहा है; वलित पर्वत, कोई ज्वालामुखी नहीं।',{pt:'cc',pm:'con'}],
+ ['समुद्र तल प्रसरण','कटकों पर नई भूपर्पटी बनती है और चुंबकीय उत्क्रमणों को पट्टियों में दर्ज करती है।',{pt:'oo',pm:'div'}],
+ ['हॉटस्पॉट और दक्कन ट्रैप','लगभग 6.6 करोड़ वर्ष पहले भारत रियूनियन हॉटस्पॉट के ऊपर से गुज़रा और दक्कन बेसाल्ट उगल दिए गए।',{pt:'hs'}]];
+$('concepts').innerHTML=CON.map((c,i)=>'<div class="concept"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button data-k="'+i+'">दिखाइए</button></div>').join('');
+document.querySelectorAll('#concepts button').forEach(b=>b.onclick=()=>{const c=CON[+b.dataset.k][2];if(c.model){S.model=c.model;S.P=c.P;S.Sw=c.Sw;compute();S.t=26;render();stage.scrollIntoView({behavior:'smooth',block:'center'});}else{S.pt=c.pt;if(c.pm)S.pm=c.pm;pdraw();pinfo();render();pst.scrollIntoView({behavior:'smooth',block:'center'});}});
+$('qs').innerHTML=['भूकंपीय छाया क्षेत्र हमें पृथ्वी के भीतरी भाग के बारे में क्या बताते हैं?','हिमालय में भूकंप तो आते हैं पर ज्वालामुखी लगभग नहीं, जबकि एंडीज़ में दोनों हैं, ऐसा क्यों?','समझाइए कि समुद्र तल पर चुंबकीय पट्टियाँ समुद्र तल प्रसरण का समर्थन कैसे करती हैं।'].map(q=>'<div><h3 style="color:#fff">अभ्यास प्रश्न</h3><p>'+q+'</p></div>').join('');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lt=0;function anim(t){if(!reduce&&t-lt>60){lt=t;ph+=0.05;pdraw();}requestAnimationFrame(anim);}
+const ro=new ResizeObserver(()=>{layout();draw();});ro.observe(stage);
+const ro2=new ResizeObserver(()=>pdraw());ro2.observe(pst);
+compute();layout();render();pdraw();pinfo();requestAnimationFrame(anim);
+}
+</script>
+<script>
+/* mobile dock: keeps a live mini view of the main picture and readouts in sight while you use the controls */
+(function(cfg){
+  const mq=matchMedia('(max-width:900px)');
+  const frame=document.querySelector(cfg.frame);if(!frame)return;
+  const zs=document.querySelectorAll(cfg.zone);const zone=zs[zs.length-1];
+  const st=document.createElement('style');
+  st.textContent='.dock{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.55);transform:translateY(-110%);transition:transform .22s ease;display:none;padding:6px 10px 6px}'+
+  '@media(max-width:900px){.dock{display:block}}.dock.on{transform:none}'+
+  '.dock .dv{position:relative;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}.dock .dv>*{position:absolute;pointer-events:none}'+
+  '.dock .dbar{display:flex;align-items:center;gap:8px;margin-top:4px}'+
+  '.dock .dro{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.dock .dro::-webkit-scrollbar{display:none}'+
+  '.dock .dro div{flex:none;background:var(--panel,rgba(127,127,127,.1));border-radius:8px;padding:3px 8px;line-height:1.2}'+
+  '.dock .dro small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}.dock .dro b{font:800 15px/1.2 Mukta,inherit;white-space:nowrap}'+
+  '.dock .dt{font-weight:700;font-size:14px;line-height:1.3;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  '.dock .dtog{flex:none;min-height:40px;min-width:44px;padding:4px 10px;font-size:13px;border-radius:8px}'+
+  '.dock.mini .dv{display:none}';
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.className='dock';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dv" title="पूरे चित्र पर वापस जाएँ"></div><div class="dbar">'+(cfg.ro||cfg.items?'<div class="dro"></div>':'<div class="dt"></div>')+'<button class="dtog" tabindex="-1">दृश्य छिपाएँ</button></div>';
+  document.body.appendChild(d);
+  const dv=d.querySelector('.dv'),dro=d.querySelector('.dro'),dt=d.querySelector('.dt'),tog=d.querySelector('.dtog');
+  let mini=false;tog.onclick=()=>{mini=!mini;d.classList.toggle('mini',mini);tog.textContent=mini?'दृश्य दिखाएँ':'दृश्य छिपाएँ';};
+  dv.onclick=()=>frame.scrollIntoView({behavior:'smooth',block:'start'});
+  let layers=[],n=0;
+  function topLayers(){if(frame.matches('svg,canvas'))return[frame];const L=[...frame.querySelectorAll('svg,canvas')].filter(e=>!e.parentElement.closest('svg')&&e.getBoundingClientRect().width>40);return L;}
+  function build(){
+    const fr=frame.getBoundingClientRect();if(!fr.width)return;
+    const maxH=Math.min(innerHeight*0.26,200),maxW=innerWidth-20;const s=Math.min(maxH/fr.height,maxW/fr.width);
+    dv.style.width=fr.width*s+'px';dv.style.height=fr.height*s+'px';dv.innerHTML='';
+    let be=frame,bgc='';while(be&&be!==document.body){const cs=getComputedStyle(be);if(cs.backgroundImage!=='none'||cs.backgroundColor!=='rgba(0, 0, 0, 0)'){bgc=cs.backgroundImage!=='none'?cs.backgroundImage+','+cs.backgroundColor:cs.backgroundColor;break;}be=be.parentElement;}dv.style.background=bgc||'var(--bg)';
+    const ls=topLayers();layers=[];
+    if(!ls.length){/* HTML picture: clone and scale */const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;margin:0;width:'+fr.width+'px;height:'+fr.height+'px;transform-origin:0 0;transform:scale('+s+')';dv.appendChild(c);layers.push({html:c,s});return;}
+    ls.forEach(l=>{const r=l.getBoundingClientRect();const x=(r.left-fr.left)*s,y=(r.top-fr.top)*s,w=r.width*s,h=r.height*s;
+      if(l.tagName.toLowerCase()==='canvas'){const c=document.createElement('canvas');const k=devicePixelRatio||1;c.width=Math.round(w*k);c.height=Math.round(h*k);c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';dv.appendChild(c);layers.push({src:l,c});}
+      else{if(!l.id)l.id='dockv'+(n++);const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);sv.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;color:'+getComputedStyle(l).color+';font-family:Mukta,'+getComputedStyle(l).fontFamily;const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+l.id);u.setAttribute('width',r.width);u.setAttribute('height',r.height);sv.appendChild(u);dv.appendChild(sv);}});
+  }
+  function syncHTML(){layers.forEach(L=>{if(L.html){const c=frame.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.cssText=L.html.style.cssText;L.html.replaceWith(c);L.html=c;}});}
+  function syncRO(){
+    if(dt){const h=document.querySelector('h1');dt.textContent=h?h.textContent:'';return;}
+    let items=[];
+    if(cfg.items)items=cfg.items();
+    else{const ro=document.querySelector(cfg.ro);if(!ro)return;items=[...ro.children].map(c=>{const b=c.querySelector('b');if(!b)return null;const lab=[...c.children].find(x=>x!==b&&x.tagName!=='B');let v=b.cloneNode(true);v.querySelectorAll('em,span,small').forEach(e=>e.remove());return[lab?lab.textContent.trim():'',v.textContent.trim()];}).filter(Boolean);}
+    dro.innerHTML=items.map(i=>'<div><small>'+i[0]+'</small><b>'+i[1]+'</b></div>').join('');
+  }
+  let on=false,raf=0;
+  function loop(){if(!on)return;layers.forEach(L=>{if(L.src){const x=L.c.getContext('2d');x.clearRect(0,0,L.c.width,L.c.height);try{x.drawImage(L.src,0,0,L.c.width,L.c.height);}catch(e){}}});raf=requestAnimationFrame(loop);}
+  function check(){
+    if(!mq.matches){if(on){on=false;d.classList.remove('on');}return;}
+    const fr=frame.getBoundingClientRect(),zr=zone?zone.getBoundingClientRect():{top:0,bottom:1e9};
+    const want=fr.bottom<8&&zr.bottom>innerHeight*0.35&&zr.top<innerHeight;
+    if(want!==on){on=want;d.classList.toggle('on',on);if(on){build();syncRO();cancelAnimationFrame(raf);loop();}}
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',()=>{if(on)build();check();});
+  const mo=new MutationObserver(()=>{if(on){syncRO();syncHTML();}});
+  const roEl=cfg.ro&&document.querySelector(cfg.ro);
+  mo.observe(roEl||document.querySelector('h1')||document.body,{subtree:true,childList:true,characterData:true});
+  if(!layers.some(l=>l.html))0;
+  if(!topLayers().length)new MutationObserver(()=>{if(on)syncHTML();}).observe(frame,{subtree:true,childList:true,attributes:true});
+  if(cfg.items)new MutationObserver(()=>{if(on)syncRO();}).observe(document.querySelector('h1'),{subtree:true,childList:true,characterData:true});
+  check();
+})({frame:'#stage',ro:'.ro',zone:'.deck'});
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})({
+ title:'भूकंप और प्लेट लैब',
+ picture:'#stage',
+ float:['.ro'],floatAt:'top',
+ bar:'.scrub',
+ reveal:'#concepts button',
+ tabs:[
+  {label:'तरंगें',icon:'layers',items:['.deck .grp:nth-of-type(1)']},
+  {label:'भीतर',icon:'globe',items:['.deck .grp:nth-of-type(2)','.deck .grp:nth-of-type(3)']},
+  {label:'प्लेटें',icon:'sliders',picture:'.pstage',items:['.band2 .wrap']},
+  {label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']},
+  {label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens']}
+ ]
+});
+</script><!--/PHONE-->
+</body>
+</html>

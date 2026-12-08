@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>रॉकेट चरण लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:22px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:600 16px Mukta,Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:9px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.ro b{font:800 21px/1.2 Mukta,"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{padding:7px 10px}.ro b{font-size:18px}.ro small{font-size:12px}h1{font-size:27px}header.top p{font-size:15px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:8px 28px;align-items:start}
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,5/4);border-radius:14px;overflow:hidden;background:var(--sbg,var(--panel));touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Mukta,Inter,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px;color:var(--mute)}
+.lg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{margin-top:10px}
+.bar .scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.play{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--acc);border-color:var(--acc);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .ro{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.grp .sl+.sl{margin-top:2px}
+.grp .seg+.sl,.grp .sl+.seg{margin-top:8px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.kv .t{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tb td,table.tb th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tb th{font-size:13px;color:var(--mute);font-weight:600}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+
+.stage{--sbg:#eef1f6;--ar:8/5}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">रॉकेट में कई चरण क्यों होते हैं?</h1>
+  <p>रॉकेट की गति में बढ़त दो बातों पर निर्भर करती है: उसकी निकास गैस कितनी तेज़ी से निकलती है (ईंधन और इंजन) और ईंधन जलने के साथ वह कितना हल्का होता है। एक चरण वाला रॉकेट अपनी ख़ाली टंकियाँ पूरे रास्ते ऊपर ढोता है। ख़र्च हो चुके चरण गिराना और सबसे ऊपर क्रायोजेनिक इंजन लगाना ही वह तरीक़ा है जिससे रॉकेट उपयोगी पेलोड के साथ कक्षा तक पहुँचता है।</p>
+  <div class="pre" id="pre"></div>
+</header>
+<section class="wrap main">
+  <div class="pic">
+    <div class="stage"><svg id="v" role="img" aria-label="एक के ऊपर एक चरणों वाला रॉकेट, और उसके बगल में हर चरण से मिली गति का बार, हर कक्षा के लिए ज़रूरी गति की तुलना में"></svg></div>
+    <div class="lg"><span style="--c:#d1495b">चरण 1</span><span style="--c:#edae49">चरण 2</span><span style="--c:#00798c">चरण 3</span><span style="--c:#30638e">पेलोड</span></div>
+    
+  </div>
+  <div class="side">
+    <div class="ro" id="ro"></div>
+<div class="grp" data-tab="रचना" data-icon="layers">
+      <h3>रचना</h3>
+      <div class="seg" id="ns"><button data-n="1">1 चरण</button><button data-n="2">2 चरण</button><button data-n="3">3 चरण</button></div>
+      <div class="seg" id="lo"><button data-l="s">ठोस ईंधन वाले निचले चरण</button><button data-l="k">द्रव ईंधन वाले निचले चरण</button></div>
+      <div class="seg" id="up"><button data-u="0">ऊपर भी वही इंजन</button><button data-u="1">ऊपर क्रायोजेनिक चरण</button></div>
+    </div>
+    <div class="grp" data-tab="द्रव्यमान" data-icon="scale">
+      <h3>द्रव्यमान</h3>
+      <div class="sl"><label for="pr">कुल प्रणोदक</label><output id="oPr"></output><input type="range" id="pr" min="50" max="600" step="10"></div>
+      <div class="sl"><label for="pl">पेलोड</label><output id="oPl"></output><input type="range" id="pl" min="0.5" max="12" step="0.25"></div>
+      <div class="sl"><label for="sf">चरण के द्रव्यमान में टंकियों और इंजनों का हिस्सा</label><output id="oSf"></output><input type="range" id="sf" min="5" max="20" step="0.5"></div>
+    </div>
+    <div class="grp" data-tab="लक्ष्य" data-icon="target">
+      <h3>गंतव्य</h3>
+      <div class="seg" id="tg"><button data-t="leo">निम्न भू-कक्षा</button><button data-t="gto">भूस्थिर स्थानांतरण</button><button data-t="moon">चंद्र पथ</button></div>
+    </div>
+  </div>
+</section>
+<section class="wrap row3">
+  <div class="card"><h2>क्या हो रहा है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="cap"></span></h2><ul class="ch" id="chl"></ul></div>
+</section>
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>अभ्यास प्रश्न</h3><p>क्रायोजेनिक इंजन क्या है? भारत के अंतरिक्ष कार्यक्रम के लिए इसमें महारत हासिल करना क्यों महत्वपूर्ण था?</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>बहु-चरणीय रॉकेट के सिद्धांत को समझाइए। क्षमता के आधार पर PSLV और GSLV/LVM3 में अंतर स्पष्ट कीजिए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>पुन: प्रयोज्य प्रक्षेपण यानों और भारत के अंतरिक्ष क्षेत्र में निजी कंपनियों के प्रवेश के महत्व की चर्चा कीजिए।</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">रॉकेट समीकरण पर आधारित एक शिक्षण मॉडल, Δv = निकास गति × ln(आरंभिक द्रव्यमान ÷ अंतिम द्रव्यमान), सभी चरणों का योग। निकास गतियाँ: ठोस 2.6 किमी/से, केरोसिन–ऑक्सीजन 3.0 किमी/से, द्रव-हाइड्रोजन क्रायोजेनिक 4.4 किमी/से (निर्वात मान, पूर्णांकित)। प्रणोदक चरणों में 75/25 या 70/22/8 में बँटता है। ज़रूरी गति में गुरुत्व और वायु-प्रतिरोध से लगभग 1.5 किमी/से की हानि शामिल है। वास्तविक रचनाएँ अधिक जटिल होती हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+<script>
+/* Aspiran lab runtime: small helpers shared by batch-3 labs */
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const L3={
+  done:new Set(),
+  ro(items){$('ro').innerHTML=items.map(x=>'<div><small>'+x[0]+'</small><b'+(x[2]?' class="bad"':'')+'>'+x[1]+'</b></div>').join('');},
+  why(list){$('why').innerHTML=list.filter(Boolean).map(t=>'<li>'+t+'</li>').join('');},
+  checks(CH){CH.forEach((c,k)=>{try{if(c[2]())L3.done.add(k);}catch(e){}});
+    $('chl').innerHTML=CH.map((c,k)=>'<li class="'+(L3.done.has(k)?'done':'')+'">'+tick(L3.done.has(k))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+    $('chN').textContent=CH.length+' में से '+L3.done.size+' पूरे';},
+  presets(PRE,apply,cur){const el=$('pre');if(!el)return;el.innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{apply(b.dataset.k);});},
+  mark(id,attr,val){const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)));},
+  cards(CARDS){$('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]?'<button data-i="'+k+'">दिखाइए</button>':'')+'</div>').join('');
+    $('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();if(!document.documentElement.classList.contains('pa-on'))document.querySelector('.main').scrollIntoView({behavior:'smooth'});});},
+  slider(id,on){const el=$(id);el.addEventListener('input',()=>on(+el.value));},
+  seg(id,attr,on){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset[attr]));},
+  out(id,v){const el=$(id);if(el)el.textContent=v;},
+  set(id,v){const el=$(id);if(el&&+el.value!==+v)el.value=v;},
+  dims(id,min=340,max=560){const r=$(id).getBoundingClientRect();const w=r.width||500,h=r.height||400;const W=Math.round(clamp(w,min,max));return [W,Math.round(clamp(W*h/w,W*0.45,W*1.6))];},
+  onSize(id,fn){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(fn,30);}).observe($(id));},
+  svg(id,w,h,inner){const s=$(id);s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=inner;},
+  t(x,y,s,o={}){return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||15)+'"'+(o.w?' font-weight="'+o.w+'"':'')+' fill="'+(o.c||'currentColor')+'"'+(o.halo?' paint-order="stroke" stroke="'+o.halo+'" stroke-width="4" stroke-linejoin="round"':'')+(o.op?' opacity="'+o.op+'"':'')+'>'+s+'</text>';},
+  play(btn,step,ms=60){let tm=null;const ico=on=>btn.innerHTML=on?'<svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg>':'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>';
+    ico(false);const stop=()=>{clearInterval(tm);tm=null;ico(false);btn.setAttribute('aria-label','चलाएँ');};
+    btn.onclick=()=>{if(tm){stop();return;}ico(true);btn.setAttribute('aria-label','रोकें');tm=setInterval(()=>{if(step()===false)stop();},ms);};return {stop};}
+};
+
+{
+const S={ns:'3',lo:'k',up:'1',pr:300,pl:4,sf:8,tg:'gto',pre:'three'};
+const TG={leo:[9.4,'निम्न भू-कक्षा'],gto:[11.8,'भूस्थिर स्थानांतरण कक्षा'],moon:[12.6,'चंद्र पथ']};
+const PRE={one:['एक चरण',{ns:'1',lo:'k',up:'0',pr:300,pl:4,sf:8,tg:'leo'}],two:['दो चरण',{ns:'2',lo:'k',up:'0',pr:300,pl:4,sf:8,tg:'leo'}],sol:['पूरा ठोस, हल्का पेलोड',{ns:'3',lo:'s',up:'0',pr:300,pl:1.5,sf:9,tg:'leo'}],three:['ऊपर क्रायोजेनिक, GTO तक',{ns:'3',lo:'k',up:'1',pr:300,pl:4,sf:8,tg:'gto'}],noc:['क्रायोजेनिक के बिना GTO',{ns:'3',lo:'k',up:'0',pr:300,pl:4,sf:8,tg:'gto'}],moon:['चंद्रमा तक',{ns:'3',lo:'k',up:'1',pr:500,pl:4,sf:8,tg:'moon'}]};
+const SPL={1:[1],2:[0.75,0.25],3:[0.7,0.22,0.08]};
+function dv(pl){const n=+S.ns,sp=SPL[n],ve=sp.map((_,i)=>i===n-1&&S.up==='1'&&n>1?4.4:S.lo==='s'?2.6:3.0);if(n===1&&S.up==='1')ve[0]=4.4;
+  const st=sp.map(f=>{const p=S.pr*f;return [p,p*S.sf/(100-S.sf)];});const out=[];
+  for(let i=0;i<n;i++){let m0=pl;for(let j=i;j<n;j++)m0+=st[j][0]+st[j][1];const m1=m0-st[i][0];out.push(ve[i]*Math.log(m0/m1));}
+  return {out,st,ve,tot:out.reduce((a,b)=>a+b,0)};}
+function model(){const D=dv(S.pl),need=TG[S.tg][0];let lo=0,hi=200;if(dv(0).tot<need)hi=-1;else for(let k=0;k<50;k++){const m=(lo+hi)/2;if(dv(m).tot>=need)lo=m;else hi=m;}
+  const m0=S.pl+D.st.reduce((a,s)=>a+s[0]+s[1],0);return {...D,need,maxp:hi<0?0:lo,m0};}
+let M;
+const COL=['#d1495b','#edae49','#00798c'];
+function draw(){
+  const [W,H]=L3.dims('v');let s='<rect width="'+W+'" height="'+H+'" fill="#eef1f6"/>';
+  const rx=Math.max(96,W*0.22),rTop=30,rBot=H-30,n=+S.ns;
+  // rocket: heights by share of total mass (sqrt-scaled)
+  const parts=M.st.map(x=>Math.sqrt(x[0]+x[1])),ph=Math.sqrt(S.pl)*1.2,tot=parts.reduce((a,b)=>a+b,0)+ph,sc=(rBot-rTop-26)/tot,rw=Math.min(W*0.12,64);
+  let y=rBot;
+  s+='<path d="M'+(rx-rw/2-10)+' '+rBot+'L'+(rx-rw/2)+' '+(rBot-22)+'L'+(rx-rw/2)+' '+rBot+'Z M'+(rx+rw/2+10)+' '+rBot+'L'+(rx+rw/2)+' '+(rBot-22)+'L'+(rx+rw/2)+' '+rBot+'Z" fill="#555"/>';
+  parts.forEach((p,i)=>{const h=p*sc,w=rw*(1-i*0.1);s+='<rect x="'+(rx-w/2)+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" fill="'+COL[i]+'" stroke="#fff" stroke-width="2"/>';
+    s+=L3.t(rx-rw/2-12,y-h/2+4,'च'+(i+1)+' '+Math.round(M.st[i][0])+' टन',{fs:11.5,w:700,a:'end'});y-=h;});
+  const pw=rw*0.7,phh=ph*sc;s+='<path d="M'+(rx-pw/2)+' '+y+'L'+(rx-pw/2)+' '+(y-phh*0.55)+'Q'+rx+' '+(y-phh*1.4)+' '+(rx+pw/2)+' '+(y-phh*0.55)+'L'+(rx+pw/2)+' '+y+'Z" fill="#30638e"/>';
+  s+=L3.t(rx,rBot+18,fmt(M.m0,0)+' टन, प्रक्षेपण के समय',{fs:12,a:'middle',w:700});
+  // dv bar
+  const X0=Math.max(rx+rw/2+40,W*0.42),X1=W-18,bx=X0+20,bw=Math.min(110,(X1-X0)*0.35),top=14,ys=v=>rBot-v/top*(rBot-rTop);
+  for(let v=0;v<=top;v+=2)s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="#0001"/>'+L3.t(X0-4,ys(v)+4,v,{fs:11,a:'end',c:'#555'});
+  let a=0;M.out.forEach((d,i)=>{s+='<rect x="'+bx+'" y="'+ys(Math.min(top,a+d))+'" width="'+bw+'" height="'+(ys(a)-ys(Math.min(top,a+d)))+'" fill="'+COL[i]+'"/>';if(d>0.9)s+=L3.t(bx+bw/2,(ys(a)+ys(Math.min(top,a+d)))/2+4,fmt(d,1),{fs:12,a:'middle',w:800,c:'#fff'});a+=d;});
+  Object.entries(TG).forEach(([k,[v,nm]])=>{const on=k===S.tg;s+='<line x1="'+(bx-6)+'" x2="'+X1+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="'+(on?'#111':'#9aa')+'" stroke-width="'+(on?2:1)+'" stroke-dasharray="'+(on?'':'4 3')+'"/>'+L3.t(X1,ys(v)-4,nm.replace('भूस्थिर स्थानांतरण कक्षा','GTO')+' '+v,{fs:on?12:10.5,a:'end',w:on?800:400,c:on?'#111':'#778',halo:1});});
+  s+=L3.t(bx+bw/2,ys(Math.min(top,M.tot))-8,fmt(M.tot,1)+' किमी/से',{fs:13.5,a:'middle',w:800,c:M.tot>=M.need?'#1a7f4b':'#b42318',halo:1});
+  s+=L3.t(X0-30,rTop-12,'प्राप्त गति (किमी/से)',{fs:12.5,w:800});
+  L3.svg('v',W,H,s);
+}
+function render(){
+  M=model();const ok=M.tot>=M.need;
+  L3.ro([['प्राप्त गति',fmt(M.tot,1)+' किमी/से',!ok],['ज़रूरी',fmt(M.need,1)+' किमी/से'],[(S.tg==='gto'?'GTO':S.tg==='leo'?'कक्षा':'चंद्र पथ')+' तक पहुँच',ok?'हाँ':'नहीं, इतनी कमी: '+fmt(M.need-M.tot,1),!ok],['अधिकतम संभव पेलोड',M.maxp>0?fmt(M.maxp,1)+' टन':'कोई नहीं',M.maxp<=0]]);
+  $('title').textContent=ok?'पेलोड '+TG[S.tg][1]+' तक पहुँचता है':'रॉकेट '+TG[S.tg][1]+' तक नहीं पहुँच पाता';
+  L3.out('oPr',S.pr+' टन');L3.out('oPl',fmt(S.pl,2)+' टन');L3.out('oSf',fmt(S.sf,1)+'%');
+  ['pr','pl','sf'].forEach(k=>L3.set(k,S[k]));L3.mark('pre','k',S.pre);L3.mark('ns','n',S.ns);L3.mark('lo','l',S.lo);L3.mark('up','u',S.up);L3.mark('tg','t',S.tg);
+  L3.why([
+    'हर चरण निकास गति × ln(जलने से पहले का द्रव्यमान ÷ जलने के बाद का द्रव्यमान) जोड़ता है। यहाँ: '+M.out.map((d,i)=>'चरण '+(i+1)+': '+fmt(d,1)+' किमी/से').join(', ')+'.',
+    S.ns==='1'?'एक चरण में ख़ाली टंकियाँ और इंजन पूरे रास्ते साथ रहते हैं, इसलिए अंतिम द्रव्यमान बड़ा रहता है और अनुपात छोटा।':'हर ख़ाली चरण गिराने का मतलब है कि अगला चरण कहीं हल्के रॉकेट को धकेलता है, इसलिए उसका द्रव्यमान अनुपात ऊँचा होता है।',
+    S.up==='1'?'क्रायोजेनिक ऊपरी चरण द्रव हाइड्रोजन को द्रव ऑक्सीजन के साथ जलाता है, जिसकी निकास गति केरोसिन से लगभग 45% अधिक है, और यह वहाँ काम करता है जहाँ द्रव्यमान अनुपात सबसे बड़ा है।':'बेहतर प्रदर्शन वाला ऊपरी चरण सबसे अधिक लाभ देगा, क्योंकि ऊपरी चरण का द्रव्यमान अनुपात सबसे बड़ा होता है।',
+    'पेलोड प्रक्षेपण द्रव्यमान का केवल '+fmt(S.pl/M.m0*100,1)+'% है। ऊपर हर अतिरिक्त टन नीचे के हर चरण में गति घटाता है।']);
+  L3.checks(CH);draw();
+}
+const CH=[
+ ['एक चरण में कक्षा तक','एक चरण और कम से कम 1 टन पेलोड के साथ निम्न भू-कक्षा तक पहुँचिए।',()=>S.ns==='1'&&S.tg==='leo'&&M.tot>=M.need&&S.pl>=1],
+ ['GTO तक भारी पेलोड','200 टन या कम प्रणोदक से 4 टन या अधिक GTO में पहुँचाइए।',()=>S.tg==='gto'&&S.pl>=4&&S.pr<=200&&M.tot>=M.need],
+ ['ठोस रॉकेट से कक्षा तक','सभी चरण ठोस, कम से कम 1 टन, निम्न भू-कक्षा।',()=>S.lo==='s'&&S.up==='0'&&S.tg==='leo'&&S.pl>=1&&M.tot>=M.need],
+ ['हल्की टंकियाँ मायने रखती हैं','टंकियाँ 6% या कम रखकर चंद्र पथ तक पहुँचिए।',()=>S.tg==='moon'&&S.sf<=6&&M.tot>=M.need]];
+L3.cards([
+ ['रॉकेट समीकरण','कॉन्स्टेंटिन त्सियोल्कोव्स्की का समीकरण (1903) दिखाता है कि गति द्रव्यमान अनुपात के केवल लघुगणक के साथ बढ़ती है, इसलिए ईंधन बढ़ाते जाने का लाभ घटता जाता है। चरण बनाना इसका उपाय है।',()=>set('one')],
+ ['PSLV और GSLV','PSLV में बारी-बारी से ठोस और द्रव चरण हैं और यह ध्रुवीय तथा सूर्य-तुल्यकाली कक्षाओं के लिए उपयुक्त है (लगभग 1.75 टन)। GSLV और LVM3 भारी उपग्रहों को भूस्थिर स्थानांतरण कक्षा तक ले जाने के लिए क्रायोजेनिक ऊपरी चरण का उपयोग करते हैं (LVM3 लगभग 4 टन)।',()=>set('three')],
+ ['क्रायोजेनिक इंजन','द्रव हाइड्रोजन को −253 °C पर रखना पड़ता है। 1990 के दशक में एक प्रौद्योगिकी-हस्तांतरण समझौता रुकने के बाद ISRO ने अपना क्रायोजेनिक चरण विकसित किया, जिसकी पहली सफल उड़ान 2014 में GSLV-D5 पर हुई।',()=>set('noc')],
+ ['चंद्रयान-3','LVM3 ने चंद्रयान-3 को पृथ्वी की एक कक्षा में रखा; फिर यान ने क़दम-दर-क़दम अपनी कक्षा उठाकर चंद्रमा तक पहुँचा और अगस्त 2023 में उतरा।',()=>set('moon')],
+ ['पुन: प्रयोग और निजी प्रक्षेपक','चरणों के पुन: प्रयोग से लागत घटती है। ISRO RLV का परीक्षण करता है, और IN-SPACe के ज़रिये अंतरिक्ष क्षेत्र खुलने के बाद निजी कंपनियों ने भारत का पहला निजी रॉकेट (2022) प्रक्षेपित किया।',()=>set('sol')]]);
+function set(k){Object.assign(S,PRE[k][1]);S.pre=k;render();}
+L3.presets(PRE,set);
+['pr','pl','sf'].forEach(k=>L3.slider(k,v=>{S[k]=v;S.pre='';render();}));
+[['ns','n'],['lo','l'],['up','u'],['tg','t']].forEach(([id,a])=>L3.seg(id,a,v=>{S[id]=v;S.pre='';render();}));
+L3.onSize('v',draw);
+set('three');
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})((()=>{const P=window.PA_OVR||{};
+const grps=[...document.querySelectorAll('.side .grp[data-tab]')];
+const tabs=grps.map(e=>({label:e.dataset.tab,icon:e.dataset.icon||'sliders',items:[()=>e]}));
+const pre=document.getElementById('pre');
+if(pre&&pre.children.length&&!P.noPre)tabs.push({label:P.preLabel||'परिदृश्य',icon:'calendar',title:P.preTitle||'वास्तविक मामले और परिदृश्य',items:['#pre']});
+tabs.push({label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']});
+tabs.push({label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']});
+const pic=['.pic .stage'];if(document.querySelector('.pic .lg'))pic.push('.pic .lg');
+return Object.assign({title:document.title,picture:pic,float:['#ro'],floatAt:'strip',bar:document.querySelector('.pic .bar')?'.pic .bar':null,reveal:'#pre button,#cards button',tabs,
+ css:`#pa .pa-stage>.pa-multi{padding:0;gap:0}#pa .pa-stage .stage{aspect-ratio:auto!important;border-radius:0;flex:1 1 0;min-height:0}#pa .pa-stage .lg{flex:0 0 auto!important;padding:4px 12px 6px;margin:0;font-size:12.5px;gap:2px 10px;background:var(--bg)}#pa .pa-pane .pre{margin:0}#pa .pa-bar .bar{margin:0}`+(P.css||'')},P.cfg||{});})());
+</script><!--/PHONE-->
+</body>
+</html>

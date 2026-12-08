@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>चक्रवात लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA a tropical cyclone you can spin up or kill: warm sea, low shear, enough latitude, then landfall
+   PICTURE satellite-style top view: sea coloured by temperature, spiral cloud bands round an eye, coast approaching */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:22px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:600 16px Mukta,Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:9px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.ro b{font:800 21px/1.2 Mukta,"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{padding:7px 10px}.ro b{font-size:18px}.ro small{font-size:12px}h1{font-size:27px}header.top p{font-size:15px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:8px 28px;align-items:start}
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,5/4);border-radius:14px;overflow:hidden;background:var(--sbg,var(--panel));touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Mukta,Inter,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px;color:var(--mute)}
+.lg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{margin-top:10px}
+.bar .scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.play{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--acc);border-color:var(--acc);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .ro{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.grp .sl+.sl{margin-top:2px}
+.grp .seg+.sl,.grp .sl+.seg{margin-top:8px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.kv .t{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tb td,table.tb th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tb th{font-size:13px;color:var(--mute);font-weight:600}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+
+.stage{--sbg:#0b2236}
+.scale{display:grid;gap:2px;font-size:14px}
+.scale div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 6px;border-radius:6px}
+.scale div.on{background:var(--bg);outline:2px solid var(--acc)}
+.scale i{width:12px;height:12px;border-radius:3px}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">गर्म समुद्र चक्रवात कैसे बनता है?</h1>
+  <p>चक्रवात को गर्म महासागर, नम हवा, ऊँचाई के साथ ज़्यादा न बदलने वाली पवनें, और भूमध्य रेखा से इतनी दूरी चाहिए कि पृथ्वी का घूर्णन भँवर शुरू कर सके। परिस्थितियाँ तय कीजिए, चलाएँ दबाइए, और एक तूफ़ान को जन्म से तट से टकराने तक देखिए।</p>
+  <div class="pre" id="pre"></div>
+</header>
+
+<section class="wrap main">
+  <div class="pic">
+    <div class="stage"><svg id="v" role="img" aria-label="समुद्र के ऊपर एक उष्णकटिबंधीय चक्रवात का ऊपर से दृश्य"></svg></div>
+    <div class="lg"><span style="--c:#2a6fb0">26.5°C से ठंडा समुद्र</span><span style="--c:#21a3a0">26.5–28°C</span><span style="--c:#e0a03a">28°C से ऊपर</span><span style="--c:#c8b48a">स्थल</span></div>
+    <div class="bar"><div class="scrub"><button class="play" id="play" aria-label="चलाएँ"></button><div class="sl"><label for="day">तूफ़ान का जीवन</label><output id="oDay"></output><input type="range" id="day" min="0" max="7" step="0.05"></div></div></div>
+  </div>
+  <div class="side">
+    <div class="ro" id="ro"></div>
+    <div class="grp" data-tab="महासागर" data-icon="globe">
+      <h3>महासागर</h3>
+      <div class="sl"><label for="sst">समुद्र सतह का तापमान</label><output id="oSst"></output><input type="range" id="sst" min="24" max="32" step="0.1"></div>
+      <div class="sl"><label for="hum">मध्य वायुमंडल में नमी</label><output id="oHum"></output><input type="range" id="hum" min="20" max="90" step="5"></div>
+    </div>
+    <div class="grp" data-tab="वायु" data-icon="sliders">
+      <h3>वायुमंडल</h3>
+      <div class="sl"><label for="sh">ऊर्ध्वाधर पवन अपरूपण</label><output id="oSh"></output><input type="range" id="sh" min="0" max="40" step="1"><span class="d">850 और 200 hPa के बीच पवन में बदलाव</span></div>
+      <div class="sl"><label for="lat">अक्षांश</label><output id="oLat"></output><input type="range" id="lat" min="0" max="25" step="0.5"></div>
+      <div class="seg" id="hem"><button data-h="N">उत्तरी गोलार्ध</button><button data-h="S">दक्षिणी गोलार्ध</button></div>
+    </div>
+    <div class="grp" data-tab="तट से टकराना" data-icon="target">
+      <h3>तट से टकराना</h3>
+      <div class="sl"><label for="lf">इस दिन तट पर पहुँचता है</label><output id="oLf"></output><input type="range" id="lf" min="2" max="7" step="0.5"></div>
+      <div class="sl"><label for="shelf">उथला तटीय समुद्र</label><output id="oShelf"></output><input type="range" id="shelf" min="0" max="1" step="0.25"><span class="d">चौड़ी, उथली महाद्वीपीय मग्नतट (जैसे बंगाल की खाड़ी का शीर्ष) पानी को और ऊँचा चढ़ाती है</span></div>
+      <p class="note" id="surge"></p>
+    </div>
+    <div class="grp" data-tab="पैमाना" data-icon="chart">
+      <h3>IMD तीव्रता पैमाना</h3>
+      <div class="scale" id="scale"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row3">
+  <div class="card"><h2>क्या हो रहा है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="cap"></span></h2><ul class="ch" id="chl"></ul></div>
+</section>
+
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>अभ्यास प्रश्न</h3><p>बंगाल की खाड़ी में अरब सागर से ज़्यादा और ज़्यादा प्रबल चक्रवात क्यों आते हैं? यह पैटर्न क्यों बदल रहा है?</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>भूमध्य रेखा के 5° के भीतर समुद्र गर्म होने पर भी उष्णकटिबंधीय चक्रवात शायद ही बनते हैं। समझाइए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>ओडिशा ने चक्रवात से होने वाली मौतें 1999 के लगभग 10,000 से घटाकर 2013 में कुछ दर्जन तक ला दीं। आपदा प्रबंधन में क्या बदला?</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">एक शिक्षण मॉडल। अधिकतम पवन 26.5°C से ऊपर समुद्र के तापमान के साथ बढ़ती है और पवन अपरूपण, शुष्क हवा और भूमध्य रेखा से निकटता से घटती है; तूफ़ान लगभग दो दिन में बनता है और स्थल पर क्षीण होता है। श्रेणियाँ भारत मौसम विज्ञान विभाग के पैमाने पर हैं (पवन नॉट में: 1 नॉट ≈ 1.85 किमी/घंटा)। वास्तविक तूफ़ान महासागर की ऊष्मा मात्रा, दिशा देने वाली पवनों और आँख की दीवार के चक्रों पर भी निर्भर करते हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+
+<script>
+/* Aspiran lab runtime: small helpers shared by batch-3 labs */
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const L3={
+  done:new Set(),
+  ro(items){$('ro').innerHTML=items.map(x=>'<div><small>'+x[0]+'</small><b'+(x[2]?' class="bad"':'')+'>'+x[1]+'</b></div>').join('');},
+  why(list){$('why').innerHTML=list.filter(Boolean).map(t=>'<li>'+t+'</li>').join('');},
+  checks(CH){CH.forEach((c,k)=>{try{if(c[2]())L3.done.add(k);}catch(e){}});
+    $('chl').innerHTML=CH.map((c,k)=>'<li class="'+(L3.done.has(k)?'done':'')+'">'+tick(L3.done.has(k))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+    $('chN').textContent=CH.length+' में से '+L3.done.size+' पूरे';},
+  presets(PRE,apply,cur){const el=$('pre');if(!el)return;el.innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{apply(b.dataset.k);});},
+  mark(id,attr,val){const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)));},
+  cards(CARDS){$('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]?'<button data-i="'+k+'">दिखाइए</button>':'')+'</div>').join('');
+    $('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();if(!document.documentElement.classList.contains('pa-on'))document.querySelector('.main').scrollIntoView({behavior:'smooth'});});},
+  slider(id,on){const el=$(id);el.addEventListener('input',()=>on(+el.value));},
+  seg(id,attr,on){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset[attr]));},
+  out(id,v){const el=$(id);if(el)el.textContent=v;},
+  set(id,v){const el=$(id);if(el&&+el.value!==+v)el.value=v;},
+  dims(id,min=340,max=560){const r=$(id).getBoundingClientRect();const w=r.width||500,h=r.height||400;const W=Math.round(clamp(w,min,max));return [W,Math.round(clamp(W*h/w,W*0.45,W*1.6))];},
+  onSize(id,fn){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(fn,30);}).observe($(id));},
+  svg(id,w,h,inner){const s=$(id);s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=inner;},
+  t(x,y,s,o={}){return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||15)+'"'+(o.w?' font-weight="'+o.w+'"':'')+' fill="'+(o.c||'currentColor')+'"'+(o.halo?' paint-order="stroke" stroke="'+o.halo+'" stroke-width="4" stroke-linejoin="round"':'')+(o.op?' opacity="'+o.op+'"':'')+'>'+s+'</text>';},
+  play(btn,step,ms=60){let tm=null;const ico=on=>btn.innerHTML=on?'<svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg>':'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>';
+    ico(false);const stop=()=>{clearInterval(tm);tm=null;ico(false);btn.setAttribute('aria-label','चलाएँ');};
+    btn.onclick=()=>{if(tm){stop();return;}ico(true);btn.setAttribute('aria-label','रोकें');tm=setInterval(()=>{if(step()===false)stop();},ms);};return {stop};}
+};
+
+{
+const CAT=[[0,'निम्न दाब क्षेत्र','#7c8a96'],[17,'अवदाब','#5b8fbf'],[28,'गहरा अवदाब','#3d78b8'],[34,'चक्रवाती तूफ़ान','#2aa08a'],[48,'प्रचंड चक्रवाती तूफ़ान','#d1a72a'],[64,'अति प्रचंड चक्रवाती तूफ़ान','#e07a2b'],[90,'अत्यंत प्रचंड चक्रवाती तूफ़ान','#d1452b'],[120,'महाचक्रवाती तूफ़ान','#9b1d4a']];
+const cat=v=>{let c=CAT[0];CAT.forEach(x=>{if(v>=x[0])c=x;});return c;};
+const S={sst:29.5,hum:70,sh:8,lat:15,hem:'N',lf:4.5,shelf:0.5,day:3,pre:'bob'};
+const PRE={bob:['बंगाल की खाड़ी, अक्टूबर',{sst:29.5,hum:75,sh:8,lat:15,hem:'N',lf:4.5,shelf:1}],as:['अरब सागर, मई',{sst:30.5,hum:60,sh:10,lat:14,hem:'N',lf:5,shelf:0.25}],mon:['चरम मानसून, जुलाई',{sst:29,hum:85,sh:30,lat:16,hem:'N',lf:4,shelf:0.5}],eq:['भूमध्य रेखा पर गर्म समुद्र',{sst:30,hum:80,sh:5,lat:2,hem:'N',lf:5,shelf:0.5}],cool:['ठंडा समुद्र, 25°C',{sst:25,hum:70,sh:5,lat:15,hem:'N',lf:5,shelf:0.5}],sh:['दक्षिणी हिंद महासागर',{sst:29,hum:70,sh:8,lat:15,hem:'S',lf:5,shelf:0.25}]};
+function model(){
+  const pi=S.sst<26.5?0:Math.min(160,(S.sst-26.5)*34);
+  const fs=Math.pow(Math.max(0,1-S.sh/38),1.4);
+  const fh=clamp((S.hum-25)/50,0,1)*0.55+0.45*(S.hum>=40?1:S.hum/40);
+  const fl=S.lat<4?0:S.lat<9?(S.lat-4)/5:1;
+  const vmax=pi*fs*fh*fl;
+  const vAt=d=>{let v=vmax*(1-Math.exp(-d/1.3));if(d>S.lf){const vl=vmax*(1-Math.exp(-S.lf/1.3));v=vl*Math.exp(-(d-S.lf)/0.55);}return Math.max(0,v);};
+  let peak=0;for(let d=0;d<=7;d+=0.05)peak=Math.max(peak,vAt(d));
+  const v=vAt(S.day),vl=vAt(S.lf);
+  const p=Math.round(1008-Math.pow(v/6.6,2));
+  const surge=vl<34?0:(0.4+Math.pow(vl/50,2)*1.1)*(0.6+0.9*S.shelf);
+  return {pi,fs,fh,fl,vmax,v,peak,vl,p,surge,vAt};
+}
+let M,ang=0,last=0;
+function draw(){
+  const [W,H]=L3.dims('v'),cx=W/2,cy=H/2,v=M.v,col=cat(v)[2];const k=Math.min(W,H)/400;
+  const sstC=S.sst<26.5?'#1d5f96':S.sst<28?'#1a8a8c':'#b8733a';
+  let s='<defs><radialGradient id="sea" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="'+sstC+'" stop-opacity=".7"/><stop offset="1" stop-color="#0b2236"/></radialGradient>'+
+  '<radialGradient id="cl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+  s+='<rect width="'+W+'" height="'+H+'" fill="url(#sea)"/>';
+  /* coast moving in from the right; reaches the centre at landfall */
+  const cxl=cx+Math.max(-W,(S.lf-S.day)/S.lf*W*0.6);
+  if(cxl<W+20){let d='M'+(cxl+30)+' -10';for(let y=0;y<=H+10;y+=20)d+='L'+(cxl+Math.sin(y/37)*18+Math.cos(y/13)*6).toFixed(1)+' '+y;d+='L'+(W+20)+' '+(H+10)+'L'+(W+20)+' -10Z';
+    s+='<path d="'+d+'" fill="#c8b48a"/><path d="'+d+'" fill="none" stroke="#9c8659" stroke-width="2"/>';}
+  /* latitude line */
+  s+=L3.t(14,26,'अक्षांश '+S.lat+'°'+(S.hem==='N'?'N':'S'),{fs:15,c:'#dbe8f2',w:600,halo:'#0b2236'});
+  if(S.lat<5)s+=L3.t(14,48,'भूमध्य रेखा के बहुत पास: कोरिऑलिस बल लगभग नहीं',{fs:14,c:'#ffd27a',halo:'#0b2236'});
+  /* storm */
+  const dir=S.hem==='N'?-1:1;/* NH anticlockwise on screen */
+  const size=(v<17?60:70+Math.min(v,140)*0.55)*k;const eye=v>=64?Math.max(7,30-v/8)*k:0;
+  const tilt=S.sh*1.1*k;/* shear displaces the clouds downshear (east) */
+  if(v>2){
+    s+='<g transform="translate('+(cx+tilt)+','+cy+')" opacity="'+Math.min(1,0.25+v/60)+'">';
+    s+='<circle r="'+(size*0.8)+'" fill="url(#cl)" opacity=".55"/>';
+    const arms=v<34?3:4;
+    for(let a=0;a<arms;a++){let d='';for(let k=0;k<=60;k++){const t=k/60;const r=eye+6+t*size*1.15;const th=dir*(t*3.3)+a*2*Math.PI/arms+ang*dir;d+=(k?'L':'M')+(r*Math.cos(th)).toFixed(1)+' '+(r*Math.sin(th)).toFixed(1);}
+      s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-opacity="'+(0.35+Math.min(v,120)/220)+'" stroke-width="'+((8+Math.min(v,120)/8)*k).toFixed(1)+'" stroke-linecap="round"/>';}
+    if(eye>0)s+='<circle r="'+(eye+4)+'" fill="none" stroke="#fff" stroke-width="7" opacity=".95"/><circle r="'+eye+'" fill="'+sstC+'" opacity=".9"/>';
+    s+='</g>';
+  }
+  if(S.sh>=15)s+='<g opacity=".9"><path d="M16 '+(H-44)+'h60" stroke="#ffd27a" stroke-width="4" marker-end="url(#ar)"/>'+L3.t(16,H-54,'अपरूपण तूफ़ान को झुका देता है',{fs:14,c:'#ffd27a',halo:'#0b2236'})+'</g><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd27a"/></marker></defs>';
+  /* category badge */
+  s+='<g transform="translate('+(W-12)+','+(H-14)+')"><text text-anchor="end" font-size="15" font-weight="800" fill="'+col+'" paint-order="stroke" stroke="#0b2236" stroke-width="5">'+cat(v)[1]+'</text></g>';
+  L3.svg('v',W,H,s);
+}
+function render(){
+  M=model();const c=cat(M.v),pk=cat(M.peak);
+  L3.ro([['अभी पवन',Math.round(M.v*1.852)+' किमी/घंटा'],['केंद्रीय दाब',M.p+' hPa'],['इस पथ पर चरम',pk[1].replace(' cyclonic storm',' CS').replace('चक्रवाती तूफ़ान','चक्रवाती तूफ़ान'),M.peak>=90],['तट पर तूफ़ानी लहर',M.surge?M.surge.toFixed(1)+' मी':'कोई नहीं',M.surge>=3]]);
+  $('title').textContent=M.vmax<17?'कोई चक्रवात नहीं: समुद्र शांत रहता है':pk[1]+' बनता है';
+  L3.out('oSst',S.sst.toFixed(1)+'°C');L3.out('oHum',S.hum+'%');L3.out('oSh',S.sh+' नॉट');L3.out('oLat',S.lat+'°');L3.out('oLf','दिन '+S.lf);L3.out('oShelf',['गहरा','','मध्यम','','चौड़ा और उथला'][S.shelf*4]||'मध्यम');
+  L3.out('oDay',S.day<S.lf?'दिन '+S.day.toFixed(1)+' समुद्र पर':'दिन '+S.day.toFixed(1)+' स्थल पर');
+  ['sst','hum','sh','lat','lf','shelf','day'].forEach(k=>L3.set(k,S[k]));
+  L3.mark('hem','h',S.hem);L3.mark('pre','k',S.pre);
+  $('surge').textContent=M.surge?'अपेक्षित तूफ़ानी लहर लगभग '+M.surge.toFixed(1)+' मी, सामान्य ज्वार से ऊपर। 1999 में ओडिशा महाचक्रवात ने समुद्र को लगभग 6 मी तक भीतर धकेल दिया था; चक्रवात से अधिकांश मौतें पवन से नहीं, तूफ़ानी लहर से होती हैं।':'तट पर चक्रवाती तूफ़ान से कम ताक़त हो तो तूफ़ानी लहर छोटी रहती है।';
+  $('scale').innerHTML=CAT.slice().reverse().map((x,i,a)=>{const hi=i?a[i-1][0]-1:null;return '<div class="'+(x===c?'on':'')+'"><i style="background:'+x[2]+'"></i><span>'+x[1]+'</span><b class="num">'+(hi==null?x[0]+'+':x[0]+'–'+hi)+' नॉट</b></div>';}).join('');
+  L3.why([
+    S.sst<26.5?'समुद्र का तापमान है '+S.sst.toFixed(1)+'°C। लगभग 26.5°C से नीचे महासागर पर्याप्त ऊष्मा और जलवाष्प नहीं दे पाता, इसलिए बाक़ी परिस्थितियाँ कैसी भी हों, कोई तूफ़ान नहीं बनता।':'तापमान '+S.sst.toFixed(1)+'°C पर समुद्र ऊष्मा और जलवाष्प छोड़ता है। उठती हवा में वाष्प संघनित होने पर गुप्त ऊष्मा छोड़ती है: यही चक्रवात का ईंधन है। जितना गर्म पानी, पवन की गति की सीमा उतनी ऊँची।',
+    S.lat<5?'अक्षांश '+S.lat+'° पर कोरिऑलिस बल लगभग शून्य है, इसलिए हवा सीधे निम्न दाब में बहकर उसे भर देती है, उसके चारों ओर घूमती नहीं।':'अक्षांश '+S.lat+'° पर कोरिऑलिस बल भीतर आती हवा को मोड़ता है, इसलिए वह निम्न दाब के चारों ओर घूमती है: '+(S.hem==='N'?'वामावर्त (उत्तरी गोलार्ध)':'दक्षिणावर्त (दक्षिणी गोलार्ध)')+'।',
+    S.sh>=20?'अपरूपण '+S.sh+' नॉट का अपरूपण तूफ़ान को झुका देता है और उसकी ऊष्मा उड़ा ले जाता है: इसीलिए जुलाई और अगस्त में, जब मानसून की पूर्वी जेट ऊपर होती है, बंगाल की खाड़ी में प्रबल चक्रवात शायद ही आते हैं।':S.sh<=10?'कम अपरूपण से तूफ़ान सीधा खड़ा रहता है, गर्म कोर ऊपर तक जमता है और दाब तेज़ी से गिरता है।':null,
+    S.hum<45?'मध्य स्तरों की शुष्क हवा भीतर खिंचकर कोर के पास के गरज वाले बादलों को ख़त्म कर देती है।':null,
+    M.peak>=34&&S.day>S.lf?'स्थल पर तूफ़ान अपना ईंधन खो देता है और घर्षण पवनों को धीमा करता है, इसलिए वह एक-दो दिन में क्षीण हो जाता है, पर भारी वर्षा दूर भीतर तक जारी रह सकती है।':null]);
+  L3.checks(CH);draw();
+}
+const CH=[
+ ['दिखाइए कि केवल गर्मी काफ़ी नहीं','भूमध्य रेखा पर 28°C या अधिक का समुद्र, और कुछ न बने।',()=>S.lat<5&&S.sst>=28&&M.peak<17],
+ ['महाचक्रवात बनाइए','120 नॉट या अधिक की पवनें।',()=>M.peak>=120],
+ ['अपरूपण से तूफ़ान ख़त्म कीजिए','29°C या अधिक का समुद्र, फिर भी चरम चक्रवाती तूफ़ान से नीचे रहे।',()=>S.sst>=29&&S.sh>=25&&M.peak<34&&S.lat>=8],
+ ['तापमान की दहलीज़ खोजिए','केवल समुद्र के तापमान से "कुछ नहीं" और चक्रवाती तूफ़ान के बीच का अंतर बनाइए।',()=>S.sst<26.5&&S.lat>=8&&S.sh<=12],
+ ['इसे दक्षिणावर्त घुमाइए','तूफ़ान को भूमध्य रेखा के दक्षिण ले जाइए।',()=>S.hem==='S'&&M.peak>=34],
+ ['घातक तूफ़ानी लहर बनाइए','तट पर 4 मी या अधिक की तूफ़ानी लहर।',()=>M.surge>=4]];
+L3.cards([
+ ['बनने की शर्तें','लगभग 50 मी की गहराई तक 26.5°C से गर्म समुद्र, लगभग 5° से आगे का अक्षांश, कम ऊर्ध्वाधर पवन अपरूपण, नम मध्य स्तर और पहले से मौजूद निम्न दाब विक्षोभ।',()=>set('bob')],
+ ['भारत के लिए दो चक्रवात ऋतुएँ','अप्रैल–जून और अक्टूबर–दिसंबर। मानसून के महीनों में उष्णकटिबंधीय पूर्वी जेट का प्रबल अपरूपण चक्रवातों को दबाता है, हालाँकि मानसून अवदाब बनते हैं।',()=>set('mon')],
+ ['बंगाल की खाड़ी बनाम अरब सागर','खाड़ी में लगभग चार गुना चक्रवात आते हैं: गर्म पानी, प्रशांत के टाइफ़ूनों के अवशेष और कीप जैसा तट। अरब सागर तेज़ी से गर्म हो रहा है और हाल में अधिक प्रचंड तूफ़ान पैदा कर रहा है।',()=>set('as')],
+ ['नामकरण और चेतावनियाँ','IMD नई दिल्ली एक क्षेत्रीय विशेषीकृत मौसम विज्ञान केंद्र है, जो उत्तरी हिंद महासागर के 13 देशों के लिए उनकी भेजी सूची से तूफ़ानों के नाम रखता है, और चक्रवात-पूर्व निगरानी से तट-स्पर्श पूर्वानुमान तक चरणों में चेतावनियाँ जारी करता है।',null],
+ ['तूफ़ानी लहर','तूफ़ानी लहर, यानी तट की ओर धकेला गया समुद्र का गुंबद, पवन से ज़्यादा लोगों की जान लेती है। चौड़ी, उथली मग्नतट, जैसे बंगाल की खाड़ी का शीर्ष, इसे सबसे ज़्यादा ऊँचा करती है।',()=>set('bob')],
+ ['कोरिऑलिस और दिशा','कोई चक्रवात भूमध्य रेखा पार नहीं कर पाया है: वहाँ कोरिऑलिस बल शून्य है, इसलिए घूर्णन शुरू नहीं हो सकता, और हर गोलार्ध में तूफ़ान उलटी दिशा में घूमते हैं।',()=>set('eq')]]);
+function set(k){Object.assign(S,PRE[k][1]);S.pre=k;S.day=Math.min(S.lf,3.5);render();}
+L3.presets(PRE,set);
+[['sst'],['hum'],['sh'],['lat'],['lf'],['shelf'],['day']].forEach(([k])=>L3.slider(k,v=>{S[k]=v;if(k!=='day')S.pre='';render();}));
+L3.seg('hem','h',h=>{S.hem=h;S.pre='';render();});
+L3.play($('play'),()=>{S.day+=0.05;if(S.day>7){S.day=0;}render();},50);
+(function spin(t){const dt=Math.min(50,t-last);last=t;if(M&&M.v>2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ang+=dt/1000*(0.3+M.v/60);draw();}requestAnimationFrame(spin);})(0);
+L3.onSize('v',draw);
+render();
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})((()=>{const P=window.PA_OVR||{};
+const grps=[...document.querySelectorAll('.side .grp[data-tab]')];
+const tabs=grps.map(e=>({label:e.dataset.tab,icon:e.dataset.icon||'sliders',items:[()=>e]}));
+const pre=document.getElementById('pre');
+if(pre&&pre.children.length&&!P.noPre)tabs.push({label:P.preLabel||'परिदृश्य',icon:'calendar',title:P.preTitle||'वास्तविक मामले और परिदृश्य',items:['#pre']});
+tabs.push({label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']});
+tabs.push({label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']});
+const pic=['.pic .stage'];if(document.querySelector('.pic .lg'))pic.push('.pic .lg');
+return Object.assign({title:document.title,picture:pic,float:['#ro'],floatAt:'strip',bar:document.querySelector('.pic .bar')?'.pic .bar':null,reveal:'#pre button,#cards button',tabs,
+ css:`#pa .pa-stage>.pa-multi{padding:0;gap:0}#pa .pa-stage .stage{aspect-ratio:auto!important;border-radius:0;flex:1 1 0;min-height:0}#pa .pa-stage .lg{flex:0 0 auto!important;padding:4px 12px 6px;margin:0;font-size:12.5px;gap:2px 10px;background:var(--bg)}#pa .pa-pane .pre{margin:0}#pa .pa-bar .bar{margin:0}`+(P.css||'')},P.cfg||{});})());
+</script><!--/PHONE-->
+</body>
+</html>

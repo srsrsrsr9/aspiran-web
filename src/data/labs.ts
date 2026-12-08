@@ -91,7 +91,7 @@ export const LABS: Lab[] = [
     ['heat', 'Urban Heat Island', 'Concrete, trees and roofs: why cities stay hot at night.'],
     ['smog', 'Winter Smog', 'Stubble, still air and an inversion over Delhi.'],
     ['waste', 'City Waste', 'Segregate, compost, recycle: how much reaches the landfill?'],
-    ['commons', 'Tragedy of the Commons', 'One shared pasture, many herders. Who stops first?'],
+    ['commons', 'Tragedy of the Commons', 'One shared lake, many fishing families. Who stops first?'],
   ]),
   ...L('science', [
     ['orbit', 'Orbits and Missions', 'A mission-control screen: LEO, GTO, and the road to the Moon.'],
@@ -107,7 +107,7 @@ export const LABS: Lab[] = [
     ['blood', 'Blood Group', 'Who can give blood to whom, and why.'],
     ['genetics', 'Inheritance', 'Cross two parents and watch chance settle into Mendel\'s ratios.'],
     ['crypto', 'Public-Key Encryption', 'Make a tiny RSA key and send a secret in the open.'],
-    ['chain', 'Blockchain Security', 'Change one old block and watch the chain break.'],
+    ['chain', 'Blockchain Security', 'An attacker races the honest chain. How many confirmations make a payment safe?'],
     ['cyber', 'Password Strength', 'Length or symbols: what really slows an attacker?'],
     ['classifier', 'Machine Accuracy', 'A test that is 99% accurate can still be wrong most of the time.'],
     ['disinfo', 'Fake News Spread', 'How a rumour outruns the correction.'],

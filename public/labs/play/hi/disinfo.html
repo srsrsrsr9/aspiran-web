@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>फ़र्ज़ी ख़बर प्रसार लैब</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#13171c,#e8edf2);--mute:light-dark(#5a636e,#9aa5b1);--panel:light-dark(#f2f4f6,#161b22);--line:light-dark(#dce1e6,#2a313b);--acc:#e0532b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Mukta,"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.15;font-weight:800}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,3vw)}
+header.top{padding-block:22px 12px}
+header.top p{color:var(--mute);max-width:70ch;margin-top:8px}
+button{font:600 15px/1.2 Mukta,Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:600 16px Mukta,Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);width:100%}
+.cap{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.ro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ro div{background:var(--bg);padding:9px 12px}
+.ro small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.ro b{font:800 21px/1.2 Mukta,"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ro .bad{color:var(--acc)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+.sl .d{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc));margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--acc))}
+.ctlband{background:var(--panel);border-block:1px solid var(--line);padding-block:22px}
+.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ctls h3{margin-bottom:2px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-block:28px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+ul.why{margin:8px 0 0;padding-left:18px}
+ul.why li{margin-bottom:8px}
+ul.ch{list-style:none;margin:8px 0 0;padding:0}
+ul.ch li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.ch svg{width:22px;height:22px;margin-top:1px}
+ul.ch small{display:block;color:var(--mute);font-size:14px}
+ul.ch li.done span{text-decoration:line-through;text-decoration-color:var(--acc)}
+.lens{background:#16496b;color:#eaf2f8;padding-block:clamp(28px,4vw,56px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cards>div{background:rgba(255,255,255,.07);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cards p{color:#cfe0ec;font-size:15px}
+.cards button{margin-top:auto;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.qs div{border-left:3px solid var(--acc);padding-left:12px}
+.foot{padding-block:18px 28px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.row3{grid-template-columns:minmax(0,1fr)}.ctls{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{padding:7px 10px}.ro b{font-size:18px}.ro small{font-size:12px}h1{font-size:27px}header.top p{font-size:15px}}
+
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-block:8px 28px;align-items:start}
+.stage{position:relative;width:100%;aspect-ratio:var(--ar,5/4);border-radius:14px;overflow:hidden;background:var(--sbg,var(--panel));touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Mukta,Inter,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px;color:var(--mute)}
+.lg span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{margin-top:10px}
+.bar .scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.play{width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--acc);border-color:var(--acc);color:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .ro{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.grp h3{margin-bottom:6px}
+.grp .sl+.sl{margin-top:2px}
+.grp .seg+.sl,.grp .sl+.seg{margin-top:8px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;text-align:right}
+.kv .t{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tb td,table.tb th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tb th{font-size:13px;color:var(--mute);font-weight:600}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+
+.stage{--sbg:#f4f2f7;--ar:8/5}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 id="title">क्या फैलना शुरू हुई अफ़वाह को रोका जा सकता है?</h1>
+  <p>झूठा संदेश संक्रमण की तरह फैलता है: जो भी उस पर विश्वास करता है, वह उसे अपने संपर्कों को आगे भेज देता है। कुछ बहुत जुड़े हुए लोग इसे विस्फोटक बना सकते हैं। फ़ॉरवर्ड की सीमा, संशयशील जनता और तेज़ तथ्य-जाँच, सब इसे धीमा करते हैं, पर सुधार अफ़वाह से धीमी गति से चलता है। प्रकोप चलाइए और उसे रोकने की कोशिश कीजिए।</p>
+  <div class="pre" id="pre"></div>
+</header>
+<section class="wrap main">
+  <div class="pic">
+    <div class="stage"><svg id="v" role="img" aria-label="लोगों का एक नेटवर्क, जिसमें रंग बताते हैं कि किसी ने अफ़वाह नहीं देखी, विश्वास करके साझा कर रहा है, साझा करना बंद कर चुका है, उस पर संदेह किया, या उसे तथ्य-जाँच मिली"></svg></div>
+    <div class="lg"><span style="--c:#c9c4d6">अफ़वाह नहीं पहुँची</span><span style="--c:#d1495b">अभी साझा कर रहे हैं</span><span style="--c:#8a1c2b">विश्वास किया</span><span style="--c:#9aa5b1">संदेह किया</span><span style="--c:#2a9d8f">तथ्य-जाँच मिली</span></div>
+    <div class="bar"><div class="scrub"><button class="play" id="play" aria-label="चलाएँ"></button><div class="sl"><label for="t">पहली पोस्ट के बाद के घंटे</label><output id="oT"></output><input type="range" id="t" min="0" max="36" step="1"></div></div></div>
+  </div>
+  <div class="side">
+    <div class="ro" id="ro"></div>
+<div class="grp" data-tab="अफ़वाह" data-icon="info">
+      <h3>अफ़वाह</h3>
+      <div class="sl"><label for="p">विश्वास करने वाला हर संपर्क को आगे भेजे, इसकी संभावना</label><output id="oP"></output><input type="range" id="p" min="5" max="80" step="1"><span class="d">डराने वाले या आक्रोश भड़काने वाले संदेशों के लिए अधिक</span></div>
+      <div class="sl"><label for="lt">विश्वास करने से पहले जाँचने वाले लोग</label><output id="oLt"></output><input type="range" id="lt" min="0" max="80" step="1"></div>
+    </div>
+    <div class="grp" data-tab="प्रतिक्रिया" data-icon="target">
+      <h3>प्रतिक्रिया</h3>
+      <div class="seg" id="fl"><button data-f="99">फ़ॉरवर्ड की कोई सीमा नहीं</button><button data-f="5">5 चैट तक फ़ॉरवर्ड</button><button data-f="1">1 चैट तक फ़ॉरवर्ड</button></div>
+      <div class="sl"><label for="fc">तथ्य-जाँच इतने समय बाद प्रकाशित</label><output id="oFc"></output><input type="range" id="fc" min="1" max="37" step="1"><span class="d">सबसे दाएँ: कोई तथ्य-जाँच नहीं</span></div>
+      <div class="seg" id="hb"><button data-h="1">इन्फ़्लुएंसर इसे फ़ॉरवर्ड करते हैं</button><button data-h="0">इन्फ़्लुएंसर नहीं करते</button></div>
+    </div>
+  </div>
+</section>
+<section class="wrap row3">
+  <div class="card"><h2>क्या हो रहा है</h2><ul class="why" id="why"></ul></div>
+  <div class="card"><h2>चुनौतियाँ <span id="chN" class="cap"></span></h2><ul class="ch" id="chl"></ul></div>
+</section>
+<section class="lens">
+  <div class="wrap">
+    <h2>परीक्षा की दृष्टि से</h2>
+    <div class="cards" id="cards"></div>
+    <div class="qs">
+      <div><h3>अभ्यास प्रश्न</h3><p>सोशल मीडिया पर भ्रामक सूचना और डीपफ़ेक से सार्वजनिक व्यवस्था और लोकतंत्र के सामने आने वाली चुनौतियों पर चर्चा कीजिए। उपाय सुझाइए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>भ्रामक सूचना से निपटने में सूचना प्रौद्योगिकी नियम, 2021 के तहत मध्यवर्तियों की भूमिका और ट्रेसेबिलिटी से जुड़ी बहस का परीक्षण कीजिए।</p></div>
+      <div><h3>अभ्यास प्रश्न</h3><p>"मीडिया साक्षरता फ़र्ज़ी ख़बरों का दीर्घकालिक समाधान है।" चर्चा कीजिए।</p></div>
+    </div>
+  </div>
+</section>
+<p class="foot wrap">यह 180 लोगों के नेटवर्क पर एक शिक्षण मॉडल है, जिसमें ज़्यादातर स्थानीय संपर्क, कुछ दूर तक के लिंक और 4 बहुत जुड़े हुए खाते हैं। हर घंटे, जिन्होंने अभी-अभी अफ़वाह पर विश्वास किया, वे इसे अनुमत संख्या तक संपर्कों को चुनी गई संभावना से आगे भेजते हैं; पाने वाले जाँच न करें तो विश्वास कर लेते हैं। तथ्य-जाँच प्रकाशित होने पर कुछ भरोसेमंद खातों से शुरू होती है और हर घंटे 40% संभावना से संपर्कों तक फैलकर विश्वास करने वालों को सुधारती है। यादृच्छिक घटनाएँ एक तय बीज का उपयोग करती हैं। अभ्यास प्रश्न इसी लैब के लिए लिखे गए हैं, ये UPSC के पिछले प्रश्नपत्रों से नहीं हैं।</p>
+<script>
+/* Aspiran lab runtime: small helpers shared by batch-3 labs */
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tick=on=>'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="'+(on?'#e0532b':'none')+'" stroke="'+(on?'#e0532b':'currentColor')+'" stroke-width="1.6"/>'+(on?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+const L3={
+  done:new Set(),
+  ro(items){$('ro').innerHTML=items.map(x=>'<div><small>'+x[0]+'</small><b'+(x[2]?' class="bad"':'')+'>'+x[1]+'</b></div>').join('');},
+  why(list){$('why').innerHTML=list.filter(Boolean).map(t=>'<li>'+t+'</li>').join('');},
+  checks(CH){CH.forEach((c,k)=>{try{if(c[2]())L3.done.add(k);}catch(e){}});
+    $('chl').innerHTML=CH.map((c,k)=>'<li class="'+(L3.done.has(k)?'done':'')+'">'+tick(L3.done.has(k))+'<div><span>'+c[0]+'</span><small>'+c[1]+'</small></div></li>').join('');
+    $('chN').textContent=CH.length+' में से '+L3.done.size+' पूरे';},
+  presets(PRE,apply,cur){const el=$('pre');if(!el)return;el.innerHTML=Object.keys(PRE).map(k=>'<button data-k="'+k+'">'+PRE[k][0]+'</button>').join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{apply(b.dataset.k);});},
+  mark(id,attr,val){const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==String(val)));},
+  cards(CARDS){$('cards').innerHTML=CARDS.map((c,k)=>'<div><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]?'<button data-i="'+k+'">दिखाइए</button>':'')+'</div>').join('');
+    $('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{CARDS[+b.dataset.i][2]();if(!document.documentElement.classList.contains('pa-on'))document.querySelector('.main').scrollIntoView({behavior:'smooth'});});},
+  slider(id,on){const el=$(id);el.addEventListener('input',()=>on(+el.value));},
+  seg(id,attr,on){const el=$(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>on(b.dataset[attr]));},
+  out(id,v){const el=$(id);if(el)el.textContent=v;},
+  set(id,v){const el=$(id);if(el&&+el.value!==+v)el.value=v;},
+  dims(id,min=340,max=560){const r=$(id).getBoundingClientRect();const w=r.width||500,h=r.height||400;const W=Math.round(clamp(w,min,max));return [W,Math.round(clamp(W*h/w,W*0.45,W*1.6))];},
+  onSize(id,fn){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(fn,30);}).observe($(id));},
+  svg(id,w,h,inner){const s=$(id);s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=inner;},
+  t(x,y,s,o={}){return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||15)+'"'+(o.w?' font-weight="'+o.w+'"':'')+' fill="'+(o.c||'currentColor')+'"'+(o.halo?' paint-order="stroke" stroke="'+o.halo+'" stroke-width="4" stroke-linejoin="round"':'')+(o.op?' opacity="'+o.op+'"':'')+'>'+s+'</text>';},
+  play(btn,step,ms=60){let tm=null;const ico=on=>btn.innerHTML=on?'<svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg>':'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>';
+    ico(false);const stop=()=>{clearInterval(tm);tm=null;ico(false);btn.setAttribute('aria-label','चलाएँ');};
+    btn.onclick=()=>{if(tm){stop();return;}ico(true);btn.setAttribute('aria-label','रोकें');tm=setInterval(()=>{if(step()===false)stop();},ms);};return {stop};}
+};
+
+{
+const N=180;
+const S={p:45,lt:15,fl:'99',fc:37,hb:'1',t:36,pre:'viral'};
+const PRE={viral:['वायरल अफ़वाह, कोई प्रतिक्रिया नहीं',{p:45,lt:15,fl:'99',fc:37,hb:'1'}],lim:['फ़ॉरवर्ड सीमा 5',{p:45,lt:15,fl:'5',fc:37,hb:'1'}],fast:['4 घंटे में तथ्य-जाँच',{p:45,lt:15,fl:'99',fc:4,hb:'1'}],lit:['संशयशील जनता',{p:45,lt:40,fl:'99',fc:37,hb:'1'}],nohub:['इन्फ़्लुएंसर इनकार करते हैं',{p:45,lt:15,fl:'99',fc:37,hb:'0'}],all:['सभी उपाय',{p:45,lt:40,fl:'5',fc:6,hb:'0'}]};
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const G=(()=>{const r=rng(8),P=[...Array(N)].map(()=>[r(),r()]),adj=[...Array(N)].map(()=>new Set());
+  P.forEach((p,i)=>{const d=P.map((q,j)=>[(p[0]-q[0])**2*2.5+(p[1]-q[1])**2,j]).sort((a,b)=>a[0]-b[0]);for(let k=1;k<=4;k++){adj[i].add(d[k][1]);adj[d[k][1]].add(i);}if(r()<0.12){const j=Math.floor(r()*N);if(j!==i){adj[i].add(j);adj[j].add(i);}}});
+  const hubs=[10,60,110,160];hubs.forEach(h=>{for(let k=0;k<26;k++){const j=Math.floor(r()*N);if(j!==h){adj[h].add(j);adj[j].add(h);}}});
+  return {P,adj:adj.map(s=>[...s]),hubs};})();
+let HIST=[],KEY='';
+function sim(){const k=[S.p,S.lt,S.fl,S.fc,S.hb].join();if(k===KEY)return;KEY=k;const r=rng(3);
+  // 0 unaware,1 sharing(new),2 believed,3 doubted,4 corrected
+  let st=new Uint8Array(N);[25,70,130].forEach(i=>st[i]=1);HIST=[st.slice()];
+  for(let t=1;t<=36;t++){const n=st.slice();
+    for(let i=0;i<N;i++){if(st[i]!==1)continue;n[i]=2;const isHub=G.hubs.includes(i);if(isHub&&S.hb==='0')continue;
+      const nb=G.adj[i].slice();for(let a=nb.length-1;a>0;a--){const b=Math.floor(r()*(a+1));[nb[a],nb[b]]=[nb[b],nb[a]];}
+      const lim=isHub&&S.fl==='99'?99:+S.fl;let sent=0;
+      for(const j of nb){if(sent>=lim)break;sent++;if(r()<S.p/100&&st[j]===0&&n[j]===0)n[j]=r()<S.lt/100?3:1;}}
+    if(t===S.fc&&S.fc<37){[5,95,140].forEach(i=>{n[i]=4;});}
+    if(t>S.fc&&S.fc<37)for(let i=0;i<N;i++)if(st[i]===4)for(const j of G.adj[i])if((st[j]!==4&&st[j]!==3)&&r()<0.4)n[j]=4;
+    st=n;HIST.push(st.slice());}}
+function model(){sim();const g=HIST[S.t],L=HIST[36];const c=s=>s.reduce((a,v)=>a,0);
+  const cnt=h=>{const o=[0,0,0,0,0];h.forEach(v=>o[v]++);return o;};
+  const ser=HIST.map(cnt),now=ser[S.t],fin=ser[36];let ever=new Set();HIST.forEach(h=>h.forEach((v,i)=>{if(v===1||v===2)ever.add(i);}));
+  const peak=Math.max(...ser.map(o=>o[1]+o[2]));return {g,ser,now,fin,ever:ever.size,peak};}
+let M;
+const COL=['#c9c4d6','#d1495b','#8a1c2b','#9aa5b1','#2a9d8f'];
+function draw(){
+  const [W,H]=L3.dims('v');const wide=W/H>1.15;let s='<rect width="'+W+'" height="'+H+'" fill="#f4f2f7"/>';
+  const A=wide?{x:12,y:30,w:W*0.62-20,h:H-42}:{x:12,y:30,w:W-24,h:H*0.62-36};
+  const B=wide?{x:W*0.62+36,y:40,w:W*0.38-52,h:H-80}:{x:40,y:H*0.62+26,w:W-56,h:H*0.38-60};
+  const px=i=>A.x+G.P[i][0]*A.w,py=i=>A.y+G.P[i][1]*A.h;
+  let e='';G.adj.forEach((l,i)=>l.forEach(j=>{if(j>i)e+='M'+px(i).toFixed(1)+' '+py(i).toFixed(1)+'L'+px(j).toFixed(1)+' '+py(j).toFixed(1);}));
+  s+='<path d="'+e+'" stroke="#0000001a" stroke-width="0.8"/>';
+  for(let i=0;i<N;i++){const hub=G.hubs.includes(i);s+='<circle cx="'+px(i).toFixed(1)+'" cy="'+py(i).toFixed(1)+'" r="'+(hub?8:4.5)+'" fill="'+COL[M.g[i]]+'" stroke="'+(hub?'#111':'#fff')+'" stroke-width="'+(hub?2:1)+'"/>';}
+  s+=L3.t(A.x,A.y-10,'घंटा '+S.t+': '+N+' में से '+(M.now[1]+M.now[2])+' विश्वास करते हैं',{fs:13,w:800});
+  // chart
+  const xs=t=>B.x+t/36*B.w,ys=v=>B.y+B.h-v/N*B.h;
+  [0,0.5,1].forEach(v=>s+='<line x1="'+B.x+'" x2="'+(B.x+B.w)+'" y1="'+ys(v*N)+'" y2="'+ys(v*N)+'" stroke="#0001"/>'+L3.t(B.x-5,ys(v*N)+4,Math.round(v*100)+'%',{fs:11,a:'end',c:'#555'}));
+  [0,12,24,36].forEach(t=>s+=L3.t(xs(t),B.y+B.h+15,t+'h',{fs:11,a:'middle',c:'#555'}));
+  const line=(f,c)=>'<path d="'+M.ser.map((o,t)=>(t?'L':'M')+xs(t).toFixed(1)+' '+ys(f(o)).toFixed(1)).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.6"/>';
+  s+=line(o=>o[1]+o[2],'#8a1c2b')+line(o=>o[4],'#2a9d8f');
+  s+='<line x1="'+xs(S.t)+'" x2="'+xs(S.t)+'" y1="'+B.y+'" y2="'+(B.y+B.h)+'" stroke="#111" stroke-dasharray="3 3"/>';
+  if(S.fc<37)s+='<path d="M'+xs(S.fc)+' '+(B.y+B.h)+'l-5 9h10z" fill="#2a9d8f"/>';
+  s+=L3.t(B.x-30,B.y-12,'विश्वास कर रहे',{fs:12,w:800,c:'#8a1c2b'})+(M.fin[4]?L3.t(B.x+B.w,B.y-12,'सुधरे',{fs:12,w:800,c:'#2a9d8f',a:'end'}):'');
+  L3.svg('v',W,H,s);
+}
+function render(){
+  M=model();
+  L3.ro([['कभी विश्वास किया',Math.round(M.ever/N*100)+'%',M.ever/N>0.5],['36 घं पर भी विश्वास',Math.round((M.fin[1]+M.fin[2])/N*100)+'%',(M.fin[1]+M.fin[2])/N>0.3],['सुधरे',Math.round(M.fin[4]/N*100)+'%'],['संदेह किया',Math.round(M.fin[3]/N*100)+'%']]);
+  const e=M.ever/N;$('title').textContent=e>0.6?'अफ़वाह पूरे नेटवर्क में छा जाती है':e>0.25?'अफ़वाह व्यापक रूप से फैलती है':'अफ़वाह ठंडी पड़ जाती है';
+  L3.out('oP',S.p+'%');L3.out('oLt',S.lt+'%');L3.out('oFc',S.fc>=37?'कभी नहीं':S.fc+' घं');L3.out('oT',S.t+' घं');
+  ['p','lt','fc','t'].forEach(k=>L3.set(k,S[k]));L3.mark('pre','k',S.pre);L3.mark('fl','f',S.fl);L3.mark('hb','h',S.hb);
+  L3.why([
+    'हर नया विश्वास करने वाला इसे औसतन लगभग '+fmt(Math.min(+S.fl,4.6)*S.p/100*(1-S.lt/100),1)+' और लोगों तक पहुँचाता है (सामान्य उपयोगकर्ता)। 1 से ऊपर होने पर अफ़वाह महामारी की तरह बढ़ती है; 1 से नीचे होने पर ख़त्म हो जाती है।',
+    S.hb==='1'?'चार बड़े खाते (काले घेरे) एक साथ दर्जनों लोगों तक पहुँच सकते हैं, इसलिए उनका एक शेयर अफ़वाह को नेटवर्क के पार पहुँचा सकता है।':'बड़े खाते फ़ॉरवर्ड न करें तो अफ़वाह को स्थानीय संपर्कों से रेंगकर आगे बढ़ना पड़ता है।',
+    S.fl!=='99'?S.fl+' चैट की फ़ॉरवर्ड सीमा हर शेयर की पहुँच घटा देती है। WhatsApp बार-बार फ़ॉरवर्ड हुए संदेशों को एक बार में एक ही चैट तक भेजने देता है।':'फ़ॉरवर्ड सीमा न हो तो विश्वास करने वाला इसे अपने सभी संपर्कों तक भेज सकता है।',
+    S.fc<37?'तथ्य-जाँच घंटा '+S.fc+' पर कुछ भरोसेमंद खातों से शुरू होती है और घंटा 36 तक '+Math.round(M.fin[4]/N*100)+'% लोगों को सुधार देती है। सुधार आक्रोश से धीमे फैलते हैं, इसलिए गति मायने रखती है।':'तथ्य-जाँच न हो तो विश्वास करने वाले भ्रम में ही रहते हैं।']);
+  L3.checks(CH);draw();
+}
+const CH=[
+ ['इसे रोकिए','फ़ॉरवर्ड की संभावना 35% या अधिक रखते हुए कभी विश्वास करने वालों का हिस्सा 15% से कम रखिए।',()=>S.p>=35&&M.ever/N<0.15],
+ ['अकेला एक उपाय','केवल फ़ॉरवर्ड सीमा से कभी विश्वास करने वाले 25% से कम (तथ्य-जाँच कभी नहीं, संशयी 15% या कम, इन्फ़्लुएंसर फ़ॉरवर्ड करते हुए)।',()=>S.fl!=='99'&&S.fc>=37&&S.lt<=15&&S.hb==='1'&&M.ever/N<0.25],
+ ['बहुत देर','तथ्य-जाँच प्रकाशित हुई, पर 20% से कम सुधरे।',()=>S.fc<37&&M.fin[4]/N<0.2&&M.ever/N>0.3],
+ ['बड़े पैमाने पर सुधार','नेटवर्क के 60% या अधिक लोगों को सुधारिए।',()=>M.fin[4]/N>=0.6]];
+L3.cards([
+ ['भीड़ हिंसा','2018 में मैसेजिंग ऐप पर बच्चा चोरों की अफ़वाहें फैलीं, जिनसे कई राज्यों में भीड़ द्वारा हत्याएँ हुईं। WhatsApp ने फ़ॉरवर्ड सीमित करके और फ़ॉरवर्ड किए गए संदेशों पर लेबल लगाकर जवाब दिया।',()=>set('lim')],
+ ['सूचना प्रौद्योगिकी नियम, 2021','महत्वपूर्ण सोशल मीडिया मध्यवर्तियों को शिकायत और अनुपालन अधिकारी नियुक्त करने होते हैं और आदेश मिलने पर अवैध सामग्री हटानी होती है; मैसेजिंग सेवाओं को अदालत या सरकार के आदेश पर "पहले प्रवर्तक" की पहचान संभव बनानी होती है, जिसे निजता और कूटलेखन के आधार पर अदालत में चुनौती दी गई है।',()=>set('viral')],
+ ['तथ्य-जाँच','PIB फ़ैक्ट चेक इकाई और स्वतंत्र तथ्य-जाँचकर्ता झूठे दावों का खंडन करते हैं। सरकारी इकाई को सामग्री झूठी चिह्नित करने देने वाला 2023 का संशोधन 2024 में बॉम्बे उच्च न्यायालय ने रद्द कर दिया।',()=>set('fast')],
+ ['डीपफ़ेक','मशीन से बने ऑडियो और वीडियो झूठी सामग्री को अधिक विश्वसनीय बनाते हैं। 2023–24 की परामर्शिकाओं में प्लेटफ़ॉर्मों से कृत्रिम मीडिया पर लेबल लगाने और डीपफ़ेक जल्दी हटाने को कहा गया।',()=>set('nohub')],
+ ['मीडिया साक्षरता','"प्रीबंकिंग" और लोगों को स्रोत जाँचना सिखाने से वे झूठी सामग्री पर कम विश्वास करते हैं और कम आगे भेजते हैं, जिससे प्रसार शुरू होने से पहले ही धीमा पड़ता है। केरल ने स्कूलों में डिजिटल साक्षरता के पाठ शुरू किए हैं।',()=>set('lit')]]);
+function set(k){Object.assign(S,PRE[k][1]);S.pre=k;S.t=36;render();}
+L3.presets(PRE,set);
+['p','lt','fc'].forEach(k=>L3.slider(k,v=>{S[k]=v;S.pre='';render();}));
+L3.slider('t',v=>{S.t=v;render();});
+L3.seg('fl','f',v=>{S.fl=v;S.pre='';render();});L3.seg('hb','h',v=>{S.hb=v;S.pre='';render();});
+L3.play($('play'),()=>{if(S.t>=36)S.t=0;S.t++;render();if(S.t>=36)return false;},300);
+L3.onSize('v',draw);
+set('viral');
+}
+</script>
+<!--PHONE--><script>
+/* phone app layout */
+/* Phone app shell: on narrow screens the lab becomes a one-screen app.
+   Top bar, picture filling the middle, readouts floating on the picture,
+   the main control pinned under it, a bottom sheet with the rest, and a tab bar.
+   On wider screens every node goes back where it came from.
+   cfg = {title, picture, float:[sel], bar:sel, tabs:[{label, icon, items:[sel|fn], badge:sel, hint}], css, start} */
+(function(cfg){
+  const mq=matchMedia(cfg.query||'(max-width:700px)');
+  const $=s=>typeof s==='function'?s():document.querySelector(s);
+  const ICON={
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    book:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    scale:'<path d="M12 4v16M5 20h14M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>'
+  };
+  const css=`
+#pa{display:none}
+html.pa-on,html.pa-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.pa-on body>*:not(#pa):not(script):not(style){display:none!important}
+html.pa-on #pa{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);font-size:15px}
+.pa-top{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 16px}
+.pa-top h1{font-size:19px!important;line-height:1;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-top button{border:0;background:none;min-height:44px;min-width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.pa-stage{flex:1 1 auto;min-height:120px;position:relative;overflow:hidden}
+.pa-stage>.pa-pic{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;max-width:none!important}
+.pa-float{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;background:linear-gradient(transparent,rgba(5,20,34,.82))}
+.pa-stage>.pa-pic.pa-off{display:none!important}
+.pa-altview .pa-float,.pa-altview .pa-bar,.pa-altview .pa-strip{display:none!important}
+.pa-strip{flex:none;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.pa-strip::-webkit-scrollbar{display:none}
+.pa-strip>*{margin:0!important}
+#pa .pa-strip .ro{position:static!important;display:flex!important;flex-wrap:nowrap;gap:6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;grid-template-columns:none!important;overflow:visible}
+#pa .pa-strip .ro>div{flex:none;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:4px 11px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+#pa .pa-strip .ro>div>span:first-child{font-size:12px!important;color:var(--mute)!important;display:inline!important}
+#pa .pa-strip .ro b{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
+#pa .pa-strip .ro>div>*:nth-child(n+3){display:none!important}
+.pa-float>*{pointer-events:auto;margin:0!important}
+.pa-float.pa-ftop{bottom:auto;top:0;padding:8px 10px 22px;background:linear-gradient(rgba(5,20,34,.7),transparent)}
+.pa-bar{flex:none;padding:8px 14px 6px;border-top:1px solid var(--line);background:var(--bg)}
+.pa-bar>*{margin:0!important}
+.pa-sheet{flex:none;height:var(--pa-h);transition:height .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);position:relative;z-index:2;overflow:hidden}
+#pa[data-s=closed] .pa-sheet{height:0;border-top:0;box-shadow:none}
+#pa[data-s=peek] .pa-sheet{--pa-h:var(--pa-peek,clamp(190px,calc(100dvh - 100vw - 168px),48dvh))}
+.pa-multi{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.pa-multi>*{flex:1 1 0;min-height:0;margin:0!important}
+#pa[data-s=full] .pa-sheet{--pa-h:calc(100dvh - 46px - 56px - 64px - 150px)}
+.pa-grab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 6px 0 16px;border:0;background:none;width:100%;border-radius:0;touch-action:none;cursor:grab;position:relative}
+.pa-grab:before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
+.pa-grab b{font:800 16px/1.2 Mukta,"Inter Tight",Inter,sans-serif;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-grab span{flex:none;font:500 12.5px/1 Mukta,Inter,sans-serif;color:var(--mute);padding:8px 10px 0;white-space:nowrap}
+.pa-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 20px;-webkit-overflow-scrolling:touch}
+.pa-pane>*{margin:0 0 18px!important;max-width:none!important}
+.pa-pane>*:last-child{margin-bottom:0!important}
+#pa[data-s=full] .pa-float{display:none}
+.pa-pane{display:none}.pa-pane.on{display:block}
+.pa-tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg)}
+.pa-tabs button{border:0;border-radius:0;background:none;min-height:56px;padding:5px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 12px/1.1 Mukta,Inter,sans-serif;color:var(--mute);position:relative}
+.pa-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-tabs button[aria-selected=true]{color:var(--ink)}
+.pa-tabs button[aria-selected=true] svg{stroke-width:2.2}
+.pa-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:24%;right:24%;height:3px;border-radius:3px 3px 0 0;background:var(--acc)}
+#pa[data-s=closed] .pa-tabs button[aria-selected=true]:after{opacity:.35}
+.pa-tabs button.dot:before{content:"";position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pa-sheet{padding-bottom:env(safe-area-inset-bottom)}
+/* common look for lab parts inside the phone shell */
+#pa .pa-pane .grp{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+#pa .pa-pane .grp+.grp{margin-top:6px!important;padding-top:14px;border-top:1px solid var(--line)}
+#pa .pa-pane .grp h3{font-size:14px;color:var(--mute);font-weight:700;margin-bottom:8px}
+#pa .pa-pane .card{border-top:0;padding-top:0;background:none;box-shadow:none}
+#pa .pa-pane h2{font-size:18px!important}
+#pa .pa-pane .pa-hh{display:none!important}
+#pa .pa-pane .seg button{flex:1 1 auto}
+#pa .pa-pane .lens,#pa .pa-pane.lensy{border-radius:14px;padding:16px 14px}
+#pa .pa-pane .lens .wrap,#pa .pa-pane .wrap{padding:0;max-width:none}
+#pa .pa-pane .cgrid,#pa .pa-pane .qs{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#pa .pa-pane .foot{font-size:12.5px;color:var(--mute);padding:0}
+#pa .pa-pane .row3,#pa .pa-pane .band2{padding:0;background:none}
+#pa .pa-bar .scrub{gap:12px}
+#pa .pa-bar #play{width:46px;height:46px;min-height:46px}
+#pa .pa-float .ro{position:static!important;display:flex!important;flex-wrap:wrap;gap:5px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0!important;margin:0!important;grid-template-columns:none!important}
+#pa .pa-float .ro>div{background:rgba(8,22,36,.8)!important;color:#fff;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;padding:4px 10px!important;display:flex;gap:5px;align-items:baseline;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+#pa .pa-float .ro>div>span:first-child{font-size:12px!important;color:#b9c9d6!important;display:inline!important}
+#pa .pa-float .ro b{font-size:14.5px!important;margin:0!important;color:#fff!important;line-height:1.3!important}
+#pa .pa-float .ro>div>*:nth-child(n+3){display:none!important}
+@media (prefers-reduced-motion:reduce){.pa-sheet{transition:none}}
+`;
+  const st=document.createElement('style');st.textContent=css+(cfg.css||'');document.head.appendChild(st);
+
+  const moved=[];/* [node, placeholder] */
+  let R=null;function take(sel){const el=R&&R.has(sel)?R.get(sel):$(sel);if(!el)return null;const ph=document.createComment('pa');el.parentNode.insertBefore(ph,el);moved.push([el,ph]);return el;}
+  let app=null,tabs=[],cur=-1;
+  function setState(s){app.dataset.s=s;grab.setAttribute('aria-expanded',s!=='closed');}
+  let grab,title,hint;
+  function build(){
+    R=new Map();[...[].concat(cfg.picture||[]),...cfg.tabs.flatMap(t=>[].concat(t.picture||[])),...(cfg.float||[]),cfg.bar,...cfg.tabs.flatMap(t=>t.items)].forEach(x=>{if(x&&!R.has(x))R.set(x,$(x));});
+    app=document.createElement('div');app.id='pa';app.dataset.s='peek';
+    app.innerHTML='<div class="pa-top"><h1></h1><button type="button" class="pa-i" aria-label="इस लैब के बारे में"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+ICON.info+'</svg></button></div><nav class="pa-tabs" role="tablist"></nav><div class="pa-stage"><div class="pa-float"></div></div><div class="pa-bar"></div><section class="pa-sheet"><button type="button" class="pa-grab" aria-label="पैनल का आकार बदलें"><b></b><span></span></button><div class="pa-body"></div></section>';
+    document.body.appendChild(app);
+    app.querySelector('h1').textContent=cfg.title||document.title;
+    grab=app.querySelector('.pa-grab');title=grab.querySelector('b');hint=grab.querySelector('span');
+    const stage=app.querySelector('.pa-stage'),flt=app.querySelector('.pa-float'),bar=app.querySelector('.pa-bar'),body=app.querySelector('.pa-body'),nav=app.querySelector('.pa-tabs');
+    const pics=[].concat(cfg.picture||[]);
+    if(pics.length>1){const box=document.createElement('div');box.className='pa-pic pa-multi';pics.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});stage.prepend(box);}
+    else{const pic=take(pics[0]);if(pic){pic.classList.add('pa-pic');stage.prepend(pic);}}
+    if(cfg.peek)app.style.setProperty('--pa-peek',cfg.peek);
+    (cfg.float||[]).forEach(s=>{const e=take(s);if(e)flt.appendChild(e);});
+    if(!flt.children.length)flt.remove();else if(cfg.floatAt==='top')flt.classList.add('pa-ftop');else if(cfg.floatAt==='strip'){flt.className='pa-strip';app.insertBefore(flt,stage);}
+    const b=cfg.bar&&take(cfg.bar);if(b)bar.appendChild(b);else bar.remove();
+    const main=stage.querySelector('.pa-pic');if(main)main.classList.add('pa-main');
+    tabs=cfg.tabs.map((t,i)=>{
+      if(t.picture){const ps=[].concat(t.picture);let box;if(ps.length>1){box=document.createElement('div');box.className='pa-pic pa-multi pa-alt';ps.forEach(x=>{const e=take(x);if(e)box.appendChild(e);});}else{box=take(ps[0]);if(box)box.classList.add('pa-pic','pa-alt');}if(box){stage.insertBefore(box,stage.querySelector('.pa-float'));t._pic=box;}}
+      const pane=document.createElement('div');pane.className='pa-pane';
+      t.items.forEach(s=>{const e=take(s);if(e)pane.appendChild(e);});
+      if(!t.title&&pane.firstElementChild){const h=pane.firstElementChild.matches('h2,h3')?pane.firstElementChild:pane.firstElementChild.querySelector(':scope>h2:first-child,:scope>h3:first-child,:scope>.wrap>h2:first-child');if(h){t.title=h.textContent.trim();t._auto=1;h.classList.add('pa-hh');}}
+      body.appendChild(pane);
+      const btn=document.createElement('button');btn.type='button';btn.setAttribute('role','tab');
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[t.icon]||t.icon||ICON.info)+'</svg><span>'+t.label+'</span>';
+      btn.onclick=()=>{if(i===cur&&app.dataset.s!=='closed'){setState('closed');}else{select(i);if(t.sheet)setState(t.sheet);else if(app.dataset.s==='closed')setState('peek');}};
+      nav.appendChild(btn);
+      if(t.badge){const w=$(t.badge);if(w)new MutationObserver(()=>{if(cur!==i)btn.classList.add('dot');}).observe(w,{childList:true,characterData:true,subtree:true});}
+      return {t,pane,btn};
+    });
+    app.querySelector('.pa-i').onclick=()=>{select(cfg.aboutTab!=null?cfg.aboutTab:tabs.length-1);setState('full');body.scrollTop=0;};
+    /* sheet: tap the grab bar to cycle, drag to snap */
+    let y0=null,h0=0,moved_=false;const sheet=app.querySelector('.pa-sheet');
+    grab.addEventListener('pointerdown',e=>{y0=e.clientY;h0=sheet.getBoundingClientRect().height;moved_=false;grab.setPointerCapture(e.pointerId);sheet.style.transition='none';});
+    grab.addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved_=true;if(moved_)sheet.style.height=Math.max(0,h0+d)+'px';});
+    const end=e=>{if(y0==null)return;const d=y0-e.clientY;y0=null;sheet.style.transition='';sheet.style.height='';
+      const s=app.dataset.s;
+      if(!moved_){setState(s==='full'?'peek':'full');return;}
+      if(d>40)setState(s==='closed'?'peek':'full');else if(d<-40)setState(s==='full'?'peek':'closed');};
+    grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+    select(cfg.start||0);
+    let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(nudge,60);}).observe(stage);
+  }
+  function select(i){
+    cur=i;app.dataset.tab=i;tabs.forEach((x,k)=>{x.pane.classList.toggle('on',k===i);x.btn.setAttribute('aria-selected',k===i);if(k===i)x.btn.classList.remove('dot');});
+    const t=tabs[i].t;title.textContent=t.title||t.label;hint.textContent=t.hint||'';
+    const alt=t._pic||null;app.querySelectorAll('.pa-stage>.pa-pic').forEach(p=>p.classList.toggle('pa-off',alt?p!==alt:p.classList.contains('pa-alt')));
+    app.classList.toggle('pa-altview',!!alt);
+    app.querySelector('.pa-body').scrollTop=0;
+    nudge();
+  }
+  function nudge(){requestAnimationFrame(()=>{try{cfg.onResize&&cfg.onResize();}catch(e){}dispatchEvent(new Event('resize'));});}
+  function teardown(){
+    document.querySelectorAll('.pa-hh').forEach(h=>h.classList.remove('pa-hh'));tabs.forEach(x=>{if(x.t._auto)x.t.title=null;});moved.splice(0).reverse().forEach(([el,ph])=>{el.classList.remove('pa-pic','pa-alt','pa-off','pa-main');ph.parentNode.insertBefore(el,ph);ph.remove();});
+    if(app){app.remove();app=null;}
+  }
+  function apply(){
+    if(mq.matches&&!app){build();document.documentElement.classList.add('pa-on');scrollTo(0,0);}
+    else if(!mq.matches&&app){teardown();document.documentElement.classList.remove('pa-on');}
+    dispatchEvent(new Event('resize'));
+  }
+  /* actions that set up a scene (cfg.reveal) fold the sheet down so the picture is in view */
+  document.addEventListener('click',e=>{if(!app||!cfg.reveal)return;if(e.target.closest(cfg.reveal)&&app.contains(e.target))setState('peek');});
+  window.paSelect=n=>{if(!app)return;const i=tabs.findIndex(x=>x.t.label===n);if(i>=0){select(i);if(app.dataset.s==='closed')setState('peek');}};
+  mq.addEventListener('change',apply);apply();
+})((()=>{const P=window.PA_OVR||{};
+const grps=[...document.querySelectorAll('.side .grp[data-tab]')];
+const tabs=grps.map(e=>({label:e.dataset.tab,icon:e.dataset.icon||'sliders',items:[()=>e]}));
+const pre=document.getElementById('pre');
+if(pre&&pre.children.length&&!P.noPre)tabs.push({label:P.preLabel||'परिदृश्य',icon:'calendar',title:P.preTitle||'वास्तविक मामले और परिदृश्य',items:['#pre']});
+tabs.push({label:'लक्ष्य',icon:'target',items:['.row3>.card:last-child']});
+tabs.push({label:'सीखें',icon:'book',title:'सीखें',items:['header.top p','.row3>.card:first-child','.lens','.foot']});
+const pic=['.pic .stage'];if(document.querySelector('.pic .lg'))pic.push('.pic .lg');
+return Object.assign({title:document.title,picture:pic,float:['#ro'],floatAt:'strip',bar:document.querySelector('.pic .bar')?'.pic .bar':null,reveal:'#pre button,#cards button',tabs,
+ css:`#pa .pa-stage>.pa-multi{padding:0;gap:0}#pa .pa-stage .stage{aspect-ratio:auto!important;border-radius:0;flex:1 1 0;min-height:0}#pa .pa-stage .lg{flex:0 0 auto!important;padding:4px 12px 6px;margin:0;font-size:12.5px;gap:2px 10px;background:var(--bg)}#pa .pa-pane .pre{margin:0}#pa .pa-bar .bar{margin:0}`+(P.css||'')},P.cfg||{});})());
+</script><!--/PHONE-->
+</body>
+</html>
