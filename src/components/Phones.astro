@@ -4,8 +4,10 @@
 // below jump to any screen. Still with reduced motion (chips still work). Each change tells Chotu what is on screen.
 import { shot, SHOT_NAME, type Shot } from '../lib/links';
 import type { Lang } from '../lib/content';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+// `play` (8 Dec 2026, owner: "make the demo the thing people do first"): a link to the demo. With it, the centre phone
+// carries a big play button and a tap on it opens the demo instead of the next screen.
+interface Props { lang: Lang; play?: string; where?: string }
+const { lang, play, where = 'hero' } = Astro.props;
 const hi = lang === 'hi';
 const ORDER: [Shot, string, string][] = [
   ['gov', "Sit in the Governor's chair and decide. Federalism you won't forget.", 'Governor की कुर्सी पर बैठिए, फ़ैसला लीजिए। ऐसा Federalism जो कभी नहीं भूलेगा।'],
@@ -27,6 +29,11 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
         ? <img src={it.src} alt={it.name} width="520" height="961" decoding="async" class={i === 0 ? 'on' : ''} />
         : <img data-src={it.src} alt={it.name} width="520" height="961" decoding="async" />)}
     </figure>
+    {play && (
+      <a class="ph-play" href={play} data-cta="tour" data-where={`${where}-phone`} aria-label={hi ? 'डेमो चलाइए: 6 मिनट, कोई sign-up नहीं' : 'Play the demo: 6 minutes, no sign-up'}>
+        <span class="ph-play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+      </a>
+    )}
     <figure class="ph side r" aria-hidden="true"><img src={items[1].src} alt="" width="520" height="961" decoding="async" /></figure>
   </div>
   <p class="phones-cap" id="phones-cap">{items[0].say}</p>
@@ -46,6 +53,14 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
   .ph.side { width: 40%; top: 9%; z-index: 1; filter: saturate(.85) brightness(.92); }
   .ph.side.l { left: 0; transform: rotate(-8deg); }
   .ph.side.r { right: 0; transform: rotate(8deg); }
+  /* The play button over the centre phone: the whole phone is the link, the dot pulses gently. */
+  .ph-play { position: absolute; z-index: 3; width: 50%; left: 25%; top: 0; aspect-ratio: 520 / 961; border-radius: 30px; display: grid; place-items: center;
+    background: linear-gradient(180deg, rgba(21, 23, 31, 0) 30%, rgba(21, 23, 31, .38)); text-decoration: none; }
+  .ph-play-dot { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; padding-left: 5px; background: var(--haldi); color: #1E1A16;
+    box-shadow: 0 0 0 10px rgba(242, 180, 44, .28), 0 16px 36px -10px rgba(30, 26, 22, .7); transition: transform .2s ease; animation: ph-pulse 2.4s ease-in-out infinite; }
+  .ph-play:hover .ph-play-dot, .ph-play:focus-visible .ph-play-dot { transform: scale(1.08); }
+  @keyframes ph-pulse { 0%, 100% { box-shadow: 0 0 0 10px rgba(242, 180, 44, .28), 0 16px 36px -10px rgba(30, 26, 22, .7); } 50% { box-shadow: 0 0 0 20px rgba(242, 180, 44, .1), 0 16px 36px -10px rgba(30, 26, 22, .7); } }
+  @media (prefers-reduced-motion: reduce) { .ph-play-dot { animation: none; } }
   .phones-cap { min-height: 3em; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.4; max-width: 26em; margin: 0; color: var(--ink); }
   .phones-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 480px; }
   .phones-chips button { font: 600 14px var(--sans); border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
@@ -55,7 +70,15 @@ const items = ORDER.map(([s, en, h]) => ({ s, src: shot(s, lang), name: SHOT_NAM
      with the screen's name always in view, and a swipe on the phones changes the screen too. */
   @media (max-width: 600px) {
     .phones { width: 100%; gap: 10px; }
-    .phones-cap { min-height: 2.9em; font-size: 16px; padding: 0 8px; }
+    /* The play button over the centre phone: the whole phone is the link, the dot pulses gently. */
+  .ph-play { position: absolute; z-index: 3; width: 50%; left: 25%; top: 0; aspect-ratio: 520 / 961; border-radius: 30px; display: grid; place-items: center;
+    background: linear-gradient(180deg, rgba(21, 23, 31, 0) 30%, rgba(21, 23, 31, .38)); text-decoration: none; }
+  .ph-play-dot { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; padding-left: 5px; background: var(--haldi); color: #1E1A16;
+    box-shadow: 0 0 0 10px rgba(242, 180, 44, .28), 0 16px 36px -10px rgba(30, 26, 22, .7); transition: transform .2s ease; animation: ph-pulse 2.4s ease-in-out infinite; }
+  .ph-play:hover .ph-play-dot, .ph-play:focus-visible .ph-play-dot { transform: scale(1.08); }
+  @keyframes ph-pulse { 0%, 100% { box-shadow: 0 0 0 10px rgba(242, 180, 44, .28), 0 16px 36px -10px rgba(30, 26, 22, .7); } 50% { box-shadow: 0 0 0 20px rgba(242, 180, 44, .1), 0 16px 36px -10px rgba(30, 26, 22, .7); } }
+  @media (prefers-reduced-motion: reduce) { .ph-play-dot { animation: none; } }
+  .phones-cap { min-height: 2.9em; font-size: 16px; padding: 0 8px; }
     .phones-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; width: 100%; padding: 2px 16px 6px; scroll-snap-type: x proximity; scrollbar-width: none;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); }
     .phones-chips::-webkit-scrollbar { display: none; }
