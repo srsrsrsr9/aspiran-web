@@ -60,7 +60,8 @@ const rows: Row[] = [
       T('15 minutes a day. Less time than your reels break.', 'रोज़ बस 15 मिनट। Reels से भी कम टाइम।')],
     sci: [T('In a study, students who tested themselves remembered 61% after a week. Students who only re-read remembered 40%.', 'एक study में, ख़ुद को test करने वाले students को हफ़्ते भर बाद 61% याद रहा। सिर्फ़ दोबारा पढ़ने वालों को 40%।'),
       'Roediger & Karpicke, 2006', 'https://pubmed.ncbi.nlm.nih.gov/16507066/'],
-    say: T('Re-reading feels like hard work. Answering from memory is what makes it stay.', 'दोबारा पढ़ना मेहनत जैसा लगता है। याद से जवाब देना ही असली trick है।') },
+    say: T('Re-reading feels like hard work. Answering from memory is what makes it stay.', 'दोबारा पढ़ना मेहनत जैसा लगता है। याद से जवाब देना ही असली trick है।'),
+    link: [`${hi ? '/hi' : ''}/methods/`, T('Lists that will not stay? Try 9 memory tricks', 'सूचियाँ याद नहीं रहतीं? याद की 9 तरकीबें आज़माइए')] },
   { shot: 'desk', pain: T('"I write answers. Nobody checks them. Not even my roommate."', '"Answer लिखता हूँ। कोई check नहीं करता। Roommate भी नहीं।"'),
     h: T('Your Mains answer, checked in minutes', 'Mains answer की checking, मिनटों में'),
     pts: [T('Write on paper. Click a photo. Or type. Hindi or English.', 'काग़ज़ पर लिखिए, photo खींचिए। या type कीजिए। हिंदी या English।'),
@@ -202,7 +203,7 @@ const description = T(
           {(['gov', 'desk', 'gst'] as Shot[]).map((s, i) => <img src={shot(s, lang)} alt="" width="520" height="961" decoding="async" fetchpriority={i === 1 ? 'high' : undefined} class={`pl-s${i}`} />)}
         </span>
         <span class="pl-top" aria-hidden="true"><span class="pl-live">{T('Free tour · no account', 'फ़्री tour · बिना account')}</span><span class="pl-len">6:00</span></span>
-        <span class="pl-title" aria-hidden="true">{hi ? <>एक topic।<br />पक्का करने के <em>ग्यारह तरीक़े</em>।</> : <>One topic.<br /><em>Eleven ways</em> to make it stick.</>}</span>
+        <span class="pl-title" aria-hidden="true">{hi ? <>एक topic।<br />पक्का करने के <em>बारह तरीक़े</em>।</> : <>One topic.<br /><em>Twelve ways</em> to make it stick.</>}</span>
         <span class="pl-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
         <span class="pl-cap" aria-hidden="true">{T('Tap to play · sound on', 'Play के लिए tap कीजिए · आवाज़ के साथ')}</span>
         <span class="pl-bar" aria-hidden="true"><i></i></span>
