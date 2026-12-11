@@ -1,0 +1,190 @@
+---
+// /methods/ and /hi/methods/ (11 Dec 2026): Memory tricks, the nine exam-prep memory methods in the app
+// (server/public/app/memory.js). Three tricks can be tried right here; every method opens in the app, which lets
+// visitors play without an account. src/data/memory-tricks.json is a snapshot of the app's guide and 3 samples.
+// Rules: no sound, no timers, no scores; reduced motion respected.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+import MT from '../data/memory-tricks.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const L = (pair: string[]) => (hi ? pair[1] : pair[0]);
+const P = hi ? '/hi' : '';
+const app = (where: string, hash: string) => `${joinUrl(where, lang)}#${hash}`;
+const title = T('Memory tricks for UPSC: nine ways to make facts stick', 'UPSC के लिए याद की तरकीबें: पक्का याद करने के नौ तरीक़े');
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Memory tricks', 'याद की तरकीबें') }];
+const [hook, peg, apart] = MT.samples.map((s: any) => ({ ...s, x: s[lang] }));
+const data = { hook: hook.x, peg: peg.x, apart: apart.x };
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'HowTo', name: title, inLanguage: lang,
+  step: MT.guide.map((g: any) => ({ '@type': 'HowToStep', name: L(g.name), text: `${L(g.what)} ${L(g.example)}` })),
+}];
+---
+<SiteLayout title={`${title} | Aspiran`} lang={lang} alternates={{ en: '/methods/', hi: '/hi/methods/' }} crumbs={crumbs} current="methods" where="methods" jsonLd={ld}
+  description={T('Mnemonics for UPSC that work: hooks like MBBS PAIN for SAARC, number hooks for Articles, memory palaces, story chains, why chains, answer frames like PESTLE. Try three here, free, in English and Hindi.',
+    'UPSC के लिए काम की याद की तरकीबें: सार्क के लिए "भाभी ने पाँच अमरूद बाँटे", अनुच्छेदों के लिए नंबर हुक, स्मृति महल, कहानी की कड़ी, क्यों की कड़ी, उत्तर के ढाँचे। तीन यहीं आज़माइए, फ़्री, हिंदी और English में।')}
+  chotu={T('Eight countries in two words. Try it.', 'आठ देश, एक वाक्य में। आज़माइए।')}>
+  <div class="wrap mt">
+    <header class="mt-head">
+      <p class="kick">{T('New · free · English and हिन्दी', 'नया · फ़्री · हिंदी और English')}</p>
+      <h1>{T('Nine memory tricks for the facts UPSC loves to ask', 'UPSC के पसंदीदा तथ्यों के लिए याद की नौ तरकीबें')}</h1>
+      <p class="lede">{T('SAARC members. Article numbers. The Delhi Sultanate in order. CRR or SLR. Some facts refuse to stay. A good trick gives them something to hold on to. Try three right here, no account needed.',
+        'सार्क के सदस्य। अनुच्छेदों के नंबर। दिल्ली सल्तनत का क्रम। CRR या SLR। कुछ बातें टिकती ही नहीं। अच्छी तरकीब उन्हें पकड़ने को कुछ देती है। तीन यहीं आज़माइए, बिना account के।')}</p>
+    </header>
+
+    <section class="mt-try" aria-label={T('Try three tricks', 'तीन तरकीबें आज़माइए')}>
+      <article class="mt-card" id="try-hook">
+        <p class="mt-tag">{L(MT.guide[0].name)}</p>
+        <h2>{hook.x.ask}</h2>
+        <p class="mt-hook">{hook.x.hook}</p>
+        <p class="mt-small">{T('Tap each piece to unpack it.', 'हर टुकड़े पर tap करके खोलिए।')}</p>
+        <ul class="mt-cues">{hook.x.cues.map(([c, item]: string[], i: number) => (
+          <li><button type="button" class="mt-cue" style={`--i:${i}`} aria-expanded="false"><b>{c}</b><span>{item}</span></button></li>))}</ul>
+        <p class="mt-done" hidden>{T('Now look away and say all eight. Then play it in the app: it brings this back in a week, just before you forget.',
+          'अब नज़र हटाइए और आठों बोलिए। फिर ऐप में खेलिए: यह एक हफ़्ते बाद, भूलने से ठीक पहले, फिर पूछेगा।')}</p>
+        <p class="mt-small">{hook.x.picture}</p>
+      </article>
+
+      <article class="mt-card" id="try-peg">
+        <p class="mt-tag">{L(MT.guide[1].name)}</p>
+        <h2>{peg.x.ask}</h2>
+        <p class="mt-small">{T('Guess first, then tap a number.', 'पहले अंदाज़ा लगाइए, फिर नंबर पर tap कीजिए।')}</p>
+        <ul class="mt-pegs">{peg.x.pegs.map(([n, what, pic]: string[]) => (
+          <li><button type="button" class="mt-peg" aria-expanded="false"><b>{n}</b><span class="mt-q">?</span><span class="mt-a"><strong>{what}</strong><small>{pic}</small></span></button></li>))}</ul>
+      </article>
+
+      <article class="mt-card" id="try-apart">
+        <p class="mt-tag">{L(MT.guide[4].name)}</p>
+        <h2>{apart.x.title}</h2>
+        <p class="mt-small">{T('Which one is it? Tap your answer.', 'यह किसकी बात है? अपना जवाब tap कीजिए।')}</p>
+        <div class="mt-sort" aria-live="polite">
+          <p class="mt-stmt"></p>
+          <p class="mt-two"><button type="button" class="btn ghost" data-v="0">{apart.x.a.split(' (')[0]}</button><button type="button" class="btn ghost" data-v="1">{apart.x.b.split(' (')[0]}</button></p>
+          <p class="mt-fb"></p>
+        </div>
+        <p class="mt-key" hidden><b>{T('The one line to keep:', 'याद रखने की एक लाइन:')}</b> {apart.x.key}</p>
+      </article>
+    </section>
+    <p class="ctas mt-ctas"><a class="btn primary big" href={app('methods-try', 'memory')} data-cta="join" data-where="methods-try">{T('Play all of them in the app, free', 'सब ऐप में खेलिए, फ़्री')}</a></p>
+
+    <section class="mt-nine">
+      <h2>{T('The nine tricks, and when to use each', 'नौ तरकीबें, और कौन कब काम आती है')}</h2>
+      <ol class="mt-grid">{MT.guide.map((g: any) => (
+        <li class="mt-m">
+          <h3>{L(g.name)}</h3>
+          <p class="mt-short">{L(g.short)}</p>
+          <p>{L(g.what)}</p>
+          <p><b>{T('Use it for:', 'कब:')}</b> {L(g.when)}</p>
+          <p class="mt-eg"><b>{T('Example:', 'उदाहरण:')}</b> {L(g.example)}</p>
+          <p class="mt-small"><b>{T('Common mistake:', 'आम ग़लती:')}</b> {L(g.mistake)}</p>
+          <a href={app(`methods-${g.k}`, `memory/t/${g.k}`)} data-cta="memory" data-where={`methods-${g.k}`}>{T('Try one', 'एक आज़माइए')} →</a>
+        </li>))}</ol>
+    </section>
+
+    <section class="mt-own">
+      <h2>{T('Make your own hook in a minute', 'अपना हुक एक मिनट में बनाइए')}</h2>
+      <ol>
+        <li>{T('Write the list you keep forgetting.', 'वह सूची लिखिए जो बार-बार भूलती है।')}</li>
+        <li>{T('Take the first letter or syllable of each item.', 'हर चीज़ का पहला अक्षर या शब्दांश लीजिए।')}</li>
+        <li>{T('Shuffle only if the order does not matter, and make a phrase you can say out loud. Funny is good.', 'क्रम ज़रूरी न हो तभी बदलिए, और ऐसा वाक्य बनाइए जो बोल सकें। मज़ेदार हो तो और अच्छा।')}</li>
+        <li>{T('Unpack it once from memory. If a name will not come back, change the word.', 'एक बार याद से खोलकर देखिए। कोई नाम वापस न आए, तो शब्द बदलिए।')}</li>
+      </ol>
+      <p>{T('In the app, "Make your own" checks each letter matches and brings your hook back for review. Hindi hooks work too.', 'ऐप में "अपना हुक बनाइए" हर अक्षर मिलाकर देखता है और आपका हुक दोहराने के लिए वापस लाता है। हिंदी हुक भी चलते हैं।')}
+        {' '}<a href={app('methods-make', 'memory/make')} data-cta="memory" data-where="methods-make">{T('Make one now', 'अभी बनाइए')} →</a></p>
+    </section>
+
+    <section class="mt-sci">
+      <h2>{T('What the research says', 'रिसर्च क्या कहती है')}</h2>
+      <p>{T('A trick gets a list into your head. It does not keep it there on its own. Students remember most when they recall a fact again and again, spaced out over days. So every trick in the app ends with recall from memory, and comes back later.',
+        'तरकीब सूची को दिमाग़ में डालती है। अकेले उसे टिकाए नहीं रखती। सबसे ज़्यादा याद तब रहता है जब बात को दिनों के फ़ासले पर बार-बार याद से निकाला जाए। इसलिए ऐप की हर तरकीब याद से दोहराने पर ख़त्म होती है, और बाद में फिर लौटती है।')}
+        {' '}<a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">Dunlosky et al., 2013</a></p>
+      <p>{T('After six weeks of memory-palace practice, ordinary people more than doubled the words they could recall, and kept much of it four months later.',
+        'छह हफ़्ते स्मृति महल का अभ्यास करने के बाद आम लोग पहले से दोगुने से ज़्यादा शब्द याद कर पाए, और चार महीने बाद भी काफ़ी याद रहा।')}
+        {' '}<a href="https://doi.org/10.1016/j.neuron.2017.02.003" target="_blank" rel="noopener">Dresler et al., 2017</a></p>
+    </section>
+
+    <section class="mt-end">
+      <p class="lede">{T('Hooks for lists, pictures for numbers, reasons for causes, frames for Mains. All free, in English and Hindi.', 'सूचियों के लिए हुक, नंबरों के लिए तस्वीर, कारणों के लिए क्यों, मेन्स के लिए ढाँचे। सब फ़्री, हिंदी और English में।')}</p>
+      <p class="ctas"><a class="btn primary big" href={joinUrl('methods-end', lang)} data-cta="join" data-where="methods-end">{T('Join free', 'फ़्री में जुड़िए')}</a>
+        <a class="btn ghost big" href={app('methods-pick', 'memory/pick')} data-cta="memory" data-where="methods-pick">{T('Which trick fits my topic?', 'मेरे topic के लिए कौन-सी तरकीब?')}</a></p>
+    </section>
+  </div>
+  <script type="application/json" id="mt-data" set:html={JSON.stringify({ ...data, right: T('Right.', 'सही।'), wrong: T('Not quite. It is', 'नहीं, यह है'), again: T('Again', 'फिर से') })} />
+</SiteLayout>
+
+<script>
+  const D = JSON.parse(document.getElementById('mt-data')!.textContent!);
+  // Hook: tap each cue to unpack; when all are open, ask for recall.
+  const cues = [...document.querySelectorAll<HTMLButtonElement>('#try-hook .mt-cue')];
+  cues.forEach((b) => b.addEventListener('click', () => {
+    b.classList.add('open'); b.setAttribute('aria-expanded', 'true');
+    if (cues.every((c) => c.classList.contains('open'))) (document.querySelector('#try-hook .mt-done') as HTMLElement).hidden = false;
+  }));
+  // Number hook: tap a number to see what it holds.
+  document.querySelectorAll<HTMLButtonElement>('#try-peg .mt-peg').forEach((b) => b.addEventListener('click', () => {
+    const on = b.classList.toggle('open'); b.setAttribute('aria-expanded', String(on));
+  }));
+  // Tell them apart: statements one at a time, sorted into A or B.
+  const box = document.querySelector('#try-apart') as HTMLElement;
+  const stmt = box.querySelector('.mt-stmt') as HTMLElement, fb = box.querySelector('.mt-fb') as HTMLElement;
+  const names = [...box.querySelectorAll<HTMLButtonElement>('.mt-two button')].map((b) => b.textContent);
+  const items: [string, number][] = D.apart.items;
+  let i = 0, wait = false;
+  const show = () => { stmt.textContent = `${i + 1} / ${items.length} · ${items[i][0]}`; fb.textContent = ''; };
+  box.querySelectorAll<HTMLButtonElement>('.mt-two button').forEach((b) => b.addEventListener('click', () => {
+    if (wait || i >= items.length) return;
+    const ok = Number(b.dataset.v) === items[i][1];
+    fb.textContent = ok ? D.right : `${D.wrong} ${names[items[i][1]]}.`;
+    fb.className = 'mt-fb ' + (ok ? 'ok' : 'no');
+    wait = true;
+    setTimeout(() => { wait = false; i += 1; if (i < items.length) show(); else { stmt.textContent = ''; (box.querySelector('.mt-key') as HTMLElement).hidden = false; } }, ok ? 500 : 1400);
+  }));
+  show();
+</script>
+
+<style>
+  .mt-head { max-width: 760px; margin: 8px 0 20px; }
+  .mt-head h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 6px 0 10px; }
+  .mt-try { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .mt-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .mt-card h2 { font-size: 19px; margin: 4px 0 8px; line-height: 1.3; }
+  .mt-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--chai); background: var(--chai-soft); border-radius: 99px; padding: 2px 10px; margin: 0; }
+  .mt-hook { font-family: var(--serif); font-size: 28px; color: var(--chai); margin: 6px 0; line-height: 1.3; }
+  .mt-small { color: var(--ink-2); font-size: 14px; margin: 6px 0; }
+  .mt-cues, .mt-pegs { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+  .mt-cues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-cue, .mt-peg { width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; min-height: 44px; }
+  .mt-cue b { color: color-mix(in srgb, hsl(calc(var(--i) * 40) 70% 45%) 75%, var(--ink)); font-size: 18px; min-width: 1.4em; }
+  .mt-cue span { opacity: 0; transition: opacity .3s; }
+  .mt-cue.open span { opacity: 1; }
+  .mt-done { font-weight: 600; margin: 8px 0; }
+  .mt-peg b { font-family: var(--serif); font-size: 24px; color: var(--chai); min-width: 2.4em; }
+  .mt-peg .mt-a { display: none; }
+  .mt-peg.open .mt-q { display: none; }
+  .mt-peg.open .mt-a { display: block; }
+  .mt-peg .mt-a small { display: block; color: var(--ink-2); }
+  .mt-q { color: var(--ink-2); font-size: 20px; }
+  .mt-stmt { font-weight: 600; min-height: 3em; margin: 8px 0; }
+  .mt-two { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mt-two .btn { flex: 1; min-height: 44px; }
+  .mt-fb { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; }
+  .mt-fb.ok { color: var(--leaf); }
+  .mt-fb.no { color: var(--chai); }
+  .mt-ctas { margin: 18px 0 8px; }
+  .mt-nine, .mt-own, .mt-sci, .mt-end { margin: 36px 0; max-width: 1100px; }
+  .mt-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .mt-m { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .mt-m h3 { margin: 0; font-size: 20px; }
+  .mt-m p { margin: 6px 0; }
+  .mt-short { color: var(--chai); font-weight: 600; }
+  .mt-eg { background: var(--leaf-soft); border-radius: 10px; padding: 6px 10px; }
+  .mt-m a { font-weight: 700; }
+  .mt-own ol { padding-left: 1.3em; max-width: 720px; }
+  .mt-own li { margin: 4px 0; }
+  .mt-sci p { max-width: 760px; }
+  @media (prefers-reduced-motion: reduce) { .mt-cue span { transition: none; } }
+</style>
