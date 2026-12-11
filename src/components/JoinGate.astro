@@ -16,16 +16,16 @@ const { lang, where, what = 'page', more } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const H = {
-  page: T('Read the rest. Free. Really.', 'बाक़ी भी पढ़िए। फ़्री है। सच में।'),
-  lab: T('Play this lab. Free. Really.', 'ये lab खेलिए। फ़्री है। सच में।'),
-  short: T('Watch this video. Free. Really.', 'ये video देखिए। फ़्री है। सच में।'),
+  page: T('Read the rest. Free. Really.', 'बाक़ी भी पढ़ें। फ़्री है। सच में।'),
+  lab: T('Play this lab. Free. Really.', 'ये lab खेलें। फ़्री है। सच में।'),
+  short: T('Watch this video. Free. Really.', 'ये video देखें। फ़्री है। सच में।'),
 }[what];
 ---
 <aside class="gate" data-where={where} data-no-dock>
-  <p class="kick">🔒 {T('Free, just sign up', 'फ़्री, बस sign up कीजिए')}</p>
+  <p class="kick">🔒 {T('Free, just sign up', 'फ़्री, बस sign up करें')}</p>
   <h2>{H}</h2>
   <p>{more ?? T('Just your email or WhatsApp number. Every note, answer, case and video on this site opens on this phone. No card. No fee. No sales calls.',
-    'बस अपना email या WhatsApp number दीजिए। इस phone पर site का हर note, answer, case और video खुल जाएगा। न card, न fees, न sales वाले calls।')}</p>
+    'बस अपना email या WhatsApp number दें। इस phone पर site का हर note, answer, case और video खुल जाएगा। न card, न fees, न sales वाले calls।')}</p>
   <form class="gate-form" novalidate>
     <input name="contact" type="text" inputmode="email" autocomplete="email" required aria-label={T('Email or WhatsApp number', 'Email या WhatsApp number')} placeholder={T('Email or WhatsApp number', 'Email या WhatsApp number')} />
     <input name="company" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
@@ -33,14 +33,14 @@ const H = {
     <label class="gate-ok"><input name="consent" type="checkbox" required /> {T('Aspiran can message me about my prep (3 short tips in a week). I can stop any time.', 'Aspiran मुझे तैयारी की 3 छोटी tips भेज सकता है (एक हफ़्ते में)। जब चाहूँ, बंद कर सकता हूँ।')}</label>
     <p class="gate-out small" aria-live="polite"></p>
   </form>
-  <p class="small mute">{T('Want the full app (revision, answer checking)?', 'पूरा ऐप चाहिए (revision, answer checking)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')} →</a></p>
+  <p class="small mute">{T('Want the full app (revision, answer checking)?', 'पूरा ऐप चाहिए (revision, answer checking)?')} <a href={joinUrl(`gate-${where}`, lang)} data-cta="join" data-where={`gate-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़ें')} →</a></p>
 </aside>
 <div class="gate-done" hidden role="status">
   <p class="kick">✓ {T('Opened on this phone', 'इस phone पर खुल गया')}</p>
   <p>{T('Done. Everything on this site is open for you now. Next step: join the free app. What you read here comes back as small questions, just before you forget it.',
-    'हो गया। इस site पर अब सब आपके लिए खुला है। अगला step: फ़्री ऐप में जुड़िए। जो यहाँ पढ़ेंगे, वो भूलने से ठीक पहले छोटे सवाल बनकर लौटेगा।')}</p>
+    'हो गया। इस site पर अब सब आपके लिए खुला है। अगला step: फ़्री ऐप में जुड़ें। जो यहाँ पढ़ेंगे, वो भूलने से ठीक पहले छोटे सवाल बनकर लौटेगा।')}</p>
   <div class="ctas">
-    <a class="btn primary" href={joinUrl(`unlocked-${where}`, lang)} data-cta="join" data-where={`unlocked-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़िए')}</a>
+    <a class="btn primary" href={joinUrl(`unlocked-${where}`, lang)} data-cta="join" data-where={`unlocked-${where}`}>{T('Join free in the app', 'ऐप में फ़्री जुड़ें')}</a>
     <PlayLink lang={lang} where={`unlocked-${where}`} />
   </div>
 </div>
@@ -66,16 +66,16 @@ const H = {
     const contact = (f.elements.namedItem('contact') as HTMLInputElement).value.trim();
     const consent = (f.elements.namedItem('consent') as HTMLInputElement).checked;
     const digits = contact.replace(/[^\d+]/g, '');
-    if (!/^\S+@\S+\.\S+$/.test(contact) && !/^(\+?91)?[6-9]\d{9}$/.test(digits)) { out.textContent = HI ? 'ईमेल या 10 अंकों का मोबाइल नंबर डालिए।' : 'Add an email or a 10-digit mobile number.'; return; }
-    if (!consent) { out.textContent = HI ? 'बॉक्स पर टिक कीजिए।' : 'Tick the box to say we can message you.'; return; }
+    if (!/^\S+@\S+\.\S+$/.test(contact) && !/^(\+?91)?[6-9]\d{9}$/.test(digits)) { out.textContent = HI ? 'Email या 10 अंकों का mobile number डालें।' : 'Add an email or a 10-digit mobile number.'; return; }
+    if (!consent) { out.textContent = HI ? 'Box पर tick करें।' : 'Tick the box to say we can message you.'; return; }
     const visitorId = store.get('aspiran-vid') ?? `v-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
     store.set('aspiran-vid', visitorId);
     out.textContent = HI ? 'खोल रहे हैं…' : 'Opening…';
     try {
       const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source: `unlock/${where}`, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
-      if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं हो पाया। फिर कोशिश कीजिए।' : "That didn't go through. Try again."); return; }
-    } catch { out.textContent = HI ? 'नेटवर्क नहीं मिला। फिर कोशिश कीजिए।' : "Couldn't reach us just now. Try again."; return; }
+      if (!r.ok) { const j = await r.json().catch(() => ({})); out.textContent = j.error ?? (HI ? 'अभी नहीं हो पाया। फिर कोशिश करें।' : "That didn't go through. Try again."); return; }
+    } catch { out.textContent = HI ? 'Network नहीं मिला। फिर कोशिश करें।' : "Couldn't reach us just now. Try again."; return; }
     store.set('aspiran-member', new Date().toISOString());
     ph('site_unlock', { where });
     document.documentElement.classList.add('member');

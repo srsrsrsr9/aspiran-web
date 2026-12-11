@@ -13,14 +13,14 @@ const T = (en: string, h: string) => (hi ? h : en);
 const floor = LABS.find((l) => l.slug === 'floor')!;
 const csat = LABS.filter((l) => l.group === 'csat').length;
 ---
-<section class="sec night labs-band" id="labs" data-say={T("Don't just read about a floor test. Run one. What you decide yourself stays much longer than what you read.", 'Floor test के बारे में सिर्फ़ पढ़िए मत, ख़ुद करवाइए। जो फ़ैसला ख़ुद लिया, वो पढ़े हुए से कहीं ज़्यादा टिकता है।')}>
+<section class="sec night labs-band" id="labs" data-say={T("Don't just read about a floor test. Run one. What you decide yourself stays much longer than what you read.", 'Floor test के बारे में सिर्फ़ पढ़ें नहीं, ख़ुद करवाएँ। जो फ़ैसला ख़ुद लिया, वो पढ़े हुए से कहीं ज़्यादा टिकता है।')}>
   <div class="wrap">
     <div class="labs-split">
       <div>
         <span class="new-pill">{T('New · Labs', 'नया · Labs')}</span>
-        <h2>{T("Don't read about a floor test. Run one.", 'Floor test के बारे में पढ़िए मत। ख़ुद करवाइए।')}</h2>
+        <h2>{T("Don't read about a floor test. Run one.", 'Floor test के बारे में सिर्फ़ पढ़ें नहीं। ख़ुद करवाएँ।')}</h2>
         <p class="lede">{T(`${LABS.length} small games made from the UPSC syllabus. Be the Governor in a hung assembly. Set the repo rate. Push the Pacific into El Niño. Crack a CSAT direction puzzle. On any phone. Free. No sign-up. (Yes, studying can be fun. Don't tell your relatives.)`,
-          `UPSC syllabus से बने ${LABS.length} छोटे games। त्रिशंकु विधानसभा में Governor बनिए। Repo rate तय कीजिए। Pacific को El Niño में धकेलिए। CSAT की direction वाली पहेली सुलझाइए। किसी भी phone पर। फ़्री। कोई sign-up नहीं। (हाँ, पढ़ाई में मज़ा भी आ सकता है। रिश्तेदारों को मत बताना।)`)}</p>
+          `UPSC syllabus से बने ${LABS.length} छोटे games। त्रिशंकु विधानसभा में Governor बनें। Repo rate तय करें। Pacific को El Niño में धकेलें। CSAT की direction वाली पहेली सुलझाएँ। किसी भी phone पर। फ़्री। कोई sign-up नहीं। (हाँ, पढ़ाई में मज़ा भी आ सकता है। रिश्तेदारों को मत बताना।)`)}</p>
         {hi && <p class="small" style="color:var(--night-2)">Labs अभी English में हैं।</p>}
         <ul class="labs-count">
           <li><b>{LABS.length}</b><span>{T('labs', 'labs')}</span></li>
@@ -29,11 +29,11 @@ const csat = LABS.filter((l) => l.group === 'csat').length;
           {FREE_LABS.size < LABS.length && <li><b>{FREE_LABS.size}</b><span>{T('open, no sign-up', 'बिना sign-up खुले')}</span></li>}
         </ul>
         <div class="ctas">
-          <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs">{T(`Play all ${LABS.length} labs`, `सारे ${LABS.length} labs खेलिए`)}</a>
+          <a class="btn primary big" href="/labs/" data-cta="labs" data-where="home-labs">{T(`Play all ${LABS.length} labs`, `सारे ${LABS.length} labs खेलें`)}</a>
           <a class="btn ghost big" style="color:var(--night-ink);border-color:#3A3D4A" href={joinUrl('home-labs', lang)} data-cta="join" data-where="home-labs">{T('Start free', 'फ़्री में शुरू करें')}</a>
         </div>
       </div>
-      <LabPhone lab={floor} cap={T('Hung assembly. You are the Governor. Tap and decide.', 'त्रिशंकु विधानसभा। आप Governor हैं। Tap कीजिए, फ़ैसला लीजिए।')} />
+      <LabPhone lab={floor} cap={T('Hung assembly. You are the Governor. Tap and decide.', 'त्रिशंकु विधानसभा। आप Governor हैं। Tap करें, फ़ैसला लें।')} />
     </div>
     <div class="labs-mini">{HOME_LABS.filter((l) => l.slug !== 'floor').concat(LABS.find((l) => l.slug === 'gst')!).map((l) => <LabTile lab={l} size="sm" />)}</div>
   </div>

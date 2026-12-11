@@ -20,7 +20,7 @@ const gated = GATED.includes(id);
 const openN = pages.filter(pageFree).length;
 const enCount = pagesIn(id, 'en').length;
 const alternates = pagesIn(id, 'hi').length ? { en: sectionUrl(id, 'en'), hi: sectionUrl(id, 'hi') } : undefined;
-const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: sec.name[lang] }];
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'फ़्री study material'), href: `${P}/free/` }, { name: sec.name[lang] }];
 const list = { '@type': 'CollectionPage', name: sec.title[lang], description: sec.blurb[lang], inLanguage: hi ? 'hi-IN' : 'en-IN',
   mainEntity: { '@type': 'ItemList', numberOfItems: pages.length, itemListElement: pages.slice(0, 100).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(pageUrl(p, lang), 'https://aspiran.in').toString(), name: p.title[lang] })) } };
 ---

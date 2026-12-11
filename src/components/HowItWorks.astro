@@ -32,26 +32,26 @@ const ideas: { h: string; p: string; sci: string; src: [string, string] }[] = [
     src: ['Cepeda et al., 2006', 'https://pubmed.ncbi.nlm.nih.gov/16719566/'],
   },
   {
-    h: T('Be honest: how sure are you?', 'सच बताइए: कितने sure हैं?'),
-    p: T('Before each PYQ answer, tap Guessing, Fairly sure or Certain. The ones you were sure of and got wrong come back first. Overconfidence, caught.', 'हर PYQ के जवाब से पहले चुनिए: तुक्का, थोड़ा sure, या पक्का। जिन पर पक्के थे और ग़लत निकले, वो पहले लौटते हैं। Over-confidence पकड़ा गया।'),
+    h: T('Be honest: how sure are you?', 'सच बताएँ: कितने sure हैं?'),
+    p: T('Before each PYQ answer, tap Guessing, Fairly sure or Certain. The ones you were sure of and got wrong come back first. Overconfidence, caught.', 'हर PYQ के जवाब से पहले चुनें: तुक्का, थोड़ा sure, या पक्का। जिन पर पक्के थे और ग़लत निकले, वो पहले लौटते हैं। Over-confidence पकड़ा गया।'),
     sci: T('Mistakes you were sure about are the ones people fix best, once they see the right answer.', 'जिन ग़लतियों पर आप पक्के थे, सही जवाब दिखने के बाद वही सबसे अच्छे से सुधरती हैं।'),
     src: ['Butterfield & Metcalfe, 2001', 'https://doi.org/10.1037/0278-7393.27.6.1491'],
   },
   {
     h: T('Answers checked in minutes', 'Answer checking, मिनटों में'),
-    p: T('Write your Mains answer on paper. Click a photo. Get marks out of 10 and one fix for each part. Rewrite. Check again. No waiting two weeks for the test series.', 'Mains answer काग़ज़ पर लिखिए। Photo खींचिए। 10 में से marks और हर हिस्से का एक सुधार। दोबारा लिखिए, फिर check। Test series के लिए दो हफ़्ते का इंतज़ार ख़त्म।'),
+    p: T('Write your Mains answer on paper. Click a photo. Get marks out of 10 and one fix for each part. Rewrite. Check again. No waiting two weeks for the test series.', 'Mains answer काग़ज़ पर लिखें। Photo खींचें। 10 में से marks और हर हिस्से का एक सुधार। दोबारा लिखें, फिर check। Test series के लिए दो हफ़्ते का इंतज़ार ख़त्म।'),
     sci: T('Feedback works best when it is fast and tells you exactly what to fix.', 'Feedback तब सबसे ज़्यादा काम करता है जब जल्दी मिले और साफ़ बताए क्या ठीक करना है।'),
     src: ['Hattie & Timperley, 2007', 'https://doi.org/10.3102/003465430298487'],
   },
   {
     h: T("Do it. Don't just read it.", 'करके देखो, सिर्फ़ पढ़ो मत'),
-    p: T('108 labs. Be the Governor in a hung assembly. Set the repo rate. Guess first, then see what happens.', '108 labs। त्रिशंकु विधानसभा में Governor बनिए। Repo rate तय कीजिए। पहले अंदाज़ा, फिर देखिए क्या होता है।'),
+    p: T('108 labs. Be the Governor in a hung assembly. Set the repo rate. Guess first, then see what happens.', '108 labs। त्रिशंकु विधानसभा में Governor बनें। Repo rate तय करें। पहले अंदाज़ा, फिर देखें क्या होता है।'),
     sci: T('Guessing before you learn helps you remember more than just reading the answer.', 'सीखने से पहले अंदाज़ा लगाने से, सिर्फ़ जवाब पढ़ने से ज़्यादा याद रहता है।'),
     src: ['Kornell, Hays & Bjork, 2009', 'https://pubmed.ncbi.nlm.nih.gov/19586265/'],
   },
   {
     h: T('Never prep alone', 'अकेले तैयारी नहीं'),
-    p: T('A study room with other aspirants. Ask doubts. Explain what you know. No ranks, no leaderboards, no Sharma ji\'s son.', 'दूसरे aspirants के साथ एक study room। Doubt पूछिए। जो आता है, समझाइए। न rank, न leaderboard, न शर्मा जी का बेटा।'),
+    p: T('A study room with other aspirants. Ask doubts. Explain what you know. No ranks, no leaderboards, no Sharma ji\'s son.', 'दूसरे aspirants के साथ एक study room। Doubt पूछें। जो आता है, समझाएँ। न rank, न leaderboard, न शर्मा जी का बेटा।'),
     sci: T('Explaining a topic to someone else helps you learn it better yourself.', 'किसी और को topic समझाने से आप ख़ुद उसे बेहतर सीखते हैं।'),
     src: ['Fiorella & Mayer, 2013', 'https://alexandria.ucsb.edu/lib/ark:/48907/f3ms3qvb'],
   },
@@ -67,7 +67,7 @@ const never = hi
 ---
 
 <SiteLayout {title} {description} {lang} alternates={{ en: '/how-it-works/', hi: '/hi/how-it-works/' }} {crumbs} current="how" where="how"
-  chotu={T('Six tricks, each with proof. Join free and try them.', '6 tricks, हर एक का सबूत। फ़्री में जुड़िए और try कीजिए।')}>
+  chotu={T('Six tricks, each with proof. Join free and try them.', '6 tricks, हर एक का सबूत। फ़्री में जुड़ें और try करें।')}>
   <div class="wrap hw">
     <header class="sec-head hw-head">
       <p class="kick">{T('How Aspiran works', 'Aspiran कैसे काम करता है')}</p>
@@ -102,11 +102,11 @@ const never = hi
     </section>
 
     <section class="sec center hw-end" data-no-dock>
-      <h2>{T('Enough reading about it. Try it.', 'बहुत पढ़ लिया। अब try कीजिए।')}</h2>
+      <h2>{T('Enough reading about it. Try it.', 'बहुत पढ़ लिया। अब try करें।')}</h2>
       <p class="mute">{T('Free. No card. Hindi and English. Any phone.', 'फ़्री। Card नहीं। हिंदी और English। किसी भी phone पर।')}</p>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary big" href={joinUrl('how-end', lang)} data-cta="join" data-where="how-end">{T('Start free', 'फ़्री में शुरू करें')}</a>
-        <a class="btn ghost big" href={`${P}/free/`}>{T('Read free first', 'पहले फ़्री में पढ़िए')}</a>
+        <a class="btn ghost big" href={`${P}/free/`}>{T('Read free first', 'पहले फ़्री में पढ़ें')}</a>
       </div>
     </section>
   </div>

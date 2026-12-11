@@ -61,33 +61,33 @@ const rows: Row[] = [
     sci: [T('In a study, students who tested themselves remembered 61% after a week. Students who only re-read remembered 40%.', 'एक study में, ख़ुद को test करने वाले students को हफ़्ते भर बाद 61% याद रहा। सिर्फ़ दोबारा पढ़ने वालों को 40%।'),
       'Roediger & Karpicke, 2006', 'https://pubmed.ncbi.nlm.nih.gov/16507066/'],
     say: T('Re-reading feels like hard work. Answering from memory is what makes it stay.', 'दोबारा पढ़ना मेहनत जैसा लगता है। याद से जवाब देना ही असली trick है।'),
-    link: [`${hi ? '/hi' : ''}/methods/`, T('Lists that will not stay? Try 9 memory tricks', 'सूचियाँ याद नहीं रहतीं? याद की 9 तरकीबें आज़माइए')] },
+    link: [`${hi ? '/hi' : ''}/methods/`, T('Lists that will not stay? Try 9 memory tricks', 'Lists याद नहीं रहतीं? याद रखने की 9 tricks आज़माएँ')] },
   { shot: 'desk', pain: T('"I write answers. Nobody checks them. Not even my roommate."', '"Answer लिखता हूँ। कोई check नहीं करता। Roommate भी नहीं।"'),
     h: T('Your Mains answer, checked in minutes', 'Mains answer की checking, मिनटों में'),
-    pts: [T('Write on paper. Click a photo. Or type. Hindi or English.', 'काग़ज़ पर लिखिए, photo खींचिए। या type कीजिए। हिंदी या English।'),
+    pts: [T('Write on paper. Click a photo. Or type. Hindi or English.', 'काग़ज़ पर लिखें, photo खींचें। या type करें। हिंदी या English।'),
       T('Get marks out of 10, and one clear fix for each part.', '10 में से marks, और हर हिस्से के लिए एक साफ़ सुधार।'),
-      T('Rewrite. Check again. 3 answers a week are free.', 'दोबारा लिखिए, फिर check कराइए। हफ़्ते में 3 answer फ़्री।')],
+      T('Rewrite. Check again. 3 answers a week are free.', 'दोबारा लिखें, फिर check कराएँ। हफ़्ते में 3 answer फ़्री।')],
     sci: [T('Feedback works best when it is fast and tells you exactly what to fix. Two weeks later is too late.', 'Feedback तब सबसे ज़्यादा काम करता है जब जल्दी मिले और साफ़ बताए क्या ठीक करना है। दो हफ़्ते बाद मिले तो बेकार।'),
       'Hattie & Timperley, 2007', 'https://doi.org/10.3102/003465430298487'],
     say: T('3 answers a week, checked free. In minutes, not weeks.', 'हफ़्ते में 3 answer फ़्री check होते हैं। मिनटों में, हफ़्तों में नहीं।'),
-    link: ['/marks-back/', T('Check one answer free, from a photo', 'एक answer फ़्री check कराइए, photo से')] },
+    link: ['/marks-back/', T('Check one answer free, from a photo', 'एक answer फ़्री check कराएँ, photo से')] },
   { shot: 'pyq', pain: T('"Negative marking ate half my Prelims score."', '"Negative marking आधा Prelims score खा गई।"'),
-    h: T('Catch your guesses before UPSC does', 'तुक्के पकड़िए, UPSC से पहले'),
+    h: T('Catch your guesses before UPSC does', 'तुक्के पकड़ें, UPSC से पहले'),
     pts: [T(`All ${fmt(pyqCount)} PYQs from 2016 to 2026, with UPSC's own answer keys.`, `2016 से 2026 तक के सारे ${fmt(pyqCount)} PYQ, UPSC की अपनी answer key के साथ।`),
-      T('Before each answer, tap how sure you are.', 'हर जवाब से पहले बताइए: कितने sure हैं?'),
+      T('Before each answer, tap how sure you are.', 'हर जवाब से पहले बताएँ: कितने sure हैं?'),
       T('Sure but wrong? Those come back first. Plus 35 full mocks with −⅓.', 'Sure थे पर ग़लत निकले? वो सबसे पहले लौटेंगे। साथ में −⅓ वाले 35 full mock।')],
     sci: [T('Mistakes you were sure about are the ones people fix best, once they see the right answer.', 'जिन ग़लतियों पर आप पक्के थे, सही जवाब दिखने के बाद वही सबसे अच्छे से सुधरती हैं।'),
       'Butterfield & Metcalfe, 2001', 'https://doi.org/10.1037/0278-7393.27.6.1491'],
     say: T('A lucky guess today is a −⅓ tomorrow. The app keeps a list of your guesses and asks them again.', 'आज का lucky तुक्का, कल का −⅓। ऐप आपके तुक्कों की list रखता है और फिर से पूछता है।'),
-    link: [pyqHome(lang), T('Solve PYQs free, right here', 'यहीं PYQ फ़्री में solve कीजिए')] },
+    link: [pyqHome(lang), T('Solve PYQs free, right here', 'यहीं PYQ फ़्री में solve करें')] },
   { shot: 'gov', pain: T('"Polity feels like reading a dictionary."', '"Polity पढ़ना मतलब dictionary रटना।"'),
-    h: T("Don't just read it. Do it.", 'सिर्फ़ पढ़िए मत, ख़ुद करके देखिए'),
-    pts: [T('Sit in the Governor\'s chair. Sort the three lists. Vote in the GST Council.', 'Governor की कुर्सी पर बैठिए। तीनों list छाँटिए। GST Council में vote कीजिए।'),
+    h: T("Don't just read it. Do it.", 'सिर्फ़ पढ़ें नहीं, ख़ुद करके देखें'),
+    pts: [T('Sit in the Governor\'s chair. Sort the three lists. Vote in the GST Council.', 'Governor की कुर्सी पर बैठें। तीनों list छाँटें। GST Council में vote करें।'),
       T(`${LABS.length} labs, 400+ short videos, 25+ hours of audio notes.`, `${LABS.length} labs, 400+ छोटे videos, 25+ घंटे के audio notes।`)],
     sci: [T('Guessing first and deciding yourself help you remember more than just reading the answer.', 'पहले अंदाज़ा लगाना और ख़ुद फ़ैसला लेना, सिर्फ़ जवाब पढ़ने से ज़्यादा याद रखवाता है।'),
       'Kornell, Hays & Bjork, 2009', 'https://pubmed.ncbi.nlm.nih.gov/19586265/'],
     say: T('What you decide, you remember. What you only read, you forget.', 'जो ख़ुद decide किया, वो याद रहता है। जो सिर्फ़ पढ़ा, वो उड़ जाता है।'),
-    link: ['/labs/', T('Play the labs free, right here', 'यहीं labs फ़्री में खेलिए')] },
+    link: ['/labs/', T('Play the labs free, right here', 'यहीं labs फ़्री में खेलें')] },
   { shot: 'read', pain: T('"The monthly current affairs PDF is 200 pages. I am on page 12."', '"Monthly current affairs की PDF 200 page की है। मैं page 12 पर हूँ।"'),
     h: T('Current affairs in 10 minutes a day', 'Current affairs, रोज़ बस 10 मिनट'),
     pts: [T('3 short cards every morning. Each tied to the syllabus, each with one question.', 'हर सुबह 3 छोटे cards। हर card syllabus से जुड़ा, एक सवाल के साथ।'),
@@ -95,10 +95,10 @@ const rows: Row[] = [
     sci: [T('A little, spread over months, is remembered far better than one big read the week before.', 'महीनों में थोड़ा-थोड़ा पढ़ा, Exam से एक हफ़्ता पहले सब एक साथ पढ़ने से कहीं ज़्यादा याद रहता है।'),
       'Cepeda et al., 2006', 'https://pubmed.ncbi.nlm.nih.gov/16719566/'],
     say: T('10 minutes with your morning chai. The important bits come back before Prelims.', 'सुबह की chai के साथ 10 मिनट। ज़रूरी बातें Prelims से पहले फिर आएँगी।'),
-    link: [sectionUrl('current-affairs', lang), T("Read today's cards free", 'आज के cards फ़्री में पढ़िए')] },
+    link: [sectionUrl('current-affairs', lang), T("Read today's cards free", 'आज के cards फ़्री में पढ़ें')] },
   { shot: 'pods', pain: T('"Alone in a rented room all day. Nobody to study with."', '"दिन भर किराये के कमरे में अकेले। साथ पढ़ने वाला कोई नहीं।"'),
-    h: T('Study with others. From anywhere.', 'अकेले नहीं, साथ में पढ़िए'),
-    pts: [T('A study room with other aspirants. Ask your doubts in the group.', 'दूसरे aspirants के साथ एक study room। Group में doubt पूछिए।'),
+    h: T('Study with others. From anywhere.', 'अकेले नहीं, साथ में पढ़ें'),
+    pts: [T('A study room with other aspirants. Ask your doubts in the group.', 'दूसरे aspirants के साथ एक study room। Group में doubt पूछें।'),
       T('No ranks. No leaderboards. Chotu helps from 7 am to 11:30 pm.', 'न rank, न leaderboard। छोटू सुबह 7 से रात 11:30 तक मदद करता है।')],
     sci: [T('Explaining a topic to someone else helps you learn it better yourself.', 'किसी और को topic समझाने से आप ख़ुद उसे बेहतर सीखते हैं।'),
       'Fiorella & Mayer, 2013', 'https://alexandria.ucsb.edu/lib/ark:/48907/f3ms3qvb'],
@@ -135,28 +135,28 @@ const fit = {
 
 // Free on this site: proof of the material, and the way in from search.
 const free: [string, string, string][] = [
-  [sectionUrl('current-affairs', lang), T('Daily current affairs', 'रोज़ के करंट अफ़ेयर्स'), T(`${totals.caCards}+ cards`, `${totals.caCards}+ कार्ड`)],
-  ['/labs/', T('Interactive labs', 'इंटरैक्टिव लैब'), T(`${LABS.length} to play`, `${LABS.length} लैब`)],
+  [sectionUrl('current-affairs', lang), T('Daily current affairs', 'रोज़ के current affairs'), T(`${totals.caCards}+ cards`, `${totals.caCards}+ cards`)],
+  ['/labs/', T('Interactive labs', 'Interactive labs'), T(`${LABS.length} to play`, `${LABS.length} labs`)],
   [pyqHome(lang), 'PYQs 2016–2026', T(`${fmt(pyqCount)} questions`, `${fmt(pyqCount)} सवाल`)],
-  [`${P}/books/`, T('Workbooks', 'वर्कबुक'), T('7 free books', '7 फ़्री किताबें')],
-  ['/guides/', T('Study guides', 'स्टडी गाइड'), T('22 guides', '22 गाइड')],
-  [`${P}/optionals/`, T('Optional subjects', 'ऑप्शनल विषय'), T('All 48', 'सभी 48')],
-  [sectionUrl('notes', lang), T('Notes', 'नोट्स'), T(`${pagesIn('notes', lang).length} topics`, `${pagesIn('notes', lang).length} टॉपिक`)],
-  [sectionUrl('mains-answer-writing', lang), T('Mains answer writing', 'मेन्स आंसर राइटिंग'), T(`${pagesIn('mains-answer-writing', lang).length} PYQ frames`, `${pagesIn('mains-answer-writing', lang).length} PYQ फ़्रेम`)],
-  [sectionUrl('ethics-case-studies', lang), T('Ethics case studies', 'एथिक्स केस स्टडी'), T(`${pagesIn('ethics-case-studies', lang).length} cases`, `${pagesIn('ethics-case-studies', lang).length} केस`)],
-  [sectionUrl('essay-topics', lang), T('Essay topics', 'एसे टॉपिक'), T(`${pagesIn('essay-topics', lang).length} outlines`, `${pagesIn('essay-topics', lang).length} आउटलाइन`)],
-  [sectionUrl('landmark-judgments', lang), T('Landmark judgments', 'लैंडमार्क जजमेंट'), T(`${pagesIn('landmark-judgments', lang).length} cases`, `${pagesIn('landmark-judgments', lang).length} केस`)],
+  [`${P}/books/`, T('Workbooks', 'Workbooks'), T('7 free books', '7 फ़्री किताबें')],
+  ['/guides/', T('Study guides', 'Study guides'), T('22 guides', '22 guides')],
+  [`${P}/optionals/`, T('Optional subjects', 'Optional subjects'), T('All 48', 'सभी 48')],
+  [sectionUrl('notes', lang), T('Notes', 'Notes'), T(`${pagesIn('notes', lang).length} topics`, `${pagesIn('notes', lang).length} topics`)],
+  [sectionUrl('mains-answer-writing', lang), T('Mains answer writing', 'Mains answer writing'), T(`${pagesIn('mains-answer-writing', lang).length} PYQ frames`, `${pagesIn('mains-answer-writing', lang).length} PYQ frames`)],
+  [sectionUrl('ethics-case-studies', lang), T('Ethics case studies', 'Ethics case studies'), T(`${pagesIn('ethics-case-studies', lang).length} cases`, `${pagesIn('ethics-case-studies', lang).length} केस`)],
+  [sectionUrl('essay-topics', lang), T('Essay topics', 'Essay topics'), T(`${pagesIn('essay-topics', lang).length} outlines`, `${pagesIn('essay-topics', lang).length} outlines`)],
+  [sectionUrl('landmark-judgments', lang), T('Landmark judgments', 'Landmark judgments'), T(`${pagesIn('landmark-judgments', lang).length} cases`, `${pagesIn('landmark-judgments', lang).length} केस`)],
   [sectionUrl('government-schemes', lang), T('Government schemes', 'सरकारी योजनाएँ'), T(`${pagesIn('government-schemes', lang).length} schemes`, `${pagesIn('government-schemes', lang).length} योजनाएँ`)],
-  [sectionUrl('glossary', lang), T('English–Hindi glossary', 'इंग्लिश–हिंदी शब्दकोश'), T(`${fmt(totals.terms)} terms`, `${fmt(totals.terms)} शब्द`)],
+  [sectionUrl('glossary', lang), T('English–Hindi glossary', 'English–Hindi glossary'), T(`${fmt(totals.terms)} terms`, `${fmt(totals.terms)} शब्द`)],
 ];
 
 const faq = hi ? [
   ['क्या सच में फ़्री है?', 'हाँ। हमेशा के लिए फ़्री, कोई trial नहीं। रोज़ का revision, current affairs, notes, PYQ, study room, हफ़्ते में 3 answer checking और महीने में 1 mock, सब फ़्री। Card नहीं माँगते। ज़्यादा चाहिए तो Plus: ₹3,999 साल का।'],
-  ['मैं coaching जाता हूँ या YouTube से पढ़ता हूँ। फिर ये क्यों?', 'Coaching एक बार पढ़ाती है। याद रखना आपके ज़िम्मे छोड़ देती है। Aspiran वही काम करता है: पढ़े हुए पर रोज़ 15 मिनट के सवाल, और answer की checking मिनटों में। Coaching के साथ चलाइए, उसकी जगह नहीं।'],
-  ['Hindi medium के लिए ठीक है?', 'बिल्कुल। ऐप, notes, practice, current affairs और answer checking, सब हिंदी में। साथ में English–Hindi शब्दकोश भी। कुछ videos अभी English में हैं।'],
+  ['मैं coaching जाता हूँ या YouTube से पढ़ता हूँ। फिर ये क्यों?', 'Coaching एक बार पढ़ाती है। याद रखना आपके ज़िम्मे छोड़ देती है। Aspiran वही काम करता है: पढ़े हुए पर रोज़ 15 मिनट के सवाल, और answer की checking मिनटों में। Coaching के साथ चलाएँ, उसकी जगह नहीं।'],
+  ['Hindi medium के लिए ठीक है?', 'बिल्कुल। ऐप, notes, practice, current affairs और answer checking, सब हिंदी में। साथ में English–Hindi glossary भी। कुछ videos अभी English में हैं।'],
   ['Answer check कैसे होता है?', 'पहले आप ख़ुद अपने answer को marks देते हैं। फिर Aspiran उसे UPSC के अच्छे answer से मिलाता है: 5 हिस्सों पर marks, और हर हिस्से के लिए एक सुधार। गलती हो सकती है, इसीलिए पहले आप ख़ुद check करते हैं।'],
   ['मेरे phone पर चलेगा?', PHONE_FAQ.hi],
-  ['Plus का payment कैसे करें?', 'ऐप में Plus खोलिए। UPI, card या net banking से। एक बार का payment, अपने-आप renew नहीं होगा। 7 दिन में refund।'],
+  ['Plus का payment कैसे करें?', 'ऐप में Plus खोलें। UPI, card या net banking से। एक बार का payment, अपने-आप renew नहीं होगा। 7 दिन में refund।'],
 ] : [
   ['Is it really free?', 'Yes. Free forever. Not a trial. Daily revision, current affairs, notes, PYQs, the study room, 3 answer checks a week and 1 mock a month. No card needed. Want more? Plus is ₹3,999 a year.'],
   ['I go to coaching or study from YouTube. Why do I need this?', 'Coaching teaches it once. Remembering it is left to you. Aspiran does that part: 15 minutes of questions a day on what you studied, and answers checked in minutes. Use it with your coaching, not instead of it.'],
@@ -173,11 +173,11 @@ const title = T('Aspiran: free UPSC app that makes you remember what you study. 
   'Aspiran: UPSC का फ़्री ऐप जो पढ़ा हुआ याद रखवाता है। PYQ, answer checking, current affairs। हिंदी और English में');
 const description = T(
   `Read it once, remember it in the exam hall. Aspiran asks you small questions before you forget, checks your Mains answers in minutes, and has all ${fmt(pyqCount)} PYQs, daily current affairs and a study room. Free forever. Hindi and English.`,
-  `एक बार पढ़िए, Exam hall तक याद रहेगा। Aspiran भूलने से पहले छोटे सवाल पूछता है, Mains answer मिनटों में check करता है, और सारे ${fmt(pyqCount)} PYQ, रोज़ के current affairs और study room देता है। हमेशा फ़्री। हिंदी और English में।`);
+  `एक बार पढ़ें, Exam hall तक याद रहेगा। Aspiran भूलने से पहले छोटे सवाल पूछता है, Mains answer मिनटों में check करता है, और सारे ${fmt(pyqCount)} PYQ, रोज़ के current affairs और study room देता है। हमेशा फ़्री। हिंदी और English में।`);
 ---
 
 <SiteLayout title={title} description={description} lang={lang} alternates={{ en: '/', hi: '/hi/' }} jsonLd={[appLd, faqLd]} where="home"
-  chotu={T("Hi, I'm Chotu, a cup of chai. Press play and I'll show you the app in 6 minutes. No sign-up.", 'नमस्ते, मैं छोटू। Chai का कप, और आपका study buddy। Play दबाइए, 6 मिनट में पूरा ऐप दिखाता हूँ। कोई sign-up नहीं।')}>
+  chotu={T("Hi, I'm Chotu, a cup of chai. Press play and I'll show you the app in 6 minutes. No sign-up.", 'नमस्ते, मैं छोटू। Chai का कप, और आपका study buddy। Play दबाएँ, 6 मिनट में पूरा ऐप दिखाता हूँ। कोई sign-up नहीं।')}>
 
   <!-- Hero (8 Dec 2026, owner: "the demo is super powerful and we are not showing it enough. Make it the thing people do
        first ... mobile screens can have a big play button, the only prominent call to action, and it opens the demo").
@@ -186,26 +186,26 @@ const description = T(
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kick">{T('UPSC CSE · Prelims · Mains · Interview', 'UPSC CSE · Prelims · Mains · Interview')}</p>
-        <h1>{hi ? <>एक बार पढ़िए।<br /><span class="hl">Exam hall तक याद रहेगा।</span></> : <>Read it once.<br /><span class="hl">Remember it</span> in the exam hall.</>}</h1>
+        <h1>{hi ? <>एक बार पढ़ें।<br /><span class="hl">Exam hall तक याद रहेगा।</span></> : <>Read it once.<br /><span class="hl">Remember it</span> in the exam hall.</>}</h1>
         <p class="lede">{T("Don't take our word for it. Press play and see the app teach one real topic in 6 minutes: Federalism, start to end. No sign-up.",
-          'हमारी बात मत मानिए, ख़ुद देखिए। Play दबाइए और 6 मिनट में देखिए ऐप एक असली topic कैसे पढ़ाता है: Federalism, शुरू से आख़िर तक। कोई sign-up नहीं।')}</p>
+          'हमारी बात मत मानें, ख़ुद देखें। Play दबाएँ और 6 मिनट में देखें ऐप एक असली topic कैसे पढ़ाता है: Federalism, शुरू से आख़िर तक। कोई sign-up नहीं।')}</p>
         <div class="ctas hero-ctas">
           <a class="btn primary big hero-play-btn" href={tourUrl('hero', lang)} data-cta="tour" data-where="hero">
             <span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-            {T('Play the 6-minute tour', '6 मिनट का tour चलाइए')}</a>
+            {T('Play the 6-minute tour', '6 मिनट का tour चलाएँ')}</a>
         </div>
         <p class="hero-alt">{T('Seen enough?', 'देख लिया?')} <a href={join('hero')} data-cta="join" data-where="hero">{T('Start free', 'फ़्री में शुरू करें')} →</a> <PlayLink lang={lang} where="hero" kind="text" /></p>
         <ul class="ticks">{(hi ? ['हमेशा फ़्री, trial नहीं', 'Card नहीं चाहिए', 'हिंदी और English', 'किसी भी phone पर'] : ['Free forever, not a trial', 'No card needed', 'Hindi and English', 'Any phone']).map((x) => <li>{x}</li>)}</ul>
       </div>
       <a class="player" href={tourUrl('hero-player', lang)} data-cta="tour" data-where="hero-player"
-        aria-label={T('Play the 6-minute tour of the app', 'ऐप का 6 मिनट का tour चलाइए')}>
+        aria-label={T('Play the 6-minute tour of the app', 'ऐप का 6 मिनट का tour चलाएँ')}>
         <span class="pl-shots" aria-hidden="true">
           {(['gov', 'desk', 'gst'] as Shot[]).map((s, i) => <img src={shot(s, lang)} alt="" width="520" height="961" decoding="async" fetchpriority={i === 1 ? 'high' : undefined} class={`pl-s${i}`} />)}
         </span>
         <span class="pl-top" aria-hidden="true"><span class="pl-live">{T('Free tour · no account', 'फ़्री tour · बिना account')}</span><span class="pl-len">6:00</span></span>
         <span class="pl-title" aria-hidden="true">{hi ? <>एक topic।<br />पक्का करने के <em>बारह तरीक़े</em>।</> : <>One topic.<br /><em>Twelve ways</em> to make it stick.</>}</span>
         <span class="pl-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-        <span class="pl-cap" aria-hidden="true">{T('Tap to play · sound on', 'Play के लिए tap कीजिए · आवाज़ के साथ')}</span>
+        <span class="pl-cap" aria-hidden="true">{T('Tap to play · sound on', 'Play के लिए tap करें · आवाज़ के साथ')}</span>
         <span class="pl-bar" aria-hidden="true"><i></i></span>
       </a>
     </div>
@@ -254,8 +254,8 @@ const description = T(
     <section class="sec tint" id="try-pyq">
       <div class="wrap narrow">
         <div class="sec-head center">
-          <p class="kick">{T('Try it now · 30 seconds', 'अभी try कीजिए · 30 second')}</p>
-          <h2>{T('One real PYQ. Answer it. Be honest: how sure are you?', 'एक असली PYQ। जवाब दीजिए। सच बताइए: कितने sure हैं?')}</h2>
+          <p class="kick">{T('Try it now · 30 seconds', 'अभी try करें · 30 second')}</p>
+          <h2>{T('One real PYQ. Answer it. Be honest: how sure are you?', 'एक असली PYQ। जवाब दें। सच बताएँ: कितने sure हैं?')}</h2>
         </div>
         <PyqCard p={pick.p} q={pick.q} lang={lang} heading="h3" />
         <p class="center small"><a href={paperUrl(pick.p, lang)}>{T('The whole paper', 'पूरा paper')}</a> · <a href={pyqHome(lang)}>{T(`All ${fmt(pyqCount)} PYQs`, `सभी ${fmt(pyqCount)} PYQ`)}</a></p>
@@ -270,7 +270,7 @@ const description = T(
     <div class="wrap tour-grid">
       <div>
         <p class="kick" style="color:#E9B13A">{T('Still thinking?', 'अभी भी सोच रहे हैं?')}</p>
-        <h2>{T('Try one full topic in 6 minutes', '6 मिनट में एक पूरा topic करके देखिए')}</h2>
+        <h2>{T('Try one full topic in 6 minutes', '6 मिनट में एक पूरा topic करके देखें')}</h2>
         <p class="mute">{T('Federalism, start to end: the questions, the PYQs and the answer check. At your speed. No sign-up, no phone number.',
           'Federalism, शुरू से आख़िर तक: सवाल, PYQ और answer checking। अपनी speed से। न sign-up, न phone number।')}</p>
         <div class="ctas"><a class="btn primary big" href={tourUrl('tour-band', lang)} data-cta="tour" data-where="tour-band">▶ {T('Start the 6-min tour', '6 मिनट का tour शुरू करें')}</a></div>
@@ -281,7 +281,7 @@ const description = T(
     </div>
   </section>
 
-  <section class="sec" data-say={T('Keep your coaching. I make sure it stays till exam day.', 'Coaching चालू रखिए। Exam तक याद रखवाने का काम मेरा।')}>
+  <section class="sec" data-say={T('Keep your coaching. I make sure it stays till exam day.', 'Coaching चालू रखें। Exam तक याद रखवाने का काम मेरा।')}>
     <div class="wrap">
       <div class="sec-head"><h2>{T('Coaching teaches it once. Aspiran makes it stay.', 'Coaching एक बार पढ़ाती है। Aspiran याद रखवाता है।')}</h2></div>
       <div class="table" role="table" aria-label={T('Aspiran next to coaching and YouTube', 'Coaching और YouTube के साथ Aspiran')}>
@@ -294,7 +294,7 @@ const description = T(
   </section>
 
   <!-- Price: ₹3,999 a year, no founding offer (owner, 17 Nov 2026). -->
-  <section class="sec tint" id="price" data-say={T('Start free. Plus costs about one chai a day.', 'फ़्री से शुरू कीजिए। Plus रोज़ की एक chai जितना है।')}>
+  <section class="sec tint" id="price" data-say={T('Start free. Plus costs about one chai a day.', 'फ़्री से शुरू करें। Plus रोज़ की एक chai जितना है।')}>
     <div class="wrap">
       <div class="sec-head center"><h2>{T('Free means free. Plus if you want more.', 'फ़्री मतलब फ़्री। और चाहिए तो Plus।')}</h2></div>
       <div class="grid two price">
@@ -313,7 +313,7 @@ const description = T(
           <p class="small">{T('About ₹11 a day. That is one cup of chai. Or less than one week of a Delhi coaching class.', 'लगभग ₹11 रोज़। यानी एक chai। या Delhi की coaching के एक हफ़्ते से भी कम।')}</p>
           <ul class="ticks-list">{(hi ? ['जितने चाहें उतने answer check, rewrite भी', 'सारे 35 mock, आपकी ग़लतियों के pattern के साथ', '3 photo से essay की checking', 'छोटू से और ज़्यादा मदद']
             : ['Check as many answers as you want, rewrites too', 'All 35 mocks, with your mistake patterns', 'Essays checked from 3 photos', 'More help from Chotu']).map((x) => <li>{x}</li>)}</ul>
-          <a class="btn ghost" href={`${joinUrl('plus', lang)}#plus`} data-cta="plus" data-where="price">{T('Get Plus', 'Plus लीजिए')}</a>
+          <a class="btn ghost" href={`${joinUrl('plus', lang)}#plus`} data-cta="plus" data-where="price">{T('Get Plus', 'Plus लें')}</a>
           <p class="small" style="margin-top:12px">{T('UPI, card or net banking. Pay once. No auto-renewal. Refund within 7 days. ', 'UPI, card या net banking। एक बार payment। अपने-आप renew नहीं। 7 दिन में refund। ')}
             <a href={WA_PAY} target="_blank" rel="noopener" data-cta="whatsapp" data-where="price">{T('Or pay by UPI on WhatsApp', 'या WhatsApp पर UPI से')}</a>.</p>
         </div>
@@ -324,14 +324,14 @@ const description = T(
   <!-- 7 Dec 2026: the Android app, with a QR code on computers (GetApp renders nothing if Play is switched off). -->
   <GetApp lang={lang} />
 
-  <section class="sec" data-say={T('Two minutes each. All from the syllabus. Binge without guilt.', 'हर एक 2 मिनट का। सब syllabus से। Binge कीजिए, बिना guilt के।')}>
+  <section class="sec" data-say={T('Two minutes each. All from the syllabus. Binge without guilt.', 'हर एक 2 मिनट का। सब syllabus से। Binge करें, बिना guilt के।')}>
     <div class="wrap">
       <div class="sec-head">
         <p class="kick">{T(`Binge · ${shortsIn(lang).length} two-minute stories`, `Binge · 2 मिनट की ${shortsIn(lang).length} कहानियाँ`)}</p>
-        <h2>{T('Binge-watch. Guilt-free. All from the syllabus.', 'Binge कीजिए, बिना guilt के। सब syllabus से।')}</h2>
+        <h2>{T('Binge-watch. Guilt-free. All from the syllabus.', 'Binge करें, बिना guilt के। सब syllabus से।')}</h2>
       </div>
       <div class="shelf-row">{starters(lang).slice(0, 8).map((s) => <ShortTile s={s} lang={lang} />)}</div>
-      <p><a class="btn primary" href={`${P}/binge/`}>▶ {T('Open Binge', 'Binge खोलिए')}</a></p>
+      <p><a class="btn primary" href={`${P}/binge/`}>▶ {T('Open Binge', 'Binge खोलें')}</a></p>
     </div>
   </section>
 
@@ -342,7 +342,7 @@ const description = T(
     <div class="wrap">
       <div class="sec-head">
         <p class="kick">{T('Free · no sign-up for most of it', 'फ़्री · ज़्यादातर के लिए sign-up भी नहीं')}</p>
-        <h2>{T('Free study material. Start now.', 'फ़्री study material। अभी शुरू कीजिए।')}</h2>
+        <h2>{T('Free study material. Start now.', 'फ़्री study material। अभी शुरू करें।')}</h2>
       </div>
       <div class="free-tiles">
         {free.map(([href, name, n]) => <a class="card tile" href={href}><b>{name}</b><span>{n}</span></a>)}
@@ -353,7 +353,7 @@ const description = T(
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <a class="coach" href={`${P}/for-coaching/`} data-cta="coaching" data-where="home">
-        <span><b>{T('Run a coaching centre or study library?', 'Coaching centre या study library चलाते हैं?')}</b> {T('Give your students Aspiran, with your name on it.', 'अपने students को Aspiran दीजिए, आपके नाम के साथ।')}</span>
+        <span><b>{T('Run a coaching centre or study library?', 'Coaching centre या study library चलाते हैं?')}</b> {T('Give your students Aspiran, with your name on it.', 'अपने students को Aspiran दें, आपके नाम के साथ।')}</span>
         <span class="more">{T('Book a demo', 'Demo book करें')} →</span>
       </a>
     </div>
@@ -370,7 +370,7 @@ const description = T(
     <div class="wrap narrow" style="text-align:center">
       <div class="end-chotu"><ChotuFace size={110} /></div>
       <p class="end-say">{T('"You do the reading. Leave the remembering to me."', '"पढ़ाई आपकी। याद रखवाना मेरा काम।"')}</p>
-      <h2>{T('Start today. Free. In 1 minute.', 'आज ही शुरू कीजिए। फ़्री। 1 मिनट में।')}</h2>
+      <h2>{T('Start today. Free. In 1 minute.', 'आज ही शुरू करें। फ़्री। 1 मिनट में।')}</h2>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary big" href={join('end')} data-cta="join" data-where="end">{T('Start free', 'फ़्री में शुरू करें')}</a>
         <PlayLink lang={lang} where="end" size="big" />
@@ -378,7 +378,7 @@ const description = T(
       </div>
       <p class="small">{T('Free forever · no card · Hindi and English', 'हमेशा फ़्री · card नहीं · हिंदी और English')}</p>
       <form class="later" id="later" novalidate>
-        <label for="later-in">{T('On a friend\'s phone? Get the link by email.', 'दोस्त का phone है? Link email पर मँगवा लीजिए।')}</label>
+        <label for="later-in">{T('On a friend\'s phone? Get the link by email.', 'दोस्त का phone है? Link email पर मँगवा लें।')}</label>
         <div class="field-row"><input id="later-in" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com" />
           <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
           <button class="btn ghost" type="submit">{T('Send it', 'भेजो')}</button></div>
@@ -533,15 +533,15 @@ const description = T(
       const f = e.currentTarget as HTMLFormElement;
       const out = document.getElementById('later-out')!;
       const contact = (document.getElementById('later-in') as HTMLInputElement).value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(contact)) { out.textContent = HI ? 'ईमेल डालिए।' : 'Add an email address.'; return; }
+      if (!/^\S+@\S+\.\S+$/.test(contact)) { out.textContent = HI ? 'Email डालें।' : 'Add an email address.'; return; }
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
         if (!r.ok) throw new Error();
-        out.textContent = HI ? 'भेज दिया। अपना इनबॉक्स देखिए।' : 'Sent. Check your inbox.';
+        out.textContent = HI ? 'भेज दिया। अपना inbox देखें।' : 'Sent. Check your inbox.';
         ph('lead_saved', { kind: 'email' });
-      } catch { out.textContent = HI ? 'अभी नहीं भेज पाए। ऊपर वाला बटन सीधे ऐप खोलता है।' : "Couldn't send just now. The button above opens the app directly."; }
+      } catch { out.textContent = HI ? 'अभी नहीं भेज पाए। ऊपर वाला button सीधे ऐप खोलता है।' : "Couldn't send just now. The button above opens the app directly."; }
     });
   </script>
 </SiteLayout>

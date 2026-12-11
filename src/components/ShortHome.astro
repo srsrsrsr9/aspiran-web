@@ -22,14 +22,14 @@ const T = (en: string, h: string) => (hi ? h : en);
 const title = T('Aspiran: your coaching teaches it, Aspiran makes it stay', 'Aspiran: कोचिंग पढ़ाती है, Aspiran याद रखवाता है');
 const description = T(
   'For UPSC aspirants, on top of any coaching or YouTube prep: what you studied comes back before you forget it, your Mains answers are marked in minutes, and a small pod keeps you company. English and Hindi. ₹3,999 a year, or free. Try one topic free.',
-  'UPSC अभ्यर्थियों के लिए, किसी भी कोचिंग या YouTube की तैयारी के साथ: जो पढ़ा वह भूलने से पहले लौटता है, मेन्स के उत्तर मिनटों में जँचते हैं, और एक छोटा पॉड साथ रहता है। हिंदी और अंग्रेज़ी। ₹3,999 साल, या फ़्री। एक टॉपिक फ़्री आज़माइए।',
+  'UPSC अभ्यर्थियों के लिए, किसी भी कोचिंग या YouTube की तैयारी के साथ: जो पढ़ा वह भूलने से पहले लौटता है, मेन्स के उत्तर मिनटों में जँचते हैं, और एक छोटा पॉड साथ रहता है। हिंदी और अंग्रेज़ी। ₹3,999 साल, या फ़्री। एक टॉपिक फ़्री आज़माएँ।',
 );
 // Try buttons open Federalism's cover; Hindi pages ask for the Hindi demo.
 const app = (where: string, hash = '#try/path-pol-federalism') => `https://app.aspiran.in/app/?utm_source=site&utm_medium=${where}${hi ? '&lang=hi' : ''}${hash}`;
 const how = hi ? '/hi/how-it-works/' : '/how-it-works/';
 const coaching = hi ? '/hi/for-coaching/' : '/for-coaching/';
 const WA_PAY = waUrl(T("Hi Aspiran! I'd like to pay for Plus by UPI.", 'Hi Aspiran! मुझे UPI से Plus लेना है।'));
-const tryLabel = T('Try one topic free', 'एक टॉपिक फ़्री आज़माइए');
+const tryLabel = T('Try one topic free', 'एक टॉपिक फ़्री आज़माएँ');
 const ticks = hi ? ['साइन-अप नहीं', 'कार्ड नहीं', '15 मिनट: संघवाद, असली PYQ के साथ'] : ['No sign-up', 'No card', '15 minutes: Federalism, with real past-paper questions'];
 
 // What's in the app today, counted on production 15 Nov 2026 (2,063 questions, 257 videos, 11 papers; audio 20.4 h on 16 Nov), rounded down.
@@ -51,7 +51,7 @@ const shots = hi ? [
 
 // The pains, in the aspirant's words, each with what Aspiran does about it.
 const pains = hi ? [
-  ['"मेरे उत्तर कोई नहीं जाँचता।"', 'काग़ज़ पर लिखिए, फ़ोटो लीजिए। मिनटों में पाँच चीज़ों पर अंक: सवाल का निर्देश, ढाँचा, सामग्री, उदाहरण, निष्कर्ष, और हर एक के लिए एक ठोस सुधार। फिर सबसे कमज़ोर हिस्सा दोबारा लिखिए। हिंदी या अंग्रेज़ी में।', '#answer'],
+  ['"मेरे उत्तर कोई नहीं जाँचता।"', 'काग़ज़ पर लिखें, फ़ोटो लें। मिनटों में पाँच चीज़ों पर अंक: सवाल का निर्देश, ढाँचा, सामग्री, उदाहरण, निष्कर्ष, और हर एक के लिए एक ठोस सुधार। फिर सबसे कमज़ोर हिस्सा दोबारा लिखें। हिंदी या अंग्रेज़ी में।', '#answer'],
   ['"अक्टूबर में पढ़ा, मार्च तक भूल गया।"', 'रोज़ 10 से 20 मिनट का रिव्यू। जो आपने पढ़ा, वह ठीक भूलने से पहले लौटता है: एक दिन, एक हफ़्ता, फिर महीने। आपकी किताबें, आपकी कोचिंग, आपका सिलेबस।', how + '#leak'],
   ['"मैं अकेले पढ़ रहा हूँ।"', 'पहले दिन से एक स्टडी रूम, और आपके स्टेज के अभ्यर्थियों का छोटा पॉड (8 तक), जैसे-जैसे लोग जुड़ते हैं। न रैंक, न दिखावा।', how + '#pod'],
 ] : [
@@ -64,17 +64,17 @@ const pains = hi ? [
 // mode, typed). The marker's notes, trimmed for length; one example it gave (a report name) corrected to a real one (NeSDA). Question: UPSC CSE Mains 2025, GS2, Q7.
 const sample = {
   q: T('e-governance projects have a built-in bias towards technology and back-end integration than user-centric designs. Examine.',
-    'ई-गवर्नेंस परियोजनाओं में उपयोगकर्ता-केंद्रित डिज़ाइन के बजाय प्रौद्योगिकी और बैक-एंड एकीकरण की ओर एक अंतर्निहित झुकाव होता है। परीक्षण कीजिए।'),
+    'ई-गवर्नेंस परियोजनाओं में उपयोगकर्ता-केंद्रित डिज़ाइन के बजाय प्रौद्योगिकी और बैक-एंड एकीकरण की ओर एक अंतर्निहित झुकाव होता है। परीक्षण करें।'),
   src: T('UPSC CSE Mains 2025 · GS2 · 10 marks, 150 words', 'UPSC CSE मेन्स 2025 · GS2 · 10 अंक, 150 शब्द'),
   answer: T(
     'E-governance means using ICT to deliver government services. India has launched many projects like Digital India, DigiLocker, UMANG and CoWIN. These projects have improved efficiency. Aadhaar-based DBT has reduced leakages… However, the focus is often on technology. Many portals are only in English and are hard to use on cheap phones. Biometric failures in ration shops have denied people their rations… In conclusion, e-governance should be citizen-centric for good governance.',
     'ई-गवर्नेंस का अर्थ है सरकारी सेवाएँ ICT से देना। भारत ने डिजिटल इंडिया, डिजीलॉकर, UMANG और CoWIN जैसी कई परियोजनाएँ शुरू की हैं। इनसे दक्षता बढ़ी है। आधार-आधारित DBT ने लीकेज घटाया है… लेकिन ज़ोर अक्सर तकनीक पर रहता है। कई पोर्टल सिर्फ़ अंग्रेज़ी में हैं और सस्ते फ़ोन पर चलाना कठिन है। राशन दुकानों पर बायोमेट्रिक विफलता से लोगों को राशन नहीं मिला… निष्कर्ष में, सुशासन के लिए ई-गवर्नेंस नागरिक-केंद्रित होना चाहिए।'),
   areas: hi ? [
-    ['सवाल का निर्देश', 'झुकाव का ज़िक्र है, पर "परीक्षण" पूरा नहीं: तकनीक पर ज़ोर के कारण और उसके फ़ायदे-नुक़सान नहीं तौले गए।', 'तकनीक पर ज़ोर क्यों है (लागत, पैमाना), यह बताइए और निष्कर्ष से पहले दोनों पक्ष तौलिए।'],
-    ['ढाँचा', 'परिचय, मुख्य भाग और निष्कर्ष हैं, पर उप-शीर्षक या बिंदु नहीं।', 'उप-शीर्षक जोड़िए: "तकनीक पहले", "उपयोगकर्ता की दिक़्क़तें", "सुझाव"।'],
-    ['सामग्री', 'भाषा, फ़ोन और साक्षरता की बात है, पर बैक-एंड एकीकरण, डेटा सुरक्षा और संस्थागत सीमाएँ छूट गईं।', 'बैक-एंड इंटरऑपरेबिलिटी, डेटा प्राइवेसी और विभागों की क्षमता पर एक-एक बिंदु जोड़िए।'],
-    ['उदाहरण', 'बड़ी योजनाओं और विफलताओं के नाम हैं, पर कोई आँकड़ा या आधिकारिक रिपोर्ट नहीं।', 'कोई ठोस आँकड़ा या आधिकारिक रिपोर्ट का हवाला दीजिए, जैसे e-गवर्नेंस सर्विस डिलीवरी असेसमेंट।'],
-    ['निष्कर्ष', 'एक सामान्य "नागरिक-केंद्रित" पंक्ति; न सार, न आगे के क़दम।', 'मुख्य बातें समेटिए और ठोस क़दम सुझाइए: यूज़र-टेस्टिंग, कई भाषाओं में इंटरफ़ेस।'],
+    ['सवाल का निर्देश', 'झुकाव का ज़िक्र है, पर "परीक्षण" पूरा नहीं: तकनीक पर ज़ोर के कारण और उसके फ़ायदे-नुक़सान नहीं तौले गए।', 'तकनीक पर ज़ोर क्यों है (लागत, पैमाना), यह बताएँ और निष्कर्ष से पहले दोनों पक्ष तौलें।'],
+    ['ढाँचा', 'परिचय, मुख्य भाग और निष्कर्ष हैं, पर उप-शीर्षक या बिंदु नहीं।', 'उप-शीर्षक जोड़ें: "तकनीक पहले", "उपयोगकर्ता की दिक़्क़तें", "सुझाव"।'],
+    ['सामग्री', 'भाषा, फ़ोन और साक्षरता की बात है, पर बैक-एंड एकीकरण, डेटा सुरक्षा और संस्थागत सीमाएँ छूट गईं।', 'बैक-एंड इंटरऑपरेबिलिटी, डेटा प्राइवेसी और विभागों की क्षमता पर एक-एक बिंदु जोड़ें।'],
+    ['उदाहरण', 'बड़ी योजनाओं और विफलताओं के नाम हैं, पर कोई आँकड़ा या आधिकारिक रिपोर्ट नहीं।', 'कोई ठोस आँकड़ा या आधिकारिक रिपोर्ट का हवाला दें, जैसे e-गवर्नेंस सर्विस डिलीवरी असेसमेंट।'],
+    ['निष्कर्ष', 'एक सामान्य "नागरिक-केंद्रित" पंक्ति; न सार, न आगे के क़दम।', 'मुख्य बातें समेटें और ठोस क़दम सुझाएँ: यूज़र-टेस्टिंग, कई भाषाओं में इंटरफ़ेस।'],
   ] : [
     ['What the question asked', 'Mentions the bias but doesn\'t fully examine why the tech-first approach exists or weigh its pros and cons.', 'Say why technology gets the focus (cost, scale) and weigh both sides before you conclude.'],
     ['Structure', 'A basic intro, body and conclusion, but no sub-headings or points.', 'Add sub-headings: "Technology first", "Gaps for users", "What to change".'],
@@ -121,7 +121,7 @@ const faq = hi ? [
   ['क्या यह पूरा कोर्स है?', 'नहीं। आप अपनी किताबें या कोचिंग से पढ़ते हैं (लक्ष्मीकांत, NCERT, स्पेक्ट्रम)। Aspiran पक्का करता है कि पढ़ा हुआ याद रहे, उत्तर में काम आए, और आप अकेले न हों।'],
   ['यह Prelims के लिए है या Mains के लिए?', 'दोनों। Prelims: रोज़ का रिव्यू, असली PYQ, "कितने पक्के हैं?" से नेगेटिव मार्किंग की समझ, और मॉक। Mains: काग़ज़ पर उत्तर, ख़ुद जाँच, फिर Aspiran की जाँच, फिर दोबारा लिखना।'],
   ['क्या हिंदी में पूरा है?', 'ऐप, नोट्स, अभ्यास और उत्तर की जाँच हिंदी में हैं। वीडियो अभी अंग्रेज़ी में हैं।'],
-  ['भुगतान कैसे करूँ?', 'ऐप में Plus खोलिए: UPI, कार्ड या नेट बैंकिंग। एक बार का भुगतान, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड।'],
+  ['भुगतान कैसे करूँ?', 'ऐप में Plus खोलें: UPI, कार्ड या नेट बैंकिंग। एक बार का भुगतान, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड।'],
   ['फ़ोन पर चलेगा?', PHONE_FAQ.hi],
 ] : [
   ['I already go to coaching, or watch YouTube. Why this too?', 'Coaching teaches it once. Aspiran makes it stay: a 10 to 20 minute review a day of what you have already studied, and answer writing that gets checked in minutes. It works alongside coaching, not instead of it.'],
@@ -165,7 +165,7 @@ const faq = hi ? [
             'जो पढ़ा, वह भूलने से पहले लौटता है। मेन्स के उत्तर हफ़्तों में नहीं, मिनटों में जँचते हैं। और एक छोटा पॉड, ताकि तैयारी अकेले न हो। रोज़ 10 से 20 मिनट, जो आप पहले से पढ़ रहे हैं उसके ऊपर।')}</p>
           <p class="sh-ctas">
             <a class="sh-btn primary" href={app('hero')} data-cta="try" data-where="hero">{tryLabel}</a>
-            <a class="sh-btn ghost" href="#answer" data-cta="answer" data-where="hero">{T('See a marked answer', 'जँचा हुआ उत्तर देखिए')}</a>
+            <a class="sh-btn ghost" href="#answer" data-cta="answer" data-where="hero">{T('See a marked answer', 'जँचा हुआ उत्तर देखें')}</a>
           </p>
           <ul class="sh-ticks">{ticks.map((t) => <li>{t}</li>)}</ul>
         </div>
@@ -181,7 +181,7 @@ const faq = hi ? [
       <!-- 2. Remember this (the question comes back further down). -->
       <section class="sh-sec sh-plant" aria-labelledby="plant-h">
         <p class="sh-kick">{T('A SMALL EXPERIMENT', 'एक छोटा प्रयोग')}</p>
-        <h2 id="plant-h">{T('Remember this. I\'ll ask you further down.', 'इसे याद रखिए। आगे पूछूँगा।')}</h2>
+        <h2 id="plant-h">{T('Remember this. I\'ll ask you further down.', 'इसे याद रखें। आगे पूछूँगा।')}</h2>
         <div class="sh-card fact">
           <p class="sh-kick">{T('FACT · GS2 · PREAMBLE', 'तथ्य · GS2 · प्रस्तावना')}</p>
           <p>{hi ? <>प्रस्तावना में ठीक <b>एक बार</b> संशोधन हुआ है: 1976 में, 42वें संशोधन से, जिसने <b>समाजवादी, पंथनिरपेक्ष</b> और <b>अखंडता</b> जोड़े।</>
@@ -210,7 +210,7 @@ const faq = hi ? [
           <div class="sh-card">
             <p class="sh-small">{sample.src}</p>
             <p class="sh-q"><b>{sample.q}</b></p>
-            <details class="sh-faq bare"><summary>{T('Read the answer (126 words)', 'उत्तर पढ़िए (126 शब्द)')}</summary><p>{sample.answer}</p></details>
+            <details class="sh-faq bare"><summary>{T('Read the answer (126 words)', 'उत्तर पढ़ें (126 शब्द)')}</summary><p>{sample.answer}</p></details>
             <p class="sh-verdict">{sample.verdict}</p>
           </div>
           <ol class="sh-areas">
@@ -240,7 +240,7 @@ const faq = hi ? [
       <!-- 6. The question comes back. -->
       <section class="sh-sec sh-recall" aria-labelledby="recall-h">
         <p class="sh-kick">{T('REMEMBER THE FACT?', 'वह तथ्य याद है?')}</p>
-        <h2 id="recall-h">{T('Quick. Don\'t scroll up.', 'जल्दी। ऊपर मत जाइए।')}</h2>
+        <h2 id="recall-h">{T('Quick. Don\'t scroll up.', 'जल्दी। ऊपर मत जाएँ।')}</h2>
         <div class="sh-card">
           <p><b>{T('In which year was the Preamble amended?', 'प्रस्तावना में संशोधन किस वर्ष हुआ?')}</b></p>
           <div class="sh-opts" id="recall-opts" data-right="1976"
@@ -252,7 +252,7 @@ const faq = hi ? [
           <p class="sh-after" id="recall-after" hidden>{T(
             'That small effort of pulling it out is the whole trick. Reading it again would have felt easier and done less. Aspiran does this with everything you study, and brings it back before you forget.',
             'याद से निकालने की वही छोटी मेहनत असली तरकीब है। दोबारा पढ़ना आसान लगता, पर कम काम करता। Aspiran आपकी हर पढ़ाई के साथ यही करता है, और भूलने से पहले वापस लाता है।')}
-            <br /><a class="sh-btn primary" href={app('recall')} data-cta="try" data-where="recall">{T('Do a whole topic this way, free', 'पूरा टॉपिक इसी तरह कीजिए, फ़्री')}</a></p>
+            <br /><a class="sh-btn primary" href={app('recall')} data-cta="try" data-where="recall">{T('Do a whole topic this way, free', 'पूरा टॉपिक इसी तरह करें, फ़्री')}</a></p>
         </div>
       </section>
 
@@ -271,7 +271,7 @@ const faq = hi ? [
             <h3>{T('Who\'s behind it', 'इसके पीछे कौन है')}</h3>
             <p>{T(
               'Aspiran is made by SnapSkill LLP in Mohali, Punjab. Past-paper answers match UPSC\'s official keys. We opened in 2026, so we won\'t show you toppers, ours or anyone else\'s. Try one topic and judge us by it.',
-              'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। पिछले पेपरों के उत्तर UPSC की आधिकारिक कुंजियों से मिलाए गए हैं। हम 2026 में खुले हैं, इसलिए टॉपर नहीं दिखाएँगे, न अपने न किसी और के। एक टॉपिक आज़माइए और उसी से परखिए।')}</p>
+              'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। पिछले पेपरों के उत्तर UPSC की आधिकारिक कुंजियों से मिलाए गए हैं। हम 2026 में खुले हैं, इसलिए टॉपर नहीं दिखाएँगे, न अपने न किसी और के। एक टॉपिक आज़माएँ और उसी से परखें।')}</p>
             <p class="sh-small">{T('Questions? ', 'सवाल? ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a></p>
           </div>
           <div class="sh-card">
@@ -294,7 +294,7 @@ const faq = hi ? [
             <p class="sh-small sh-then">{T('About ₹11 a day, roughly one week of a Delhi classroom course.', 'लगभग ₹11 रोज़, दिल्ली के क्लासरूम कोर्स के लगभग एक हफ़्ते जितना।')}</p>
             <ul>{(hi ? ['असीमित उत्तर-जाँच और दोबारा लिखना', 'सारे मॉक, आपकी ग़लतियों के प्रकार के साथ', 'तीन तस्वीरों में निबंध', 'Chotu और ज़्यादा']
               : ['Unlimited answer marking and rewrites', 'All mocks, with your mistake types', 'Essays in three snaps', 'More of Chotu']).map((x) => <li>{x}</li>)}</ul>
-            <a class="sh-btn primary" href={app('plus', '#plus')} data-cta="plus" data-where="price">{T('Get Plus', 'Plus लीजिए')}</a>
+            <a class="sh-btn primary" href={app('plus', '#plus')} data-cta="plus" data-where="price">{T('Get Plus', 'Plus लें')}</a>
             <p class="sh-small">{T('UPI, card or net banking. One payment, no auto-renewal, refund within 7 days. ', 'UPI, कार्ड या नेट बैंकिंग। एक भुगतान, अपने-आप रिन्यू नहीं, 7 दिन में रिफ़ंड। ')}
               <a href={WA_PAY} target="_blank" rel="noopener" data-cta="whatsapp" data-where="price">{T('Or pay by UPI on WhatsApp', 'या WhatsApp पर UPI से')}</a>.</p></div>
         </div>
@@ -304,10 +304,10 @@ const faq = hi ? [
       <section class="sh-sec" aria-labelledby="inst-h">
         <a class="sh-card link sh-inst" href={coaching} data-cta="coaching" data-where="home">
           <p class="sh-kick">{T('RUN A COACHING CENTRE OR A STUDY LIBRARY?', 'कोचिंग संस्थान या स्टडी लाइब्रेरी चलाते हैं?')}</p>
-          <h2 id="inst-h">{T('Give your students Aspiran, with your name on it.', 'अपने छात्रों को Aspiran दीजिए, आपके नाम के साथ।')}</h2>
+          <h2 id="inst-h">{T('Give your students Aspiran, with your name on it.', 'अपने छात्रों को Aspiran दें, आपके नाम के साथ।')}</h2>
           <p>{T('Answer copies checked first by Aspiran, your teachers confirm. Batch chat, doubts, study plans, and a list of who has gone quiet. We never sell to your students.',
             'उत्तर-पुस्तिकाओं की पहली जाँच Aspiran करता है, आपके शिक्षक पक्की करते हैं। बैच चैट, डाउट, स्टडी प्लान, और कौन चुप हो गया उसकी सूची। हम आपके छात्रों को कभी कुछ नहीं बेचते।')}</p>
-          <span class="more">{T('See how it works for centres', 'देखिए संस्थानों के लिए कैसे काम करता है')} →</span>
+          <span class="more">{T('See how it works for centres', 'देखें संस्थानों के लिए कैसे काम करता है')} →</span>
         </a>
       </section>
 
@@ -319,13 +319,13 @@ const faq = hi ? [
 
       <!-- 11. The same door, and a way to be reminded. -->
       <section class="sh-sec sh-end" aria-labelledby="end-h">
-        <h2 id="end-h">{T('Fifteen minutes. One topic. See if it stays.', 'पंद्रह मिनट। एक टॉपिक। देखिए, याद रहता है या नहीं।')}</h2>
+        <h2 id="end-h">{T('Fifteen minutes. One topic. See if it stays.', 'पंद्रह मिनट। एक टॉपिक। देखें, याद रहता है या नहीं।')}</h2>
         <p class="sh-ctas"><a class="sh-btn primary" href={app('end')} data-cta="try" data-where="end">{tryLabel}</a></p>
         <form class="sh-later" id="later" novalidate>
-          <label for="later-in">{T('Not now? Leave your email and we\'ll send you the link.', 'अभी नहीं? ईमेल छोड़ दीजिए, हम लिंक भेज देंगे।')}</label>
+          <label for="later-in">{T('Not now? Leave your email and we\'ll send you the link.', 'अभी नहीं? ईमेल छोड़ दें, हम लिंक भेज देंगे।')}</label>
           <div class="row"><input id="later-in" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com" />
             <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-            <button class="sh-btn ghost" type="submit">{T('Send it', 'भेजिए')}</button></div>
+            <button class="sh-btn ghost" type="submit">{T('Send it', 'भेजें')}</button></div>
           <p class="sh-small">{T('One email with the link. By sending, you agree we can email you about Aspiran. ', 'लिंक वाला एक ईमेल। भेजकर आप मानते हैं कि हम Aspiran के बारे में आपको ईमेल कर सकते हैं। ')}<a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a>.</p>
           <p class="sh-out" id="later-out" aria-live="polite"></p>
         </form>
@@ -388,13 +388,13 @@ const faq = hi ? [
       const f = e.currentTarget as HTMLFormElement;
       const out = document.getElementById('later-out')!;
       const contact = (document.getElementById('later-in') as HTMLInputElement).value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(contact)) { out.textContent = HI ? 'ईमेल पता डालिए।' : 'Add an email address.'; return; }
+      if (!/^\S+@\S+\.\S+$/.test(contact)) { out.textContent = HI ? 'ईमेल पता डालें।' : 'Add an email address.'; return; }
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, details: {}, contact, consent: true, lang: HI ? 'hi' : 'en', source, company: (f.elements.namedItem('company') as HTMLInputElement).value }) });
         if (!r.ok) throw new Error();
-        out.textContent = HI ? 'भेज दिया। अपना इनबॉक्स देखिए।' : 'Sent. Check your inbox.';
+        out.textContent = HI ? 'भेज दिया। अपना इनबॉक्स देखें।' : 'Sent. Check your inbox.';
         ph('lead_saved', { kind: 'email' });
       } catch { out.textContent = HI ? 'अभी नहीं भेज पाए। ऊपर का बटन सीधे ऐप खोलता है।' : "Couldn't send just now. The button above opens the app directly."; }
     });

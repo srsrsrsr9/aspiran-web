@@ -20,7 +20,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
 ---
 
 <SiteLayout title={`${title}: notes, current affairs, answer writing | Aspiran`} description={T('Free UPSC notes, daily current affairs, Mains answer frames for real past questions, GS4 case studies, essay topics, landmark judgments, government schemes and an English–Hindi glossary. Free, with the best open to all.',
-  'UPSC के फ़्री नोट्स, रोज़ के करंट अफ़ेयर्स, असली पिछले सवालों के मेन्स उत्तर ढाँचे, GS4 केस स्टडी, निबंध विषय, ऐतिहासिक फ़ैसले, सरकारी योजनाएँ और इंग्लिश–हिंदी शब्दावली। फ़्री, सबसे अच्छे सबके लिए खुले।')}
+  'UPSC के फ़्री notes, रोज़ के current affairs, असली PYQ पर Mains answer के ढाँचे, GS4 case studies, essay topics, ऐतिहासिक फ़ैसले, सरकारी योजनाएँ और इंग्लिश–हिंदी शब्दावली। फ़्री, सबसे अच्छे सबके लिए खुले।')}
   lang={lang} alternates={{ en: '/free/', hi: '/hi/free/' }} crumbs={crumbs} current="free">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
@@ -50,7 +50,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
             <p class="kick">{T(`${ps.length} free`, `${ps.length} फ़्री`)}</p>
             <h3>{s.name[lang]}</h3>
             <p class="mute">{s.blurb[lang]}</p>
-            <span class="more">{T('Open', 'खोलिए')} →</span>
+            <span class="more">{T('Open', 'खोलें')} →</span>
           </a>
         ) : null;
       })}
@@ -58,51 +58,51 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <Art seed="hub-methods" motif="letters" shape="thumb" class="card-art" />
         <p class="kick">{T('New · 9 memory tricks', 'नया · याद की 9 तरकीबें')}</p>
         <h3>{T('Memory tricks: hooks, number hooks, memory palace', 'याद की तरकीबें: हुक, नंबर हुक, स्मृति महल')}</h3>
-        <p class="mute">{T('MBBS PAIN for SAARC, a picture for every Article number, PESTLE for Mains. Try three right on the page.', 'सार्क के लिए "भाभी ने पाँच अमरूद बाँटे", हर अनुच्छेद के लिए एक तस्वीर, मेन्स के लिए ढाँचे। तीन यहीं आज़माइए।')}</p>
-        <span class="more">{T('Try them', 'आज़माइए')} →</span>
+        <p class="mute">{T('MBBS PAIN for SAARC, a picture for every Article number, PESTLE for Mains. Try three right on the page.', 'सार्क के लिए "भाभी ने पाँच अमरूद बाँटे", हर अनुच्छेद के लिए एक तस्वीर, मेन्स के लिए ढाँचे। तीन यहीं आज़माएँ।')}</p>
+        <span class="more">{T('Try them', 'आज़माएँ')} →</span>
       </a>
       <a class="card hub-card" href="/tools/">
         <Art seed="hub-tools" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T('New · 7 free tools', 'नया · 7 फ़्री tools')}</p>
         <h3>{T('UPSC tools: eligibility, chances, study plan', 'UPSC tools: eligibility, chances, study plan')}</h3>
-        <p class="mute">{T("Can you sit the exam? What are your real odds? Make a week-by-week plan. Compare IAS, IPS and IFS.", 'Exam दे सकते हैं या नहीं? असली chances क्या हैं? हफ़्ते-दर-हफ़्ते plan बनाइए। IAS, IPS, IFS compare कीजिए। (अभी English में)')}</p>
-        <span class="more">{T('Try them', 'आज़माइए')} →</span>
+        <p class="mute">{T("Can you sit the exam? What are your real odds? Make a week-by-week plan. Compare IAS, IPS and IFS.", 'Exam दे सकते हैं या नहीं? असली chances क्या हैं? हफ़्ते-दर-हफ़्ते plan बनाएँ। IAS, IPS, IFS compare करें। (अभी English में)')}</p>
+        <span class="more">{T('Try them', 'आज़माएँ')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/books/`}>
         <img src={`/books/covers/polity-workbook-${lang}.webp`} alt="" width="595" height="842" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('Free · 7 workbooks', 'फ़्री · 7 workbooks')}</p>
         <h3>{T('Workbooks you fill in', 'Workbooks जो आप भरते हैं')}</h3>
-        <p class="mute">{T('Read Polity and Ethics here. Get the other five as PDFs on WhatsApp. English and Hindi.', 'Polity और Ethics यहीं पढ़िए। बाक़ी 5 की PDF WhatsApp पर। हिंदी और English में।')}</p>
-        <span class="more">{T('See the books', 'किताबें देखिए')} →</span>
+        <p class="mute">{T('Read Polity and Ethics here. Get the other five as PDFs on WhatsApp. English and Hindi.', 'Polity और Ethics यहीं पढ़ें। बाक़ी 5 की PDF WhatsApp पर। हिंदी और English में।')}</p>
+        <span class="more">{T('See the books', 'किताबें देखें')} →</span>
       </a>
       <a class="card hub-card" href="/guides/">
         <Art seed="hub-guides" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · 22 guides', 'नया · 22 guides')}</p>
         <h3>{T('Study guides', 'Study guides')}</h3>
         <p class="mute">{T('Essay, GS4, world history, IR, CSAT, the language papers, and starters for Geography and PSIR.', 'Essay, GS4, world history, IR, CSAT, language papers, और Geography व PSIR की शुरुआत। (अभी English में)')}</p>
-        <span class="more">{T('Read', 'पढ़िए')} →</span>
+        <span class="more">{T('Read', 'पढ़ें')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/optionals/`}>
         <Art seed="hub-optionals" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · all 48 optionals', 'नया · सारे 48 optionals')}</p>
         <h3>{T('Optional subjects', 'Optional subjects')}</h3>
         <p class="mute">{T('All 48 optionals: both papers, where to start, books and questions. Topic notes for the six most chosen.', 'सारे 48 optionals: दोनों papers, कहाँ से शुरू करें, किताबें और सवाल। सबसे popular 6 के topic notes भी।')}</p>
-        <span class="more">{T('Pick yours', 'अपना चुनिए')} →</span>
+        <span class="more">{T('Pick yours', 'अपना चुनें')} →</span>
       </a>
       <a class="card hub-card" href="/labs/">
         <img src="/labs/shots/floor.webp" alt="" width="400" height="560" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('New · 108 labs', 'नया · 108 labs')}</p>
         <h3>{T('Labs you can play', 'Labs जो खेल सकते हैं')}</h3>
-        <p class="mute">{T('Run a floor test. Set the repo rate. Drive the monsoon. On any phone, no sign-up.', 'Floor test करवाइए। Repo rate तय कीजिए। Monsoon चलाइए। किसी भी phone पर, बिना sign-up। (Labs अभी English में)')}</p>
-        <span class="more">{T('Play', 'खेलिए')} →</span>
+        <p class="mute">{T('Run a floor test. Set the repo rate. Drive the monsoon. On any phone, no sign-up.', 'Floor test करवाएँ। Repo rate तय करें। Monsoon चलाएँ। किसी भी phone पर, बिना sign-up। (Labs अभी English में)')}</p>
+        <span class="more">{T('Play', 'खेलें')} →</span>
       </a>
       <a class="card hub-card" href={pyqHome(lang)}>
         <Art seed="hub-pyq" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T(`${pyqCount.toLocaleString('en-IN')} questions · UPSC's keys`, `${pyqCount.toLocaleString('en-IN')} सवाल · UPSC की answer key`)}</p>
         <h3>{T('UPSC PYQs, 2016 to 2026', 'UPSC PYQ, 2016 से 2026')}</h3>
         <p class="mute">{T("Prelims and Mains, word for word. Answer, say how sure you are, then see UPSC's key and why.",
-          'Prelims और Mains, शब्दशः। जवाब दीजिए, बताइए कितने sure हैं, फिर देखिए UPSC की key और क्यों।')}</p>
-        <span class="more">{T('Open', 'खोलिए')} →</span>
+          'Prelims और Mains, शब्दशः। जवाब दें, बताएँ कितने sure हैं, फिर देखें UPSC की key और क्यों।')}</p>
+        <span class="more">{T('Open', 'खोलें')} →</span>
       </a>
       <a class="card hub-card hub-binge" href={`${P}/binge/`}>
         <span class="hub-binge-pics" aria-hidden="true">{starters(lang).slice(0, 3).map((s) => <img src={cut(s, lang).poster} alt="" loading="lazy" width="720" height="1280" />)}</span>
@@ -110,7 +110,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <h3>{T('Binge: UPSC in short videos', 'Binge: छोटे videos में UPSC')}</h3>
         <p class="mute">{T("Short illustrated stories from the syllabus. Each ends with one quick question.",
           'Syllabus की छोटी चित्र-कहानियाँ। हर एक के आख़िर में एक छोटा सवाल।')}</p>
-        <span class="more">{T('Watch', 'देखिए')} ▶</span>
+        <span class="more">{T('Watch', 'देखें')} ▶</span>
       </a>
       <a class="card hub-card" href="https://app.aspiran.in/learn">
         <Art seed="hub-learn" motif="leaf" shape="thumb" class="card-art" />
@@ -118,12 +118,12 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <h3>{T('The UPSC syllabus, topic by topic', 'UPSC syllabus, topic by topic')}</h3>
         <p class="mute">{T('Every syllabus line in UPSC\'s words, how often it was asked, and its PYQs.',
           'Syllabus की हर line UPSC के शब्दों में, कितनी बार पूछी गई, और उसके PYQ।')}</p>
-        <span class="more">{T('Open', 'खोलिए')} →</span>
+        <span class="more">{T('Open', 'खोलें')} →</span>
       </a>
     </div>
 
     <section class="sec" style="padding-bottom:0">
-      <h2>{T('Start with these', 'इनसे शुरू कीजिए')}</h2>
+      <h2>{T('Start with these', 'इनसे शुरू करें')}</h2>
       <ul class="tiles">
         {pagesIn('notes', lang).filter((p) => /federal|preamble|fundamental rights|monsoon|monetary|parliament|governor|inflation/i.test(p.title.en)).slice(0, 8).map((p) => <li><a href={pageUrl(p, lang)}><Art {...pageArt(p, lang)} shape="thumb" badge={undefined} /><span class="tile-t">{p.title[lang]}</span><span class="small">{p.group[lang]}</span></a></li>)}
       </ul>

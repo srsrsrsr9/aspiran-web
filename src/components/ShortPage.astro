@@ -33,7 +33,7 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
 
 <SiteLayout title={`${c.title} | ${T('UPSC in two minutes', 'दो मिनट में UPSC')} | Aspiran`} description={clip(c.transcript, 155) || c.title}
   lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="video.other" ogImage={c.poster} current="binge"
-  chotu={T('Tap play. Sound is off until you turn it on, and the captions are on.', 'प्ले दबाइए। आवाज़ तब तक बंद है जब तक आप चालू न करें, और कैप्शन चालू हैं।')}>
+  chotu={T('Tap play. Sound is off until you turn it on, and the captions are on.', 'प्ले दबाएँ। आवाज़ तब तक बंद है जब तक आप चालू न करें, और कैप्शन चालू हैं।')}>
   <div class="wrap short-page">
     <div class="short-player">
       {!free && <div class="gate-cover"><img src={c.poster} alt="" width="720" height="1280" loading="eager" decoding="async" /></div>}
@@ -73,7 +73,7 @@ const ld = { '@type': 'VideoObject', name: c.title, description: clip(c.transcri
 
   {next.length > 0 && (
     <section class="wrap shelf" data-say={T('One more? These are on the same part of the syllabus.', 'एक और? ये सिलेबस के इसी हिस्से से हैं।')}>
-      <div class="shelf-head"><h2>{T('Watch next', 'अगला देखिए')}</h2></div>
+      <div class="shelf-head"><h2>{T('Watch next', 'अगला देखें')}</h2></div>
       <div class="shelf-row">{next.map((x) => <ShortTile s={x} lang={lang} />)}</div>
     </section>
   )}

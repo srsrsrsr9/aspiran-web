@@ -30,7 +30,7 @@ const P = hi ? '/hi' : '';
 const t = (v: any) => tx(v, lang);
 const L = (o: any) => (o?.[lang] ?? o?.en ?? {}) as any; // for { en: {...}, hi: {...} } blocks
 const alternates = p.hindi ? { en: pageUrl(p, 'en'), hi: pageUrl(p, 'hi') } : undefined;
-const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'मुफ़्त सामग्री'), href: `${P}/free/` }, { name: sec.name[lang], href: sectionUrl(p.section, lang) }, { name: p.title[lang] }];
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free study material', 'फ़्री study material'), href: `${P}/free/` }, { name: sec.name[lang], href: sectionUrl(p.section, lang) }, { name: p.title[lang] }];
 const more = related(p, lang, 6);
 const updated = (p.updatedAt || generatedAt || '').slice(0, 10);
 const article = { '@type': p.section === 'notes' ? 'Article' : 'LearningResource', headline: p.title[lang].slice(0, 110), description: p.desc[lang], inLanguage: hi ? 'hi-IN' : 'en-IN',
@@ -100,10 +100,10 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
             </>
           ))}
           {recall.length > 0 && (
-            <div class="box haldi" data-say={T("Answer these from memory. Then join free, and I'll ask you again in 3 days, when it counts.", 'इनका जवाब याद से दीजिए। फिर फ़्री में जुड़िए, मैं 3 दिन बाद फिर पूछूँगा, तब असली फ़ायदा होगा।')}>
-              <h2>{T('Test yourself (no peeking)', 'ख़ुद को परखिए (ऊपर देखे बिना)')}</h2>
+            <div class="box haldi" data-say={T("Answer these from memory. Then join free, and I'll ask you again in 3 days, when it counts.", 'इनका जवाब याद से दें। फिर फ़्री में जुड़ें, मैं 3 दिन बाद फिर पूछूँगा, तब असली फ़ायदा होगा।')}>
+              <h2>{T('Test yourself (no peeking)', 'ख़ुद को परखें (ऊपर देखे बिना)')}</h2>
               <p class="mute">{T('Try to answer each one from memory, out loud or on paper. The effort of pulling it out is what makes it stay.',
-                'हर सवाल का जवाब याद से दीजिए, बोलकर या काग़ज़ पर। याद से निकालने की यही मेहनत उसे टिकाती है।')}</p>
+                'हर सवाल का जवाब याद से दें, बोलकर या काग़ज़ पर। याद से निकालने की यही मेहनत उसे टिकाती है।')}</p>
               <ol>{recall.map((q) => <li>{q}</li>)}</ol>
               <MemoryCurve lang={lang} />
             </div>
@@ -115,7 +115,7 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
 
       {p.kind === 'mains-skeleton' && (
         <>
-          {pyqHref && <p class="small"><a href={pyqHref}>{T('See this PYQ in the UPSC paper', 'UPSC पेपर में यह PYQ देखिए')} →</a></p>}
+          {pyqHref && <p class="small"><a href={pyqHref}>{T('See this PYQ in the UPSC paper', 'UPSC पेपर में यह PYQ देखें')} →</a></p>}
           {has(d.directive, lang) && <div class="box"><h3>{T('What the question wants', 'सवाल क्या माँगता है')}</h3><p>{t(d.directive)}</p></div>}
           <AnswerShape lang={lang} words={Number(asked?.words ?? d.words) || 150} marks={Number(asked?.marks ?? d.marks) || undefined} headings={(d.headings ?? []).map((h: any) => t(h)).filter(Boolean)} />
           <h2>{T('Introduction', 'भूमिका')}</h2>
@@ -125,11 +125,11 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
           {has(d.example, lang) && <div class="box green"><h3>{T('An example or fact to use', 'इस्तेमाल करने लायक़ उदाहरण या तथ्य')}</h3><p>{t(d.example)}</p></div>}
           <h2>{T('Conclusion', 'निष्कर्ष')}</h2>
           <p>{t(d.wayForward)}</p>
-          {has(d.commonMistake, lang) && <div class="box chai" data-say={T("Knowing the mistake isn't the same as not making it. Write this one in the app and I'll check.", 'ग़लती जानना और ग़लती न करना अलग बातें हैं। ऐप में ये आंसर लिखिए, मैं जाँच दूँगा।')}><h3>{T('The mistake most people make', 'सबसे आम ग़लती')}</h3><p>{t(d.commonMistake)}</p></div>}
+          {has(d.commonMistake, lang) && <div class="box chai" data-say={T("Knowing the mistake isn't the same as not making it. Write this one in the app and I'll check.", 'ग़लती जानना और ग़लती न करना अलग बातें हैं। ऐप में ये आंसर लिखें, मैं जाँच दूँगा।')}><h3>{T('The mistake most people make', 'सबसे आम ग़लती')}</h3><p>{t(d.commonMistake)}</p></div>}
           {has(d.missed, lang) && <div class="box"><h3>{T('What most answers miss', 'ज़्यादातर उत्तर क्या छोड़ देते हैं')}</h3><p>{t(d.missed)}</p></div>}
           {srcList(d.sources).length > 0 && <p class="small"><b>{T('Sources: ', 'स्रोत: ')}</b>{srcList(d.sources).map((s, i) => <>{i > 0 && '; '}{s.url ? <a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a> : s.name}</>)}</p>}
           <PyqPulse nodes={nodes} lang={lang} about={`${p.title.en} ${tx(d.dek, 'en')} ${sections.map((x) => x.heading).join(' ')} ${d.asked?.en ?? ''}`} />
-          <p class="small">{T('This is a frame, not a model answer: write it in your own words, with your own examples.', 'यह ढाँचा है, आदर्श उत्तर नहीं: इसे अपने शब्दों और अपने उदाहरणों में लिखिए।')}</p>
+          <p class="small">{T('This is a frame, not a model answer: write it in your own words, with your own examples.', 'यह ढाँचा है, आदर्श उत्तर नहीं: इसे अपने शब्दों और अपने उदाहरणों में लिखें।')}</p>
         </>
       )}
 
@@ -138,8 +138,8 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
           {paras(t(d.case)).map((x) => <p>{x}</p>)}
           <div class="box haldi"><p><b>{t(d.question)}</b></p></div>
           {stakeNames.length >= 2 && <StakeCircle lang={lang} names={stakeNames} hidden />}
-          <details class="box reveal" data-chotu={T("Did your answer have the same stakeholders? In the app you write yours and I mark it on 5 parts.", 'आपके आंसर में भी यही हितधारक थे? ऐप में आप अपना लिखिए, मैं 5 हिस्सों पर जाँचूँगा।')}>
-            <summary>{T('Try it yourself first, then open the worked answer', 'पहले ख़ुद सोचिए, फिर हल खोलिए')}</summary>
+          <details class="box reveal" data-chotu={T("Did your answer have the same stakeholders? In the app you write yours and I mark it on 5 parts.", 'आपके आंसर में भी यही हितधारक थे? ऐप में आप अपना लिखें, मैं 5 हिस्सों पर जाँचूँगा।')}>
+            <summary>{T('Try it yourself first, then open the worked answer', 'पहले ख़ुद सोचें, फिर हल खोलें')}</summary>
             {d.circle?.stakeholders?.length > 0 && (<>
               <h3>{T('Who has a stake', 'किसका क्या दाँव पर है')}</h3>
               <StakeCircle lang={lang} names={stakeNames} />
@@ -162,7 +162,7 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
           {(L(d).options ?? []).map((o: any, i: number) => (
             <div class="box"><h3>{i + 1}. {o.label}</h3><p>{o.outcome}</p><p class="small"><b>{T('Values: ', 'मूल्य: ')}</b>{o.values}</p></div>
           ))}
-          {L(d).reflect && <div class="box chai"><h3>{T('Think about it', 'सोचिए')}</h3><p>{L(d).reflect}</p></div>}
+          {L(d).reflect && <div class="box chai"><h3>{T('Think about it', 'सोचें')}</h3><p>{L(d).reflect}</p></div>}
         </>
       )}
 
@@ -173,7 +173,7 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
           <PathSteps parts={outline(t(d.snap2Outline))} />
           {d.angles?.length > 0 && <><h2>{T('Angles to cover', 'कवर करने लायक़ आयाम')}</h2><ul>{d.angles.map((a: any) => <li>{t(a)}</li>)}</ul></>}
           {d.openers?.length > 0 && <><h2>{T('Ways to open', 'शुरुआत के तरीक़े')}</h2><ul>{d.openers.map((a: any) => <li>{t(a)}</li>)}</ul></>}
-          {has(d.snap3Watch, lang) && <div class="box chai"><h3>{T('Watch out', 'इनसे बचिए')}</h3>{t(d.snap3Watch).split(/\s(?=\d\.\s)/).map((x) => <p>{x}</p>)}</div>}
+          {has(d.snap3Watch, lang) && <div class="box chai"><h3>{T('Watch out', 'इनसे बचें')}</h3>{t(d.snap3Watch).split(/\s(?=\d\.\s)/).map((x) => <p>{x}</p>)}</div>}
         </>
       )}
 

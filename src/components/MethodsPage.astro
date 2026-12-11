@@ -26,33 +26,33 @@ const ld = [{
 ---
 <SiteLayout title={`${title} | Aspiran`} lang={lang} alternates={{ en: '/methods/', hi: '/hi/methods/' }} crumbs={crumbs} current="methods" where="methods" jsonLd={ld}
   description={T('Mnemonics for UPSC that work: hooks like MBBS PAIN for SAARC, number hooks for Articles, memory palaces, story chains, why chains, answer frames like PESTLE. Try three here, free, in English and Hindi.',
-    'UPSC के लिए काम की याद की तरकीबें: सार्क के लिए "भाभी ने पाँच अमरूद बाँटे", अनुच्छेदों के लिए नंबर हुक, स्मृति महल, कहानी की कड़ी, क्यों की कड़ी, उत्तर के ढाँचे। तीन यहीं आज़माइए, फ़्री, हिंदी और English में।')}
-  chotu={T('Eight countries in two words. Try it.', 'आठ देश, एक वाक्य में। आज़माइए।')}>
+    'UPSC के लिए काम की याद की तरकीबें: सार्क के लिए "भाभी ने पाँच अमरूद बाँटे", अनुच्छेदों के लिए नंबर हुक, स्मृति महल, कहानी की कड़ी, क्यों की कड़ी, उत्तर के ढाँचे। तीन यहीं आज़माएँ, फ़्री, हिंदी और English में।')}
+  chotu={T('Eight countries in two words. Try it.', 'आठ देश, एक वाक्य में। आज़माएँ।')}>
   <div class="wrap mt">
     <header class="mt-head">
       <p class="kick">{T('New · free · English and हिन्दी', 'नया · फ़्री · हिंदी और English')}</p>
       <h1>{T('Nine memory tricks for the facts UPSC loves to ask', 'UPSC के पसंदीदा तथ्यों के लिए याद की नौ तरकीबें')}</h1>
       <p class="lede">{T('SAARC members. Article numbers. The Delhi Sultanate in order. CRR or SLR. Some facts refuse to stay. A good trick gives them something to hold on to. Try three right here, no account needed.',
-        'सार्क के सदस्य। अनुच्छेदों के नंबर। दिल्ली सल्तनत का क्रम। CRR या SLR। कुछ बातें टिकती ही नहीं। अच्छी तरकीब उन्हें पकड़ने को कुछ देती है। तीन यहीं आज़माइए, बिना account के।')}</p>
+        'सार्क के सदस्य। अनुच्छेदों के नंबर। दिल्ली सल्तनत का क्रम। CRR या SLR। कुछ बातें टिकती ही नहीं। अच्छी तरकीब उन्हें पकड़ने को कुछ देती है। तीन यहीं आज़माएँ, बिना account के।')}</p>
     </header>
 
-    <section class="mt-try" aria-label={T('Try three tricks', 'तीन तरकीबें आज़माइए')}>
+    <section class="mt-try" aria-label={T('Try three tricks', 'तीन तरकीबें आज़माएँ')}>
       <article class="mt-card" id="try-hook">
         <p class="mt-tag">{L(MT.guide[0].name)}</p>
         <h2>{hook.x.ask}</h2>
         <p class="mt-hook">{hook.x.hook}</p>
-        <p class="mt-small">{T('Tap each piece to unpack it.', 'हर टुकड़े पर tap करके खोलिए।')}</p>
+        <p class="mt-small">{T('Tap each piece to unpack it.', 'हर टुकड़े पर tap करके खोलें।')}</p>
         <ul class="mt-cues">{hook.x.cues.map(([c, item]: string[], i: number) => (
           <li><button type="button" class="mt-cue" style={`--i:${i}`} aria-expanded="false"><b>{c}</b><span>{item}</span></button></li>))}</ul>
         <p class="mt-done" hidden>{T('Now look away and say all eight. Then play it in the app: it brings this back in a week, just before you forget.',
-          'अब नज़र हटाइए और आठों बोलिए। फिर ऐप में खेलिए: यह एक हफ़्ते बाद, भूलने से ठीक पहले, फिर पूछेगा।')}</p>
+          'अब नज़र हटाएँ और आठों बोलें। फिर ऐप में खेलें: यह एक हफ़्ते बाद, भूलने से ठीक पहले, फिर पूछेगा।')}</p>
         <p class="mt-small">{hook.x.picture}</p>
       </article>
 
       <article class="mt-card" id="try-peg">
         <p class="mt-tag">{L(MT.guide[1].name)}</p>
         <h2>{peg.x.ask}</h2>
-        <p class="mt-small">{T('Guess first, then tap a number.', 'पहले अंदाज़ा लगाइए, फिर नंबर पर tap कीजिए।')}</p>
+        <p class="mt-small">{T('Guess first, then tap a number.', 'पहले अंदाज़ा लगाएँ, फिर नंबर पर tap करें।')}</p>
         <ul class="mt-pegs">{peg.x.pegs.map(([n, what, pic]: string[]) => (
           <li><button type="button" class="mt-peg" aria-expanded="false"><b>{n}</b><span class="mt-q">?</span><span class="mt-a"><strong>{what}</strong><small>{pic}</small></span></button></li>))}</ul>
       </article>
@@ -60,7 +60,7 @@ const ld = [{
       <article class="mt-card" id="try-apart">
         <p class="mt-tag">{L(MT.guide[4].name)}</p>
         <h2>{apart.x.title}</h2>
-        <p class="mt-small">{T('Which one is it? Tap your answer.', 'यह किसकी बात है? अपना जवाब tap कीजिए।')}</p>
+        <p class="mt-small">{T('Which one is it? Tap your answer.', 'यह किसकी बात है? अपना जवाब tap करें।')}</p>
         <div class="mt-sort" aria-live="polite">
           <p class="mt-stmt"></p>
           <p class="mt-two"><button type="button" class="btn ghost" data-v="0">{apart.x.a.split(' (')[0]}</button><button type="button" class="btn ghost" data-v="1">{apart.x.b.split(' (')[0]}</button></p>
@@ -69,7 +69,7 @@ const ld = [{
         <p class="mt-key" hidden><b>{T('The one line to keep:', 'याद रखने की एक लाइन:')}</b> {apart.x.key}</p>
       </article>
     </section>
-    <p class="ctas mt-ctas"><a class="btn primary big" href={app('methods-try', 'memory')} data-cta="join" data-where="methods-try">{T('Play all of them in the app, free', 'सब ऐप में खेलिए, फ़्री')}</a></p>
+    <p class="ctas mt-ctas"><a class="btn primary big" href={app('methods-try', 'memory')} data-cta="join" data-where="methods-try">{T('Play all of them in the app, free', 'सब ऐप में खेलें, फ़्री')}</a></p>
 
     <section class="mt-nine">
       <h2>{T('The nine tricks, and when to use each', 'नौ तरकीबें, और कौन कब काम आती है')}</h2>
@@ -81,20 +81,20 @@ const ld = [{
           <p><b>{T('Use it for:', 'कब:')}</b> {L(g.when)}</p>
           <p class="mt-eg"><b>{T('Example:', 'उदाहरण:')}</b> {L(g.example)}</p>
           <p class="mt-small"><b>{T('Common mistake:', 'आम ग़लती:')}</b> {L(g.mistake)}</p>
-          <a href={app(`methods-${g.k}`, `memory/t/${g.k}`)} data-cta="memory" data-where={`methods-${g.k}`}>{T('Try one', 'एक आज़माइए')} →</a>
+          <a href={app(`methods-${g.k}`, `memory/t/${g.k}`)} data-cta="memory" data-where={`methods-${g.k}`}>{T('Try one', 'एक आज़माएँ')} →</a>
         </li>))}</ol>
     </section>
 
     <section class="mt-own">
-      <h2>{T('Make your own hook in a minute', 'अपना हुक एक मिनट में बनाइए')}</h2>
+      <h2>{T('Make your own hook in a minute', 'अपना हुक एक मिनट में बनाएँ')}</h2>
       <ol>
-        <li>{T('Write the list you keep forgetting.', 'वह सूची लिखिए जो बार-बार भूलती है।')}</li>
-        <li>{T('Take the first letter or syllable of each item.', 'हर चीज़ का पहला अक्षर या शब्दांश लीजिए।')}</li>
-        <li>{T('Shuffle only if the order does not matter, and make a phrase you can say out loud. Funny is good.', 'क्रम ज़रूरी न हो तभी बदलिए, और ऐसा वाक्य बनाइए जो बोल सकें। मज़ेदार हो तो और अच्छा।')}</li>
-        <li>{T('Unpack it once from memory. If a name will not come back, change the word.', 'एक बार याद से खोलकर देखिए। कोई नाम वापस न आए, तो शब्द बदलिए।')}</li>
+        <li>{T('Write the list you keep forgetting.', 'वह सूची लिखें जो बार-बार भूलती है।')}</li>
+        <li>{T('Take the first letter or syllable of each item.', 'हर चीज़ का पहला अक्षर या शब्दांश लें।')}</li>
+        <li>{T('Shuffle only if the order does not matter, and make a phrase you can say out loud. Funny is good.', 'क्रम ज़रूरी न हो तभी बदलें, और ऐसा वाक्य बनाएँ जो बोल सकें। मज़ेदार हो तो और अच्छा।')}</li>
+        <li>{T('Unpack it once from memory. If a name will not come back, change the word.', 'एक बार याद से खोलकर देखें। कोई नाम वापस न आए, तो शब्द बदलें।')}</li>
       </ol>
-      <p>{T('In the app, "Make your own" checks each letter matches and brings your hook back for review. Hindi hooks work too.', 'ऐप में "अपना हुक बनाइए" हर अक्षर मिलाकर देखता है और आपका हुक दोहराने के लिए वापस लाता है। हिंदी हुक भी चलते हैं।')}
-        {' '}<a href={app('methods-make', 'memory/make')} data-cta="memory" data-where="methods-make">{T('Make one now', 'अभी बनाइए')} →</a></p>
+      <p>{T('In the app, "Make your own" checks each letter matches and brings your hook back for review. Hindi hooks work too.', 'ऐप में "अपना हुक बनाएँ" हर अक्षर मिलाकर देखता है और आपका हुक दोहराने के लिए वापस लाता है। हिंदी हुक भी चलते हैं।')}
+        {' '}<a href={app('methods-make', 'memory/make')} data-cta="memory" data-where="methods-make">{T('Make one now', 'अभी बनाएँ')} →</a></p>
     </section>
 
     <section class="mt-sci">
@@ -109,7 +109,7 @@ const ld = [{
 
     <section class="mt-end">
       <p class="lede">{T('Hooks for lists, pictures for numbers, reasons for causes, frames for Mains. All free, in English and Hindi.', 'सूचियों के लिए हुक, नंबरों के लिए तस्वीर, कारणों के लिए क्यों, मेन्स के लिए ढाँचे। सब फ़्री, हिंदी और English में।')}</p>
-      <p class="ctas"><a class="btn primary big" href={joinUrl('methods-end', lang)} data-cta="join" data-where="methods-end">{T('Join free', 'फ़्री में जुड़िए')}</a>
+      <p class="ctas"><a class="btn primary big" href={joinUrl('methods-end', lang)} data-cta="join" data-where="methods-end">{T('Join free', 'फ़्री में जुड़ें')}</a>
         <a class="btn ghost big" href={app('methods-pick', 'memory/pick')} data-cta="memory" data-where="methods-pick">{T('Which trick fits my topic?', 'मेरे topic के लिए कौन-सी तरकीब?')}</a></p>
     </section>
   </div>

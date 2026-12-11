@@ -33,10 +33,10 @@ const description = T(
 const gets = hi ? [
   ['आपका नाम, आपका logo', 'Students आपके code से जुड़ते हैं। फिर ऐप में आपका logo और colours दिखते हैं।'],
   ['Answer checking, मिनटों में', 'Students रोज़ answer लिखते हैं। हर answer को 5 हिस्सों पर marks और हर हिस्से का एक सुधार। Teachers marks confirm कर सकें, ये view हम पहले centres के साथ बना रहे हैं।'],
-  ['कौन पीछे छूट रहा है', 'हर batch के कमज़ोर topics। कौन कुछ दिनों से नहीं आया। छोड़ने से पहले उनसे बात कीजिए।'],
-  ['Batch chat', 'हर batch का अपना chat। Announcements ऊपर pin कीजिए। Teachers messages छिपा सकते हैं।'],
+  ['कौन पीछे छूट रहा है', 'हर batch के कमज़ोर topics। कौन कुछ दिनों से नहीं आया। छोड़ने से पहले उनसे बात करें।'],
+  ['Batch chat', 'हर batch का अपना chat। Announcements ऊपर pin करें। Teachers messages छिपा सकते हैं।'],
   ['Doubts और study plan', 'Students पूछते हैं, teachers जवाब देते हैं। Batch या एक student के लिए day-by-day plan।'],
-  ['आपका अपना material', 'अपने notes और question sets, Aspiran की library के साथ डालिए।'],
+  ['आपका अपना material', 'अपने notes और question sets, Aspiran की library के साथ डालें।'],
 ] : [
   ['Your name and logo', 'Students join with your code. The app then shows your logo and colours.'],
   ['Answers checked in minutes', 'Students write every day. Each answer gets marks on 5 parts and one fix for each part. A view for teachers to confirm marks is being built with our first centres.'],
@@ -47,14 +47,14 @@ const gets = hi ? [
 ];
 
 const promises = hi
-  ? ['हम आपके students को कुछ नहीं बेचते। कोई ads नहीं।', 'आपके students को कोई दूसरा centre नहीं दिखता', 'Data आपका है। CSV में download कीजिए।', 'Student का pod, journal और notes private रहते हैं, आपसे भी', 'कोई lock-in नहीं। जब चाहें छोड़िए।']
+  ? ['हम आपके students को कुछ नहीं बेचते। कोई ads नहीं।', 'आपके students को कोई दूसरा centre नहीं दिखता', 'Data आपका है। CSV में download करें।', 'Student का pod, journal और notes private रहते हैं, आपसे भी', 'कोई lock-in नहीं। जब चाहें छोड़ें।']
   : ['We never sell to your students. No ads.', 'Your students never see another centre', 'Your data is yours. Download it as CSV.', 'A student\'s pod, journal and notes stay private, from you too', 'No lock-in. Leave when you like.'];
 
 const steps = hi ? [
-  ['20 मिनट का demo', 'Video call पर हम ऐप और centre view दिखाते हैं। जो पूछना है, पूछिए।'],
+  ['20 मिनट का demo', 'Video call पर हम ऐप और centre view दिखाते हैं। जो पूछना है, पूछें।'],
   ['हम centre set up करते हैं', 'आपका नाम, logo, batches और codes, एक दिन में।'],
   ['30 दिन का फ़्री pilot', '1 या 2 batches के साथ। उनके हर student को Plus फ़्री। हर हफ़्ते साथ बैठकर देखते हैं क्या काम कर रहा है।'],
-  ['फिर आप तय कीजिए', 'Pilot के बाद आपके size के हिसाब से price। न जमे तो एक रुपया नहीं।'],
+  ['फिर आप तय करें', 'Pilot के बाद आपके size के हिसाब से price। न जमे तो एक रुपया नहीं।'],
 ] : [
   ['A 20-minute demo', 'On a video call, we show you the app and the centre view. Ask anything.'],
   ['We set up your centre', 'Your name, logo, batches and joining codes, in a day.'],
@@ -94,7 +94,7 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
         <p class="sh-why"><b>{T('Proof:', 'सबूत:')}</b> {T('Students who tested themselves remembered 61% after a week. Students who re-read remembered 40%.', 'जिन students ने ख़ुद को test किया, उन्हें हफ़्ते भर बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
         <p class="sh-ctas">
           <a class="sh-btn primary" href="#talk" data-cta="coaching-demo" data-where="hero">{T('Book a free demo', 'फ़्री demo book करें')}</a>
-          <a class="sh-btn ghost" href={demo} data-cta="try" data-where="coaching-hero">{T('See what students see', 'देखिए students क्या देखते हैं')}</a>
+          <a class="sh-btn ghost" href={demo} data-cta="try" data-where="coaching-hero">{T('See what students see', 'देखें students क्या देखते हैं')}</a>
           <PlayLink lang={lang} where="coaching-hero" base="sh-btn" />
         </p>
         <ul class="sh-ticks">{(hi ? ['30 दिन का फ़्री pilot', 'हिंदी और English', PLAY_LIVE ? 'Students के लिए web और Android' : 'Students के लिए अभी web, Android जल्द ही'] : ['Free 30-day pilot', 'Hindi and English', PLAY_LIVE ? 'Students on the web and Android' : 'Students on the web now, Android coming soon']).map((t) => <li>{t}</li>)}</ul>
@@ -122,9 +122,9 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
       </section>
 
       <section class="sh-sec" id="talk" aria-labelledby="talk-h">
-        <h2 id="talk-h">{T('Book a free demo', 'फ़्री demo book कीजिए')}</h2>
-        <p class="sh-note" style="margin-top:0">{T('20 minutes on a video call. Tell us when suits you. We reply within two working days to fix the time. Or write to ', '20 मिनट, video call पर। बताइए कब ठीक रहेगा। 2 working days में time fix करने के लिए हम reply करेंगे। या लिखिए ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
-        <p style="margin:0 0 16px"><a class="sh-btn ghost" href={waUrl(T("Hi Aspiran! I run a UPSC coaching centre / study library and I'd like to book a demo of Aspiran.", 'Hi Aspiran! मैं UPSC कोचिंग / स्टडी लाइब्रेरी चलाता/चलाती हूँ, Aspiran का डेमो बुक करना है।'))} target="_blank" rel="noopener" data-cta="whatsapp" data-where="coaching-talk">{T('Rather talk now? WhatsApp us', 'अभी बात करनी है? WhatsApp कीजिए')}</a></p>
+        <h2 id="talk-h">{T('Book a free demo', 'फ़्री demo book करें')}</h2>
+        <p class="sh-note" style="margin-top:0">{T('20 minutes on a video call. Tell us when suits you. We reply within two working days to fix the time. Or write to ', '20 मिनट, video call पर। बताएँ कब ठीक रहेगा। 2 working days में time fix करने के लिए हम reply करेंगे। या लिखें ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+        <p style="margin:0 0 16px"><a class="sh-btn ghost" href={waUrl(T("Hi Aspiran! I run a UPSC coaching centre / study library and I'd like to book a demo of Aspiran.", 'Hi Aspiran! मैं UPSC coaching / study library चलाता/चलाती हूँ। Aspiran का demo book करना है।'))} target="_blank" rel="noopener" data-cta="whatsapp" data-where="coaching-talk">{T('Rather talk now? WhatsApp us', 'अभी बात करनी है? WhatsApp करें')}</a></p>
         <form class="sh-card sh-form" id="centre" novalidate>
           <label>{T('Your name', 'आपका नाम')}<input name="name" maxlength="80" autocomplete="name" /></label>
           <label>{T('Your role', 'आप कौन हैं')}<select name="role">
@@ -145,7 +145,7 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
     <footer class="sh-foot">
       <b>Aspiran</b>
       <nav aria-label="Footer"><a href={home}>{T('For aspirants', 'Aspirants के लिए')}</a><a href="/privacy">{T('Privacy', 'प्राइवेसी')}</a><a href="/terms">{T('Terms', 'शर्तें')}</a></nav>
-      <p>{T('Aspiran is made by SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC.', 'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। UPSC से संबद्ध नहीं।')}{PLAY_LIVE && ` ${PLAY_TM}`} <PlayLink lang={lang} where="coaching-foot" kind="text" /></p>
+      <p>{T('Aspiran is made by SnapSkill LLP, Mohali, Punjab. Not affiliated with UPSC.', 'Aspiran को SnapSkill LLP, मोहाली, पंजाब ने बनाया है। UPSC से जुड़े नहीं हैं।')}{PLAY_LIVE && ` ${PLAY_TM}`} <PlayLink lang={lang} where="coaching-foot" kind="text" /></p>
     </footer>
   </div>
 
@@ -174,17 +174,17 @@ const times = hi ? [['morning', 'सुबह (10 से 1)'], ['afternoon', '�
       const out = document.getElementById('centre-out')!;
       const contact = v('contact');
       const okContact = /^\S+@\S+\.\S+$/.test(contact) || /^(\+?91)?[6-9]\d{9}$/.test(contact.replace(/[^\d+]/g, ''));
-      if (!v('centre') || !okContact) { out.textContent = HI ? 'Centre का नाम और एक सही phone number या email डालिए।' : 'Add your centre\'s name and a valid phone number or email.'; return; }
+      if (!v('centre') || !okContact) { out.textContent = HI ? 'Centre का नाम और एक सही phone number या email डालें।' : 'Add your centre\'s name and a valid phone number or email.'; return; }
       out.textContent = HI ? 'भेज रहे हैं…' : 'Sending…';
       try {
         const r = await fetch(`${API}/web/lead`, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ visitorId, utm: (window as any).aspiranUtm?.() || undefined, contact, consent: true, lang: HI ? 'hi' : 'en', source: sourceFor(v('when')),
             details: { name: v('name'), role: v('role'), centre: v('centre'), city: v('city'), students: v('students') }, company: v('company') }) });
         if (!r.ok) throw new Error();
-        out.textContent = HI ? 'मिल गया। डेमो का समय तय करने के लिए हम दो कामकाजी दिनों में संपर्क करेंगे।' : 'Got it. We\'ll be in touch within two working days to fix your demo time.';
+        out.textContent = HI ? 'मिल गया। Demo का time fix करने के लिए हम 2 working days में contact करेंगे।' : 'Got it. We\'ll be in touch within two working days to fix your demo time.';
         (window as any).posthog?.capture?.('lead_saved', { kind: 'coaching', from: leadSource, demo: v('when') });
         f.querySelector('button')!.setAttribute('disabled', '');
-      } catch { out.textContent = HI ? 'अभी नहीं भेज पाए। hello@aspiran.in पर लिखिए।' : "Couldn't send just now. Please write to hello@aspiran.in."; }
+      } catch { out.textContent = HI ? 'अभी नहीं भेज पाए। hello@aspiran.in पर लिखें।' : "Couldn't send just now. Please write to hello@aspiran.in."; }
     });
   </script>
 </BaseLayout>

@@ -23,18 +23,18 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ' }
 const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true };
 ---
 <SiteLayout title={`${title} | Aspiran`} description={T(`${pyqCount} UPSC Prelims and Mains PYQs from 2016 to 2026, word for word, with UPSC's official answer key, explanations and the trap in each. Try them free.`,
-  `2016 से 2026 तक UPSC प्रीलिम्स और मेन्स के PYQ, जैसे UPSC ने पूछे, UPSC की आंसर-की, व्याख्या और हर सवाल के जाल के साथ। फ़्री में हल कीजिए।`)}
+  `2016 से 2026 तक UPSC प्रीलिम्स और मेन्स के PYQ, जैसे UPSC ने पूछे, UPSC की आंसर-की, व्याख्या और हर सवाल के जाल के साथ। फ़्री में हल करें।`)}
   lang={lang} alternates={{ en: '/pyq/', hi: '/hi/pyq/' }} crumbs={crumbs} jsonLd={[ld]} current="pyq">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
       <p class="kick">{T(`Free · ${pyqCount.toLocaleString('en-IN')} questions · ${papers.length} papers`, `फ़्री · ${papers.length} पेपर`)}</p>
       <h1>{title}</h1>
       <p class="lede">{T("Every question, word for word, as UPSC asked it. Pick an answer. Be honest about how sure you were. Then see UPSC's key and why. The best mock test is the one UPSC already set.",
-        'हर सवाल, शब्दशः, जैसा UPSC ने पूछा। जवाब चुनिए। ईमानदारी से बताइए कितने sure थे। फिर देखिए UPSC की answer key और क्यों। सबसे अच्छा mock वही है जो UPSC पहले ही बना चुका है।')}</p>
+        'हर सवाल, शब्दशः, जैसा UPSC ने पूछा। जवाब चुनें। ईमानदारी से बताएँ कितने sure थे। फिर देखें UPSC की answer key और क्यों। सबसे अच्छा mock वही है जो UPSC पहले ही बना चुका है।')}</p>
     </header>
     {featP && featQ && (
       <section class="pyq-try" id="try">
-        <h2>{T('Try one now', 'अभी एक solve कीजिए')}</h2>
+        <h2>{T('Try one now', 'अभी एक solve करें')}</h2>
         <PyqCard p={featP} q={featQ} lang={lang} link heading="h3" />
       </section>
     )}

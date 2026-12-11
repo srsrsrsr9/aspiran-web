@@ -18,10 +18,10 @@ const { lang, where, line } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const first = line ?? T("Hi, I'm Chotu. You study, I make sure it stays. Join free.",
-  'नमस्ते, मैं छोटू। पढ़ाई आपकी, याद रखवाना मेरा काम। फ़्री में जुड़िए।');
+  'नमस्ते, मैं छोटू। पढ़ाई आपकी, याद रखवाना मेरा काम। फ़्री में जुड़ें।');
 ---
-<aside class="dock" id="dock" data-where={where} aria-label={T('Join Aspiran free', 'Aspiran से फ़्री में जुड़िए')} data-state="off"
-  data-night={T('Free forever. No card. Sign up in 1 minute.', 'हमेशा फ़्री। Card नहीं चाहिए। 1 मिनट में जुड़िए।')}>
+<aside class="dock" id="dock" data-where={where} aria-label={T('Join Aspiran free', 'Aspiran से फ़्री में जुड़ें')} data-state="off"
+  data-night={T('Free forever. No card. Sign up in 1 minute.', 'हमेशा फ़्री। Card नहीं चाहिए। 1 मिनट में जुड़ें।')}>
   <button class="dock-chotu" type="button" aria-label={T('Chotu', 'छोटू')} aria-expanded="true">
     <ChotuFace size={44} />
   </button>
@@ -117,7 +117,7 @@ const first = line ?? T("Hi, I'm Chotu. You study, I make sure it stays. Join fr
   dock.querySelector('.dock-x')!.addEventListener('click', () => { setState('min'); ss.set('dock-open', ''); ph('dock_min'); });
   dock.querySelector('.dock-chotu')!.addEventListener('click', () => {
     if (dock.dataset.state === 'min') { setState('on'); ss.set('dock-open', '1'); ph('dock_open'); return; }
-    say(HI ? 'जुड़ना फ़्री है, और फ़्री ही रहेगा। सुबह 7 से रात 11:30 तक, आपके doubts के लिए मैं हूँ। उसके बाद आप भी सो जाइए।' : 'Joining is free, and stays free. I answer doubts from 7 am to 11:30 pm. After that, you sleep too.');
+    say(HI ? 'जुड़ना फ़्री है, और फ़्री ही रहेगा। सुबह 7 से रात 11:30 तक, आपके doubts के लिए मैं हूँ। उसके बाद आप भी सो जाएँ।' : 'Joining is free, and stays free. I answer doubts from 7 am to 11:30 pm. After that, you sleep too.');
   });
   // A question answered on the page (scripts/quiz.ts): Chotu says what it means, and the bar comes up if it was down.
   // If they made it small, it stays small: Chotu just hops, and the line waits for when they open him.
