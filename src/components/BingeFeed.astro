@@ -10,13 +10,13 @@ const { lang, items } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const words = {
-  play: T('Play', 'चलाइए'), sound: T('Sound on', 'आवाज़ चालू'), mute: T('Sound off', 'आवाज़ बंद'), close: T('Close', 'बंद करें'),
+  play: T('Play', 'चलाएँ'), sound: T('Sound on', 'आवाज़ चालू'), mute: T('Sound off', 'आवाज़ बंद'), close: T('Close', 'बंद करें'),
   next: T('Swipe up for the next one', 'अगले के लिए ऊपर स्वाइप करें'), quick: T('Quick one before the next:', 'अगले से पहले एक छोटा सवाल:'),
   right: T('Right!', 'सही!'), wrong: T('Not quite.', 'पूरा सही नहीं।'), page: T('Read it instead', 'पढ़ना है? यहाँ'),
   joinH: T('Enjoying these?', 'मज़ा आ रहा है?'),
   joinP: T("The app has 400+ short videos like these, and after each one I bring its facts back before you forget them. Free, in English and Hindi.",
     'ऐप में ऐसे 400+ छोटे वीडियो हैं, और हर वीडियो के बाद मैं उसके तथ्य भूलने से पहले वापस लाता हूँ। फ़्री, हिंदी और इंग्लिश में।'),
-  joinB: T('Join free', 'फ़्री में जुड़ें'), keep: T('Keep watching ↓', 'देखते रहिए ↓'),
+  joinB: T('Join free', 'फ़्री में जुड़ें'), keep: T('Keep watching ↓', 'देखते रहें ↓'),
 };
 ---
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label={T('Short videos', 'छोटे वीडियो')}>
@@ -24,5 +24,5 @@ const words = {
   <div class="feed-list" tabindex="-1"></div>
 </div>
 <script type="application/json" id="feed-data" set:html={JSON.stringify({ items, words, join: joinUrl('binge-feed', lang),
-  ...(PLAY_LIVE ? { play: { url: playUrl('binge-feed', lang), label: T('Get the Android app', 'Android ऐप लीजिए') } } : {}) }).replace(/</g, '\\u003c')} />
+  ...(PLAY_LIVE ? { play: { url: playUrl('binge-feed', lang), label: T('Get the Android app', 'Android ऐप लें') } } : {}) }).replace(/</g, '\\u003c')} />
 <script>import '../scripts/binge.ts';</script>

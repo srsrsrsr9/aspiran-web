@@ -17,14 +17,14 @@ const title = T('Daily current affairs for UPSC, free', 'UPSC के लिए �
 ---
 
 <SiteLayout title={`${title} | Aspiran`} description={T('UPSC current affairs every day: the stories that matter for Prelims and Mains, each tied to the syllabus, with key facts and a practice question. Free, in English and Hindi.',
-  'हर दिन UPSC करंट अफ़ेयर्स: प्रीलिम्स और मेन्स के लिए ज़रूरी ख़बरें, सिलेबस से जुड़ी, मुख्य तथ्य और अभ्यास प्रश्न के साथ। फ़्री, हिंदी और अंग्रेज़ी में।')}
+  'हर दिन UPSC करंट अफ़ेयर्स: प्रीलिम्स और मेन्स के लिए ज़रूरी ख़बरें, सिलेबस से जुड़ी, मुख्य facts और practice सवाल के साथ। फ़्री, हिंदी और English में।')}
   lang={lang} alternates={{ en: sectionUrl('current-affairs', 'en'), hi: sectionUrl('current-affairs', 'hi') }} crumbs={crumbs} current="current-affairs">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
       <p class="kick">{T('Free · updated every morning', 'फ़्री · हर सुबह अपडेट')}</p>
       <h1>{title}</h1>
       <p class="lede">{T('Only what matters for the exam: each story tied to a syllabus line, with why it matters, the facts to remember and a question to check yourself. No 40-page monthly PDFs.',
-        'सिर्फ़ वही जो परीक्षा के काम का है: हर ख़बर सिलेबस की एक पंक्ति से जुड़ी, महत्व, याद रखने लायक़ तथ्य और ख़ुद को परखने का सवाल। 40 पेज की मासिक PDF नहीं।')}</p>
+        'सिर्फ़ वही जो परीक्षा के काम का है: हर ख़बर syllabus की एक line से जुड़ी, क्यों ज़रूरी है, याद रखने लायक़ facts, और ख़ुद को परखने का एक सवाल। 40 page की monthly PDF नहीं।')}</p>
     </header>
     {days[0] && <section class="today"><h2>{T(`Latest: ${longDate(days[0].day, lang)}`, `ताज़ा: ${longDate(days[0].day, lang)}`)}</h2><CaTray day={days[0]} lang={lang} link="day" /></section>}
     <CaWall days={days} lang={lang} />

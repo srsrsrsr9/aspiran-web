@@ -20,7 +20,7 @@ const date = longDate(day.day, lang);
 const cards = day.cards.map((c) => ({ c, v: cardIn(c, lang), english: hi && !c.hiOk }));
 const title = T(`UPSC current affairs, ${date}`, `UPSC करंट अफ़ेयर्स, ${date}`);
 const desc = T(`${date}: ${cards.map((x) => x.v.headline).join('; ')}. With why it matters for UPSC, key facts and a practice question.`,
-  `${date}: ${cards.map((x) => x.v.headline).join('; ')}। UPSC के लिए महत्व, मुख्य तथ्य और अभ्यास प्रश्न के साथ।`).slice(0, 300);
+  `${date}: ${cards.map((x) => x.v.headline).join('; ')}। UPSC के लिए क्यों ज़रूरी, मुख्य facts और practice सवाल के साथ।`).slice(0, 300);
 const alternates = day.hindi ? { en: dayUrl(day.day, 'en'), hi: dayUrl(day.day, 'hi') } : undefined;
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Current affairs', 'करंट अफ़ेयर्स'), href: sectionUrl('current-affairs', lang) }, { name: date }];
 const ld = { '@type': 'NewsArticle', headline: title, description: desc.slice(0, 200), datePublished: day.day, dateModified: day.day, inLanguage: hi ? 'hi-IN' : 'en-IN', author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, isAccessibleForFree: true };
@@ -43,14 +43,14 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
         <Art seed={c.id ?? v.headline} motif={storyMotif(c)} tone={c.tone} class="card-art" />
         <p>{c.gsPaper && <span class="tag">{paper(c.gsPaper)}</span>}{c.topic && <span class="tag green">{c.topic}</span>}{c.examType && <span class="tag">{c.examType === 'both' ? T('Prelims + Mains', 'प्रीलिम्स + मेन्स') : c.examType}</span>}</p>
         <h2 style="font-size:26px">{n + 1}. {v.headline}</h2>
-        {english && <p class="small">हिंदी में यह कार्ड अभी उपलब्ध नहीं, अंग्रेज़ी में पढ़िए।</p>}
+        {english && <p class="small">यह card अभी हिंदी में नहीं है, English में पढ़ें।</p>}
         <div class="prose">{String(v.summary).split(/\n+/).map((x) => <p>{x}</p>)}</div>
         {(() => { const b = !/tragic/i.test(c.tone ?? '') && bigNumber([...(v.facts ?? []), ...String(v.summary).split(/(?<=\.)\s+/)]); return b ? <NumPop n={b} lang={english ? 'en' : lang} /> : null; })()}
         {v.why?.length > 0 && <><h3>{T('Why it matters for UPSC', 'UPSC के लिए क्यों ज़रूरी')}</h3><ul>{v.why.map((x: string) => <li>{x}</li>)}</ul></>}
         {v.facts?.length > 0 && <div class="box haldi"><h3>{T('Key facts', 'मुख्य तथ्य')}</h3><ul>{v.facts.map((x: string) => <li>{x}</li>)}</ul></div>}
         {v.mcq?.question && (
           <div class="box">
-            <h3>{T('Check yourself', 'ख़ुद को परखिए')}</h3>
+            <h3>{T('Check yourself', 'ख़ुद को परखें')}</h3>
             <p><b>{v.mcq.question}</b></p>
             <div class="mcq" data-answer={v.mcq.answerIndex} data-kind="ca">
               <div class="mcq-opts">{(v.mcq.options ?? []).map((o: string, k: number) => <button type="button" data-i={k}><b>{L[k]}</b> {o}</button>)}</div>

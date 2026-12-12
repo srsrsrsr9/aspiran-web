@@ -55,19 +55,19 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
       {o.landmarks && <><h2>{T('Landmarks of the literature', 'साहित्य के मुख्य पड़ाव')}</h2><ul>{o.landmarks.map((x) => <li>{x}</li>)}</ul></>}
 
       <h2>{T('Where to start', 'कहाँ से शुरू करें')}</h2>
-      <p>{T('Begin with these. They come up often and the rest of the syllabus builds on them.', 'इनसे शुरू कीजिए। ये बार-बार पूछे जाते हैं और बाक़ी सिलेबस इन्हीं पर टिका है।')}</p>
+      <p>{T('Begin with these. They come up often and the rest of the syllabus builds on them.', 'इनसे शुरू करें। ये बार-बार पूछे जाते हैं और बाक़ी सिलेबस इन्हीं पर टिका है।')}</p>
       <ol>{o.start.map((x) => <li>{x}</li>)}</ol>
 
       {guides.length > 0 && <><h2>{T('Starter modules', 'शुरुआती मॉड्यूल')}</h2><ul>{guides.map((g) => <li><a href={guideUrl(g)}>{g.title}</a>{!g.free && <span class="lock-badge" style="margin-left:8px">🔒</span>}</li>)}</ul></>}
 
       <h2>{T('Standard books', 'मानक किताबें')}</h2>
       <ul>{o.books.map((x) => <li>{x}</li>)}</ul>
-      <p class="small mute">{T('Read one standard text per unit, then write. Buying more books is not the same as reading one well.', 'हर यूनिट की एक मानक किताब पढ़िए, फिर लिखिए। ज़्यादा किताबें ख़रीदना एक को अच्छी तरह पढ़ने जैसा नहीं है।')}</p>
+      <p class="small mute">{T('Read one standard text per unit, then write. Buying more books is not the same as reading one well.', 'हर यूनिट की एक मानक किताब पढ़ें, फिर लिखें। ज़्यादा किताबें ख़रीदना एक को अच्छी तरह पढ़ने जैसा नहीं है।')}</p>
 
-      <h2>{T('Write one of these', 'इनमें से एक लिखिए')}</h2>
-      <p>{T('Original practice questions in the UPSC style. Write one in 250 words, by hand, before you read more.', 'UPSC शैली के मौलिक अभ्यास प्रश्न। आगे पढ़ने से पहले एक का उत्तर 250 शब्दों में, हाथ से लिखिए।')}</p>
+      <h2>{T('Write one of these', 'इनमें से एक लिखें')}</h2>
+      <p>{T('Original practice questions in the UPSC style. Write one in 250 words, by hand, before you read more.', 'UPSC शैली के मौलिक अभ्यास प्रश्न। आगे पढ़ने से पहले एक का उत्तर 250 शब्दों में, हाथ से लिखें।')}</p>
       <ol>{o.questions.map((x) => <li>{x}</li>)}</ol>
-      <p class="small mute">{T('First edition. Check the syllabus against the current UPSC notification before you plan around it.', 'पहला संस्करण। योजना बनाने से पहले सिलेबस को मौजूदा UPSC अधिसूचना से मिलाइए।')}</p>
+      <p class="small mute">{T('First edition. Check the syllabus against the current UPSC notification before you plan around it.', 'पहला संस्करण। योजना बनाने से पहले सिलेबस को मौजूदा UPSC अधिसूचना से मिलाएँ।')}</p>
     </div>
     <BiteDoor lang={lang} where={`optional-${o.slug}`} subject={o.literature ? `opt-lit-${o.slug.replace(/-literature$/, '')}` : `opt-${o.slug}`} name={hi ? o.hi : o.name} />
     <AppBox lang={lang} where={`optional-${o.slug}`} feature="revise" />

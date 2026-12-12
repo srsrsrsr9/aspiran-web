@@ -8,13 +8,13 @@ const { lang } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 ---
-<section class="gband" aria-labelledby="garden-h" data-say={T("Every leaf is one line of the syllabus. Join free and yours start lighting up today.", 'हर पत्ती syllabus की एक line है। फ़्री में जुड़िए, आपकी पत्तियाँ आज से जलने लगेंगी।')}>
+<section class="gband" aria-labelledby="garden-h" data-say={T("Every leaf is one line of the syllabus. Join free and yours start lighting up today.", 'हर पत्ती syllabus की एक line है। फ़्री में जुड़ें, आपकी पत्तियाँ आज से जलने लगेंगी।')}>
   <div class="wrap gband-grid" id="garden-wrap">
     <div class="gband-text">
       <p class="kick">{T('9 papers · Prelims to Mains · nothing left out', '9 papers · Prelims से Mains · कुछ नहीं छूटा')}</p>
       <h2 id="garden-h">{T('The whole UPSC syllabus. Every single line.', 'UPSC का पूरा syllabus। एक-एक line।')}</h2>
       <p class="gband-lede">{T("This is your syllabus in the app. Every leaf is one line. Keep scrolling and watch one year of prep: leaves light up when you read, glow when you remember, and flower when you can write it in an answer.",
-        'ऐप में आपका syllabus ऐसा दिखता है। हर पत्ती एक line है। Scroll करते रहिए और एक साल की तैयारी देखिए: पढ़ा तो पत्ती जली, याद रहा तो चमकी, और answer में लिख सके तो फूल खिला।')}</p>
+        'ऐप में आपका syllabus ऐसा दिखता है। हर पत्ती एक line है। Scroll करते रहें और एक साल की तैयारी देखें: पढ़ा तो पत्ती जली, याद रहा तो चमकी, और answer में लिख सके तो फूल खिला।')}</p>
       <ul class="legend">
         <li><i class="lf"></i>{T('Not yet', 'अभी नहीं')}</li>
         <li><i class="lf met"></i>{T('Read', 'पढ़ लिया')}</li>
@@ -26,7 +26,7 @@ const T = (en: string, h: string) => (hi ? h : en);
     <div class="garden-stick">
       <div class="garden-frame" id="garden-frame"></div>
       <p class="garden-month" id="garden-month" aria-live="off"></p>
-      <p class="garden-tip" id="garden-tip">{T('Tap any leaf to see its syllabus line.', 'किसी भी पत्ती पर tap कीजिए, उसकी line दिखेगी।')}</p>
+      <p class="garden-tip" id="garden-tip">{T('Tap any leaf to see its syllabus line.', 'किसी भी पत्ती पर tap करें, उसकी line दिखेगी।')}</p>
     </div>
   </div>
 </section>

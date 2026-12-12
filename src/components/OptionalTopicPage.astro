@@ -40,7 +40,7 @@ const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.t
       {d.why && <div class="card soft-card"><strong>{T('Why it matters', 'यह क्यों ज़रूरी है')}</strong><p>{bi(d.why, lang)}</p></div>}
       {d.practiceQuestions?.length > 0 && <>
         <h2>{T('What they ask', 'वे क्या पूछते हैं')}</h2>
-        <p class="small mute">{T('Read the questions before the note. Then try one from memory.', 'नोट से पहले सवाल पढ़िए। फिर एक याद से लिखने की कोशिश कीजिए।')}</p>
+        <p class="small mute">{T('Read the questions before the note. Then try one from memory.', 'नोट से पहले सवाल पढ़ें। फिर एक याद से लिखने की कोशिश करें।')}</p>
         <ol>{d.practiceQuestions.map((q: any) => <li>{bi(q.q, lang)} <span class="small mute">· {q.marks} {T('marks', 'अंक')}, {q.words} {T('words', 'शब्द')}</span></li>)}</ol>
       </>}
     </div>
@@ -50,7 +50,7 @@ const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.t
         {blocks.map((b: any) => <>
           {b.head && <h3>{b.head}</h3>}
           {b.body.map((p: string) => <p>{p}</p>)}
-          {b.ask && <p class="try"><strong>{T('Try:', 'कोशिश कीजिए:')}</strong> {b.ask}</p>}
+          {b.ask && <p class="try"><strong>{T('Try:', 'कोशिश करें:')}</strong> {b.ask}</p>}
         </>)}
         {d.skeletons?.length > 0 && <>
           <h2>{T('Answer frame', 'उत्तर का ढाँचा')}</h2>
@@ -63,9 +63,9 @@ const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.t
         </>}
         {d.thinkers?.length > 0 && <><h2>{T('Thinkers to quote', 'उद्धृत करने लायक़ विचारक')}</h2><ul>{d.thinkers.map((x: any) => <li><strong>{x.name}:</strong> {bi(x.idea, lang)}</li>)}</ul></>}
         {d.examples?.length > 0 && <><h2>{T('Examples to use', 'काम के उदाहरण')}</h2><ul>{d.examples.map((x: any) => <li>{bi(x, lang)}{x.source && <span class="small mute"> ({x.source})</span>}</li>)}</ul></>}
-        {d.diagram && <><h2>{T('Draw this', 'यह बनाइए')}</h2><p>{bi(d.diagram, lang)}</p></>}
-        {d.recall?.length > 0 && <><h2>{T('Recall: say it, then check', 'याद कीजिए: पहले बोलिए, फिर देखिए')}</h2>{d.recall.map((r: any) => <details class="recall"><summary>{bi(r.q, lang)}</summary><p>{bi(r.a, lang)}</p></details>)}</>}
-        {bi(d.onePagerPrompts, lang) && <><h2>{T('Your one-pager, from memory', 'आपका एक पन्ना, याद से')}</h2><p class="small mute">{T('Close this page and write a page on these points. The gaps are your real syllabus.', 'यह पेज बंद कीजिए और इन बिंदुओं पर एक पन्ना लिखिए। जो छूट जाए, वही आपका असली सिलेबस है।')}</p><ol>{(d.onePagerPrompts[lang] ?? d.onePagerPrompts.en).map((x: string) => <li>{x}</li>)}</ol></>}
+        {d.diagram && <><h2>{T('Draw this', 'यह बनाएँ')}</h2><p>{bi(d.diagram, lang)}</p></>}
+        {d.recall?.length > 0 && <><h2>{T('Recall: say it, then check', 'याद करें: पहले बोलें, फिर देखें')}</h2>{d.recall.map((r: any) => <details class="recall"><summary>{bi(r.q, lang)}</summary><p>{bi(r.a, lang)}</p></details>)}</>}
+        {bi(d.onePagerPrompts, lang) && <><h2>{T('Your one-pager, from memory', 'आपका एक पन्ना, याद से')}</h2><p class="small mute">{T('Close this page and write a page on these points. The gaps are your real syllabus.', 'यह पेज बंद करें और इन बिंदुओं पर एक पन्ना लिखें। जो छूट जाए, वही आपका असली सिलेबस है।')}</p><ol>{(d.onePagerPrompts[lang] ?? d.onePagerPrompts.en).map((x: string) => <li>{x}</li>)}</ol></>}
       </div>
     ) : (
       <div class="prose guide locked-body">
@@ -74,7 +74,7 @@ const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.t
       </div>
     )}
     {!t.free && <JoinGate lang={lang} where={`optional-${t.id}`} />}
-    <p class="small mute">{T('First edition. Spotted a mistake? Write to', 'पहला संस्करण। कोई ग़लती दिखे तो लिखिए:')} <a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
+    <p class="small mute">{T('First edition. Spotted a mistake? Write to', 'पहला संस्करण। कोई ग़लती दिखे तो लिखें:')} <a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
     <nav class="opt-pn">
       {prev ? <a href={topicUrl(o, prev, lang)}>← {shortTitle(prev.title, lang)}</a> : <span></span>}
       {next ? <a href={topicUrl(o, next, lang)}>{shortTitle(next.title, lang)} →</a> : <span></span>}
