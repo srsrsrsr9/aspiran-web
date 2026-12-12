@@ -74,6 +74,10 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    {/* The home page's hero player opens the tour on app.aspiran.in: open the connection now, so the tap doesn't wait
+        for DNS and TLS (a few hundred ms on a phone; 12 Dec 2026). */}
+    {home && <link rel="preconnect" href="https://app.aspiran.in" />}
+    {home && <link rel="dns-prefetch" href="https://app.aspiran.in" />}
     <link rel="preload" as="font" type="font/woff2" href={yatraUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={martelUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={muktaUrl} crossorigin />
