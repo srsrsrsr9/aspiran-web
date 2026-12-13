@@ -37,14 +37,24 @@ const BOOKS = [
   { id: 'geography-workbook', pages: [69, 69], mb: [1.3, 1.6], first: true,
     en: ['Geography: the workbook you fill in', 'Six chapters for GS1 and Prelims: landforms, climate and the Indian monsoon, the oceans, India\'s physiography and drainage, resources and agriculture, and population and settlements. Fill in schematic maps and diagrams, sort and recall, and write one Mains answer in every chapter.'],
     hi: ['भूगोल: वह वर्कबुक जिसे आप भरते हैं', 'GS1 और प्रीलिम्स के छह अध्याय: स्थलरूप, जलवायु और भारतीय मानसून, महासागर, भारत का भौतिक स्वरूप और अपवाह, संसाधन और कृषि, और जनसंख्या और बस्तियाँ। रेखा-मानचित्र और चित्र भरें, छाँटें, याद करें, और हर अध्याय में एक मेन्स उत्तर लिखें।'] },
+  { id: 'science-workbook', pages: [127, 124], mb: [2.1, 2.8], first: true,
+    en: ['Science and Technology: the workbook you fill in', 'Six chapters for GS3 and Prelims: space, biotechnology and health, nuclear and energy technology, information and communication technology, defence and indigenisation, and intellectual property. Fill-in notes, diagrams to label, 15 Prelims questions with a "because" line and three Mains questions in every chapter.'],
+    hi: ['विज्ञान और प्रौद्योगिकी: वह वर्कबुक जिसे आप भरते हैं', 'GS3 और प्रीलिम्स के छह अध्याय: अंतरिक्ष, जैव प्रौद्योगिकी और स्वास्थ्य, परमाणु और ऊर्जा प्रौद्योगिकी, सूचना एवं संचार प्रौद्योगिकी, रक्षा और स्वदेशीकरण, और बौद्धिक संपदा। भरने वाले नोट्स, लेबल करने वाले चित्र, हर अध्याय में "क्योंकि" वाली लाइन के साथ 15 प्रीलिम्स सवाल और तीन मेन्स सवाल।'] },
+  { id: 'security-workbook', pages: [128, 124], mb: [2.1, 2.7], first: true,
+    en: ['Internal Security: the workbook you fill in', 'Six chapters for GS3: Left-Wing Extremism, terrorism and the law, insurgency in the North-East and Jammu and Kashmir, cyber security, money laundering and organised crime, and border management. Fill-in notes, diagrams to label, 15 Prelims questions and three Mains questions in every chapter.'],
+    hi: ['आंतरिक सुरक्षा: वह वर्कबुक जिसे आप भरते हैं', 'GS3 के छह अध्याय: वामपंथी उग्रवाद, आतंकवाद और क़ानून, पूर्वोत्तर और जम्मू-कश्मीर में उग्रवाद, साइबर सुरक्षा, धन शोधन और संगठित अपराध, और सीमा प्रबंधन। भरने वाले नोट्स, लेबल करने वाले चित्र, हर अध्याय में 15 प्रीलिम्स सवाल और तीन मेन्स सवाल।'] },
+  { id: 'society-workbook', pages: [129, 124], mb: [2.1, 2.8], first: true,
+    en: ['Indian Society: the workbook you fill in', 'Six chapters for GS1: diversity, women and women\'s organisations, population, poverty and urbanisation, globalisation, and social empowerment, communalism, regionalism and secularism. Fill-in notes, diagrams to label, 15 Prelims questions and three Mains questions in every chapter.'],
+    hi: ['भारतीय समाज: वह वर्कबुक जिसे आप भरते हैं', 'GS1 के छह अध्याय: विविधता, महिलाएँ और महिला संगठन, जनसंख्या, गरीबी और नगरीकरण, वैश्वीकरण, और सामाजिक सशक्तीकरण, सांप्रदायिकता, क्षेत्रवाद और पंथनिरपेक्षता। भरने वाले नोट्स, लेबल करने वाले चित्र, हर अध्याय में 15 प्रीलिम्स सवाल और तीन मेन्स सवाल।'] },
+  { id: 'culture-workbook', pages: [127, 123], mb: [2.1, 2.7], first: true,
+    en: ['Art and Culture: the workbook you fill in', 'Six chapters for GS1 and Prelims: ancient architecture, Indo-Islamic and colonial architecture, sculpture and painting, the performing arts, literature, languages and philosophy, and protecting heritage. Fill-in notes, diagrams to label, 15 Prelims questions and three Mains questions in every chapter.'],
+    hi: ['कला और संस्कृति: वह वर्कबुक जिसे आप भरते हैं', 'GS1 और प्रीलिम्स के छह अध्याय: प्राचीन स्थापत्य, इंडो-इस्लामिक और औपनिवेशिक स्थापत्य, मूर्तिकला और चित्रकला, प्रदर्शन कलाएँ, साहित्य, भाषाएँ और दर्शन, और विरासत का संरक्षण। भरने वाले नोट्स, लेबल करने वाले चित्र, हर अध्याय में 15 प्रीलिम्स सवाल और तीन मेन्स सवाल।'] },
 ];
-const CODE: Record<string, string> = { 'polity-workbook': 'pol', 'syllabus-companion': 'syl', 'ethics-workbook': 'eth', 'economy-workbook': 'eco', 'environment-workbook': 'env', 'history-workbook': 'his', 'geography-workbook': 'geo' };
+const CODE: Record<string, string> = { 'polity-workbook': 'pol', 'syllabus-companion': 'syl', 'ethics-workbook': 'eth', 'economy-workbook': 'eco', 'environment-workbook': 'env', 'history-workbook': 'his', 'geography-workbook': 'geo', 'science-workbook': 'sci', 'security-workbook': 'sec', 'society-workbook': 'soc', 'culture-workbook': 'cul' };
 // In the pipeline (not written yet): shown as "coming soon" with a "tell me when it's ready" tick.
 const NEXT: [string, string, string, string, string][] = [
   ['ancient-medieval', 'Ancient and Medieval History', 'प्राचीन और मध्यकालीन इतिहास', 'GS1 and Prelims, from the Indus Valley to the Mughals.', 'GS1 और प्रीलिम्स, सिंधु घाटी से मुग़लों तक।'],
-  ['art-culture', 'Art and Culture', 'कला और संस्कृति', 'Architecture, painting, music, dance and literature, for GS1 and Prelims.', 'स्थापत्य, चित्रकला, संगीत, नृत्य और साहित्य, GS1 और प्रीलिम्स के लिए।'],
   ['ir', 'International Relations', 'अंतरराष्ट्रीय संबंध', 'India and its neighbours, groupings and institutions, for GS2.', 'भारत और पड़ोसी, समूह और संस्थाएँ, GS2 के लिए।'],
-  ['science-tech', 'Science and Technology', 'विज्ञान और प्रौद्योगिकी', 'Space, biotech, IT and defence, for GS3 and Prelims.', 'अंतरिक्ष, बायोटेक, IT और रक्षा, GS3 और प्रीलिम्स के लिए।'],
 ];
 const ORDER = [...BOOKS.filter((b) => b.open), ...BOOKS.filter((b) => !b.open)];
 const readUrl = (id: string, l: string) => `/books/read/${id}-${l}.html`;
@@ -56,8 +66,8 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Free
 const ld = BOOKS.flatMap((b) => (['en', 'hi'] as const).map((l, k) => ({ '@type': 'Book', name: b[l][0], inLanguage: l === 'hi' ? 'hi-IN' : 'en-IN', numberOfPages: b.pages[k], bookFormat: 'https://schema.org/EBook',
   isAccessibleForFree: true, url: b.open ? `https://aspiran.in${readUrl(b.id, l)}` : `https://aspiran.in${l === 'hi' ? '/hi' : ''}/books/`, publisher: { '@id': 'https://aspiran.in/#org' } })));
 ---
-<SiteLayout title={`${title} | Aspiran`} description={T('Seven free UPSC workbooks you fill in, in English and Hindi: Polity, Ethics (GS4), Economy, Environment, Modern History, Geography and the Syllabus Companion. Read Polity and Ethics online; get any PDF on WhatsApp, or ask for a printed copy.',
-  'सात फ़्री UPSC वर्कबुक जिन्हें आप भरते हैं, हिंदी और इंग्लिश में: राजव्यवस्था, नीतिशास्त्र (GS4), अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल और सिलेबस कंपैनियन। राजव्यवस्था और नीतिशास्त्र ऑनलाइन पढ़ें; कोई भी PDF WhatsApp पर पाएँ, या छपी कॉपी मँगाएँ।')}
+<SiteLayout title={`${title} | Aspiran`} description={T('Eleven free UPSC workbooks you fill in, in English and Hindi: Polity, Ethics (GS4), Economy, Environment, Modern History, Geography, Science and Technology, Internal Security, Indian Society, Art and Culture and the Syllabus Companion. Read Polity and Ethics online; get any PDF on WhatsApp, or ask for a printed copy.',
+  'ग्यारह फ़्री UPSC वर्कबुक जिन्हें आप भरते हैं, हिंदी और इंग्लिश में: राजव्यवस्था, नीतिशास्त्र (GS4), अर्थव्यवस्था, पर्यावरण, आधुनिक इतिहास, भूगोल, विज्ञान और प्रौद्योगिकी, आंतरिक सुरक्षा, भारतीय समाज, कला और संस्कृति और सिलेबस कंपैनियन। राजव्यवस्था और नीतिशास्त्र ऑनलाइन पढ़ें; कोई भी PDF WhatsApp पर पाएँ, या छपी कॉपी मँगाएँ।')}
   lang={lang} alternates={{ en: '/books/', hi: '/hi/books/' }} crumbs={crumbs} jsonLd={ld} current="free" where="books"
   chotu={T('Print a chapter and fill it in with a pencil. Then come and check it in the app.', 'एक अध्याय प्रिंट करें और पेंसिल से भरें। फिर ऐप में आकर जाँचें।')}>
   <div class="wrap">
