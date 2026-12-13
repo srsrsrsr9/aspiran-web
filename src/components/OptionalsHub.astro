@@ -2,7 +2,8 @@
 // /optionals/ and /hi/optionals/: all 48 UPSC optional subjects, by group (lib/optionals.ts).
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
-import { OPTIONALS, GROUPS, GROUP_HI, optionalUrl, topicsOf, unitCount, topicCount, type L } from '../lib/optionals';
+import { OPTIONALS, GROUPS, GROUP_HI, optionalUrl, topicsOf, unitCount, topicCount, COMPLETE, COMPLETE_TOPICS, LIT_COUNT, ELSEWHERE, writtenCount, syllabusCount, type L } from '../lib/optionals';
+import { joinUrl } from '../lib/links';
 interface Props { lang: L }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
@@ -12,25 +13,30 @@ const withTopics = OPTIONALS.filter((o) => topicsOf(o).length);
 const href = (o: any) => optionalUrl(o, hi && topicsOf(o).length ? 'hi' : 'en');
 const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { name: T('Free study material', 'फ़्री स्टडी मटीरियल'), href: hi ? '/hi/free/' : '/free/' }, { name: T('Optionals', 'ऑप्शनल') }];
 ---
-<SiteLayout title={T('All 48 UPSC optional subjects: syllabus, where to start, notes | Aspiran', 'UPSC के सभी 48 ऑप्शनल विषय: सिलेबस, शुरुआत, नोट्स | Aspiran')}
+<SiteLayout title={T('All 48 UPSC optionals, literatures too: full notes in Hindi and English, free | Aspiran', 'सारे 48 UPSC optionals, literature भी: हिंदी और English में पूरे notes, फ़्री | Aspiran')}
   description={T(`Every UPSC optional, from Geography and PSIR to Mathematics and Tamil literature: both papers unit by unit, where to start, standard books, practice questions, and ${topicCount} topic notes.`, `हर UPSC ऑप्शनल, भूगोल और PSIR से गणित और तमिल साहित्य तक: दोनों पेपर यूनिट दर यूनिट, कहाँ से शुरू करें, मानक किताबें, अभ्यास प्रश्न, और ${topicCount} टॉपिक नोट्स।`)}
   lang={lang} alternates={{ en: '/optionals/', hi: '/hi/optionals/' }} crumbs={crumbs} current="free" where="optionals">
   <div class="wrap">
-    <header class="sec-head" style="margin-top:8px">
-      <p class="kick">{T(`New · all ${OPTIONALS.length} optionals`, `नया · सभी ${OPTIONALS.length} ऑप्शनल`)}</p>
-      <h1>{T('UPSC optional subjects', 'UPSC ऑप्शनल विषय')}</h1>
-      <p class="lede">{T('Your optional is two papers and 500 marks, more than any single GS paper. Pick yours to see both papers unit by unit, where to start, the standard books and questions to write.',
-        'ऑप्शनल दो पेपर और 500 अंक का है, किसी भी एक GS पेपर से ज़्यादा। अपना विषय चुनें: दोनों पेपर यूनिट दर यूनिट, कहाँ से शुरू करें, मानक किताबें और लिखने के लिए सवाल।')}</p>
-      <p class="small mute">{T(`${withTopics.length} subjects also have full topic notes (${topicCount} so far): a note, questions, an answer frame and things to recall. More topics are being added.`,
-        `${withTopics.length} विषयों के पूरे टॉपिक नोट्स भी हैं (अभी ${topicCount}): नोट, सवाल, उत्तर का ढाँचा और याद करने की चीज़ें। और टॉपिक जुड़ रहे हैं।`)}</p>
+    <header class="sec-head opt-hero" style="margin-top:8px">
+      <p class="kick">{T(`All ${OPTIONALS.length} optionals · ${LIT_COUNT} literatures included`, `सारे ${OPTIONALS.length} optionals · ${LIT_COUNT} literature समेत`)}</p>
+      <h1>{T(`Every UPSC optional. All ${OPTIONALS.length}. One app.`, `UPSC का हर optional। सारे ${OPTIONALS.length}। एक ऐप में।`)}</h1>
+      <p class="lede">{T(`Your optional is two papers and 500 marks, more than any single GS paper. Coaching apps sell it as a separate course, ${ELSEWHERE.en} for one subject. Here it comes with the free app. Pick yours below.`,
+        `आपका optional दो papers और 500 marks का है, किसी भी एक GS paper से ज़्यादा। Coaching apps इसे अलग course बनाकर बेचते हैं, एक subject के ${ELSEWHERE.hi}। यहाँ ये फ़्री ऐप के साथ आता है। नीचे अपना चुनें।`)}</p>
+      <ul class="opt-facts">
+        <li><b>{COMPLETE_TOPICS}</b><span>{T(`topics written in full: ${COMPLETE.map((o) => o.short ?? o.name).join(', ')}. Every syllabus line.`, `topics पूरे लिखे हुए: ${COMPLETE.map((o) => o.short ?? o.hi).join(', ')}। Syllabus की हर line।`)}</span></li>
+        <li><b>{topicCount}</b><span>{T('optional topic notes in all, each in Hindi and English', 'कुल optional topic notes, हर एक हिंदी और English में')}</span></li>
+        <li><b>{OPTIONALS.length}</b><span>{T('optionals with both papers mapped, books and questions', 'optionals: दोनों papers का map, किताबें और सवाल')}</span></li>
+        <li><b>₹0</b><span>{T('extra. Optional notes come with the free account.', 'अलग से। Optional notes फ़्री account में आते हैं।')}</span></li>
+      </ul>
+      <div class="ctas"><a class="btn primary big" href={joinUrl('optionals-hub', lang)} data-cta="join" data-where="optionals-hub">{T('Start free, open all notes', 'फ़्री शुरू करें, सारे notes खोलें')}</a></div>
     </header>
     <section class="index-group">
-      <h2>{T('Most chosen, with topic notes', 'सबसे ज़्यादा चुने जाने वाले, टॉपिक नोट्स के साथ')}</h2>
+      <h2>{T('Most chosen, with topic notes', 'सबसे ज़्यादा चुने जाने वाले, topic notes के साथ')}</h2>
       <div class="grid opt-grid">
-        {withTopics.map((o) => (
+        {[...withTopics].sort((a, b) => writtenCount(b) / syllabusCount(b) - writtenCount(a) / syllabusCount(a)).map((o) => (
           <a class="card opt-card" href={href(o)}>
             <h3>{hi ? o.hi : (o.short ?? o.name)}</h3>
-            <p class="small mute">{T(`${topicsOf(o).length} topics written · ${unitCount(o)} syllabus units`, `${topicsOf(o).length} टॉपिक लिखे गए · ${unitCount(o)} सिलेबस यूनिट`)}</p>
+            <p class="small mute">{writtenCount(o) >= syllabusCount(o) ? T(`✓ Complete: ${writtenCount(o)}/${syllabusCount(o)} topics written`, `✓ पूरा: ${writtenCount(o)}/${syllabusCount(o)} topics लिखे हुए`) : T(`${writtenCount(o)}/${syllabusCount(o)} topics written, more every week`, `${writtenCount(o)}/${syllabusCount(o)} topics लिखे हुए, हर हफ़्ते और`)}</p>
             <span class="more">{T('Open', 'खोलें')} →</span>
           </a>
         ))}
@@ -55,5 +61,11 @@ const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { nam
   .opt-card { text-decoration: none; color: var(--ink); }
   .opt-card h3 { margin: 0 0 6px; }
   .index-group { margin-bottom: 28px; }
+  .opt-hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; }
+  .opt-facts { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .opt-facts li { display: flex; flex-direction: column; gap: 2px; padding: 0 10px; border-left: 3px solid var(--haldi); }
+  .opt-facts b { font: 800 clamp(24px, 3vw, 34px)/1.1 var(--serif); }
+  .opt-facts span { font-size: 15px; color: var(--ink-2); line-height: 1.3; }
+  @media (max-width: 760px) { .opt-facts { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 760px) { .opt-grid { grid-template-columns: 1fr; } }
 </style>

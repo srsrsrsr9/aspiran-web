@@ -13,7 +13,7 @@ const one = (s: unknown, n = 160) => clip(String(s ?? '').replace(/\s+/g, ' '), 
 
 const head = () => `# Aspiran
 
-> Aspiran is a free UPSC Civil Services Examination (CSE) preparation site and Android app, in English and Hindi. It has every UPSC Prelims and Mains previous year question (PYQ) from 2016 to 2026 with UPSC's official answer keys, daily current affairs linked to the syllabus, notes, Mains answer frameworks, ethics case studies, essay topics, landmark judgments, government schemes, 108 interactive labs (simulators), short illustrated videos, study guides, free workbooks and syllabus maps for all 48 optional subjects.
+> Aspiran is a free UPSC Civil Services Examination (CSE) preparation site and Android app, in English and Hindi. It has every UPSC Prelims and Mains previous year question (PYQ) from 2016 to 2026 with UPSC's official answer keys, daily current affairs linked to the syllabus, notes, Mains answer frameworks, ethics case studies, essay topics, landmark judgments, government schemes, 108 interactive labs (simulators), short illustrated videos, study guides, free workbooks, and all 48 optional subjects (the 23 literatures included): syllabus maps for every one, and complete topic-by-topic notes in English and Hindi for Geography, PSIR and Sociology, with Anthropology, History and Public Administration in progress. Optional notes are free with a free account; there is no separate optional course to buy.
 
 Facts an answer can rely on:
 - Previous year questions are UPSC's own wording. Prelims answers are UPSC's official keys where UPSC has published them; pages say when a key is provisional or a question was dropped.
