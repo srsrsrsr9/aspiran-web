@@ -1,0 +1,77 @@
+---
+// The optionals pitch, loud (13 Dec 2026, owner: "I don't think anyone in the market gives optionals. We need to beat our
+// own trumpet, don't be shy"). Used on the home page and the free hub. Every number is counted from the data at build
+// time; the price elsewhere is from the big coaching apps' own optional pages (see ELSEWHERE in lib/optionals.ts).
+// Claims kept true: the others do sell optionals, one course at a time; we say what we give, not "only one in India".
+import { OPTIONALS, COMPLETE, COMPLETE_TOPICS, LIT_COUNT, ELSEWHERE, topicCount, writtenCount, syllabusCount, optionalUrl } from '../lib/optionals';
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; where?: string }
+const { lang, where = 'home-optionals' } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const names = COMPLETE.map((o) => (o.short ?? (hi ? o.hi : o.name)));
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${T('and', 'और')} ${xs[xs.length - 1]}`);
+---
+<section class="sec opt-band" id="optionals" data-say={T(`Your optional is 500 marks. Don't pay ${ELSEWHERE.en} for it separately.`, `आपका optional 500 marks का है। उसके लिए अलग से ${ELSEWHERE.hi} मत दीजिए।`)}>
+  <div class="wrap opt-split">
+    <div>
+      <span class="new-pill">{T(`All ${OPTIONALS.length} optionals`, `सारे ${OPTIONALS.length} optionals`)}</span>
+      <h2>{T(`All ${OPTIONALS.length} optionals. Yes, all of them.`, `सारे ${OPTIONALS.length} optionals। हाँ, सारे।`)}</h2>
+      <p class="lede">{T(`Coaching apps sell one optional at a time, for ${ELSEWHERE.en} each. Aspiran has all ${OPTIONALS.length}, the ${LIT_COUNT} literatures too. No separate optional course to buy.`,
+        `Coaching apps एक-एक optional अलग बेचते हैं, ${ELSEWHERE.hi} में एक। Aspiran पर सारे ${OPTIONALS.length} हैं, ${LIT_COUNT} literature भी। Optional का अलग course ख़रीदने की ज़रूरत नहीं।`)}</p>
+      <ul class="opt-points">
+        <li><b>{T(`${list(names)}: the whole syllabus, written.`, `${list(names)}: पूरा syllabus, लिखा हुआ।`)}</b> {T(`Every topic, ${COMPLETE_TOPICS} in all. A note, questions, an answer frame and recall cards for each. In Hindi and English.`, `हर topic, कुल ${COMPLETE_TOPICS}। हर एक का note, सवाल, answer का ढाँचा और recall cards। हिंदी और English दोनों में।`)}</li>
+        <li><b>{T('Anthropology, History, Public Administration:', 'नृविज्ञान (Anthropology), इतिहास, लोक प्रशासन:')}</b> {T('topic notes already up, more added every week.', 'topic notes आ गए हैं, हर हफ़्ते और जुड़ते हैं।')}</li>
+        <li><b>{T(`The other ${OPTIONALS.length - 6}, Maithili to Mechanical Engineering:`, `बाकी ${OPTIONALS.length - 6}, Maithili से Mechanical Engineering तक:`)}</b> {T('both papers unit by unit, where to start, the books and questions to write.', 'दोनों papers यूनिट दर यूनिट, कहाँ से शुरू करें, किताबें और लिखने के सवाल।')}</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn primary big" href={`${P}/optionals/`} data-cta="optionals" data-where={where}>{T('Find your optional', 'अपना optional देखें')} →</a>
+        <a class="btn ghost big" href={joinUrl(where, lang)} data-cta="join" data-where={where}>{T('Start free', 'फ़्री में शुरू करें')}</a>
+      </div>
+      <p class="small mute" style="margin-top:10px">{T('Free with a free account. Optional notes are not a Plus extra.', 'फ़्री account के साथ फ़्री। Optional notes Plus वाली चीज़ नहीं हैं।')}</p>
+    </div>
+    <div class="opt-board" aria-label={T('Topics written so far', 'अब तक लिखे गए topics')}>
+      {COMPLETE.map((o) => (
+        <a class="opt-row done" href={optionalUrl(o, lang)}>
+          <span class="nm">{o.short ?? (hi ? o.hi : o.name)}</span>
+          <span class="ct"><b>{writtenCount(o)}/{syllabusCount(o)}</b> {T('topics', 'topics')}</span>
+          <span class="bar"><i style="width:100%"></i></span>
+        </a>
+      ))}
+      {OPTIONALS.filter((o) => !COMPLETE.includes(o) && writtenCount(o) > 0).map((o) => (
+        <a class="opt-row" href={optionalUrl(o, lang)}>
+          <span class="nm">{o.short ?? (hi ? o.hi : o.name)}</span>
+          <span class="ct"><b>{writtenCount(o)}/{syllabusCount(o)}</b> {T('topics', 'topics')}</span>
+          <span class="bar"><i style={`width:${Math.max(6, Math.round((100 * writtenCount(o)) / syllabusCount(o)))}%`}></i></span>
+        </a>
+      ))}
+      <a class="opt-row rest" href={`${P}/optionals/`}>
+        <span class="nm">{T(`+ ${OPTIONALS.length - 6} more, ${LIT_COUNT} literatures included`, `+ ${OPTIONALS.length - 6} और, ${LIT_COUNT} literature समेत`)}</span>
+        <span class="ct">{T('syllabus maps', 'syllabus map')}</span>
+      </a>
+      <p class="small mute tot">{T(`${topicCount} optional topics written so far.`, `अब तक ${topicCount} optional topics लिखे जा चुके हैं।`)}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .opt-band { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .opt-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+  .opt-band h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; margin: 12px 0; }
+  .opt-band .new-pill { display: inline-block; background: var(--haldi); color: #1E1A16; font-weight: 700; border-radius: 99px; padding: 4px 12px; font-size: 14px; }
+  .opt-points { margin: 18px 0; padding-left: 20px; display: grid; gap: 10px; }
+  .opt-points li { line-height: 1.45; }
+  .opt-board { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px; display: grid; gap: 6px; }
+  .opt-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .opt-row:hover { background: var(--paper-2); }
+  .opt-row .nm { font-weight: 700; }
+  .opt-row .ct { color: var(--ink-2); font-size: 15px; }
+  .opt-row .bar { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .opt-row .bar i { display: block; height: 100%; background: var(--haldi); }
+  .opt-row.done .bar i { background: var(--leaf); }
+  .opt-row.done .ct b { color: var(--leaf); }
+  .opt-row.rest { border-top: 1px dashed var(--line-2); border-radius: 0; margin-top: 4px; }
+  .opt-board .tot { margin: 6px 12px 0; }
+  @media (max-width: 860px) { .opt-split { grid-template-columns: 1fr; gap: 24px; } }
+</style>

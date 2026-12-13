@@ -17,6 +17,8 @@ import NotAlone from './NotAlone.astro';
 import SeriesTeaser from './SeriesTeaser.astro';
 import PlayLink from './PlayLink.astro';
 import GetApp from './GetApp.astro';
+import OptionalsBand from './OptionalsBand.astro';
+import { OPTIONALS, ELSEWHERE } from '../lib/optionals';
 import { PHONE_FAQ } from '../lib/play';
 import { LABS } from '../data/labs';
 import { NOT_ALONE } from '../data/notalone';
@@ -43,7 +45,7 @@ const NUMS: [string, string][] = [
   [String(Math.floor(totals.notes / 10) * 10) + '+', T('notes', 'notes')],
   [String(LABS.length), T('labs you can play', 'labs जो आप खेल सकते हैं')],
   ['400+', T('short videos', 'छोटे videos')],
-  [T('25+ hrs', '25+ घंटे'), T('audio notes', 'audio notes')],
+  [String(OPTIONALS.length), T('optionals, all of them', 'optionals, सारे के सारे')],
   ['35', T('full mocks', 'full mock tests')],
 ];
 
@@ -123,12 +125,14 @@ const fit = {
     ['आपके answer check करे', 'Test series में, हफ़्तों बाद', 'नहीं', 'मिनटों में'],
     ['साथ पढ़ने वाले', '300 की batch', 'Comment section', 'Study room'],
     ['हिंदी में', 'थोड़ा-बहुत', 'थोड़ा-बहुत', 'लगभग सब कुछ'],
+    ['आपका optional', `अलग course, ${ELSEWHERE.hi} एक का`, 'बिखरा हुआ, ज़्यादातर English', `सारे ${OPTIONALS.length}, साथ में`],
     ['एक साल का ख़र्च', 'Delhi classroom: ₹1.75–2.1 लाख', '₹0 (और आपका पूरा दिन)', '₹0, या Plus ₹3,999'],
   ] : [
     ['Asks you again before you forget', 'Rarely', 'No', 'Yes, every day'],
     ['Checks your answers', 'In test series, weeks later', 'No', 'In minutes'],
     ['People to study with', 'A batch of 300', 'The comment section', 'A study room'],
     ['In Hindi', 'Some', 'Some', 'Almost everything'],
+    ['Your optional', `A separate course, ${ELSEWHERE.en} each`, 'Scattered, mostly English', `All ${OPTIONALS.length}, included`],
     ['Cost for a year', 'Delhi classroom: ₹1.75–2.1 lakh', '₹0 (and your whole day)', '₹0, or Plus at ₹3,999'],
   ],
 };
@@ -155,6 +159,7 @@ const faq = hi ? [
   ['मैं coaching जाता हूँ या YouTube से पढ़ता हूँ। फिर ये क्यों?', 'Coaching एक बार पढ़ाती है। याद रखना आपके ज़िम्मे छोड़ देती है। Aspiran वही काम करता है: पढ़े हुए पर रोज़ 15 मिनट के सवाल, और answer की checking मिनटों में। Coaching के साथ चलाएँ, उसकी जगह नहीं।'],
   ['Hindi medium के लिए ठीक है?', 'बिल्कुल। ऐप, notes, practice, current affairs और answer checking, सब हिंदी में। साथ में English–Hindi glossary भी। कुछ videos अभी English में हैं।'],
   ['Answer check कैसे होता है?', 'पहले आप ख़ुद अपने answer को marks देते हैं। फिर Aspiran उसे UPSC के अच्छे answer से मिलाता है: 5 हिस्सों पर marks, और हर हिस्से के लिए एक सुधार। गलती हो सकती है, इसीलिए पहले आप ख़ुद check करते हैं।'],
+  ['मेरा optional है?', `हाँ। सारे ${OPTIONALS.length} optionals हैं, 23 literature भी। Geography, PSIR और Sociology का पूरा syllabus topic-by-topic लिखा है, हिंदी और English में। Anthropology, इतिहास और लोक प्रशासन के notes हर हफ़्ते बढ़ रहे हैं। बाकी सबके लिए दोनों papers का map, किताबें और सवाल। ये सब फ़्री account में है, अलग से ख़रीदना नहीं।`],
   ['मेरे phone पर चलेगा?', PHONE_FAQ.hi],
   ['Plus का payment कैसे करें?', 'ऐप में Plus खोलें। UPI, card या net banking से। एक बार का payment, अपने-आप renew नहीं होगा। 7 दिन में refund।'],
 ] : [
@@ -162,6 +167,7 @@ const faq = hi ? [
   ['I go to coaching or study from YouTube. Why do I need this?', 'Coaching teaches it once. Remembering it is left to you. Aspiran does that part: 15 minutes of questions a day on what you studied, and answers checked in minutes. Use it with your coaching, not instead of it.'],
   ['Is it good for Hindi medium?', 'Yes. The app, notes, practice, current affairs and answer checking are all in Hindi. There is an English–Hindi word list too. Some videos are English only for now.'],
   ['How are answers checked?', 'First you give your own answer marks. Then Aspiran compares it with a good UPSC answer. You get marks on 5 parts and one fix for each. It can make mistakes, so you check yours first.'],
+  ['Do you cover my optional?', `Yes. All ${OPTIONALS.length} optionals, the 23 literatures too. Geography, PSIR and Sociology are written in full, topic by topic, in Hindi and English. Anthropology, History and Public Administration notes grow every week. Every other optional has both papers mapped, with books and questions. It is all in the free account. Nothing extra to buy.`],
   ['Will it work on my phone?', PHONE_FAQ.en],
   ['How do I pay for Plus?', 'Open Plus in the app. Pay by UPI, card or net banking. One payment. It does not renew on its own. Refund within 7 days.'],
 ];
@@ -169,11 +175,11 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 
 const appLd = { '@type': 'WebApplication', name: 'Aspiran', url: 'https://app.aspiran.in/app/', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web), Android',
   inLanguage: ['en-IN', 'hi-IN'], offers: [{ '@type': 'Offer', price: '0', priceCurrency: 'INR', name: 'Free' }, { '@type': 'Offer', price: '3999', priceCurrency: 'INR', name: 'Plus, one year' }] };
 
-const title = T('Aspiran: free UPSC app that makes you remember what you study. PYQs, answer checking, current affairs. Hindi and English',
-  'Aspiran: UPSC का फ़्री ऐप जो पढ़ा हुआ याद रखवाता है। PYQ, answer checking, current affairs। हिंदी और English में');
+const title = T('Aspiran: free UPSC app that makes you remember what you study. All 48 optionals, PYQs, answer checking, current affairs. Hindi and English',
+  'Aspiran: UPSC का फ़्री ऐप जो पढ़ा हुआ याद रखवाता है। सारे 48 optionals, PYQ, answer checking, current affairs। हिंदी और English में');
 const description = T(
-  `Read it once, remember it in the exam hall. Aspiran asks you small questions before you forget, checks your Mains answers in minutes, and has all ${fmt(pyqCount)} PYQs, daily current affairs and a study room. Free forever. Hindi and English.`,
-  `एक बार पढ़ें, Exam hall तक याद रहेगा। Aspiran भूलने से पहले छोटे सवाल पूछता है, Mains answer मिनटों में check करता है, और सारे ${fmt(pyqCount)} PYQ, रोज़ के current affairs और study room देता है। हमेशा फ़्री। हिंदी और English में।`);
+  `Read it once, remember it in the exam hall. Aspiran asks you small questions before you forget, checks your Mains answers in minutes, and has all ${fmt(pyqCount)} PYQs, all 48 optionals, daily current affairs and a study room. Free forever. Hindi and English.`,
+  `एक बार पढ़ें, Exam hall तक याद रहेगा। Aspiran भूलने से पहले छोटे सवाल पूछता है, Mains answer मिनटों में check करता है, और सारे ${fmt(pyqCount)} PYQ, सारे 48 optionals, रोज़ के current affairs और study room देता है। हमेशा फ़्री। हिंदी और English में।`);
 ---
 
 <SiteLayout title={title} description={description} lang={lang} alternates={{ en: '/', hi: '/hi/' }} jsonLd={[appLd, faqLd]} where="home"
@@ -195,7 +201,7 @@ const description = T(
             {T('Play the 6-minute tour', '6 मिनट का tour चलाएँ')}</a>
         </div>
         <p class="hero-alt">{T('Seen enough?', 'देख लिया?')} <a href={join('hero')} data-cta="join" data-where="hero">{T('Start free', 'फ़्री में शुरू करें')} →</a> <PlayLink lang={lang} where="hero" kind="text" /></p>
-        <ul class="ticks">{(hi ? ['हमेशा फ़्री, trial नहीं', 'Card नहीं चाहिए', 'हिंदी और English', 'किसी भी phone पर'] : ['Free forever, not a trial', 'No card needed', 'Hindi and English', 'Any phone']).map((x) => <li>{x}</li>)}</ul>
+        <ul class="ticks">{(hi ? ['हमेशा फ़्री, trial नहीं', `सारे ${OPTIONALS.length} optionals`, 'हिंदी और English', 'किसी भी phone पर'] : ['Free forever, not a trial', `All ${OPTIONALS.length} optionals`, 'Hindi and English', 'Any phone']).map((x) => <li>{x}</li>)}</ul>
       </div>
       <a class="player" href={tourUrl('hero-player', lang)} data-cta="tour" data-where="hero-player"
         aria-label={T('Play the 6-minute tour of the app', 'ऐप का 6 मिनट का tour चलाएँ')}>
@@ -214,6 +220,9 @@ const description = T(
   <section class="nums" aria-label={T('What is in Aspiran today', 'आज Aspiran में क्या है')}>
     <div class="wrap"><ul>{NUMS.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}</ul></div>
   </section>
+
+  <!-- 13 Dec 2026, owner: "beat our own trumpet" on optionals. Right under the numbers, before everything else. -->
+  <OptionalsBand lang={lang} where="home-optionals" />
 
   <Garden lang={lang} />
 
@@ -301,8 +310,8 @@ const description = T(
         <div class="card main">
           <p class="kick">{T('Free · not a trial, not a trick', 'फ़्री · न trial, न कोई चालाकी')}</p>
           <p class="amount">₹0</p>
-          <ul class="ticks-list">{(hi ? ['रोज़ का revision और current affairs', 'सारे notes, PYQ और videos', 'हफ़्ते में 3 answer checking, महीने में 1 mock', 'दूसरे aspirants के साथ study room', 'Doubts के लिए छोटू']
-            : ['Daily revision and current affairs', 'All notes, PYQs and videos', '3 answers checked a week, 1 mock a month', 'Study room with other aspirants', 'Chotu for daily doubts']).map((x) => <li>{x}</li>)}</ul>
+          <ul class="ticks-list">{(hi ? ['रोज़ का revision और current affairs', 'सारे notes, PYQ और videos', `सारे ${OPTIONALS.length} optionals, अलग course नहीं`, 'हफ़्ते में 3 answer checking, महीने में 1 mock', 'दूसरे aspirants के साथ study room', 'Doubts के लिए छोटू']
+            : ['Daily revision and current affairs', 'All notes, PYQs and videos', `All ${OPTIONALS.length} optionals, no extra course`, '3 answers checked a week, 1 mock a month', 'Study room with other aspirants', 'Chotu for daily doubts']).map((x) => <li>{x}</li>)}</ul>
           <div class="ctas" style="margin-top:auto"><a class="btn primary big" href={join('price-free')} data-cta="join" data-where="price">{T('Start free', 'फ़्री में शुरू करें')}</a>
           <PlayLink lang={lang} where="price" size="big" /></div>
           <p class="small" style="margin-top:10px">{T('No card. Takes 1 minute.', 'Card नहीं चाहिए। 1 मिनट लगेगा।')}</p>

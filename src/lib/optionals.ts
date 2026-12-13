@@ -71,3 +71,19 @@ export const topicCount = ALL_TOPICS.length;
 export const unitCount = (o: Optional) => o.papers.reduce((n, p) => n + p.units.length, 0);
 /** Guides already on /guides/ for a subject (Geography and PSIR starter modules). */
 export const GUIDE_PREFIX: Record<string, string> = { geography: 'geography-optional-', psir: 'psir-optional-' };
+
+// --- The optionals pitch (13 Dec 2026, owner: "I don't think anyone in the market gives optionals ... don't be shy") ---
+// Checked 13 Dec 2026: the big coaching apps do sell optionals, but each as its own course, for a handful of popular
+// subjects (one app lists 14, another 8), at about ₹7,500 to ₹21,000 per optional, and few literatures. So the claim we
+// make is the one that holds: all 48 here (the 23 literatures too), full written notes for the most-chosen ones in
+// Hindi and English, inside the free app, no separate optional course to buy. No "only one in India" claims.
+/** Topics in a subject's syllabus (only for subjects with written notes). */
+export const syllabusCount = (o: Optional) => outlineOf(o).reduce((n, p) => n + p.units.reduce((m, u) => m + u.nodes.length, 0), 0);
+/** Written topics that are on the syllabus (a few extras, like a map practice set, don't count). */
+export const writtenCount = (o: Optional) => { const ids = new Set(outlineOf(o).flatMap((p) => p.units.flatMap((u) => u.nodes.map((n) => n.id)))); return topicsOf(o).filter((t) => ids.has(t.id)).length; };
+/** Subjects whose whole syllabus is written, topic by topic, in English and Hindi. */
+export const COMPLETE: Optional[] = OPTIONALS.filter((o) => topicsOf(o).length && writtenCount(o) >= syllabusCount(o));
+export const COMPLETE_TOPICS = COMPLETE.reduce((n, o) => n + writtenCount(o), 0);
+export const LIT_COUNT = OPTIONALS.filter((o) => o.literature).length;
+/** What one optional course costs elsewhere (big coaching apps' optional pages, read 13 Dec 2026). */
+export const ELSEWHERE = { en: '₹7,500 to ₹21,000', hi: '₹7,500 से ₹21,000' };

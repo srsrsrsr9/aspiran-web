@@ -4,7 +4,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import BiteDoor from './BiteDoor.astro';
-import { type Optional, type L, OPTIONALS, topicsOf, outlineOf, optionalUrl, topicUrl, bi, shortTitle, GUIDE_PREFIX } from '../lib/optionals';
+import { type Optional, type L, OPTIONALS, topicsOf, outlineOf, optionalUrl, topicUrl, bi, shortTitle, GUIDE_PREFIX, writtenCount, syllabusCount, ELSEWHERE } from '../lib/optionals';
+import { joinUrl } from '../lib/links';
 import { GUIDES, guideUrl } from '../lib/guides';
 interface Props { o: Optional; lang: L }
 const { o, lang } = Astro.props;
@@ -28,6 +29,15 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
       <h1>{name}</h1>
       <div class="meta"><span>{T('Two papers, 250 marks each', 'दो पेपर, 250-250 अंक')}</span><span>{T('3 hours each', 'हर पेपर 3 घंटे')}</span>{topics.length > 0 && <span>{T(`${topics.length} topic notes`, `${topics.length} टॉपिक नोट्स`)}</span>}</div>
     </header>
+    <!-- 13 Dec 2026, owner: say it loud. True per subject: complete, growing, or mapped. -->
+    <aside class="opt-shout">
+      <strong>{topics.length && writtenCount(o) >= syllabusCount(o)
+        ? T(`The whole ${o.short ?? o.name} syllabus, written: ${writtenCount(o)} of ${syllabusCount(o)} topics, in Hindi and English.`, `${o.short ?? o.hi} का पूरा syllabus, लिखा हुआ: ${syllabusCount(o)} में से ${writtenCount(o)} topics, हिंदी और English में।`)
+        : topics.length ? T(`${writtenCount(o)} ${o.short ?? o.name} topics written so far, in Hindi and English. More every week.`, `${o.short ?? o.hi} के ${writtenCount(o)} topics अब तक लिखे हुए, हिंदी और English में। हर हफ़्ते और।`)
+        : T(`${o.name} is one of all ${OPTIONALS.length} optionals in Aspiran.`, `${o.hi}, Aspiran के सारे ${OPTIONALS.length} optionals में से एक।`)}</strong>
+      <span>{topics.length ? T(`Coaching apps sell one optional for ${ELSEWHERE.en}. Here the notes come with the free app.`, `Coaching apps एक optional ${ELSEWHERE.hi} में बेचते हैं। यहाँ notes फ़्री ऐप के साथ आते हैं।`)
+        : T(`Coaching apps sell one optional for ${ELSEWHERE.en}. Here the map, books and questions are free.`, `Coaching apps एक optional ${ELSEWHERE.hi} में बेचते हैं। यहाँ map, किताबें और सवाल फ़्री हैं।`)} <a href={joinUrl(`optional-${o.slug}-shout`, lang)} data-cta="join" data-where={`optional-${o.slug}-shout`}>{T('Start free', 'फ़्री में शुरू करें')} →</a></span>
+    </aside>
     <div class="prose">
       <p><strong>{T('Why pick it:', 'क्यों चुनें:')}</strong> {o.why}</p>
       {!topics.length && hi && <p class="small mute">इस विषय की गाइड अभी इंग्लिश में है।</p>}
@@ -82,6 +92,8 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
   <div style="height:48px"></div>
 </SiteLayout>
 <style>
+  .opt-shout { display: grid; gap: 4px; background: var(--leaf-soft); border-left: 4px solid var(--leaf); border-radius: 10px; padding: 14px 16px; margin: 6px 0 22px; }
+  .opt-shout strong { font-size: 18px; line-height: 1.35; }
   .opt-paper { margin: 12px 0 20px; }
   .opt-unit { border-bottom: 1px dashed var(--line); padding: 10px 0; }
   .opt-unit summary { cursor: pointer; }
