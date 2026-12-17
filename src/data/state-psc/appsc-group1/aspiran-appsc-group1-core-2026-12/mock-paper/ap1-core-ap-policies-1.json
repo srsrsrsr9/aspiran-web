@@ -1,0 +1,371 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-ap-policies-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Andhra Pradesh: policies, schemes and the capital question"
+  },
+  "paper": "appsc-group1-pre1",
+  "section": "Andhra Pradesh economy, development and welfare policy",
+  "minutes": 20,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Governance",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Village and ward secretariats in Andhra Pradesh, set up in October 2019, are meant to:",
+        "options": [
+          "Replace gram panchayats as elected bodies",
+          "Hear land disputes as civil courts",
+          "Deliver government services and scheme benefits at the village and ward level",
+          "Collect GST from small traders"
+        ],
+        "why": "Each secretariat serves a cluster of households with a team of functionaries who take applications and deliver a long list of services locally, so people need not travel to mandal or district offices. Panchayats remain the elected local bodies."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Governance",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Mana Mitra, launched by the Andhra Pradesh government in January 2025, lets citizens:",
+        "options": [
+          "Get many government services and certificates through WhatsApp",
+          "Book temple darshan only",
+          "Report potholes to the Centre directly",
+          "Vote in local body elections online"
+        ],
+        "why": "Mana Mitra is a WhatsApp-based service from the State government, through which people can get services such as certificates, bill payments and bookings by chatting with an official number."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Education",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Talliki Vandanam, launched in June 2025, gives:",
+        "options": [
+          "Monthly stipends to teachers in tribal areas",
+          "A one-time grant to mothers on the birth of a girl",
+          "Free laptops to all Class 12 students",
+          "₹15,000 a year for each school-going child, paid to the mother"
+        ],
+        "why": "Talliki Vandanam pays ₹15,000 a year per school-going child, with no cap on the number of children in a family, into the mother's account. It replaced the earlier Amma Vodi scheme, which was limited to one child per mother."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Farm support",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under Annadata Sukhibhava, Andhra Pradesh's farm investment support, a farmer gets ₹20,000 a year. How is this paid?",
+        "options": [
+          "As a zero-interest crop loan",
+          "The State adds its share to the Centre's PM-KISAN payment of ₹6,000, in instalments",
+          "As a single cash payment at harvest",
+          "As free fertiliser worth ₹20,000"
+        ],
+        "why": "The ₹20,000 a year combines the Centre's PM-KISAN ₹6,000 with ₹14,000 from the State. The first instalment, in August 2025, was ₹7,000 per farmer (₹5,000 State and ₹2,000 PM-KISAN)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "From July 2024, the NTR Bharosa pension for older people, widows and several other groups was raised to:",
+        "options": [
+          "₹3,000 a month",
+          "₹2,000 a month",
+          "₹4,000 a month",
+          "₹5,000 a month"
+        ],
+        "why": "The State raised the basic social security pension to ₹4,000 a month from July 2024, with higher amounts for persons with disabilities and those who are fully bedridden. Pensions are delivered at the doorstep on the first of the month."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Deepam-2, launched in Andhra Pradesh in late 2024, gives eligible households:",
+        "options": [
+          "A free gas stove and first cylinder",
+          "Three free LPG cylinders a year",
+          "A subsidy on kerosene",
+          "Free solar lamps for every room"
+        ],
+        "why": "Deepam-2 refunds the cost of three LPG cylinders a year to eligible families with a gas connection. The original Deepam scheme of the 1990s gave LPG connections to poor families."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Stree Shakti, launched on 15 August 2025, gives women in Andhra Pradesh:",
+        "options": [
+          "A monthly allowance of ₹1,500",
+          "Interest-free loans for self-help groups",
+          "Free coaching for competitive exams",
+          "Free travel in many categories of APSRTC buses within the State"
+        ],
+        "why": "Stree Shakti lets women, girls and transgender persons travel free on several APSRTC bus services within the State, such as ordinary and express buses."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Food",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Anna Canteens in Andhra Pradesh, reopened in August 2024, serve meals for:",
+        "options": [
+          "₹5 a plate",
+          "Free to ration card holders only",
+          "₹20 a plate",
+          "₹1 a plate"
+        ],
+        "why": "Anna Canteens serve breakfast, lunch and dinner at ₹5 a plate to anyone, in towns and cities. They first opened in 2018, were closed in 2019, and were reopened in 2024."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Capital",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The authority responsible for planning and developing the Amaravati capital region is:",
+        "options": [
+          "APCRDA, the Andhra Pradesh Capital Region Development Authority",
+          "NITI Aayog",
+          "VMRDA, the Visakhapatnam Metropolitan Region Development Authority",
+          "HMDA, the Hyderabad Metropolitan Development Authority"
+        ],
+        "why": "APCRDA was set up under the APCRDA Act, 2014. It plans the capital region and ran the land pooling scheme, under which farmers gave land in return for developed plots and annual payments."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Capital",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In Amaravati's land pooling scheme, farmers who gave their land received:",
+        "options": [
+          "Shares in a company that owns the capital",
+          "Developed residential and commercial plots in return, plus annual payments for ten years",
+          "Only cash compensation at market rates",
+          "Government jobs for one member of each family"
+        ],
+        "why": "Instead of compulsory acquisition, landowners pooled land and got back a share of it as developed residential and commercial plots, with annual payments (annuity) for ten years and other benefits for landless families."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Capital",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the 'three capitals' plan:",
+        "statements": [
+          "A 2020 law proposed Visakhapatnam as the executive capital, Amaravati as the legislative capital and Kurnool as the judicial capital.",
+          "That law was repealed by the State in November 2021.",
+          "The High Court in 2022 ordered the capital to be moved to Kurnool."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 only",
+          "1, 2 and 3",
+          "1 and 2 only",
+          "2 and 3 only"
+        ],
+        "why": "The 2020 law named Visakhapatnam the executive capital, Amaravati the legislative capital and Kurnool the judicial capital, so statement 1 is right. The State repealed it in November 2021, so statement 2 is right. In March 2022 the High Court directed the State to develop Amaravati as the capital; it did not order the capital to move to Kurnool, so statement 3 is wrong."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The Pattiseema lift irrigation scheme, completed in 2016, was notable because it:",
+        "options": [
+          "Lifted Krishna water to the Tirumala hills",
+          "Was India's first underground dam",
+          "Diverted the Penna into Chennai's water supply",
+          "Lifted Godavari water into the Polavaram right canal to reach the Krishna, an early river link in the State"
+        ],
+        "why": "Pattiseema lifts Godavari flood water into the Polavaram right main canal, which carries it to the Krishna near Vijayawada. This freed Krishna water in the Srisailam reservoir for Rayalaseema."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Handri-Neeva Sujala Sravanthi project mainly carries:",
+        "options": [
+          "Vamsadhara water to Odisha",
+          "Penna water to the Krishna delta",
+          "Krishna water from the Srisailam reservoir to drought-prone Rayalaseema districts",
+          "Godavari water to Visakhapatnam city"
+        ],
+        "why": "Handri-Neeva lifts Krishna flood water from the Srisailam reservoir and carries it through Kurnool, Anantapur, Kadapa and Chittoor (in their old boundaries) for irrigation and drinking water."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Galeru-Nagari Sujala Sravanthi project draws water from which river?",
+        "options": [
+          "Krishna",
+          "Godavari",
+          "Vamsadhara",
+          "Tungabhadra"
+        ],
+        "why": "Galeru-Nagari takes Krishna flood water from Srisailam, through the Banakacherla complex, to Kadapa, Nellore and Chittoor (old districts)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Water conservation",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Neeru-Chettu, launched in Andhra Pradesh in 2015, was a programme for:",
+        "options": [
+          "Free tree saplings for urban flats only",
+          "Selling bottled water through government outlets",
+          "Banning borewells across the State",
+          "Water conservation and greening, through check dams, desilting of tanks and tree planting"
+        ],
+        "why": "Neeru-Chettu ('water and tree') combined desilting of tanks, check dams, farm ponds and plantations to raise groundwater and green cover."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Rythu Bharosa Kendras, set up in Andhra Pradesh villages from 2020, were meant to:",
+        "options": [
+          "Give crop loans directly instead of banks",
+          "Give farmers seeds, fertiliser, advice and crop booking at one place in the village",
+          "Run cold storages for fish",
+          "Buy all crops at prices above MSP"
+        ],
+        "why": "These village-level centres supplied certified inputs, gave advice, registered crops (e-crop) and linked farmers to procurement and insurance. They have since been renamed Rythu Seva Kendras."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Planning",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Swarna Andhra @2047, released by the State in December 2024, is:",
+        "options": [
+          "A tourism campaign for temples",
+          "A gold monetisation scheme",
+          "A long-term vision plan for the State's economy and development up to 2047",
+          "A plan to build a new port by 2047"
+        ],
+        "why": "Swarna Andhra @2047 sets goals for income, jobs, poverty and infrastructure up to India's centenary of independence, with ten principles and district-level plans."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Poverty",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The P4 initiative in Andhra Pradesh, launched in 2025, stands for a partnership between:",
+        "options": [
+          "Public, private and people, where better-off families and firms support poor families",
+          "Four private banks and the State",
+          "Panchayats, police, press and parents",
+          "Ports, power, petroleum and pharma"
+        ],
+        "why": "P4 (Public-Private-People Partnership) asks well-off individuals and companies to 'adopt' and mentor poor families, called Bangaru Kutumbam, to help them out of poverty."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Land",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The Andhra Pradesh Land Titling Act, 2022 was:",
+        "options": [
+          "Upheld and made the basis for Bhu Bharati",
+          "Repealed by the State in 2024",
+          "Struck down by the Supreme Court in 2023",
+          "Replaced by a Central law on land titles"
+        ],
+        "why": "The State Assembly repealed the Land Titling Act in 2024 after objections that it could hurt landowners' rights. Bhu Bharati is a Telangana law, not an Andhra Pradesh one."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Infrastructure",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "AP Fibernet, started by the State, provides:",
+        "options": [
+          "Free mobile phones to students",
+          "A State-run satellite TV channel",
+          "Fibre-optic cables for railway signalling only",
+          "Broadband internet, TV and phone through optical fibre laid mainly on electricity poles"
+        ],
+        "why": "AP Fibernet laid optical fibre largely on existing power poles to give cheap broadband, cable TV and phone service to homes, offices and government buildings, including in villages."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Government of Andhra Pradesh scheme orders and budget documents (2024-25, 2025-26); APCRDA Act, 2014; PRS Legislative Research, Andhra Pradesh budget analysis 2025-26. Scheme amounts change: check the latest government order before the exam."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

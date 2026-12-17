@@ -1,0 +1,462 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-polity-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Indian polity 2: Parliament, courts, centre-state relations"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "Indian Constitution, political system and governance",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Parliament",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The quorum to hold a sitting of either House of Parliament is:",
+        "options": [
+          "One-tenth of the total number of members of the House",
+          "One-fourth of the members present and voting",
+          "Half of the total number of members of the House",
+          "One-third of the total number of members of the House"
+        ],
+        "why": "Article 100(3) fixes the quorum at one-tenth of the total number of members of each House. Without it the presiding officer must adjourn or suspend the sitting."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Parliament",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under Article 249, Parliament can make a law on a subject in the State List if:",
+        "options": [
+          "Any two States request it through their Governors",
+          "The President asks the Supreme Court for its opinion",
+          "The Lok Sabha passes a resolution by a simple majority",
+          "The Rajya Sabha passes a resolution, supported by two-thirds of members present and voting, that it is in the national interest"
+        ],
+        "why": "Article 249 lets the Rajya Sabha, by a two-thirds resolution of members present and voting, authorise Parliament to legislate on a State List matter in the national interest. The resolution lasts up to a year and can be renewed. Article 252, by contrast, applies when two or more State Legislatures pass resolutions."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Parliament",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who decides whether a Bill is a Money Bill?",
+        "options": [
+          "The Union Finance Minister",
+          "The Speaker of the Lok Sabha",
+          "The President",
+          "The Chairman of the Rajya Sabha"
+        ],
+        "why": "Article 110(3) makes the Speaker's decision final on whether a Bill is a Money Bill, and the Speaker certifies it when it goes to the Rajya Sabha and to the President."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Parliament",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Vice-President of India:",
+        "statements": [
+          "The Vice-President is elected by the members of both Houses of Parliament, including nominated members.",
+          "The Vice-President is the ex officio Chairman of the Council of States.",
+          "Members of the State Legislative Assemblies take part in electing the Vice-President."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 and 3 only",
+          "1 only",
+          "1 and 2 only",
+          "1, 2 and 3"
+        ],
+        "why": "Article 66 says the Vice-President is elected by an electoral college of the members of both Houses of Parliament, nominated members included, so statement 1 is right. Article 64 makes the Vice-President the ex officio Chairman of the Rajya Sabha, so statement 2 is right. State Legislative Assembly members vote for the President, not the Vice-President, so statement 3 is wrong."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Union executive",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Council of Ministers is collectively responsible to:",
+        "options": [
+          "The Rajya Sabha",
+          "The President",
+          "Both Houses of Parliament",
+          "The Lok Sabha"
+        ],
+        "why": "Article 75(3) makes the Council of Ministers collectively responsible to the House of the People. That is why a no-confidence motion can be moved only in the Lok Sabha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Union executive",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which constitutional amendment limited the size of the Council of Ministers to 15 per cent of the strength of the Lok Sabha?",
+        "options": [
+          "The 91st Amendment, 2003",
+          "The 61st Amendment, 1988",
+          "The 42nd Amendment, 1976",
+          "The 86th Amendment, 2002"
+        ],
+        "why": "The 91st Amendment added Article 75(1A), capping the total number of ministers, the Prime Minister included, at 15 per cent of the Lok Sabha's strength (and Article 164(1A) does the same for States, with a minimum of 12). It also tightened the anti-defection law."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a difference between the writ powers of the Supreme Court (Article 32) and the High Courts (Article 226)?",
+        "options": [
+          "Only the Supreme Court can issue habeas corpus",
+          "High Courts cannot issue writs against the State government",
+          "High Courts can issue writs for Fundamental Rights and also 'for any other purpose'",
+          "Article 32 can be suspended by Parliament at any time by a simple law"
+        ],
+        "why": "Article 226 lets a High Court issue writs to enforce Fundamental Rights 'and for any other purpose', so its writ power is wider. Article 32 is limited to Fundamental Rights, but it is itself a Fundamental Right. Both courts can issue all five writs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A judge of the Supreme Court can be removed from office by:",
+        "options": [
+          "The Chief Justice of India after an inquiry by a bench of three judges",
+          "An order of the President after an address by each House of Parliament, passed by a special majority, on proved misbehaviour or incapacity",
+          "A resolution of the Lok Sabha alone, passed by a two-thirds majority",
+          "The President on the advice of the Prime Minister"
+        ],
+        "why": "Article 124(4) allows removal only by the President's order after each House passes an address, by a majority of its total membership and two-thirds of those present and voting, on the ground of proved misbehaviour or incapacity. The procedure is set out in the Judges (Inquiry) Act, 1968."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Judiciary",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the collegium system of appointing judges:",
+        "statements": [
+          "The collegium system is laid down in Article 124 of the Constitution.",
+          "The Supreme Court struck down the National Judicial Appointments Commission in 2015."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 only",
+          "1 and 2",
+          "2 only",
+          "Neither 1 nor 2"
+        ],
+        "why": "The collegium is not mentioned in the Constitution's text; it grew out of the Second Judges case (1993) and the Third Judges case (1998), so statement 1 is wrong. In 2015 the Supreme Court struck down the 99th Amendment and the National Judicial Appointments Commission Act, so statement 2 is right."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Public Interest Litigation in India grew mainly through:",
+        "options": [
+          "A constitutional amendment in 1985",
+          "Supreme Court judgments that relaxed the rule on who may approach the court",
+          "Rules framed by the Law Commission",
+          "An Act of Parliament that set up special PIL courts"
+        ],
+        "why": "PIL was a judge-made development of the late 1970s and 1980s, when the Supreme Court relaxed locus standi so that any public-spirited person could seek relief for those unable to approach the court. S. P. Gupta v. Union of India (1981) is a landmark case."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Centre-State relations",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Disputes over the waters of inter-State rivers are dealt with under which Article?",
+        "options": [
+          "Article 131",
+          "Article 263",
+          "Article 280",
+          "Article 262"
+        ],
+        "why": "Article 262 lets Parliament provide for the adjudication of inter-State river water disputes and bar other courts from hearing them. The Inter-State River Water Disputes Act, 1956 sets up tribunals such as those for the Krishna and Godavari. Article 263 is about an Inter-State Council."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Centre-State relations",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Inter-State Council under Article 263 is set up by:",
+        "options": [
+          "The President",
+          "The Chief Justice of India",
+          "Parliament by a constitutional amendment",
+          "The Finance Commission"
+        ],
+        "why": "Article 263 allows the President to set up an Inter-State Council if it appears to serve the public interest. One was set up in 1990 on the recommendation of the Sarkaria Commission."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Centre-State relations",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Which commission on Centre-State relations was chaired by Justice R. S. Sarkaria?",
+        "options": [
+          "The States Reorganisation Commission of 1953",
+          "The commission set up in 1983, which reported in 1988",
+          "The commission set up in 2007, which reported in 2010",
+          "The First Administrative Reforms Commission of 1966"
+        ],
+        "why": "The Sarkaria Commission was set up in 1983 and reported in 1988. It recommended, among other things, sparing use of Article 356 and a permanent Inter-State Council. The commission of 2007-2010 was chaired by Justice M. M. Punchhi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Emergency",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "In which case did the Supreme Court hold that a proclamation of President's Rule under Article 356 can be reviewed by courts, and that the floor of the House is the place to test majority?",
+        "options": [
+          "Indra Sawhney v. Union of India (1992)",
+          "Kesavananda Bharati v. State of Kerala (1973)",
+          "Minerva Mills v. Union of India (1980)",
+          "S. R. Bommai v. Union of India (1994)"
+        ],
+        "why": "In S. R. Bommai (1994) a nine-judge bench held that a proclamation under Article 356 is open to judicial review, that secularism is part of the basic structure, and that the majority of a government must be tested on the floor of the Assembly."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Emergency",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Once approved by Parliament, President's Rule in a State can continue for how long at one stretch before fresh approval is needed?",
+        "options": [
+          "Three years",
+          "One month",
+          "Six months",
+          "One year"
+        ],
+        "why": "Under Article 356(4), an approved proclamation lasts six months at a time and can be extended by further approvals. Beyond one year, extension needs the extra conditions of Article 356(5); the usual outer limit is three years."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Comptroller and Auditor General of India submits reports on the accounts of the Union to:",
+        "options": [
+          "The President, who has them laid before Parliament",
+          "The Speaker of the Lok Sabha directly",
+          "The Union Finance Minister",
+          "The Chief Justice of India"
+        ],
+        "why": "Article 151 says the CAG's reports on the Union's accounts go to the President, who causes them to be laid before each House. Reports on a State's accounts go to the Governor. Parliament's Public Accounts Committee then examines them."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who is the highest law officer of the Government of India?",
+        "options": [
+          "The Solicitor General of India",
+          "The Union Law Minister",
+          "The Attorney General for India",
+          "The Chief Justice of India"
+        ],
+        "why": "Article 76 provides for the Attorney General, the Union government's chief legal adviser, who has the right to speak in either House of Parliament but not to vote (Article 88). The Solicitor General is a statutory post below the Attorney General."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Election Commission of India is set up under:",
+        "options": [
+          "Article 315",
+          "Article 148",
+          "Article 280",
+          "Article 324"
+        ],
+        "why": "Article 324 vests the superintendence, direction and control of elections to Parliament, State Legislatures and the offices of President and Vice-President in the Election Commission. Article 315 is about Public Service Commissions, 280 the Finance Commission and 148 the CAG."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A member of a State Public Service Commission, such as TGPSC or APPSC, is appointed by:",
+        "options": [
+          "The Chief Minister",
+          "The Governor",
+          "The President",
+          "The Chairman of the UPSC"
+        ],
+        "why": "Article 316 says the chairman and members of a State Public Service Commission are appointed by the Governor. They can be removed only by the President, in the manner set out in Article 317."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Elections",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The voting age was lowered from 21 to 18 years by the:",
+        "options": [
+          "61st Amendment, 1988",
+          "73rd Amendment, 1992",
+          "42nd Amendment, 1976",
+          "52nd Amendment, 1985"
+        ],
+        "why": "The 61st Amendment changed Article 326 to lower the voting age for Lok Sabha and Assembly elections to 18. It took effect in 1989. The 52nd Amendment brought in the anti-defection law."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Elections",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The 'None of the Above' (NOTA) option was added to voting machines after which judgment?",
+        "options": [
+          "Association for Democratic Reforms v. Union of India (2002)",
+          "People's Union for Civil Liberties v. Union of India (2013)",
+          "Lily Thomas v. Union of India (2013)",
+          "Common Cause v. Union of India (2018)"
+        ],
+        "why": "In PUCL v. Union of India (2013) the Supreme Court directed that voters be given a NOTA option to protect the secrecy of a decision not to vote for anyone. Lily Thomas (2013) dealt with disqualification of convicted legislators, and the 2002 ADR case with disclosure of candidates' backgrounds."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Local government",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Elections to panchayats and municipalities are conducted by:",
+        "options": [
+          "The State Public Service Commission",
+          "The Election Commission of India",
+          "The State Election Commission",
+          "The District Collector under the State government"
+        ],
+        "why": "Articles 243K and 243ZA give the conduct of panchayat and municipal elections to the State Election Commission, which is appointed by the Governor. The Election Commission of India handles Parliament, State Legislatures and the President and Vice-President."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Local government",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 74th Constitutional Amendment Act, 1992 added which Schedule listing the functions of municipalities?",
+        "options": [
+          "The Tenth Schedule",
+          "The Ninth Schedule",
+          "The Eleventh Schedule",
+          "The Twelfth Schedule"
+        ],
+        "why": "The 74th Amendment added Part IXA and the Twelfth Schedule, with 18 functional items for municipalities such as urban planning and water supply. The Eleventh Schedule, with 29 items for panchayats, came from the 73rd Amendment."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Accountability",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Lokpal:",
+        "statements": [
+          "The Lokpal was created by the Lokpal and Lokayuktas Act, 2013.",
+          "The Prime Minister comes within the Lokpal's jurisdiction, subject to certain exclusions and safeguards.",
+          "The Lokpal is a constitutional body set up under Part XIV of the Constitution."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 2 only",
+          "1 and 3 only",
+          "2 and 3 only",
+          "1, 2 and 3"
+        ],
+        "why": "The Lokpal and Lokayuktas Act, 2013 set up the Lokpal, so statement 1 is right. The Prime Minister is within its reach, with safeguards and exclusions on matters such as international relations and public order, so statement 2 is right. It is a statutory body, not one created by the Constitution, so statement 3 is wrong."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Special provisions",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Article 370, which gave special status to Jammu and Kashmir, was made inoperative in:",
+        "options": [
+          "2014, and the Supreme Court struck it down in 2016",
+          "2019, and the Supreme Court upheld this in December 2023",
+          "2004, through a constitutional amendment",
+          "2019, and the matter is still pending before the Supreme Court"
+        ],
+        "why": "In August 2019 a Presidential Order and Parliament's resolutions made Article 370's special provisions inoperative, and the Jammu and Kashmir Reorganisation Act, 2019 created two Union Territories. A Constitution Bench upheld the move in December 2023 (In Re: Article 370)."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Constitution of India (Legislative Department, Government of India, current text); Representation of the People Act, 1951; Lokpal and Lokayuktas Act, 2013; Supreme Court judgments named in the explanations."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

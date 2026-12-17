@@ -1,0 +1,397 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-telangana-policies-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Policies of Telangana State: welfare, farming, water and industry"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "Policies of Telangana State",
+  "minutes": 22,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Mission Kakatiya, launched in 2015, aims to:",
+        "options": [
+          "Restore minor irrigation tanks and chain tanks across the state",
+          "Supply piped drinking water to every household",
+          "Give free electricity to farm pump sets",
+          "Build new major dams on the Godavari"
+        ],
+        "why": "Mission Kakatiya restores the thousands of minor irrigation tanks, many built in the Kakatiya era, by desilting them and repairing bunds and channels. Piped drinking water is Mission Bhagiratha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Drinking water",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Mission Bhagiratha is Telangana's programme to:",
+        "options": [
+          "Clean up the Musi river",
+          "Provide safe treated drinking water by pipe to every household",
+          "Restore old tanks and lakes",
+          "Recharge groundwater through check dams"
+        ],
+        "why": "Mission Bhagiratha draws water mainly from the Krishna and Godavari and their reservoirs, treats it and supplies it by pipe to rural and urban households. It aimed to end fluoride-affected drinking water, a long problem in districts such as Nalgonda."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Farm support",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Rythu Bandhu, started in 2018 and later replaced by Rythu Bharosa, gives farmers:",
+        "options": [
+          "A crop loan at zero interest",
+          "Free seeds and fertiliser",
+          "Investment support per acre for each crop season",
+          "A minimum support price above the Centre's"
+        ],
+        "why": "Rythu Bandhu paid landowning farmers a fixed amount per acre each season to meet input costs. In January 2025 the State announced Rythu Bharosa at ₹12,000 per acre a year in its place. Check the current amount and rules before the exam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Farm support",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Rythu Bima, Telangana's group life insurance scheme for farmers, gives the nominee ₹5 lakh if a farmer dies. Which statement about it is correct?",
+        "options": [
+          "It covers only tenant farmers aged above 60",
+          "It pays only when death is caused by crop failure",
+          "The farmer pays half the premium and LIC pays the rest",
+          "It covers farmers aged 18 to 59 and the State pays the whole premium"
+        ],
+        "why": "Rythu Bima, run through the Life Insurance Corporation, covers farmers aged 18 to 59 for death from any cause, and the State government pays the full premium."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Land records",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 2025 Telangana replaced the Dharani land records portal with:",
+        "options": [
+          "Meebhoomi, under the Andhra Pradesh Land Titling Act",
+          "e-Dhara, under the Gujarat Land Records Act",
+          "Bhu Bharati, under the Telangana Bhu Bharati (Record of Rights in Land) Act, 2024",
+          "Bhoomi, under the Karnataka Land Revenue Act"
+        ],
+        "why": "The Bhu Bharati Act, passed in December 2024, came into force with its rules on 14 April 2025, when the Bhu Bharati portal was launched. Dharani had worked under the Telangana Rights in Land and Pattadar Pass Books Act, 2020. Bhoomi is Karnataka's system and Meebhoomi Andhra Pradesh's."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Industry",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "TS-iPASS, Telangana's industrial approval system set up by an Act of 2014, is known for:",
+        "options": [
+          "Granting tax holidays only to software companies",
+          "Reserving all new industrial land for public sector units",
+          "Banning industries within 100 km of Hyderabad",
+          "Time-bound single-window approvals with self-certification by investors"
+        ],
+        "why": "The Telangana State Industrial Project Approval and Self-Certification System Act, 2014 gives investors a right to clearances within fixed time limits through one window, with self-certification, and treats approvals as given if the deadline is missed."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Startups",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "T-Hub, set up in Hyderabad in 2015, is:",
+        "options": [
+          "A startup incubator and innovation hub backed by the State",
+          "Telangana's main bus terminal",
+          "A tribal welfare residential school",
+          "A State-run hospital network"
+        ],
+        "why": "T-Hub supports startups with space, mentoring and links to investors and companies; its larger second building opened in 2022. Related State hubs include WE Hub for women entrepreneurs and T-Works, a prototyping centre."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Startups",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "WE Hub, set up by the Telangana government in 2018, focuses on:",
+        "options": [
+          "Wellness tourism",
+          "Women entrepreneurs",
+          "Water engineering startups",
+          "Weavers' co-operatives"
+        ],
+        "why": "WE Hub is the State's incubator for startups and businesses led by women, offering incubation, funding links and mentoring."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Afforestation",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Telanganaku Haritha Haram, launched in 2015, is a programme to:",
+        "options": [
+          "Expand cotton exports",
+          "Supply LPG to rural homes",
+          "Promote organic farming",
+          "Increase green cover by planting trees across the state"
+        ],
+        "why": "Haritha Haram planted saplings on a large scale across forests, roadsides, villages and towns to raise the State's tree cover."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Women's safety",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "SHE Teams, started by the Hyderabad police in 2014, deal mainly with:",
+        "options": [
+          "Traffic violations by heavy vehicles",
+          "Smuggling of red sanders",
+          "Harassment and stalking of women in public places",
+          "Cyber fraud against senior citizens"
+        ],
+        "why": "SHE Teams are police units, often in plain clothes, that act against eve-teasing, stalking and harassment of women in public places, and run awareness drives. The model was later taken up across the State."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kalyana Lakshmi and Shaadi Mubarak are schemes that give:",
+        "options": [
+          "One-time financial help for the marriage of girls from poor families",
+          "Maternity kits to pregnant women",
+          "Monthly pensions to widows",
+          "Free higher education for girls"
+        ],
+        "why": "Both give a one-time grant towards the marriage of a girl from a low-income family; Kalyana Lakshmi covers SC, ST and BC families and Shaadi Mubarak minority families. The bride must be at least 18."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Aasara pensions in Telangana are paid to:",
+        "options": [
+          "Retired State government employees",
+          "Older people, widows, persons with disabilities, beedi workers and other vulnerable groups",
+          "Students in residential schools",
+          "Families of soldiers killed in action"
+        ],
+        "why": "Aasara, launched in 2014, gives monthly pensions to the elderly, widows, persons with disabilities, beedi workers, weavers, toddy tappers, single women and people with HIV, among others. The current government has proposed raising them under its Cheyutha guarantee."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Mahalakshmi scheme, started in December 2023, women in Telangana get:",
+        "options": [
+          "Free travel in the State-run ordinary and express buses",
+          "Free higher education in State universities",
+          "A loan waiver for self-help groups",
+          "A free two-wheeler for self-employment"
+        ],
+        "why": "Mahalakshmi's best-known part is free travel for women, girls and transgender persons in TGSRTC's ordinary and express buses within the State. It is one of the six guarantees announced by the government elected in 2023."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Welfare",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Gruha Jyothi, one of the six guarantees, gives eligible households:",
+        "options": [
+          "Free piped water up to 20 kilolitres",
+          "Free electricity up to 200 units a month",
+          "A free LPG connection",
+          "A ₹5 lakh house construction grant"
+        ],
+        "why": "Gruha Jyothi gives eligible domestic consumers free power up to 200 units a month. House construction support is under Indiramma Indlu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Housing",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Indiramma Indlu, Telangana's housing scheme, gives eligible families without a house:",
+        "options": [
+          "Interest-free home loans from banks",
+          "Rent support of ₹5,000 a month",
+          "Financial help of up to ₹5 lakh to build a house",
+          "A free flat in a high-rise built by the State"
+        ],
+        "why": "Indiramma Indlu offers up to ₹5 lakh, released in stages as construction progresses, for families who own a site but no house. The earlier scheme built two-bedroom 'dignity' houses for allotment."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Health",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kanti Velugu, run in Telangana from 2018, was a programme of:",
+        "options": [
+          "Screening for tuberculosis in mining areas",
+          "Vaccination of adolescent girls against HPV",
+          "Free dental care in schools",
+          "Free eye tests for everyone, with free spectacles and referral for surgery"
+        ],
+        "why": "Kanti Velugu held eye-screening camps in every village and ward, gave free reading glasses and prescription spectacles, and referred people for cataract and other surgery."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Health",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under Rajiv Aarogyasri, Telangana's health insurance scheme for poor families, the cover per family was raised in December 2023 to:",
+        "options": [
+          "₹2 lakh a year",
+          "₹10 lakh a year",
+          "₹5 lakh for life",
+          "₹25 lakh a year"
+        ],
+        "why": "The State raised Aarogyasri's cover to ₹10 lakh a family each year as one of its first decisions under the six guarantees. Aarogyasri began in the undivided State in 2007."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Dalit Bandhu, launched in 2021, was designed to:",
+        "options": [
+          "Give each eligible Scheduled Caste family a one-time grant of ₹10 lakh to start a business or other income source",
+          "Give free land of three acres to every Scheduled Caste family",
+          "Set up a separate university for Scheduled Caste students",
+          "Reserve 10 per cent of State jobs for Scheduled Castes"
+        ],
+        "why": "Dalit Bandhu gave a ₹10 lakh grant, not a loan, to set up a unit of the family's choice, such as a vehicle, shop or dairy. It began as a pilot in Huzurabad constituency in 2021."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rural development",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Palle Pragathi and Pattana Pragathi, launched in 2019 and 2020, were:",
+        "options": [
+          "Schemes to give loans to small traders",
+          "Programmes to train youth in IT skills",
+          "Plans to merge small villages into towns",
+          "Drives to improve sanitation, greenery and basic facilities in villages and towns"
+        ],
+        "why": "Palle Pragathi (villages) and Pattana Pragathi (towns) were periodic drives for cleanliness, nurseries, tractors and trolleys for panchayats, crematoria, dumping yards and parks."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Administration",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In 2024 Telangana changed the abbreviation it uses for the State, including on vehicle registrations, from:",
+        "options": [
+          "TG to TS",
+          "AP to TS",
+          "TS to TG",
+          "TL to TG"
+        ],
+        "why": "The State switched its official abbreviation from TS to TG in 2024, so new vehicles are registered with TG and State bodies such as the Public Service Commission became TGPSC."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Urban transport",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Hyderabad Metro Rail, which opened in November 2017, was built:",
+        "options": [
+          "As a public-private partnership with L&T, with the State government",
+          "With a loan from the Asian Development Bank alone",
+          "Entirely by Indian Railways",
+          "By the Delhi Metro Rail Corporation as a fully public project"
+        ],
+        "why": "Hyderabad Metro's first phase was built and is run by L&T Metro Rail (Hyderabad) under a public-private partnership with the State government."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Skills",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Young India Skills University, set up by a Telangana law of 2024, aims to:",
+        "options": [
+          "Coach students for civil services exams",
+          "Train young people in industry-linked skills, with courses designed with employers",
+          "Award degrees in traditional crafts only",
+          "Run engineering colleges in every district"
+        ],
+        "why": "The Young India Skills University, near Hyderabad, offers skill courses run with industry partners so that students are ready for jobs."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Government of Telangana scheme pages and orders; Telangana Bhu Bharati (Record of Rights in Land) Act, 2024; Telangana State Industrial Project Approval and Self-Certification System Act, 2014; national scheme portal (myScheme) for Rythu Bima; All India Radio News on Rythu Bharosa (January 2025). Scheme amounts change: check the latest government order before the exam."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}
