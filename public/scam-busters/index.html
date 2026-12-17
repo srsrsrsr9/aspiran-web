@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scam Busters</title>
+<meta name="description" content="Stop scams before money leaves customers' accounts at a bank's fraud desk. A free practice game for SBI PO by Aspiran.">
+<meta name="theme-color" content="#2a2350">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Mukta";--bg:#f1f0f7;--bg2:#2a2350;--acc:#2a2350;--acc2:#b3461f;--card:#fff;--line:#d4d0e3;--gold:#f2b632}
+.gm .sb-hero{background:linear-gradient(160deg,#2a2350,#43388a);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden;min-height:150px}
+.gm .sb-hero h1{font-size:32px;font-weight:800;line-height:1.1;max-width:70%}
+.gm .sb-hero p{font-size:17px;max-width:64%}
+.gm .sb-hero svg{position:absolute;right:2px;bottom:2px}
+.gm .sb-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gm .sb-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:16px}
+.gm .sb-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .sb-role button{min-height:44px;font-size:16px;padding:4px 8px}
+.gm .sb-diffs{display:grid;gap:8px;margin:8px 0 12px}
+.gm .sb-diffs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:56px}
+/* run */
+.gm #s-run{display:flex;flex-direction:column}
+.gm #s-run[hidden]{display:none}
+.gm .sb-top{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:52px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink);position:relative;font-size:16px;align-items:end}
+.gm .sb-sh{position:absolute;left:10px;top:12px;right:150px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .sb-meter{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.gm .sb-bar{height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.gm .sb-bar.big{height:18px}
+.gm .sb-bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.gm .sb-bar.low i{background:var(--bad)}
+.gm.rm .sb-bar i{transition:none}
+.gm .sb-tip{min-height:48px;min-width:120px;font-size:16px;position:relative;overflow:hidden}
+.gm .sb-tip i{position:absolute;left:0;bottom:0;height:5px;background:var(--gold)}
+.gm .sb-tip.ready{background:var(--gold);color:var(--ink);font-weight:700}
+.gm .sb-desk{flex:1;padding:8px 10px calc(16px + env(safe-area-inset-bottom));background:repeating-linear-gradient(0deg,#ecebf4 0 28px,#e6e4f0 28px 29px)}
+.gm .sb-card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px;margin:0 0 10px;font-size:16px}
+.gm .sb-card.done{border-color:var(--line)}
+.gm .sb-card h2{font-size:22px;line-height:1.2;margin:2px 0 6px}
+.gm .sb-card h3{font-size:19px;margin:0 0 4px}
+.gm .sb-kick{font-weight:700;color:var(--acc2);font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+.gm .sb-head{background:#fff8e6}
+.gm .sb-in{border:2px solid var(--line);border-radius:12px;padding:8px;margin:8px 0;background:#faf9fd}
+.gm .sb-in.ok{border-color:var(--good)}
+.gm .sb-in.no{border-color:var(--bad)}
+.gm .sb-sms{font-size:16px;line-height:1.4}
+.gm .sb-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.gm .sb-two button{min-height:48px}
+.gm .sb-res{font-size:16px;margin-top:4px;font-weight:600}
+.gm .sb-bubble{background:#efeefa;border-radius:16px 16px 16px 4px;padding:8px;display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.gm .sb-lab{font-size:16px;color:var(--ink2);font-style:italic}
+.gm .sb-seg{min-height:48px;text-align:left;font-size:17px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.gm .sb-seg b{display:inline-block;min-width:24px;color:var(--acc)}
+.gm .sb-seg.ok,.gm .sb-opts button.ok{border-color:var(--good);background:rgba(29,122,58,.13)}
+.gm .sb-seg.no,.gm .sb-opts button.no{border-color:var(--bad);background:rgba(180,40,40,.10)}
+.gm .sb-seg:disabled,.gm .sb-opts button:disabled{opacity:1;color:var(--ink)}
+.gm .sb-tell{background:#fff3d6;border-radius:10px;padding:8px;margin-top:6px;font-size:16px}
+.gm .sb-ringwrap{display:flex;justify-content:center;margin:4px 0}
+.gm .sb-ring{width:100%;max-width:300px;height:auto}
+.gm .sb-clues{margin:6px 0 6px 20px;font-size:16px}
+.gm .sb-clues li{margin:3px 0}
+.gm .sb-q{font-weight:700;font-size:17px;margin:6px 0}
+.gm .sb-opts{display:grid;gap:8px}
+.gm .sb-opts button{min-height:48px;text-align:left;font-size:17px}
+.gm .sb-opts button b{display:inline-block;min-width:22px;color:var(--acc)}
+.gm .sb-fz{text-align:center;background:#eaf6ee}
+.gm .sb-freeze{width:100%;min-height:64px;font-size:22px;font-weight:800;letter-spacing:.06em;animation:sbPulse 1.2s ease-in-out infinite}
+.gm.rm .sb-freeze{animation:none}
+@keyframes sbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+/* log */
+.gm .sb-log{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;margin:52px 0 10px}
+.gm .sb-log h2{font-size:24px}
+.gm .sb-log .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.gm .sb-log .grid div{border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:16px}
+.gm .sb-log .grid b{display:block;font-size:20px}
+.gm .sb-mgr{background:#ebe8f7;border-radius:12px;padding:10px;font-size:16px;margin:8px 0}
+@media (max-width:400px){.gm .sb-log .grid{grid-template-columns:repeat(2,1fr)}.gm .sb-hero p{max-width:60%}}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-run" hidden>
+  <header class="sb-top" id="sb-top"></header>
+  <div class="scroll sb-desk" id="sb-desk"></div>
+</section>
+<section class="scr" id="s-log" hidden><div class="scroll" id="log-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'scam-busters',
+  exam: 'sbi-po',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    hi: ['Aspiran Indian government exams के लिए एक study app है.', 'इस exam की prep जल्द Aspiran पर आ रही है.', 'शुरू करना free है.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Scam Busters', examShort: 'SBI PO', examBody: 'the State Bank of India (SBI) or any bank',
+    tagline: 'Your first week on a bank\'s fraud desk. The scammers did not take the week off.',
+    introLede: 'Welcome to the fraud response desk of Tarang Bank, a bank that exists only in this game. Money is about to leave customers\' accounts. Sort the inbox, spot the broken English that links each scam, solve the puzzle board to find the mule account, and freeze the transfer in time. Then call the customer with the right advice.',
+    pickRole: 'Your desk', role_fa: 'Fraud analyst', role_fa_d: 'Stop transfers in time',
+    role_cs: 'Customer helpline', role_cs_d: 'Talk customers through it', role_br: 'Branch officer', role_br_d: 'Safe banking at the counter',
+    pickDiff: 'Pick a difficulty', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'More time, hints, gentler puzzles', diffd_normal: 'A normal week on the desk', diffd_hard: 'Less time, tougher puzzles, bonus points',
+    lvl: 'Shift {n} of {t}',
+    s1: 'Monday: The KYC wave', s1d: 'Hundreds of "update your KYC" messages went out overnight. Start with the inbox, then take the cases.',
+    s2: 'Tuesday: Prize flood', s2d: 'Apparently the whole town won a car. None of them entered a draw.',
+    s3: 'Wednesday: Festival sale', s3d: 'Everyone is buying and selling online. The QR codes are flying.',
+    s4: 'Thursday: The mule network', s4d: 'Today you follow the money to the accounts that move it. Puzzle boards ready.',
+    savedM: 'Money saved', tip: 'Hotline tip', tipWait: 'Tip charging', tipUsed: 'The hotline team solved this step for you.',
+    inboxK: 'Inbox', inboxT: 'Sort the alerts', inboxD: 'Customers forwarded these. Is each one a genuine bank alert, or a scam?',
+    genuine: 'Genuine', scam: 'Scam', triOk: 'Right.', triNo: 'Not quite.',
+    triScamWhy: 'It asks for a secret, a fee, a PIN, a click or a hurry.', triRealWhy: 'It only informs, asks for nothing secret, and points to the official app, the branch or your card.',
+    openCase: 'Open the first case', table: 'Table', ringAria: 'Six seats around a table. {a} is at the top.',
+    sc_anchor: '{a} sits at the top seat.', sc_r1: '{a} sits immediately to the right of {b}.', sc_l1: '{a} sits immediately to the left of {b}.',
+    sc_opp: '{a} sits opposite {b}.', sc_nx: '{a} sits next to {b}.', sc_r2: '{a} sits second to the right of {b}.', sc_l2: '{a} sits second to the left of {b}.', sc_nn: '{a} does not sit next to {b}.',
+    caseK: 'Case {i} of {n}', caseT: '{x} leaving {n}\'s account', safeM: 'Still safe', holding: 'held for checks', leaving: 'leaving now',
+    st1: '1. Spot the error', st1d: 'This gang uses the same broken English in every message. Tap the part with the grammar error to link the case.',
+    sample: 'Sample scam message, kept in English as the exam tests it. Links and numbers removed.',
+    hint1: 'Hint: {r}',
+    r_sv: 'The verb must agree with its subject in number.', r_imp: 'After "please" in a request, use the base verb.', r_modal: 'After a modal (will, must, can, should), use the base verb without "to".',
+    r_pass: 'A passive needs "be" plus the past participle.', r_art_an: 'Use "an" before a vowel sound.', r_art_few: '"A few" means some; "few" alone means almost none.',
+    r_idiom: 'The phrase is "in advance".', r_inf: 'After "to", use the base verb.', r_prep: 'Use "for" with a length of time and "since" with a starting point.',
+    r_pron: 'After a preposition, use the object pronoun ("us", "him").', r_adj: 'Use the past participle "delayed" to describe the courier.',
+    r_plur: 'After a number above one, the noun is plural.', r_comp: 'Don\'t add "more" to a comparative that already ends in -er.', r_neg: 'Avoid a double negative: "don\'t tell anybody".',
+    fix: 'Fix', tellL: 'Warning sign',
+    st2: '2. Trace the mule account', seatD: 'Six accounts in a ring transfer, drawn as six people at a round table, all facing the centre. A person\'s right is the next seat anticlockwise.',
+    seatQ_opp: 'The mule account belongs to whoever sits opposite {x}. Who is it?', seatQ_r1: 'The mule account belongs to whoever sits immediately to the right of {x}. Who is it?', seatQ_l1: 'The mule account belongs to whoever sits immediately to the left of {x}. Who is it?',
+    hint2: 'Hint: start from the top seat and place the people the clues tie to it.',
+    relD: 'The account holder answers security questions about the family. Work out the relation to unlock the record.', seatA: 'The mule account is {a}\'s.',
+    st3: '3. Freeze the transfer', st3d: 'The mule account is traced. Freeze it now.', freeze: 'Freeze',
+    fzK: 'Transfer frozen', fzLost: 'The money left before the freeze. {n} will need to report it fast.', fzFull: 'All {x} saved for {n}.', fzPart: '{x} of {y} saved for {n}.',
+    q1: 'Desk lead Farah slides you a chai without looking up.', q2: 'Somewhere, a scammer refreshes an empty account.', q3: 'The desk printer prints "FROZEN" with real enthusiasm.',
+    q4: 'The team marks the case on the board with a satisfying click.', q5: 'Farah nods. From Farah, that is a parade.',
+    callCust: 'Call {n}', advK: 'On the phone with {n}: what do you advise?',
+    tut1: 'Tap the part of the message with the grammar error.',
+    briefTitle: 'End of the shift', briefSub: 'Shift {n}', brSaved: 'Saved', brPct: 'Share saved', brRight: 'Right answers', brTri: 'Inbox right',
+    briefQ: 'Desk lead\'s quick question', nextShift: 'Next shift', toFinal: 'Hand over the desk',
+    lead: 'Farah, desk lead', mg_good: '"Clean work. The board looks like a wall of padlocks."', mg_mid: '"Good saves. Find the error faster and the freeze comes sooner."', mg_bad: '"Tough shift. The puzzles get easier once you sketch the seats."',
+    adText: 'Reasoning puzzles, English and banking awareness in short daily sets.', adCta: 'Tell me when SBI PO prep opens',
+    endKicker: 'The week is done', shareLine: 'I ran a bank fraud desk in Scam Busters, saved {p}% of the money and got {g}. Your turn:',
+    g_Ap: 'Desk legend', g_A: 'Sharp eyes', g_B: 'Solid saves', g_C: 'Learning the tricks', g_D: 'The scammers had a good week',
+    wonLine: 'Most of the money stayed where it belongs. Farah almost smiled.', lostLine: 'A lot slipped away this week, but every case taught a sign to watch for. Try again: the puzzles get quicker.',
+    st_saved: 'Money saved', st_cases: 'Cases with money saved', st_right: 'Right answers (errors, puzzles)', st_tri: 'Inbox alerts sorted right', st_adv: 'Advice calls right',
+    estNote: 'Practice estimate only.', voteThanks: 'Thanks. We count every vote for {r}.',
+    keyHint: 'Keys: A to D pick a message part, 1 to 4 pick an answer, F to freeze, H for a hotline tip, G or S to sort the inbox.',
+    mix: 'The puzzles and questions follow the SBI PO syllabus: reasoning, English and banking awareness.'
+  },
+  hi: {
+    title: 'Scam Busters', examShort: 'SBI PO', examBody: 'State Bank of India (SBI) या किसी bank',
+    tagline: 'Bank के fraud desk पर आपका पहला हफ़्ता. Scammers ने छुट्टी नहीं ली.',
+    introLede: 'Tarang Bank के fraud response desk पर स्वागत है, ये bank सिर्फ इस game में है. Customers के accounts से पैसा निकलने वाला है. Inbox छाँटो, हर scam को जोड़ने वाली टूटी English पकड़ो, puzzle board से mule account ढूँढो, और समय पर transfer freeze करो. फिर customer को call करके सही advice दो.',
+    pickRole: 'आपकी desk', role_fa: 'Fraud analyst', role_fa_d: 'समय पर transfer रोको',
+    role_cs: 'Customer helpline', role_cs_d: 'Customers को समझाओ', role_br: 'Branch officer', role_br_d: 'Counter पर safe banking',
+    pickDiff: 'Difficulty चुनो', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'ज़्यादा time, hints, आसान puzzles', diffd_normal: 'Desk का normal हफ़्ता', diffd_hard: 'कम time, कठिन puzzles, bonus points',
+    lvl: 'Shift {n} / {t}',
+    s1: 'Monday: KYC की लहर', s1d: 'रात भर में सैकड़ों "KYC update करो" messages गए. पहले inbox, फिर cases.',
+    s2: 'Tuesday: Prize की बाढ़', s2d: 'लगता है पूरे शहर ने car जीत ली. किसी ने draw में हिस्सा ही नहीं लिया था.',
+    s3: 'Wednesday: Festival sale', s3d: 'सब online खरीद-बेच रहे हैं. QR codes उड़ रहे हैं.',
+    s4: 'Thursday: Mule network', s4d: 'आज पैसे के पीछे-पीछे उन accounts तक जाना है जो उसे घुमाते हैं. Puzzle boards तैयार.',
+    savedM: 'बचाया पैसा', tip: 'Hotline tip', tipWait: 'Tip charge हो रहा', tipUsed: 'Hotline team ने ये step आपके लिए हल कर दिया.',
+    inboxK: 'Inbox', inboxT: 'Alerts छाँटो', inboxD: 'Customers ने ये forward किए. हर एक असली bank alert है या scam?',
+    genuine: 'असली', scam: 'Scam', triOk: 'सही.', triNo: 'नहीं.',
+    triScamWhy: 'ये कोई secret, fee, PIN, click या जल्दी माँगता है.', triRealWhy: 'ये सिर्फ जानकारी देता है, कोई secret नहीं माँगता, और official app, branch या card की तरफ भेजता है.',
+    openCase: 'पहला case खोलो', table: 'Table', ringAria: 'Table के चारों ओर छह seats. {a} सबसे ऊपर है.',
+    sc_anchor: '{a} सबसे ऊपर वाली seat पर है.', sc_r1: '{a}, {b} के ठीक दाएँ बैठा है.', sc_l1: '{a}, {b} के ठीक बाएँ बैठा है.',
+    sc_opp: '{a}, {b} के सामने बैठा है.', sc_nx: '{a}, {b} के बगल में बैठा है.', sc_r2: '{a}, {b} के दाएँ से दूसरे स्थान पर है.', sc_l2: '{a}, {b} के बाएँ से दूसरे स्थान पर है.', sc_nn: '{a}, {b} के बगल में नहीं बैठा.',
+    caseK: 'Case {i} / {n}', caseT: '{n} के account से {x} निकल रहे हैं', safeM: 'अभी सुरक्षित', holding: 'checks के लिए रुका है', leaving: 'निकल रहा है',
+    st1: '1. Error पकड़ो', st1d: 'ये gang हर message में वही टूटी English लिखता है. Grammar error वाले हिस्से पर tap करके case जोड़ो.',
+    sample: 'Sample scam message, English में ही, जैसा exam में आता है. Links और numbers हटा दिए हैं.',
+    hint1: 'Hint: {r}',
+    r_sv: 'Verb का number subject से match होना चाहिए.', r_imp: 'Request में "please" के बाद verb की base form आती है.', r_modal: 'Modal (will, must, can, should) के बाद बिना "to" के base verb आता है.',
+    r_pass: 'Passive में "be" के साथ past participle आता है.', r_art_an: 'Vowel sound से पहले "an" आता है.', r_art_few: '"A few" का मतलब कुछ; अकेले "few" का मतलब लगभग नहीं.',
+    r_idiom: 'सही phrase "in advance" है.', r_inf: '"to" के बाद base verb आता है.', r_prep: 'समय की अवधि के साथ "for", शुरुआत के point के साथ "since".',
+    r_pron: 'Preposition के बाद object pronoun ("us", "him") आता है.', r_adj: 'Courier के लिए past participle "delayed" आएगा.',
+    r_plur: 'एक से ज़्यादा number के बाद noun plural होता है.', r_comp: '-er वाले comparative के साथ "more" नहीं लगता.', r_neg: 'Double negative से बचो: "don\'t tell anybody".',
+    fix: 'सही रूप', tellL: 'Warning sign',
+    st2: '2. Mule account ढूँढो', seatD: 'Ring transfer में छह accounts, जैसे round table पर छह लोग, सबका मुँह centre की तरफ. किसी का दायाँ यानी anticlockwise अगली seat.',
+    seatQ_opp: 'Mule account उसका है जो {x} के सामने बैठा है. कौन है?', seatQ_r1: 'Mule account उसका है जो {x} के ठीक दाएँ बैठा है. कौन है?', seatQ_l1: 'Mule account उसका है जो {x} के ठीक बाएँ बैठा है. कौन है?',
+    hint2: 'Hint: ऊपर वाली seat से शुरू करो और उससे जुड़े clues वाले लोगों को पहले बिठाओ.',
+    relD: 'Account holder परिवार के बारे में security सवालों के जवाब दे रहा है. Record खोलने के लिए रिश्ता बताओ.', seatA: 'Mule account {a} का है.',
+    st3: '3. Transfer freeze करो', st3d: 'Mule account मिल गया. अभी freeze करो.', freeze: 'Freeze',
+    fzK: 'Transfer freeze', fzLost: 'Freeze से पहले पैसा निकल गया. {n} को जल्दी report करनी होगी.', fzFull: '{n} के पूरे {x} बच गए.', fzPart: '{n} के {y} में से {x} बचे.',
+    q1: 'Desk lead Farah बिना ऊपर देखे आपकी तरफ chai खिसका देती है.', q2: 'कहीं एक scammer खाली account बार-बार refresh कर रहा है.', q3: 'Desk का printer पूरे जोश से "FROZEN" छापता है.',
+    q4: 'Team board पर case mark करती है, एक बढ़िया सी click के साथ.', q5: 'Farah सिर हिलाती है. Farah के लिए ये parade के बराबर है.',
+    callCust: '{n} को call करो', advK: '{n} से phone पर बात: क्या advice दोगे?',
+    tut1: 'Message के grammar error वाले हिस्से पर tap करो.',
+    briefTitle: 'Shift खत्म', briefSub: 'Shift {n}', brSaved: 'बचाया', brPct: 'कितना बचा', brRight: 'सही जवाब', brTri: 'Inbox सही',
+    briefQ: 'Desk lead का छोटा सवाल', nextShift: 'अगली shift', toFinal: 'Desk सौंप दो',
+    lead: 'Farah, desk lead', mg_good: '"बढ़िया काम. Board पर बस तालों की दीवार दिख रही है."', mg_mid: '"अच्छे saves. Error जल्दी पकड़ो तो freeze भी जल्दी होगा."', mg_bad: '"मुश्किल shift. Seats की sketch बना लो, puzzles आसान लगेंगे."',
+    adText: 'Reasoning puzzles, English और banking awareness, रोज़ के छोटे sets में.', adCta: 'SBI PO की prep शुरू हो तो बताना',
+    endKicker: 'हफ़्ता पूरा', shareLine: 'मैंने Scam Busters में bank का fraud desk चलाया, {p}% पैसा बचाया और {g} grade मिला. अब आपकी बारी:',
+    g_Ap: 'Desk legend', g_A: 'तेज़ नज़र', g_B: 'पक्के saves', g_C: 'Tricks सीख रहे हैं', g_D: 'Scammers का अच्छा हफ़्ता रहा',
+    wonLine: 'ज़्यादातर पैसा अपनी जगह पर रहा. Farah लगभग मुस्कुरा दी.', lostLine: 'इस हफ़्ते काफ़ी पैसा निकल गया, पर हर case ने एक नया warning sign सिखाया. फिर से try करो: puzzles जल्दी होने लगेंगे.',
+    st_saved: 'बचाया पैसा', st_cases: 'जिन cases में पैसा बचा', st_right: 'सही जवाब (errors, puzzles)', st_tri: 'Inbox alerts सही छाँटे', st_adv: 'सही advice calls',
+    estNote: 'सिर्फ practice का अंदाज़ा.', voteThanks: 'शुक्रिया. {r} के लिए हर vote गिना जाता है.',
+    keyHint: 'Keys: A से D message का हिस्सा, 1 से 4 जवाब, F freeze, H hotline tip, G या S inbox छाँटने के लिए.',
+    mix: 'Puzzles और सवाल SBI PO syllabus पर हैं: reasoning, English और banking awareness.'
+  }
+};
+
+/* ===== Content: awareness questions, fake-message fragments, puzzles, advice ===== */
+const S_E = 'SBI: Probationary Officers advertisement CRPD/PO/2026-27/09 (via a summary)', S_R = 'RBI: Monetary Policy Statement, 4 December 2026',
+  S_DI = 'DICGC (Wikipedia)', S_NE = 'NEFT (Wikipedia)', S_UP = 'UPI (Wikipedia)', S_MP = 'Monetary Policy Committee, India (Wikipedia)',
+  S_BI = 'Banking in India (Wikipedia)', S_PB = 'Payments bank (Wikipedia)', S_NP = 'NPCI (Wikipedia)', S_RB = 'Reserve Bank of India (Wikipedia)',
+  S_BW = 'RBI Ombudsman: BE(A)WARE booklet on frauds', S_LL = 'RBI circular on customer liability in unauthorised electronic transactions (6 July 2017)',
+  S_CC = 'National Cybercrime Reporting Portal (Wikipedia)', S_PH = 'Phishing (Wikipedia)', S_MM = 'Money mule (Wikipedia)', S_EN = 'English usage (written for this game)';
+function R(id, lv, s, qe, qh, ae, ah, fe, fh) {
+  return { id, lv, s, q: { en: qe, hi: qh }, a: ae.map((x, i) => ({ en: x, hi: ah ? ah[i] : x })), f: { en: fe, hi: fh } };
+}
+/* Debrief questions: the exam and banking awareness */
+const RECALL = [
+  R('e1', 1, S_E, 'How many questions are in the SBI PO Prelims?', 'SBI PO Prelims में कितने सवाल होते हैं?', ['100', '150', '200'], null, 'Prelims: 100 objective questions in one hour.', 'Prelims: एक घंटे में 100 objective सवाल.'),
+  R('e2', 1, S_E, 'Which sections are in the SBI PO Prelims?', 'SBI PO Prelims में कौन से sections हैं?', ['English, Quant, Reasoning', 'English, GA, Computer', 'Quant, GA, Reasoning'], null, 'Prelims has English Language, Quantitative Aptitude and Reasoning Ability.', 'Prelims में English Language, Quantitative Aptitude और Reasoning Ability हैं.'),
+  R('e3', 2, S_E, 'A wrong answer in the objective tests costs...', 'Objective tests में गलत जवाब पर कटता है...', ['A quarter of its marks', 'Half of its marks', 'Nothing'], ['उसके marks का एक-चौथाई', 'उसके marks का आधा', 'कुछ नहीं'], 'One-quarter of the question\'s marks is deducted for a wrong answer; a blank costs nothing.', 'गलत जवाब पर उस सवाल के marks का एक-चौथाई कटता है; खाली छोड़ने पर कुछ नहीं.'),
+  R('e4', 2, S_E, 'Phase III of SBI PO includes...', 'SBI PO के Phase III में क्या है?', ['Psychometric test, group exercise, interview', 'Typing test and interview', 'Only a group discussion'], ['Psychometric test, group exercise, interview', 'Typing test और interview', 'सिर्फ group discussion'], 'Phase III has a psychometric test, a group exercise and a personal interview.', 'Phase III में psychometric test, group exercise और personal interview हैं.'),
+  R('e5', 1, S_E, 'Age limit for SBI PO 2026?', 'SBI PO 2026 की age limit?', ['21 to 30 years', '20 to 28 years', '18 to 32 years'], ['21 से 30 साल', '20 से 28 साल', '18 से 32 साल'], 'Candidates must be 21 to 30, with relaxation under Government of India rules.', 'Age 21 से 30 साल, Government of India rules के हिसाब से छूट.'),
+  R('e6', 3, S_E, 'Do Prelims marks count in the final merit list?', 'क्या Prelims के marks final merit में जुड़ते हैं?', ['No', 'Yes, a quarter', 'Yes, all of them'], ['नहीं', 'हाँ, एक-चौथाई', 'हाँ, पूरे'], 'Prelims only shortlists; the final merit uses Mains and Phase III.', 'Prelims सिर्फ shortlist करता है; final merit Mains और Phase III से बनती है.'),
+  R('e7', 3, S_E, 'Final merit weight of Mains to Phase III?', 'Final merit में Mains और Phase III का weight?', ['75 : 25', '80 : 20', '50 : 50'], null, 'Mains marks are scaled to 75 and Phase III to 25.', 'Mains marks 75 पर और Phase III 25 पर scale होते हैं.'),
+  R('b1', 1, S_R, 'Repo rate as of the 4 December 2026 policy?', '4 December 2026 की policy के हिसाब से repo rate?', ['6.00%', '5.50%', '6.50%'], null, 'As of 4 December 2026 the repo rate is 6.00%, after a 50 basis point rise.', '4 December 2026 को repo rate 6.00% हुआ, 50 basis points बढ़कर.'),
+  R('b5', 1, S_MP, 'Who chairs the Monetary Policy Committee?', 'Monetary Policy Committee का chair कौन है?', ['The RBI Governor', 'The Finance Minister', 'The Prime Minister'], ['RBI Governor', 'Finance Minister', 'Prime Minister'], 'The RBI Governor chairs the MPC.', 'RBI Governor MPC के chair होते हैं.'),
+  R('b6', 2, S_MP, 'How many members does the MPC have?', 'MPC में कितने members हैं?', ['6', '5', '7'], null, 'The MPC has six members, three of them from the RBI.', 'MPC में 6 members हैं, जिनमें 3 RBI से.'),
+  R('b9', 1, S_DI, 'DICGC insures deposits up to how much per depositor per bank?', 'DICGC हर depositor को हर bank में कितने तक insure करता है?', ['₹5 lakh', '₹1 lakh', '₹10 lakh'], null, 'Deposit insurance covers up to ₹5 lakh per depositor per bank, since 4 February 2020.', '4 February 2020 से ₹5 lakh तक deposit insurance है, हर depositor हर bank.'),
+  R('b10', 2, S_DI, 'Before 4 February 2020, the DICGC cover was...', '4 February 2020 से पहले DICGC cover था...', ['₹1 lakh', '₹50,000', '₹2 lakh'], null, 'The cover rose from ₹1 lakh to ₹5 lakh on 4 February 2020.', 'Cover 4 February 2020 को ₹1 lakh से ₹5 lakh हुआ.'),
+  R('b13', 1, S_DI, 'Who pays the deposit insurance premium?', 'Deposit insurance premium कौन भरता है?', ['The insured bank', 'The depositor', 'The state government'], ['Insured bank', 'Depositor', 'State government'], 'Banks pay the premium; depositors pay nothing for the cover.', 'Premium bank भरता है; depositor कुछ नहीं देता.'),
+  R('b14', 1, S_NE, 'NEFT has worked round the clock since...', 'NEFT 24x7 कब से चलता है?', ['December 2019', 'April 2016', 'January 2021'], null, 'NEFT has been available 24x7 since 16 December 2019.', 'NEFT 16 December 2019 से 24x7 है.'),
+  R('b15', 2, S_NE, 'NEFT has a minimum or maximum amount of...', 'NEFT में minimum या maximum amount...', ['Neither', 'Minimum ₹2 lakh', 'Maximum ₹1 crore'], ['कोई नहीं', 'Minimum ₹2 lakh', 'Maximum ₹1 crore'], 'NEFT has no minimum and no maximum amount.', 'NEFT में कोई minimum या maximum नहीं है.'),
+  R('b16', 2, S_NE, 'Who runs NEFT?', 'NEFT कौन चलाता है?', ['The RBI', 'NPCI', 'SEBI'], ['RBI', 'NPCI', 'SEBI'], 'NEFT is run by the RBI; IDRBT set it up.', 'NEFT RBI चलाता है; IDRBT ने इसे बनाया.'),
+  R('b18', 1, S_UP, 'Who developed UPI?', 'UPI किसने बनाया?', ['NPCI', 'The RBI', 'SEBI'], ['NPCI', 'RBI', 'SEBI'], 'UPI was developed by NPCI and is regulated by the RBI.', 'UPI NPCI ने बनाया; RBI इसे regulate करता है.'),
+  R('b19', 2, S_UP, 'The UPI pilot started on...', 'UPI pilot कब शुरू हुआ?', ['11 April 2016', '15 August 2014', '1 July 2017'], null, 'The UPI pilot began on 11 April 2016 in Mumbai with 21 banks.', 'UPI pilot 11 April 2016 को Mumbai में 21 banks के साथ शुरू हुआ.'),
+  R('b20', 1, S_UP, 'Another name for a UPI ID is...', 'UPI ID का दूसरा नाम...', ['VPA', 'IFSC', 'MICR'], null, 'A UPI ID is a Virtual Payment Address (VPA).', 'UPI ID को Virtual Payment Address (VPA) कहते हैं.'),
+  R('b21', 2, S_NP, 'NPCI was promoted by...', 'NPCI को किसने promote किया?', ['The RBI and IBA', 'SEBI and the RBI', 'NABARD and SIDBI'], ['RBI और IBA', 'SEBI और RBI', 'NABARD और SIDBI'], 'NPCI was promoted by the RBI and the Indian Banks\' Association.', 'NPCI को RBI और Indian Banks\' Association ने promote किया.'),
+  R('b22', 2, S_NP, 'NPCI was founded in...', 'NPCI कब बना?', ['2008', '2016', '1999'], null, 'NPCI was founded in December 2008.', 'NPCI December 2008 में बना.'),
+  R('b23', 1, S_NP, 'Which of these is run by NPCI?', 'इनमें से कौन NPCI चलाता है?', ['RuPay', 'NEFT', 'RTGS'], null, 'RuPay, IMPS, UPI, NACH, AePS and BBPS are NPCI products.', 'RuPay, IMPS, UPI, NACH, AePS और BBPS NPCI के products हैं.'),
+  R('b25', 1, S_BI, 'Fourteen major banks were nationalised in...', '14 बड़े banks का nationalisation कब हुआ?', ['July 1969', 'January 1949', 'April 1980'], null, 'Fourteen major banks were nationalised from midnight of 19 July 1969.', '19 July 1969 की आधी रात से 14 बड़े banks nationalise हुए.'),
+  R('b27', 1, S_BI, 'The Banking Regulation Act was passed in...', 'Banking Regulation Act कब पास हुआ?', ['1949', '1935', '1969'], null, 'The Banking Regulation Act, 1949 lets the RBI regulate and inspect banks.', 'Banking Regulation Act, 1949 RBI को banks regulate करने की ताकत देता है.'),
+  R('b29', 2, S_PB, 'A payments bank can hold up to how much per customer?', 'Payments bank एक customer का कितना तक रख सकता है?', ['₹2 lakh', '₹1 lakh', '₹5 lakh'], null, 'Payments banks can hold up to ₹2 lakh per customer (it started at ₹1 lakh).', 'Payments bank हर customer का ₹2 lakh तक रख सकता है (पहले ₹1 lakh था).'),
+  R('b30', 1, S_PB, 'Can a payments bank give loans?', 'क्या payments bank loan दे सकता है?', ['No', 'Yes, up to ₹1 lakh', 'Only gold loans'], ['नहीं', 'हाँ, ₹1 lakh तक', 'सिर्फ gold loan'], 'Payments banks cannot lend or issue credit cards.', 'Payments bank न loan दे सकता है, न credit card.'),
+  R('b31', 3, S_PB, 'Which committee recommended payments banks?', 'Payments banks की सिफारिश किस committee ने की?', ['Nachiket Mor', 'Narasimham', 'Hilton Young'], null, 'The Nachiket Mor committee recommended payments banks in its January 2014 report.', 'Nachiket Mor committee ने January 2014 की report में payments banks की सिफारिश की.'),
+  R('b34', 1, S_RB, 'The RBI was established on...', 'RBI कब बना?', ['1 April 1935', '1 January 1949', '15 August 1947'], null, 'The RBI was set up on 1 April 1935.', 'RBI 1 April 1935 को बना.'),
+  R('b36', 1, S_RB, 'Where is the RBI headquartered?', 'RBI का headquarters कहाँ है?', ['Mumbai', 'New Delhi', 'Kolkata'], null, 'The RBI\'s headquarters is in Mumbai.', 'RBI का headquarters Mumbai में है.'),
+];
+/* Customer advice (one per case, as a recall power-up) */
+const ADV = [
+  R('a1', 1, S_BW, 'A caller says he is from the bank and asks for the OTP. What do you tell the customer?', 'Caller खुद को bank वाला बताकर OTP माँग रहा है. Customer को क्या बोलें?', ['Never share it; hang up', 'Share only the first half', 'Share it if he knows your name'], ['कभी share मत करो; call काट दो', 'सिर्फ आधा OTP बता दो', 'नाम पता हो तो बता दो'], 'No bank or genuine company asks for your OTP, PIN, CVV or password.', 'कोई bank या असली company आपका OTP, PIN, CVV या password नहीं माँगती.'),
+  R('a2', 1, S_BW, 'A buyer sends a QR code to "pay" for an old phone. Your advice?', 'Buyer पुराने phone की "payment" के लिए QR code भेज रहा है. आपकी advice?', ['Don\'t scan it: scanning is for paying', 'Scan it twice to be sure', 'Scan it and enter the PIN'], ['Scan मत करो: scan करना pay करने के लिए होता है', 'पक्का करने के लिए दो बार scan करो', 'Scan करके PIN डाल दो'], 'You never scan a QR code or enter a PIN to receive money.', 'पैसे लेने के लिए कभी QR scan या PIN डालने की ज़रूरत नहीं होती.'),
+  R('a3', 2, S_LL, 'A third party took money, and neither bank nor customer was at fault. For zero liability, the customer should report within...', 'किसी third party ने पैसे निकाले, न bank की गलती न customer की. Zero liability के लिए customer कितने दिन में report करे?', ['3 working days', '30 days', '6 months'], ['3 working days', '30 दिन', '6 महीने'], 'Under RBI\'s 2017 rules, reporting a third-party breach within 3 working days means zero customer liability.', 'RBI के 2017 rules में third-party breach 3 working days में report हो तो customer की liability zero है.'),
+  R('a4', 2, S_LL, 'The same case is reported in 4 to 7 working days. The customer\'s liability is...', 'वही case 4 से 7 working days में report हुआ. Customer की liability?', ['Limited, with a cap', 'Always zero', 'The full amount'], ['Limited, एक cap के साथ', 'हमेशा zero', 'पूरी रकम'], 'Reports in 4 to 7 working days bring limited liability: the lower of the amount or a cap of ₹5,000 to ₹25,000, by account type.', '4 से 7 working days में report पर liability limited है: रकम या ₹5,000 से ₹25,000 का cap (account type के हिसाब से), जो कम हो.'),
+  R('a5', 3, S_LL, 'After the report, the bank should credit (shadow-reverse) the disputed amount within...', 'Report के बाद bank को disputed amount कितने working days में credit (shadow reversal) करना चाहिए?', ['10 working days', '30 working days', '90 working days'], null, 'Banks should credit the disputed amount within 10 working days of the customer\'s report.', 'Bank को customer की report के 10 working days में disputed amount credit करना चाहिए.'),
+  R('a6', 3, S_LL, 'Within how many days should the bank resolve the complaint?', 'Bank को complaint कितने दिन में resolve करनी चाहिए?', ['90 days', '10 days', '365 days'], ['90 दिन', '10 दिन', '365 दिन'], 'The complaint should be resolved and liability settled within 90 days of the report.', 'Report के 90 दिन में complaint resolve होकर liability तय होनी चाहिए.'),
+  R('a7', 1, S_CC, 'Which national helpline takes reports of cyber financial fraud?', 'Cyber financial fraud की report के लिए national helpline कौन सी है?', ['1930', '9130', '1390'], null, 'Cyber financial fraud can be reported on helpline 1930 or at cybercrime.gov.in.', 'Cyber financial fraud की report helpline 1930 या cybercrime.gov.in पर कर सकते हैं.'),
+  R('a8', 1, S_CC, 'Where can cyber fraud be reported online in India?', 'India में cyber fraud की online report कहाँ होती है?', ['cybercrime.gov.in', 'A social media post', 'The fraudster\'s own app'], ['cybercrime.gov.in', 'Social media post में', 'Fraudster के app में'], 'The National Cybercrime Reporting Portal is at cybercrime.gov.in.', 'National Cybercrime Reporting Portal का पता cybercrime.gov.in है.'),
+  R('a9', 2, S_MM, 'Someone offers a commission for moving payments through the customer\'s account. That would make the customer...', 'कोई customer के account से payments घुमाने का commission offer कर रहा है. इससे customer बनेगा...', ['A money mule, at risk of prosecution', 'A small investor', 'A bank agent'], ['Money mule, जिस पर case हो सकता है', 'छोटा investor', 'Bank agent'], 'A money mule moves money for others through their own account and can be prosecuted, even if recruited through a job ad.', 'Money mule अपने account से दूसरों का पैसा घुमाता है और उस पर case हो सकता है, भले ही job ad से फँसा हो.'),
+  R('a10', 1, S_BW, 'The customer\'s SIM suddenly stopped working for hours. First advice?', 'Customer का SIM अचानक घंटों से बंद है. पहली advice?', ['Check with the mobile operator', 'Wait a week', 'Buy a new phone'], ['Mobile operator से पता करो', 'एक हफ़्ता रुको', 'नया phone ले लो'], 'A SIM that suddenly stops working can be a SIM-swap fraud; check with your mobile operator.', 'अचानक बंद SIM, SIM-swap fraud हो सकता है; mobile operator से पता करें.'),
+  R('a11', 1, S_BW, 'The customer needs a helpline number. Where should it come from?', 'Customer को helpline number चाहिए. कहाँ से लें?', ['The official website or app', 'The first search result', 'A forwarded message'], ['Official website या app से', 'पहले search result से', 'Forward हुए message से'], 'Helpline numbers found through search engines can be fake; take them from the official website.', 'Search engine पर मिले helpline numbers fake हो सकते हैं; official website से लें.'),
+  R('a12', 2, S_BW, 'A caller asks the customer to install a screen-sharing app. Advice?', 'Caller screen-sharing app install करने को कह रहा है. Advice?', ['Don\'t install it', 'Install it but stay quiet', 'Install it on a friend\'s phone'], ['Install मत करो', 'Install करो पर चुप रहो', 'Dost के phone पर install करो'], 'Screen-sharing apps let a fraudster see your OTPs and passwords; don\'t install one on a stranger\'s request.', 'Screen-sharing app से fraudster आपके OTP और password देख सकता है; अनजान के कहने पर install न करें.'),
+  R('a13', 1, S_BW, 'A message says the customer won a lottery and must pay a fee first. Advice?', 'Message कहता है lottery जीती, पहले fee भरो. Advice?', ['Don\'t pay; it\'s a fraud', 'Pay half the fee', 'Pay and ask for a receipt'], ['Pay मत करो; ये fraud है', 'आधी fee भर दो', 'Pay करके receipt माँगो'], 'A lottery or prize that asks you to pay first is a fraud; don\'t pay.', 'जो lottery या prize पहले पैसे माँगे, वो fraud है; pay न करें.'),
+  R('a14', 2, S_BW, 'A loan app offers money without checking any documents. Advice?', 'Loan app बिना documents check किए पैसे offer कर रहा है. Advice?', ['Stay away: genuine lenders check documents', 'Apply quickly', 'Share contacts to speed it up'], ['दूर रहो: असली lender documents check करते हैं', 'जल्दी apply करो', 'Contacts share करके जल्दी करवाओ'], 'Genuine lenders never offer money without verifying documents.', 'असली lender documents verify किए बिना पैसे offer नहीं करते.'),
+  R('a15', 2, S_BW, 'Phone battery low at the station; a stranger\'s kiosk offers a free cable. Advice?', 'Station पर battery low है; अनजान kiosk free cable दे रहा है. Advice?', ['Avoid public charging ports and unknown cables', 'Use it, it\'s free', 'Use it with the screen off'], ['Public charging ports और अनजान cables से बचो', 'Free है, use करो', 'Screen बंद करके use करो'], 'Avoid public charging ports and unknown cables; they can be used to steal data (juice jacking).', 'Public charging ports और अनजान cables से बचें; इनसे data चोरी हो सकता है (juice jacking).'),
+  R('a16', 1, S_BW, 'A message with an unknown link says "Update KYC now". Advice?', 'अनजान link वाला message कहता है "अभी KYC update करो". Advice?', ['Don\'t click; delete it', 'Click once to check', 'Forward it to friends'], ['Click मत करो; delete करो', 'Check करने के लिए एक बार click करो', 'Dosto को forward करो'], 'Don\'t click links in messages from unknown senders; delete them.', 'अनजान sender के message के links पर click न करें; delete करें.'),
+  R('a17', 2, S_PH, 'A scam done through a phone call is called...', 'Phone call से होने वाले scam को कहते हैं...', ['Vishing', 'Smishing', 'Skimming'], null, 'Phishing by voice call is called vishing; by SMS, smishing.', 'Voice call से phishing को vishing कहते हैं; SMS से हो तो smishing.'),
+  R('a18', 2, S_PH, 'A scam done through an SMS is called...', 'SMS से होने वाले scam को कहते हैं...', ['Smishing', 'Vishing', 'Spooling'], null, 'Phishing through SMS text messages is called smishing.', 'SMS text से phishing को smishing कहते हैं.'),
+  R('a19', 1, S_PH, 'A message pushes the customer to act "right now or lose the account". That pressure is...', 'Message कहता है "अभी करो वरना account गया". ये pressure है...', ['A common sign of phishing', 'Normal bank practice', 'A court notice'], ['Phishing का आम sign', 'Bank का normal तरीका', 'Court का notice'], 'Creating a sense of urgency is a common sign of phishing.', 'जल्दी का दबाव बनाना phishing का आम sign है.'),
+  R('a20', 3, S_LL, 'If the loss happened because the customer shared their PIN, who bears it until the customer reports?', 'अगर loss customer के PIN share करने से हुआ, तो report होने तक loss कौन उठाएगा?', ['The customer', 'The bank', 'Nobody'], ['Customer', 'Bank', 'कोई नहीं'], 'Where the loss is due to the customer\'s negligence, such as sharing payment credentials, the customer bears it until they report it.', 'जब loss customer की लापरवाही से हो, जैसे payment credentials share करना, तो report तक loss customer का है.'),
+  R('a21', 2, S_BW, 'A "friend" with a new social media profile asks for money urgently. Advice?', 'नई social media profile वाला "dost" urgent पैसे माँग रहा है. Advice?', ['Call the friend on the number you already have', 'Send a small amount first', 'Ask for a selfie'], ['पुराने number पर dost को call करो', 'पहले थोड़े पैसे भेजो', 'Selfie माँग लो'], 'Fraudsters copy real profiles to ask for money; check with the person through a number you already know.', 'Fraudster असली profiles copy करके पैसे माँगते हैं; पहले से पता number पर बात करके check करें.')
+];
+/* Scam-message fragments for English error-spotting. They are sample texts with no links or numbers.
+   p: four parts, e: index of the part with the error, fix: corrected part, r: grammar rule key, tell: the scam warning sign */
+function M(id, p, e, fix, r, tell) { return { id, p, e, fix, r, tell }; }
+const MESSAGES = [
+  [ /* shift 1: KYC wave */
+    M('k1', ['Dear customer, your account', 'have been suspended', 'until you update', 'your KYC today.'], 1, 'has been suspended', 'sv', 'kyc'),
+    M('k2', ['Your KYC is expiring tonight,', 'so please shares', 'the OTP you receive', 'with our officer.'], 1, 'so please share', 'imp', 'otp'),
+    M('k3', ['To avoid the account block,', 'you must updated', 'your PAN details', 'in the next hour.'], 1, 'you must update', 'modal', 'kyc'),
+    M('k4', ['Our executive will call you', 'and you should told him', 'the code sent', 'to your phone.'], 1, 'and you should tell him', 'modal', 'otp'),
+    M('k5', ['Sir, this is a final reminder', 'that your debit card', 'will blocked today', 'if KYC is pending.'], 2, 'will be blocked today', 'pass', 'kyc'),
+    M('k6', ['Please install the support app', 'so our team can sees', 'your screen and', 'fix the KYC issue.'], 1, 'so our team can see', 'modal', 'screen'),
+    M('k7', ['Each of our customers', 'have to verify', 'the card number and CVV', 'before midnight.'], 1, 'has to verify', 'sv', 'cred'),
+    M('k8', ['Your mobile number will stop', 'working today unless', 'you sends the code', 'that we just shared.'], 2, 'you send the code', 'sv', 'sim'),
+    M('k9', ['We noticed a unusual login,', 'so please confirm', 'your net banking password', 'by replying here.'], 0, 'We noticed an unusual login,', 'art_an', 'cred')],
+  [ /* shift 2: prize flood */
+    M('p1', ['Congratulations! You has won', 'a car in our', 'lucky draw for', 'loyal customers.'], 0, 'Congratulations! You have won', 'sv', 'prize'),
+    M('p2', ['To claim your prize,', 'pay a small fee', 'for processing and', 'GST in advanced.'], 3, 'GST in advance.', 'idiom', 'prize'),
+    M('p3', ['You are selected for', 'a cash reward, but', 'you need to entering', 'your UPI PIN to receive it.'], 2, 'you need to enter', 'inf', 'pin'),
+    M('p4', ['Our lottery team', 'has tried to reach you', 'since three days', 'about your winnings.'], 2, 'for three days', 'prep', 'prize'),
+    M('p5', ['This offer is only', 'for few lucky people,', 'so act fast and', 'keep it secret.'], 1, 'for a few lucky people,', 'art_few', 'urgency'),
+    M('p6', ['The prize money', 'will be credit', 'to your account after', 'you approve the request.'], 1, 'will be credited', 'pass', 'pin'),
+    M('p7', ['Our records shows', 'that you won a', 'gift voucher worth', 'a big amount.'], 0, 'Our records show', 'sv', 'prize'),
+    M('p8', ['If you does not', 'claim the bonus now,', 'it will go to', 'another winner.'], 0, 'If you do not', 'sv', 'urgency'),
+    M('p9', ['Kindly do the needful', 'and send your', 'bank details to', 'we for the transfer.'], 3, 'us for the transfer.', 'pron', 'cred')],
+  [ /* shift 3: festival sale */
+    M('f1', ['I am interested in', 'buying your sofa', 'and I will sending', 'a QR code for payment.'], 2, 'and I will send', 'modal', 'qr'),
+    M('f2', ['Scan this code', 'to received the money', 'for the cycle', 'you listed online.'], 1, 'to receive the money', 'inf', 'qr'),
+    M('f3', ['The courier is delay', 'because the address', 'is incomplete, so', 'pay a small fee.'], 0, 'The courier is delayed', 'adj', 'link'),
+    M('f4', ['For a refund,', 'search for our helpline', 'and call whoever', 'answer first.'], 3, 'answers first.', 'sv', 'helpline'),
+    M('f5', ['The festival sale', 'ends in ten minute,', 'so share your card details', 'to book the deal.'], 1, 'ends in ten minutes,', 'plur', 'cred'),
+    M('f6', ['You can charge your phone', 'at any free kiosk', 'with the cable', 'we provides.'], 3, 'we provide.', 'sv', 'juice'),
+    M('f7', ['I am a army officer', 'posted far away,', 'so I will pay', 'through a QR code.'], 0, 'I am an army officer', 'art_an', 'qr'),
+    M('f8', ['Your refund are', 'ready, but you must', 'approve the request', 'in your UPI app.'], 0, 'Your refund is', 'sv', 'pin'),
+    M('f9', ['Our customer care', 'can help you more faster', 'if you share', 'your screen with us.'], 1, 'can help you faster', 'comp', 'screen')],
+  [ /* shift 4: mule network */
+    M('m1', ['Earn money at home', 'by letting us use', 'your bank account', 'for few transfers.'], 3, 'for a few transfers.', 'art_few', 'mule'),
+    M('m2', ['You will get commission', 'for every payment', 'that pass through', 'your account.'], 2, 'that passes through', 'sv', 'mule'),
+    M('m3', ['Instant loan approved!', 'No documents is needed,', 'just pay the', 'processing fee first.'], 1, 'No documents are needed,', 'sv', 'loan'),
+    M('m4', ['We are hiring', 'part-time agents who', 'can receives money', 'and forward it.'], 2, 'can receive money', 'modal', 'mule'),
+    M('m5', ['Hi, it\'s me, your friend.', 'I lost my wallet', 'and needs money', 'urgently today.'], 2, 'and need money', 'sv', 'social'),
+    M('m6', ['To join the job,', 'you must to pay', 'a registration fee', 'before training.'], 1, 'you must pay', 'modal', 'job'),
+    M('m7', ['Our loan app', 'need access to', 'your contacts and photos', 'to approve you.'], 1, 'needs access to', 'sv', 'loan'),
+    M('m8', ['Please don\'t tell', 'nobody about', 'this work as it is', 'a private scheme.'], 1, 'anybody about', 'neg', 'mule'),
+    M('m9', ['This is the bank calling;', 'we needs your', 'card details to', 'stop a fraud.'], 1, 'we need your', 'sv', 'vish')]
+];
+/* The warning sign each sample shows, with its source */
+const TELLS = {
+  kyc: { s: S_PH, en: 'Threatening to block an account unless you act at once is pressure, a common sign of phishing.', hi: 'तुरंत कुछ न करने पर account block करने की धमकी दबाव है, phishing का आम sign.' },
+  urgency: { s: S_PH, en: 'Rushing you ("act fast", "now or never") is a common sign of phishing.', hi: 'जल्दी का दबाव ("act fast", "अभी या कभी नहीं") phishing का आम sign है.' },
+  otp: { s: S_BW, en: 'No genuine bank or company asks for your OTP or PIN. Never share them.', hi: 'कोई असली bank या company OTP या PIN नहीं माँगती. कभी share न करें.' },
+  cred: { s: S_BW, en: 'Genuine entities never ask for your password, card number, CVV or OTP.', hi: 'असली संस्थाएँ कभी password, card number, CVV या OTP नहीं माँगतीं.' },
+  prize: { s: S_BW, en: 'A prize or lottery that asks you to pay first is a fraud. Don\'t pay.', hi: 'जो prize या lottery पहले पैसे माँगे, वो fraud है. Pay न करें.' },
+  pin: { s: S_BW, en: 'You never need a UPI PIN or an approval to receive money. A PIN is only for paying.', hi: 'पैसे लेने के लिए कभी UPI PIN या approval नहीं चाहिए. PIN सिर्फ pay करने के लिए है.' },
+  screen: { s: S_BW, en: 'Screen-sharing apps let a fraudster read your codes and passwords.', hi: 'Screen-sharing app से fraudster आपके codes और passwords पढ़ सकता है.' },
+  sim: { s: S_BW, en: 'Asking for codes while threatening your SIM points to SIM-swap fraud. Check with your operator.', hi: 'SIM की धमकी देकर code माँगना SIM-swap fraud की तरफ इशारा है. Operator से पता करें.' },
+  qr: { s: S_BW, en: 'Scanning a QR code sends money; you never scan one to receive money.', hi: 'QR scan करने से पैसे जाते हैं; पैसे लेने के लिए कभी scan नहीं करते.' },
+  link: { s: S_BW, en: 'Messages from unknown senders asking for a fee or a click are best deleted.', hi: 'अनजान sender के fee या click माँगने वाले messages delete करना ही ठीक है.' },
+  helpline: { s: S_BW, en: 'Helpline numbers from search results can be fake; use the official website.', hi: 'Search results के helpline numbers fake हो सकते हैं; official website use करें.' },
+  juice: { s: S_BW, en: 'Unknown cables and public charging ports can be used to steal data.', hi: 'अनजान cables और public charging ports से data चोरी हो सकता है.' },
+  mule: { s: S_MM, en: 'Moving money for others through your account makes you a money mule, which can lead to prosecution.', hi: 'अपने account से दूसरों का पैसा घुमाना आपको money mule बनाता है, जिस पर case हो सकता है.' },
+  loan: { s: S_BW, en: 'Genuine lenders verify documents; "no documents, pay a fee first" is a warning sign.', hi: 'असली lender documents verify करते हैं; "documents नहीं चाहिए, पहले fee दो" warning sign है.' },
+  social: { s: S_BW, en: 'Fraudsters pose as friends; check through a number you already know.', hi: 'Fraudster dost बनकर आते हैं; पहले से पता number पर check करें.' },
+  job: { s: S_MM, en: 'Fake job offers are a common way to draw people into fraud; check the employer independently.', hi: 'Fake job offers लोगों को fraud में फँसाने का आम तरीका हैं; employer को अलग से check करें.' },
+  vish: { s: S_PH, en: 'A phone call that pushes for card details is vishing (voice phishing).', hi: 'Card details के लिए दबाव डालने वाली call vishing (voice phishing) है.' }
+};
+/* Quick inbox triage: genuine alerts and scam messages */
+function I(scam, en, hi) { return { scam, t: { en, hi } }; }
+const INBOX = [
+  I(0, 'Your account was debited ₹1,200 at a grocery store. If this was not you, call the number on the back of your card.', 'आपके account से grocery store पर ₹1,200 debit हुए. अगर ये आपने नहीं किया, card के पीछे लिखे number पर call करें.'),
+  I(0, 'Here is the OTP for the transfer you just started. Do not share it with anyone, including bank staff.', 'आपके अभी शुरू किए transfer का OTP ये है. किसी से share न करें, bank staff से भी नहीं.'),
+  I(0, 'Your new debit card has been sent to your registered address.', 'आपका नया debit card registered address पर भेज दिया गया है.'),
+  I(0, 'Salary of ₹42,000 has been credited to your account.', '₹42,000 salary आपके account में credit हुई.'),
+  I(0, 'Your fixed deposit matures next week. Visit your branch or the official app to renew it.', 'आपकी fixed deposit अगले हफ़्ते mature होगी. Renew करने के लिए branch या official app पर जाएँ.'),
+  I(0, 'Your electricity bill payment was successful.', 'आपका electricity bill payment successful रहा.'),
+  I(0, 'You logged in to net banking just now. If it was not you, block access in the official app.', 'आपने अभी net banking में login किया. अगर आप नहीं थे, official app में access block करें.'),
+  I(0, 'Reminder: your loan EMI will be debited on the 5th.', 'Reminder: आपकी loan EMI 5 तारीख को debit होगी.'),
+  I(0, 'Your cheque has been cleared.', 'आपका cheque clear हो गया है.'),
+  I(0, 'The bank never asks for your PIN, OTP or password. Stay alert.', 'Bank कभी आपका PIN, OTP या password नहीं माँगता. सावधान रहें.'),
+  I(0, 'Your UPI payment of ₹250 to a tea stall was successful.', 'Chai stall को ₹250 का आपका UPI payment successful रहा.'),
+  I(0, 'The branch is closed on Sunday; the official app works as usual.', 'Sunday को branch बंद है; official app हमेशा की तरह चलेगा.'),
+  I(0, 'Your passbook was updated at the branch kiosk.', 'Branch kiosk पर आपकी passbook update हुई.'),
+  I(0, 'We received your address change request at the branch.', 'Branch में आपकी address change request मिल गई.'),
+  I(0, 'Your monthly statement is ready in the official app.', 'आपका monthly statement official app में तैयार है.'),
+  I(0, 'Interest of ₹318 has been credited to your savings account.', '₹318 interest आपके savings account में credit हुआ.'),
+  I(0, 'Your card was used for an online purchase. If it was not you, block it in the official app.', 'आपका card online खरीद में use हुआ. अगर आप नहीं थे, official app में block करें.'),
+  I(0, 'Your new cheque book is ready to collect at the branch.', 'आपकी नई cheque book branch में लेने के लिए तैयार है.'),
+  I(1, 'Your account is blocked. Share the OTP you receive to unblock it.', 'आपका account block है. Unblock करने के लिए आया OTP share करें.'),
+  I(1, 'You have won a lottery! Pay a small fee to claim the amount.', 'आपने lottery जीती! रकम पाने के लिए छोटी सी fee भरें.'),
+  I(1, 'Enter your UPI PIN to receive ₹5,000 from us.', 'हमसे ₹5,000 पाने के लिए अपना UPI PIN डालें.'),
+  I(1, 'Install this screen-sharing app so our agent can help you.', 'ये screen-sharing app install करें ताकि हमारा agent मदद कर सके.'),
+  I(1, 'Your KYC expires today. Click the link to update it now.', 'आपकी KYC आज expire हो रही है. अभी update करने के लिए link पर click करें.'),
+  I(1, 'Work from home: receive payments in your account and forward them for a commission.', 'Work from home: अपने account में payments लो और commission लेकर आगे भेजो.'),
+  I(1, 'Loan approved with no documents. Pay the processing fee now.', 'बिना documents loan approved. अभी processing fee भरें.'),
+  I(1, 'Your parcel is stuck. Pay a small fee through this link to release it.', 'आपका parcel अटका है. छुड़ाने के लिए इस link से छोटी fee भरें.'),
+  I(1, 'Scan this QR code to receive payment for your old fridge.', 'पुराने fridge की payment पाने के लिए ये QR code scan करें.'),
+  I(1, 'It\'s your friend on a new number. I\'m stuck, send money now and please don\'t call.', 'मैं तुम्हारा dost, नए number से. फँस गया हूँ, अभी पैसे भेजो और call मत करना.'),
+  I(1, 'Your SIM will be blocked today. Reply with the code you receive.', 'आपका SIM आज block होगा. आया हुआ code reply करें.'),
+  I(1, 'A "customer care" number from a search result asks for your full card details.', 'Search result से मिला "customer care" number आपके पूरे card details माँग रहा है.'),
+  I(1, 'Tax refund waiting. Enter your card number and CVV to receive it.', 'Tax refund pending है. पाने के लिए card number और CVV डालें.'),
+  I(1, 'Your power will be cut tonight unless you pay at once on this message.', 'अभी इस message पर pay नहीं किया तो आज रात बिजली कटेगी.'),
+  I(1, 'Job offer: pay a registration fee to confirm your seat.', 'Job offer: seat confirm करने के लिए registration fee भरें.'),
+  I(1, 'A caller from "the bank" asks you to read out your card PIN to stop a fraud.', '"Bank" से call करने वाला fraud रोकने के लिए आपका card PIN पूछ रहा है.'),
+  I(1, 'A stranger at the station offers a free cable to "boost" your phone.', 'Station पर अनजान आदमी phone "boost" करने के लिए free cable दे रहा है.'),
+  I(1, 'Your card reward points expire today. Share your card details to redeem them.', 'आपके card reward points आज expire होंगे. Redeem करने के लिए card details share करें.')
+];
+/* Blood-relation puzzles: name slots are filled at random. m = male name, f = female name */
+const MEN = ['Ravi', 'Arjun', 'Kabir', 'Mohan', 'Imran', 'Vikram', 'Sanjay', 'Deepak', 'Tarun', 'Ajay'];
+const WOMEN = ['Meera', 'Sara', 'Neha', 'Pooja', 'Farah', 'Kavya', 'Rina', 'Lata', 'Asha', 'Divya'];
+function RL(lv, slots, qe, qh, ae, ah, we, wh) { return { lv, slots, q: { en: qe, hi: qh }, a: ae, ah, w: { en: we, hi: wh } }; }
+const RELATIONS = [
+  RL(1, 'm', 'Pointing to a girl, {m1} says, "She is the daughter of my grandfather\'s only son." How is the girl related to {m1}?', 'एक लड़की की तरफ इशारा करके {m1} कहता है, "ये मेरे दादाजी के इकलौते बेटे की बेटी है." लड़की {m1} की क्या लगती है?', ['Sister', 'Cousin', 'Niece'], ['बहन', 'Cousin', 'भतीजी'], 'The grandfather\'s only son is {m1}\'s father, so his daughter is {m1}\'s sister.', 'दादाजी का इकलौता बेटा {m1} के पिता हैं, तो उनकी बेटी {m1} की बहन है.'),
+  RL(1, 'f', 'Pointing to a boy, {f1} says, "His mother is the only daughter of my mother." How is the boy related to {f1}?', 'एक लड़के की तरफ इशारा करके {f1} कहती है, "इसकी माँ मेरी माँ की इकलौती बेटी है." लड़का {f1} का क्या लगता है?', ['Son', 'Nephew', 'Brother'], ['बेटा', 'भतीजा', 'भाई'], 'Her mother\'s only daughter is {f1} herself, so the boy is her son.', 'उसकी माँ की इकलौती बेटी खुद {f1} है, तो लड़का उसका बेटा है.'),
+  RL(1, 'mmf', '{m1} is the brother of {m2}. {m2} is the son of {f1}. How is {f1} related to {m1}?', '{m1}, {m2} का भाई है. {m2}, {f1} का बेटा है. {f1}, {m1} की क्या लगती है?', ['Mother', 'Aunt', 'Sister'], ['माँ', 'चाची', 'बहन'], '{f1} is the mother of {m2}, and {m1} is {m2}\'s brother, so she is {m1}\'s mother too.', '{f1}, {m2} की माँ है और {m1} उसका भाई है, तो वो {m1} की भी माँ है.'),
+  RL(1, 'mfm', '{m1} is the father of {f1}. {f1} is the mother of {m2}. How is {m1} related to {m2}?', '{m1}, {f1} के पिता हैं. {f1}, {m2} की माँ है. {m1}, {m2} के क्या लगते हैं?', ['Grandfather', 'Father', 'Uncle'], ['नाना', 'पिता', 'मामा'], '{m1} is the father of {m2}\'s mother: the grandfather on the mother\'s side.', '{m1}, {m2} की माँ के पिता हैं: नाना.'),
+  RL(2, 'mfm', '{m1} is the husband of {f1}. {f1} is the sister of {m2}. How is {m2} related to {m1}?', '{m1}, {f1} का पति है. {f1}, {m2} की बहन है. {m2}, {m1} का क्या लगता है?', ['Brother-in-law', 'Brother', 'Cousin'], ['साला', 'भाई', 'Cousin'], '{m2} is the brother of {m1}\'s wife, so he is {m1}\'s brother-in-law.', '{m2}, {m1} की पत्नी का भाई है, यानी साला.'),
+  RL(1, 'fmf', '{f1} is the mother of {m1}. {m1} is the brother of {f2}. How is {f2} related to {f1}?', '{f1}, {m1} की माँ है. {m1}, {f2} का भाई है. {f2}, {f1} की क्या लगती है?', ['Daughter', 'Sister', 'Niece'], ['बेटी', 'बहन', 'भतीजी'], '{f2} is the sister of {f1}\'s son, so she is {f1}\'s daughter.', '{f2}, {f1} के बेटे की बहन है, तो {f1} की बेटी है.'),
+  RL(2, 'mm', '{m2} is the son of the only son of {m1}\'s father. How is {m2} related to {m1}?', '{m2}, {m1} के पिता के इकलौते बेटे का बेटा है. {m2}, {m1} का क्या लगता है?', ['Son', 'Nephew', 'Brother'], ['बेटा', 'भतीजा', 'भाई'], 'The only son of {m1}\'s father is {m1}, so {m2} is his son.', '{m1} के पिता का इकलौता बेटा खुद {m1} है, तो {m2} उसका बेटा है.'),
+  RL(2, 'f', 'Introducing a man, {f1} says, "His wife is the only daughter of my father." How is the man related to {f1}?', 'एक आदमी का परिचय देते हुए {f1} कहती है, "इसकी पत्नी मेरे पिता की इकलौती बेटी है." आदमी {f1} का क्या लगता है?', ['Husband', 'Brother', 'Father-in-law'], ['पति', 'भाई', 'ससुर'], 'Her father\'s only daughter is {f1} herself, so the man is her husband.', 'उसके पिता की इकलौती बेटी खुद {f1} है, तो आदमी उसका पति है.'),
+  RL(2, 'mf', '{m1} is the son of the only brother of {f1}. How is {f1} related to {m1}?', '{m1}, {f1} के इकलौते भाई का बेटा है. {f1}, {m1} की क्या लगती है?', ['Aunt (father\'s sister)', 'Mother', 'Cousin'], ['बुआ', 'माँ', 'Cousin'], '{f1} is the sister of {m1}\'s father.', '{f1}, {m1} के पिता की बहन है, यानी बुआ.'),
+  RL(2, 'mfm', '{m1} is the son of {f1}. {f1} is the only daughter of {m2}. How is {m2} related to {m1}?', '{m1}, {f1} का बेटा है. {f1}, {m2} की इकलौती बेटी है. {m2}, {m1} के क्या लगते हैं?', ['Grandfather (mother\'s father)', 'Uncle', 'Father'], ['नाना', 'मामा', 'पिता'], '{m2} is the father of {m1}\'s mother.', '{m2}, {m1} की माँ के पिता हैं, यानी नाना.'),
+  RL(2, 'fmf', '{f1} is the sister of {m1}. {m1} is the father of {f2}. How is {f1} related to {f2}?', '{f1}, {m1} की बहन है. {m1}, {f2} के पिता हैं. {f1}, {f2} की क्या लगती है?', ['Aunt (father\'s sister)', 'Mother', 'Sister'], ['बुआ', 'माँ', 'बहन'], '{f1} is the sister of {f2}\'s father.', '{f1}, {f2} के पिता की बहन है, यानी बुआ.'),
+  RL(3, 'mm', '{m1}\'s mother is the sister of {m2}\'s father. How is {m2} related to {m1}?', '{m1} की माँ, {m2} के पिता की बहन है. {m2}, {m1} का क्या लगता है?', ['Cousin', 'Brother', 'Nephew'], ['ममेरा भाई (cousin)', 'सगा भाई', 'भतीजा'], '{m1}\'s mother and {m2}\'s father are siblings, so the two are cousins.', '{m1} की माँ और {m2} के पिता भाई-बहन हैं, तो दोनों cousins हैं.'),
+  RL(3, 'm', 'Pointing to a girl, {m1} says, "Her mother is my mother\'s only daughter." How is the girl related to {m1}?', 'एक लड़की की तरफ इशारा करके {m1} कहता है, "इसकी माँ मेरी माँ की इकलौती बेटी है." लड़की {m1} की क्या लगती है?', ['Niece (sister\'s daughter)', 'Sister', 'Daughter'], ['भांजी', 'बहन', 'बेटी'], 'His mother\'s only daughter is {m1}\'s sister, so the girl is his sister\'s daughter.', 'उसकी माँ की इकलौती बेटी {m1} की बहन है, तो लड़की उसकी भांजी है.'),
+  RL(2, 'fm', '{m1} is the father of {f1}\'s husband. How is {f1} related to {m1}?', '{m1}, {f1} के पति के पिता हैं. {f1}, {m1} की क्या लगती है?', ['Daughter-in-law', 'Daughter', 'Sister-in-law'], ['बहू', 'बेटी', 'भाभी'], '{f1} is married to {m1}\'s son.', '{f1} की शादी {m1} के बेटे से हुई है, यानी बहू.'),
+  RL(1, 'mmf', '{m1} is the father of {m2}. {m2} has a sister, {f1}. How is {f1} related to {m1}?', '{m1}, {m2} के पिता हैं. {m2} की बहन {f1} है. {f1}, {m1} की क्या लगती है?', ['Daughter', 'Niece', 'Sister'], ['बेटी', 'भतीजी', 'बहन'], '{f1} is the sister of {m1}\'s son, so she is his daughter.', '{f1}, {m1} के बेटे की बहन है, तो उनकी बेटी है.'),
+  RL(3, 'mfm', '{m1} is the brother of {f1}. {f1} is the wife of {m2}. How is {m1} related to {m2}\'s son?', '{m1}, {f1} का भाई है. {f1}, {m2} की पत्नी है. {m1}, {m2} के बेटे का क्या लगता है?', ['Uncle (mother\'s brother)', 'Father', 'Cousin'], ['मामा', 'पिता', 'Cousin'], '{m1} is the brother of the boy\'s mother.', '{m1}, लड़के की माँ का भाई है, यानी मामा.')
+];
+/* People in the account ring (seating puzzle) and customers on the phone */
+const RING = ['Asha', 'Bilal', 'Chetan', 'Dolly', 'Esha', 'Farhan', 'Gopal', 'Hema', 'Irfan', 'Juhi', 'Kunal', 'Lina'];
+const CUSTOMERS = ['Mrs Kapoor', 'Mr Dsouza', 'Uncle Bhatia', 'Ms Rao', 'Mr Qureshi', 'Aunty Menon', 'Mr Ghosh', 'Ms Pillai', 'Mr Chauhan', 'Mrs Bedi', 'Mr Toppo', 'Ms Sinha', 'Mr Naidu', 'Dadi Lakshmi', 'Mr Fernandes', 'Ms Arora'];
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Scam Busters: game ===================== */
+const HERO = '<svg width="140" height="110" viewBox="0 0 140 110" aria-hidden="true"><path d="M70 8 L118 26 V58 C118 84 96 100 70 106 C44 100 22 84 22 58 V26 Z" fill="#f2b632"/><path d="M70 20 L106 33 V58 C106 77 90 90 70 95 C50 90 34 77 34 58 V33 Z" fill="#2a2350"/><rect x="54" y="52" width="32" height="26" rx="4" fill="#f2b632"/><path d="M60 52 V44 A10 10 0 0 1 80 44 V52" stroke="#f2b632" stroke-width="6" fill="none"/><circle cx="70" cy="64" r="4" fill="#2a2350"/></svg>';
+const SHIFTS = 4;
+const SEG_K = ['A', 'B', 'C', 'D'];
+let S = null, C = null, MODE = 'off';
+function newRun() { S = { shift: 0, saved: 0, risk: 0, right: 0, total: 0, quizRight: 0, advRight: 0, advTot: 0, triRight: 0, triTot: 0, cases: 0, lost: 0, boost: 0, started: false, usedR: new Set(), usedA: new Set(), usedM: new Set(), usedI: new Set(), usedRel: new Set(), log: null }; }
+function casesPer() { return PACE === 'rush' ? 2 : 3; }
+function inboxPer() { return PACE === 'rush' ? 2 : 3; }
+function caseMs() { return (PACE === 'rush' ? 75000 : 100000) * timeMul(); }
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+function safeFrac() {
+  if (!C) return 1;
+  if (PACE === 'relaxed') return Math.max(0, 1 - C.pen);
+  const T0 = C.T * .4; return C.t <= T0 ? 1 : clamp(1 - (C.t - T0) / (C.T - T0), 0, 1);
+}
+
+/* ---------- top bar ---------- */
+function buildTop() {
+  const top = $('#sb-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'sb-sh', id: 'sb-sh' }));
+  top.appendChild(h('div', { cls: 'sb-meter' }, [h('span', { id: 'sb-savt' }), h('div', { cls: 'sb-bar', id: 'sb-sav', role: 'meter', 'aria-label': T('savedM'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]));
+  top.appendChild(h('button', { id: 'sb-tip', cls: 'sb-tip', onclick: useTip }, [h('span'), h('i')]));
+}
+function refreshTop() {
+  if (!S || !$('#sb-sh')) return;
+  $('#sb-sh').textContent = T('lvl', { n: S.shift, t: SHIFTS }) + ' · ' + T('s' + S.shift).split(':')[0];
+  const pct = S.risk ? Math.round(S.saved / S.risk * 100) : 100;
+  $('#sb-savt').textContent = T('savedM') + ': ' + fmt(S.saved) + ' / ' + fmt(S.risk);
+  const b = $('#sb-sav'); b.querySelector('i').style.width = pct + '%'; b.classList.toggle('low', pct < 55); b.setAttribute('aria-valuenow', pct);
+  const tb = $('#sb-tip'), ready = S.boost >= 1, usable = ready && MODE === 'case' && C && C.step < 3;
+  tb.disabled = !usable; tb.classList.toggle('ready', ready);
+  tb.querySelector('span').textContent = ready ? T('tip') : T('tipWait');
+  tb.querySelector('i').style.width = clamp(S.boost * 100, 0, 100) + '%';
+  tb.setAttribute('aria-label', ready ? T('tip') : T('tipWait'));
+}
+
+/* ---------- inbox triage (start of each shift) ---------- */
+function startInbox() {
+  MODE = 'inbox';
+  const pool = INBOX.map((x, i) => i).filter(i => !S.usedI.has(i));
+  const sc = shuffle(pool.filter(i => INBOX[i].scam)), ge = shuffle(pool.filter(i => !INBOX[i].scam));
+  const want = inboxPer(), pickIdx = [];
+  for (let k = 0; k < want; k++) { const src = (k % 2 === 0 ? (Math.random() < .5 ? sc : ge) : (pickIdx.length && INBOX[pickIdx[0]].scam ? ge : sc)); const i = src.length ? src.pop() : (sc.pop() ?? ge.pop() ?? ri(0, INBOX.length - 1)); pickIdx.push(i); S.usedI.add(i); }
+  C = { inbox: pickIdx.map(i => ({ i, ans: null })) };
+  drawInbox();
+}
+function drawInbox() {
+  const d = $('#sb-desk'); d.innerHTML = '';
+  const card = h('div', { cls: 'sb-card' }, [h('div', { cls: 'sb-kick' }, T('inboxK')), h('h2', null, T('inboxT')), h('p', null, T('inboxD'))]);
+  C.inbox.forEach((it, k) => {
+    const X = INBOX[it.i], row = h('div', { cls: 'sb-in' + (it.ans != null ? (it.ans === !!X.scam ? ' ok' : ' no') : '') }, [h('div', { cls: 'sb-sms' }, TX(X.t))]);
+    if (it.ans == null) row.appendChild(h('div', { cls: 'sb-two' }, [h('button', { onclick: () => triage(k, false) }, T('genuine')), h('button', { onclick: () => triage(k, true) }, T('scam'))]));
+    else row.appendChild(h('div', { cls: 'sb-res' }, (it.ans === !!X.scam ? T('triOk') : T('triNo')) + ' ' + (X.scam ? T('triScamWhy') : T('triRealWhy'))));
+    card.appendChild(row);
+  });
+  if (C.inbox.every(x => x.ans != null)) card.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin-top:8px', onclick: () => newCase(1) }, T('openCase')));
+  d.appendChild(card); refreshTop();
+}
+function triage(k, scam) {
+  if (MODE !== 'inbox' || !C || !C.inbox || C.inbox[k].ans != null) return;
+  const it = C.inbox[k], ok = scam === !!INBOX[it.i].scam; it.ans = scam;
+  S.triTot++; if (ok) { S.triRight++; SFX.play('good'); } else SFX.play('bad');
+  drawInbox();
+}
+
+/* ---------- seating puzzle (circular, facing the centre; generated) ---------- */
+function seatPerms(rest) { if (rest.length < 2) return [rest]; const o = []; rest.forEach((x, i) => seatPerms(rest.slice(0, i).concat(rest.slice(i + 1))).forEach(p => o.push([x].concat(p)))); return o; }
+const md = x => ((x % 6) + 6) % 6;
+function seatTrue(c, arr) { const pa = arr.indexOf(c.a), pb = arr.indexOf(c.b), d = md(pa - pb);
+  switch (c.t) { case 'r1': return d === 5; case 'l1': return d === 1; case 'opp': return d === 3; case 'nx': return d === 1 || d === 5; case 'r2': return d === 4; case 'l2': return d === 2; case 'nn': return d !== 1 && d !== 5; } return false; }
+function makeSeating() {
+  for (let tries = 0; tries < 300; tries++) {
+    const ppl = shuffle(RING.slice()).slice(0, 6), anchor = ppl[0], rest = ppl.slice(1);
+    const all = seatPerms(rest).map(p => [anchor].concat(p)), sol = pick(all);
+    const types = DIFF === 'easy' ? ['r1', 'l1', 'opp', 'nx'] : DIFF === 'hard' ? ['r2', 'l2', 'nn', 'opp', 'nx', 'r1'] : ['r1', 'l1', 'opp', 'nx', 'r2', 'l2', 'nn'];
+    const clues = [];
+    for (let n = 0; n < 40 && clues.length < 7; n++) {
+      const t = pick(types), a = pick(ppl), b = pick(ppl.filter(x => x !== a)), cl = { t, a, b };
+      if (!seatTrue(cl, sol)) continue;
+      const before = all.filter(p => clues.every(c => seatTrue(c, p))).length, after = all.filter(p => clues.concat([cl]).every(c => seatTrue(c, p))).length;
+      if (after < before) clues.push(cl);
+      if (after === 1) break;
+    }
+    const left = all.filter(p => clues.every(c => seatTrue(c, p)));
+    if (left.length !== 1 || clues.length < (DIFF === 'easy' ? 2 : 3) || clues.length > (DIFF === 'easy' ? 5 : 6)) continue;
+    const qt = pick(['opp', 'r1', 'l1']), x = pick(ppl), px = sol.indexOf(x);
+    const ans = sol[md(px + (qt === 'opp' ? 3 : qt === 'r1' ? -1 : 1))];
+    if (clues.some(c => c.t === qt && ((c.a === ans && c.b === x)))) continue;
+    const nOpt = DIFF === 'hard' ? 4 : 3, opts = shuffle([ans].concat(shuffle(ppl.filter(p => p !== ans && p !== x)).slice(0, nOpt - 1)));
+    return { kind: 'seat', anchor, clues, qt, x, ans, opts, sol };
+  }
+  const p = RING.slice(0, 6); return { kind: 'seat', anchor: p[0], clues: [{ t: 'r1', a: p[5], b: p[0] }, { t: 'l1', a: p[1], b: p[0] }, { t: 'opp', a: p[3], b: p[0] }, { t: 'l1', a: p[2], b: p[1] }], qt: 'opp', x: p[1], ans: p[4], opts: shuffle([p[4], p[2], p[5]]), sol: p };
+}
+function ringSvg(P, reveal) {
+  const W = 260, H0 = 210, cx = W / 2, cy = H0 / 2, R0 = 74;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H0 + '" class="sb-ring" role="img" aria-label="' + T('ringAria', { a: P.anchor }) + '"><circle cx="' + cx + '" cy="' + cy + '" r="44" fill="#e3def3" stroke="#2a2350" stroke-width="2"/>';
+  s += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="15" fill="#2a2350">' + T('table') + '</text>';
+  for (let i = 0; i < 6; i++) {
+    const a = (-90 + i * 60) * Math.PI / 180, x = cx + Math.cos(a) * R0 * 1.25, y = cy + Math.sin(a) * R0;
+    const nm = i === 0 ? P.anchor : reveal ? P.sol[i] : '?', hot = reveal && P.sol[i] === P.ans;
+    s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="21" fill="' + (hot ? '#f2b632' : i === 0 ? '#2a2350' : '#fff') + '" stroke="#2a2350" stroke-width="2"/>';
+    s += '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="' + (nm.length > 5 ? 12 : 14) + '" font-weight="700" fill="' + (i === 0 && !hot ? '#fff' : '#2a2350') + '">' + nm + '</text>';
+  }
+  return s + '</svg>';
+}
+function seatClue(c) { return T('sc_' + c.t, { a: c.a, b: c.b }); }
+
+/* ---------- relation puzzle (templates with random names) ---------- */
+function makeRelation() {
+  const lvOk = r => DIFF === 'easy' ? r.lv === 1 : DIFF === 'hard' ? r.lv >= 2 : r.lv <= 2;
+  let pool = RELATIONS.map((r, i) => i).filter(i => lvOk(RELATIONS[i]) && !S.usedRel.has(i));
+  if (!pool.length) pool = RELATIONS.map((r, i) => i).filter(i => !S.usedRel.has(i));
+  if (!pool.length) pool = RELATIONS.map((r, i) => i);
+  const i = pick(pool), R0 = RELATIONS[i]; S.usedRel.add(i);
+  const men = shuffle(MEN.slice()), women = shuffle(WOMEN.slice()), v = { m1: men[0], m2: men[1], f1: women[0], f2: women[1] };
+  const fill = s => s.replace(/\{(m1|m2|f1|f2)\}/g, (_, k) => v[k]);
+  const opts = shuffle(R0.a.map((a, k) => ({ en: a, hi: R0.ah[k], ok: k === 0 })));
+  return { kind: 'rel', q: { en: fill(R0.q.en), hi: fill(R0.q.hi) }, w: { en: fill(R0.w.en), hi: fill(R0.w.hi) }, opts, ans: R0.a[0], ansT: { en: R0.a[0], hi: R0.ah[0] } };
+}
+
+/* ---------- cases ---------- */
+function newCase(k) {
+  closeSheet();
+  const pool = MESSAGES[S.shift - 1].filter(m => !S.usedM.has(m.id));
+  const m = pick(pool.length ? pool : MESSAGES[S.shift - 1]); S.usedM.add(m.id);
+  const risk = ri(16, 120) * 500, who = pick(CUSTOMERS);
+  C = { k, m, risk, who, T: caseMs(), t: 0, pen: 0, step: 1, seg: null, puz: (k + S.shift) % 2 ? makeSeating() : makeRelation(), pick: null, done: false, tipUsed: false };
+  S.risk += risk; S.cases++;
+  MODE = 'case'; IN_RUN = true;
+  if (!S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  SFX.play('alarm'); drawCase(); refreshTop();
+  if (S.shift === 1 && k === 1) toast(T('tut1'));
+}
+function penalty() { if (PACE === 'relaxed') C.pen = Math.min(.9, C.pen + .1); else C.t = Math.min(C.T - 1, C.t + 12000); }
+function drawCase() {
+  const d = $('#sb-desk'); if (!d || !C || !C.m) return; d.innerHTML = '';
+  const head = h('div', { cls: 'sb-card sb-head' }, [h('div', { cls: 'sb-kick' }, T('caseK', { i: C.k, n: casesPer() })), h('h2', null, T('caseT', { x: fmt(C.risk), n: C.who })),
+    h('div', { cls: 'sb-meter' }, [h('span', { id: 'sb-safet' }), h('div', { cls: 'sb-bar big', id: 'sb-safe', role: 'meter', 'aria-label': T('safeM'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))])]);
+  d.appendChild(head);
+  /* step 1: spot the error */
+  const m = C.m, s1 = h('div', { cls: 'sb-card' + (C.step > 1 ? ' done' : '') }, [h('h3', null, T('st1')), h('p', null, T('st1d'))]);
+  const bub = h('div', { cls: 'sb-bubble' }, [h('div', { cls: 'sb-lab' }, T('sample'))]);
+  m.p.forEach((part, i) => {
+    let cls = 'sb-seg'; if (C.seg != null) { if (i === m.e) cls += ' ok'; else if (i === C.seg) cls += ' no'; }
+    bub.appendChild(h('button', { cls, lang: 'en', disabled: C.seg != null ? 'disabled' : null, 'aria-label': SEG_K[i] + ': ' + part, onclick: () => spot(i) }, [h('b', null, SEG_K[i]), ' ' + part]));
+  });
+  s1.appendChild(bub);
+  if (C.seg == null && DIFF === 'easy') s1.appendChild(h('div', { cls: 'hint' }, T('hint1', { r: T('r_' + m.r) })));
+  if (C.seg != null) {
+    s1.appendChild(h('div', { cls: 'fact' }, [h('b', null, T('fix') + ': '), h('span', { lang: 'en' }, m.fix), ' ' + T('r_' + m.r)]));
+    const tl = TELLS[m.tell]; s1.appendChild(h('div', { cls: 'sb-tell' }, [h('b', null, T('tellL') + ': '), TX(tl), h('div', { cls: 'small' }, T('source') + ': ' + tl.s)]));
+  }
+  d.appendChild(s1);
+  /* step 2: trace the mule account */
+  if (C.step >= 2) {
+    const P = C.puz, s2 = h('div', { cls: 'sb-card' + (C.step > 2 ? ' done' : '') }, [h('h3', null, T('st2'))]);
+    if (P.kind === 'seat') {
+      s2.appendChild(h('p', null, T('seatD')));
+      const wrap = h('div', { cls: 'sb-ringwrap' }); wrap.innerHTML = ringSvg(P, C.pick != null); s2.appendChild(wrap);
+      s2.appendChild(h('ul', { cls: 'sb-clues' }, [h('li', null, T('sc_anchor', { a: P.anchor }))].concat(P.clues.map(c => h('li', null, seatClue(c))))));
+      s2.appendChild(h('p', { cls: 'sb-q' }, T('seatQ_' + P.qt, { x: P.x })));
+      if (C.pick == null && DIFF === 'easy') s2.appendChild(h('div', { cls: 'hint' }, T('hint2')));
+    } else {
+      s2.appendChild(h('p', null, T('relD')));
+      s2.appendChild(h('p', { cls: 'sb-q' }, TX(P.q)));
+    }
+    const ob = h('div', { cls: 'sb-opts' });
+    P.opts.forEach((o, i) => {
+      const lab = P.kind === 'seat' ? o : TX(o), ok = P.kind === 'seat' ? o === P.ans : o.ok;
+      let cls = ''; if (C.pick != null) { if (ok) cls = 'ok'; else if (C.pick === i) cls = 'no'; }
+      ob.appendChild(h('button', { cls, disabled: C.pick != null ? 'disabled' : null, onclick: () => trace(i) }, [h('b', null, String(i + 1)), ' ' + lab]));
+    });
+    s2.appendChild(ob);
+    if (C.pick != null) s2.appendChild(h('div', { cls: 'fact' }, P.kind === 'seat' ? T('seatA', { a: P.ans }) : TX(P.w)));
+    d.appendChild(s2);
+  }
+  /* step 3: freeze */
+  if (C.step >= 3 && !C.done) {
+    d.appendChild(h('div', { cls: 'sb-card sb-fz' }, [h('h3', null, T('st3')), h('p', null, T('st3d', { a: C.puz.ans })),
+      h('button', { cls: 'pri sb-freeze', id: 'sb-freeze', onclick: freeze }, T('freeze'))]));
+    setTimeout(() => { const f = $('#sb-freeze'); if (f) f.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); }, 30);
+  }
+  updSafe();
+}
+function updSafe() {
+  const el = $('#sb-safe'); if (!el || !C || !C.m) return;
+  const f = safeFrac(), pct = Math.round(f * 100);
+  el.querySelector('i').style.width = pct + '%'; el.classList.toggle('low', f < .5); el.setAttribute('aria-valuenow', pct);
+  $('#sb-safet').textContent = T('safeM') + ': ' + fmt(C.risk * f) + (PACE === 'relaxed' ? '' : ' · ' + (f >= 1 ? T('holding') : T('leaving')));
+}
+function spot(i) {
+  if (MODE !== 'case' || !C || C.seg != null) return;
+  C.seg = i; S.total++;
+  if (i === C.m.e) { S.right++; SFX.play('good'); popAt($$('.sb-seg')[i], '+1'); } else { penalty(); SFX.play('bad'); bump($('#sb-safe'), 'shake'); }
+  C.step = 2; drawCase(); refreshTop();
+  setTimeout(() => { const c = $$('.sb-card')[2]; if (c) c.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); }, 30);
+}
+function trace(i) {
+  if (MODE !== 'case' || !C || C.step !== 2 || C.pick != null) return;
+  const P = C.puz, ok = P.kind === 'seat' ? P.opts[i] === P.ans : P.opts[i].ok;
+  C.pick = i; S.total++;
+  if (ok) { S.right++; SFX.play('good'); } else { penalty(); SFX.play('bad'); bump($('#sb-safe'), 'shake'); }
+  C.step = 3; drawCase(); refreshTop();
+}
+function useTip() {
+  if (MODE !== 'case' || !C || S.boost < 1 || C.step >= 3) return;
+  S.boost = 0; SFX.play('whoosh'); toast(T('tipUsed'));
+  if (C.step === 1) { C.seg = C.m.e; C.step = 2; } else { const P = C.puz; C.pick = P.opts.findIndex(o => P.kind === 'seat' ? o === P.ans : o.ok); C.step = 3; }
+  drawCase(); refreshTop();
+}
+function freeze(timeout) {
+  if (MODE !== 'case' || !C || C.done) return;
+  C.done = true; MODE = 'wrap';
+  const f = timeout === true ? 0 : safeFrac(), got = Math.round(C.risk * f / 100) * 100;
+  S.saved += got; if (f === 0) S.lost++;
+  SFX.play(f > 0 ? 'stamp' : 'bad'); if (f >= .99) confetti(); refreshTop(); drawCase();
+  const line = f === 0 ? T('fzLost', { n: C.who }) : f >= .99 ? T('fzFull', { x: fmt(got), n: C.who }) : T('fzPart', { x: fmt(got), y: fmt(C.risk), n: C.who });
+  setTimeout(() => sheet({ kicker: T('fzK'), title: line, body: h('p', null, pick([T('q1'), T('q2'), T('q3'), T('q4'), T('q5')])),
+    options: [{ label: T('callCust', { n: C.who }), cls: 'pri', fn: () => { setTimeout(advise, 30); } }] }), 60);
+}
+function advise() {
+  const it = drawRecall(ADV, S.usedA); S.advTot++;
+  recallCard(it, T('advK', { n: C.who }), ok => {
+    if (ok) { S.advRight++; S.boost = Math.min(1, S.boost + .5); }
+    refreshTop();
+    if (C.k < casesPer()) newCase(C.k + 1); else endShift();
+  });
+}
+onTick((dt, paused) => {
+  if (!C || !C.m || paused || MODE !== 'case' || $('#s-run').hidden) return;
+  if (PACE !== 'relaxed') { C.t += dt; if (C.t >= C.T) { C.t = C.T; freeze(true); return; } }
+  updSafe();
+});
+
+/* ---------- shifts ---------- */
+function startShift(n) {
+  S.shift = n; DAY = n; MODE = 'intro'; C = null;
+  closeSheet(); showScreen('s-run'); buildTop(); $('#sb-desk').innerHTML = ''; refreshTop();
+  sheet({ kicker: T('lvl', { n, t: SHIFTS }), title: T('s' + n), body: T('s' + n + 'd'), options: [{ label: T('cont'), cls: 'pri', fn: () => { startInbox(); } }] });
+}
+function endShift() {
+  MODE = 'log'; SFX.play('fanfare');
+  const sh = S.shift; S.log = { n: sh, q: PACE === 'rush' ? (sh % 2 ? 0 : 1) : 1, asked: 0 };
+  const pct = S.risk ? S.saved / S.risk : 1; S.log.mg = pct >= .8 ? 'mg_good' : pct >= .55 ? 'mg_mid' : 'mg_bad';
+  renderLog(); showScreen('s-log'); setTimeout(askLog, 400 / SPEED);
+}
+function askLog() {
+  const L0 = S.log; if (!L0 || L0.asked >= L0.q || $('#s-log').hidden) { renderLog(); return; }
+  L0.asked++;
+  recallCard(drawRecall(RECALL, S.usedR), T('briefQ'), ok => { if (ok) S.quizRight++; renderLog(); setTimeout(askLog, 300 / SPEED); });
+}
+function renderLog() {
+  const b = $('#log-body'); if (!b || !S || !S.log) return; b.innerHTML = ''; const L0 = S.log, last = L0.n === SHIFTS;
+  const pct = S.risk ? Math.round(S.saved / S.risk * 100) : 100;
+  b.appendChild(h('div', { cls: 'sb-log' }, [h('div', { cls: 'sub' }, T('briefSub', { n: L0.n }) + ' · ' + T('s' + L0.n)), h('h2', null, T('briefTitle')),
+    h('div', { cls: 'grid' }, [[T('brSaved'), fmt(S.saved)], [T('brPct'), pct + '%'], [T('brRight'), S.right + '/' + S.total], [T('brTri'), S.triRight + '/' + S.triTot]].map(x => h('div', null, [h('b', null, String(x[1])), x[0]])))]));
+  b.appendChild(h('div', { cls: 'sb-mgr' }, [h('b', null, T('lead') + ': '), T(L0.mg)]));
+  b.appendChild(h('div', { cls: 'small' }, T('mix')));
+  if (L0.n === 1 || L0.n === 3) b.appendChild(adBox('ad-' + (L0.n === 1 ? 1 : 2), 'adText'));
+  if (L0.asked < L0.q) return;
+  if (!last) b.appendChild(h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]));
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (!last) startShift(L0.n + 1); else finish(); } }, T(last ? 'toFinal' : 'nextShift')));
+}
+
+/* ---------- final ---------- */
+function finish() {
+  MODE = 'off'; C = null;
+  const pct = S.risk ? Math.round(S.saved / S.risk * 100) : 0, acc = S.total ? Math.round(S.right / S.total * 100) : 0, tri = S.triTot ? Math.round(S.triRight / S.triTot * 100) : 0;
+  const metric = pct * .6 + acc * .3 + tri * .1 + S.quizRight + S.advRight * .5 + (DIFF === 'hard' ? 4 : 0);
+  const g = metric >= 92 ? 'A+' : metric >= 82 ? 'A' : metric >= 70 ? 'B' : metric >= 56 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g], won = pct >= 55;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.shift, gems: S.right, ms: S.cases, gov: pct, diff: DIFF, pace: PACE });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) facts.push(drawRecall(RECALL, S.usedR));
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_saved'), fmt(S.saved) + ' (' + pct + '%)'], [T('st_cases'), S.cases - S.lost + '/' + S.cases], [T('st_right'), S.right + '/' + S.total + ' (' + acc + '%)'], [T('st_tri'), S.triRight + '/' + S.triTot], [T('st_adv'), S.advRight + '/' + S.advTot]],
+    extra: h('div', { cls: 'small' }, T('estNote')),
+    facts, shareLine: T('shareLine', { g, p: pct }), goodRun: metric >= 82,
+    drawArt: (c, w, hh) => { c.fillStyle = '#2a2350'; c.fillRect(0, 0, w, hh); c.fillStyle = '#f2b632'; c.beginPath(); c.moveTo(w * .5, hh * .1); c.lineTo(w * .82, hh * .24); c.lineTo(w * .82, hh * .52); c.quadraticCurveTo(w * .8, hh * .82, w * .5, hh * .92); c.quadraticCurveTo(w * .2, hh * .82, w * .18, hh * .52); c.lineTo(w * .18, hh * .24); c.closePath(); c.fill(); c.fillStyle = '#2a2350'; c.fillRect(w * .4, hh * .44, w * .2, hh * .2); c.strokeStyle = '#2a2350'; c.lineWidth = w * .03; c.beginPath(); c.arc(w * .5, hh * .44, w * .07, Math.PI, 0); c.stroke(); },
+    colors: { bg: '#f1f0f7', panel: '#2a2350', acc: '#f2b632' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---------- intro ---------- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'sb-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:600' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', HERO); b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'sb-roles' });
+  roles.appendChild(h('div', { cls: 'sb-role on' }, [h('b', null, T('role_fa')), h('span', null, T('role_fa_d'))]));
+  ['cs', 'br'].forEach(k => { const box = h('div', { cls: 'sb-role' }, [h('b', null, T('role_' + k)), h('span', null, T('role_' + k + '_d')), h('span', { style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: k }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + k) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x))));
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), p])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'sb-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small', style: d === DIFF ? 'color:#fff' : '' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('p', { cls: 'small' }, T('mix')));
+  if (!('ontouchstart' in window)) b.appendChild(h('p', { cls: 'small' }, T('keyHint')));
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'fa'; KNOWN.length = 0; newRun(); startShift(1); }
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (SHEET || $('#s-run').hidden || !C || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (MODE === 'inbox') { const i = C.inbox.findIndex(x => x.ans == null); if (i < 0) return; if (k === 'g') triage(i, false); else if (k === 's') triage(i, true); return; }
+  if (MODE !== 'case') return;
+  if (C.step === 1 && /^[a-d]$/.test(k)) { e.preventDefault(); spot(k.charCodeAt(0) - 97); }
+  else if (C.step === 2 && /^[1-4]$/.test(k) && +k <= C.puz.opts.length) { e.preventDefault(); trace(+k - 1); }
+  else if (C.step === 3 && k === 'f') { e.preventDefault(); freeze(); }
+  else if (k === 'h') useTip();
+});
+
+/* ---------- test autoplay ---------- */
+AUTO_HOOK = () => {
+  if (!C || SHEET || $('#s-run').hidden) return false;
+  if (MODE === 'inbox') { const i = C.inbox.findIndex(x => x.ans == null); if (i < 0) return false; triage(i, Math.random() < .85 ? !!INBOX[C.inbox[i].i].scam : Math.random() < .5); return true; }
+  if (MODE !== 'case') return false;
+  if (Math.random() < .3) return true;
+  if (S.boost >= 1 && C.step < 3 && Math.random() < .3) { useTip(); return true; }
+  if (C.step === 1) { spot(Math.random() < .8 ? C.m.e : ri(0, 3)); return true; }
+  if (C.step === 2) { const P = C.puz, good = P.opts.findIndex(o => P.kind === 'seat' ? o === P.ans : o.ok); trace(Math.random() < .8 ? good : ri(0, P.opts.length - 1)); return true; }
+  if (C.step === 3) { freeze(); return true; }
+  return false;
+};
+
+/* ---------- boot ---------- */
+langHooks.push(() => { if (!$('#s-intro').hidden) renderIntro(); else if (!$('#s-run').hidden && S) { buildTop(); if (MODE === 'inbox') drawInbox(); else if (C && C.m) drawCase(); refreshTop(); } else if (!$('#s-log').hidden) renderLog(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

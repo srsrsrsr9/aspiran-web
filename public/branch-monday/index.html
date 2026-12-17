@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monday at the Branch</title>
+<meta name="description" content="Your first Monday as a Probationary Officer at a busy bank branch. A free practice game for IBPS PO by Aspiran.">
+<meta name="theme-color" content="#1e5b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Hind";--bg:#f3f1ea;--bg2:#1e5b4f;--acc:#1e5b4f;--acc2:#c2571f;--card:#fffdf7;--line:#d6d0bf;--gold:#d99b16}
+.gm .bm-hero{background:linear-gradient(160deg,#1e5b4f,#2b7a68);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden}
+.gm .bm-hero h1{font-size:32px;font-weight:700;line-height:1.1;max-width:72%}
+.gm .bm-hero p{font-size:17px;max-width:66%}
+.gm .bm-hero svg{position:absolute;right:-4px;bottom:-4px}
+.gm .bm-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gm .bm-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:16px}
+.gm .bm-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .bm-role button{min-height:44px;font-size:16px;padding:4px 8px}
+.gm .bm-diffs{display:grid;gap:8px;margin:8px 0 12px}
+.gm .bm-diffs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:56px}
+/* run */
+.gm #s-run{display:flex;flex-direction:column}
+.gm #s-run[hidden]{display:none}
+.gm .bm-top{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:52px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink);position:relative;font-size:16px}
+.gm .bm-hr{position:absolute;left:10px;top:12px;right:150px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .bm-meter{display:flex;flex-direction:column;gap:2px}
+.gm .bm-bar{height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.gm .bm-bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.gm .bm-bar.low i{background:var(--bad)}
+.gm .bm-floor{flex:1;display:flex;flex-direction:column;padding:8px 10px;gap:8px;background:repeating-linear-gradient(45deg,#efe9db 0 18px,#ebe4d4 18px 36px);overflow:auto}
+.gm .bm-qlabel{font-weight:700;font-size:16px}
+.gm .bm-queue{display:flex;gap:6px;min-height:112px;overflow-x:auto;padding:2px}
+.gm .bm-cust{flex:0 0 88px;min-height:108px;border:2px solid var(--ink);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:16px;line-height:1.15;text-align:center;cursor:pointer;position:relative}
+.gm .bm-cust.sel{outline:4px solid var(--gold);outline-offset:1px;transform:translateY(-3px)}
+.gm .bm-cust .face{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:16px}
+.gm .bm-cust .nd{font-weight:700;font-size:16px;color:var(--ink)}
+.gm .bm-cust .pt{width:100%;height:8px;border-radius:4px;background:#e6e0d2;overflow:hidden}
+.gm .bm-cust .pt i{display:block;height:100%;background:var(--good)}
+.gm .bm-cust .pt.warn i{background:var(--gold)}
+.gm .bm-cust .pt.low i{background:var(--bad)}
+.gm .bm-msg{min-height:26px;font-size:16px;font-weight:600}
+.gm .bm-counters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm .bm-ctr{min-height:84px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px;font-size:16px;text-align:left;position:relative}
+.gm .bm-ctr b{font-size:16px}
+.gm .bm-ctr .k{position:absolute;right:8px;top:6px;border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-weight:700}
+.gm .bm-ctr .prog{width:100%;height:8px;border-radius:4px;background:#e6e0d2;overflow:hidden;margin-top:auto}
+.gm .bm-ctr .prog i{display:block;height:100%;background:var(--acc2)}
+.gm .bm-ctr.jam{background:#fbe3d8;animation:bmShake .4s 2}
+.gm .bm-ctr.hot{box-shadow:0 0 0 4px var(--gold)}
+.gm.rm .bm-ctr.jam{animation:none}
+@keyframes bmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.gm .bm-pad{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--ink)}
+.gm .bm-pad button{min-height:52px;font-size:16px;position:relative;overflow:hidden}
+.gm .bm-pad button i{position:absolute;left:0;bottom:0;height:5px;background:var(--gold)}
+.gm .bm-pad button.ready{background:var(--gold);color:var(--ink);font-weight:700}
+.gm .bm-pad button.alert{background:var(--bad);color:#fff;font-weight:700}
+/* desk cards */
+.gm .bm-doc{border:2px solid var(--line);border-radius:10px;background:#fff;padding:8px;margin:6px 0;font-size:16px}
+.gm .bm-doc table{width:100%;border-collapse:collapse}
+.gm .bm-doc td{padding:4px 2px;border-bottom:1px solid var(--line);font-size:16px;vertical-align:top}
+.gm .bm-doc td:last-child{font-weight:700;text-align:right}
+.gm .bm-rule{font-size:16px;color:var(--ink2);margin:4px 0}
+.gm .bm-quip{font-style:italic;font-size:16px;margin:4px 0}
+.gm .bm-bars{display:flex;align-items:flex-end;gap:10px;height:90px;margin:8px 0;padding:0 4px;border-bottom:2px solid var(--ink)}
+.gm .bm-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:16px;height:100%}
+.gm .bm-bars span{width:100%;border-radius:6px 6px 0 0}
+.gm .bm-clues{margin:6px 0 6px 18px;font-size:16px}
+.gm .bm-clues li{margin:3px 0}
+.gm .bm-steps{margin:6px 0 6px 22px;font-size:18px;font-weight:700}
+/* log */
+.gm .bm-log{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;margin:52px 0 10px}
+.gm .bm-log h2{font-size:24px}
+.gm .bm-log .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.gm .bm-log .grid div{border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:16px}
+.gm .bm-log .grid b{display:block;font-size:22px}
+.gm .bm-mgr{background:#e5efe9;border-radius:12px;padding:10px;font-size:16px;margin:8px 0}
+.gm .bm-result{font-size:18px;font-weight:700;margin:6px 0}
+@media (max-width:380px){.gm .bm-cust{flex-basis:80px}.gm .bm-log .grid{grid-template-columns:repeat(2,1fr)}}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-run" hidden>
+  <header class="bm-top" id="bm-top"></header>
+  <div class="bm-floor">
+    <div class="bm-qlabel" id="bm-qlabel"></div>
+    <div class="bm-queue" id="bm-queue" role="list"></div>
+    <div class="bm-msg" id="bm-msg" role="status" aria-live="polite"></div>
+    <div class="bm-counters" id="bm-counters"></div>
+  </div>
+  <nav class="bm-pad" id="bm-pad" aria-label="Branch tools"></nav>
+</section>
+<section class="scr" id="s-log" hidden><div class="scroll" id="log-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'branch-monday',
+  exam: 'ibps-po',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    hi: ['Aspiran Indian government exams के लिए एक study app है.', 'इस exam की prep जल्द Aspiran पर आ रही है.', 'शुरू करना free है.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Monday at the Branch', examShort: 'IBPS PO', examBody: 'the Institute of Banking Personnel Selection (IBPS) or any bank',
+    tagline: 'Your first Monday as a Probationary Officer. The queue is already out the door.',
+    introLede: 'Welcome to the Kulfipur branch of Peepal Public Bank, a bank that exists only in this game. It is Monday, the passbook printer is moody, and everyone in town needs something before lunch. Send each customer to the right counter, clear KYC, check small loans with quick sums, and keep the printer alive.',
+    pickRole: 'Your post', role_po: 'Probationary Officer', role_po_d: 'Run the branch floor',
+    role_clerk: 'Clerk', role_clerk_d: 'Cash and passbooks', role_so: 'IT Officer', role_so_d: 'Fix the core system',
+    pickDiff: 'Pick a difficulty', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'More patience, hints, simpler sums', diffd_normal: 'A normal Monday', diffd_hard: 'Short tempers, harder sums, bonus points',
+    lvl: 'Hour {n} of {t}',
+    h1: '10 a.m.: Doors open', h1d: 'A calm start. Tap a customer, then tap the counter they need. Watch the patience bars.',
+    h2: '12 noon: Salary day rush', h2d: 'Everyone got paid. The queue doubles, and the loan desk is busy.',
+    h3: '2 p.m.: After lunch', h3d: 'The passbook printer has opinions today. Keep it alive.',
+    h4: '4 p.m.: Closing time', h4d: 'Last customers before the shutter comes down. The regional office is watching the numbers.',
+    startHour: 'Open the counters',
+    queue: 'Queue', tapCust: 'Tap a customer, then a counter.', nobody: 'The queue is empty. Enjoy the fan.',
+    need_cash: 'Cash', need_kyc: 'New account', need_loan: 'Small loan', need_pass: 'Passbook',
+    ctr_cash: 'Cash counter', ctr_kyc: 'KYC desk', ctr_loan: 'Loan desk', ctr_pass: 'Passbook printer',
+    busy: 'That counter has a line of three. Try again in a moment.', wrongCtr: '{n} wanted {w}. Back to the queue they go.',
+    leftQ: '{n} gave up and left. The branch rating drops.', served: '{n} served.', waiting: '{k} waiting',
+    mood: 'Branch rating', chai: 'Chai', chaiWait: 'Chai brewing', chaiTitle: 'Chai break question', chaiGood: 'The whole queue relaxes.', chaiBad: 'The chai went cold. Nothing lost.',
+    jam: 'Printer jammed!', jamFix: 'Fix printer', jamTitle: 'Fix the passbook printer', jamBody: 'Watch the order, then press the steps in the same order.', jamGo: 'Now press them in order.', jamGood: 'The printer purrs again.', jamBad: 'Wrong order. The printer sulks a little longer.',
+    kycTitle: 'KYC desk: {n}', kycCheck: 'Branch checklist: photo ID name matches the form, address bill under two months old, photo on the form, form signed.',
+    kycForm: 'Name on form', kycId: '{d} shows', kycAddr: '{d} dated', kycPhoto: 'Photo on form', kycSign: 'Form signed', yes: 'Yes', no: 'No', monthsOld: '{m} months old', monthOld: '1 month old', weeksOld: '{m} weeks old',
+    kycOpen: 'Open the account', kycAsk_1: 'Ask to fix the name', kycAsk_2: 'Ask for a newer bill', kycAsk_3: 'Ask for a photo', kycAsk_4: 'Ask for a signature',
+    kycRight: 'Right call.', kycWrong: 'Not this time.',
+    loanTitle: 'Loan desk: {n}', loanBody: '{n} wants a small loan for {p}.', loanRule: 'Branch rule: all EMIs together may be at most 40% of monthly income.',
+    loanInc: 'Monthly income', loanOld: 'Existing EMIs', loanNew: 'New EMI', loanQ: 'What share of income would all the EMIs take?',
+    loanApprove: 'Inside the rule: loan approved.', loanRefuse: 'Over the rule: refused politely, with a smaller amount suggested.', loanSum: '({a} + {b}) ÷ {i} = {p}%',
+    rotaTitle: 'Staff rota puzzle', rotaBody: 'Four counters in a row, numbered 1 to 4 from the left. Today\'s rota note:', rotaQ: 'Who is at counter {k}?', rotaGood: 'Rota sorted. Everyone finds their chair.', rotaBad: 'Two people sat on the same chair. It was sorted out, slowly.',
+    c_at: '{a} is at counter {k}.', c_left: '{a} sits immediately left of {b}.', c_next: '{a} sits next to {b}.', c_end: '{a} is at one of the two ends.', c_notEnd: '{a} is not at either end.', c_two: '{a} sits two counters to the right of {b}.', c_not: '{a} is not at counter {k}.',
+    tut1: 'Tap the first customer, then the counter that matches their need.', tut2: 'KYC and loan customers open a desk card. Read, then decide.',
+    briefTitle: 'End of the hour', briefSub: 'Hour {n}', brServed: 'Served', brLeft: 'Left', brRight: 'Right calls', brRating: 'Rating',
+    briefQ: 'Branch manager\'s quick question', nextHour: 'Next hour', toFinal: 'Pull down the shutter',
+    mgr: 'Mr Saxena, branch manager', mg_good: '"Smooth hour. Even the printer behaved."', mg_mid: '"Not bad. Keep an eye on the patience bars."', mg_bad: '"Busy hour. Send people to the right counter first time and it gets easier."',
+    adText: 'Banking awareness, reasoning and data interpretation in short daily sets.', adCta: 'Tell me when IBPS PO prep opens',
+    endKicker: 'Monday is done', shareLine: 'I ran a bank branch for a whole Monday in Monday at the Branch and got {g} with {s} customers served. Your turn:',
+    g_Ap: 'Branch of the month', g_A: 'Steady hands', g_B: 'Good Monday', g_C: 'It was a Monday', g_D: 'Tuesday will be better',
+    wonLine: 'The regional office rates the branch well. The printer, too, is proud of you.', lostLine: 'A rough Monday, but every customer left with a story. Try again: the patience bars get easier.',
+    st_served: 'Customers served', st_right: 'Right calls (KYC, loans, rota)', st_left: 'Customers who left', st_quiz: 'Quick questions right', st_rating: 'Final rating',
+    estNote: 'Practice estimate only.', voteThanks: 'Thanks. We count every vote for {r}.',
+    keyHint: 'Keys: Left and Right pick a customer, 1 to 4 send them to a counter, C for chai, F to fix the printer.',
+    mix: 'The quick questions follow the IBPS PO syllabus: banking awareness, reasoning and data interpretation.',
+    needs: 'needs {w}', hintKyc: 'Hint: look at the {x} line.', hintLoan: 'Hint: add the two EMIs first.',
+    x_1: 'name', x_2: 'bill date', x_3: 'photo', x_4: 'signature', x_0: 'whole'
+  },
+  hi: {
+    title: 'Monday at the Branch', examShort: 'IBPS PO', examBody: 'Institute of Banking Personnel Selection (IBPS) या किसी bank',
+    tagline: 'Probationary Officer के रूप में पहला Monday. Queue दरवाज़े से बाहर तक है.',
+    introLede: 'Peepal Public Bank की Kulfipur branch में स्वागत है. ये bank सिर्फ इस game में है. आज Monday है, passbook printer का mood खराब है, और पूरे शहर को lunch से पहले कुछ न कुछ चाहिए. हर customer को सही counter पर भेजो, KYC clear करो, छोटे loans quick sums से check करो, और printer को चालू रखो.',
+    pickRole: 'आपकी post', role_po: 'Probationary Officer', role_po_d: 'Branch floor संभालो',
+    role_clerk: 'Clerk', role_clerk_d: 'Cash और passbooks', role_so: 'IT Officer', role_so_d: 'Core system ठीक करो',
+    pickDiff: 'Difficulty चुनें', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'ज़्यादा patience, hints, आसान sums', diffd_normal: 'एक normal Monday', diffd_hard: 'कम patience, कठिन sums, bonus points',
+    lvl: 'Hour {n} / {t}',
+    h1: 'सुबह 10 बजे: दरवाज़े खुले', h1d: 'आराम से शुरुआत. Customer पर tap करो, फिर उसके counter पर. Patience bars देखते रहो.',
+    h2: 'दोपहर 12 बजे: Salary day की भीड़', h2d: 'सबकी salary आ गई. Queue दोगुनी, loan desk busy.',
+    h3: 'दोपहर 2 बजे: Lunch के बाद', h3d: 'आज passbook printer के अपने विचार हैं. उसे चालू रखो.',
+    h4: 'शाम 4 बजे: Closing time', h4d: 'Shutter गिरने से पहले आखिरी customers. Regional office numbers देख रहा है.',
+    startHour: 'Counters खोलो',
+    queue: 'Queue', tapCust: 'Customer पर tap करो, फिर counter पर.', nobody: 'Queue खाली है. पंखे का मज़ा लो.',
+    need_cash: 'Cash', need_kyc: 'नया account', need_loan: 'छोटा loan', need_pass: 'Passbook',
+    ctr_cash: 'Cash counter', ctr_kyc: 'KYC desk', ctr_loan: 'Loan desk', ctr_pass: 'Passbook printer',
+    busy: 'उस counter पर तीन लोग हैं. थोड़ी देर में फिर try करो.', wrongCtr: '{n} को {w} चाहिए था. वापस queue में.',
+    leftQ: '{n} थककर चले गए. Branch rating गिरी.', served: '{n} का काम हो गया.', waiting: '{k} इंतज़ार में',
+    mood: 'Branch rating', chai: 'चाय', chaiWait: 'चाय बन रही है', chaiTitle: 'चाय break का सवाल', chaiGood: 'पूरी queue relax हो गई.', chaiBad: 'चाय ठंडी हो गई. कुछ नुकसान नहीं.',
+    jam: 'Printer jam!', jamFix: 'Printer ठीक करो', jamTitle: 'Passbook printer ठीक करो', jamBody: 'Order देखो, फिर उसी order में steps दबाओ.', jamGo: 'अब order में दबाओ.', jamGood: 'Printer फिर से चल पड़ा.', jamBad: 'गलत order. Printer थोड़ी देर और रूठा रहेगा.',
+    kycTitle: 'KYC desk: {n}', kycCheck: 'Branch checklist: photo ID का नाम form से match, address bill दो महीने से नया, form पर photo, form पर signature.',
+    kycForm: 'Form पर नाम', kycId: '{d} पर नाम', kycAddr: '{d} की तारीख', kycPhoto: 'Form पर photo', kycSign: 'Form पर signature', yes: 'हाँ', no: 'नहीं', monthsOld: '{m} महीने पुराना', monthOld: '1 महीना पुराना', weeksOld: '{m} हफ्ते पुराना',
+    kycOpen: 'Account खोलो', kycAsk_1: 'नाम ठीक करवाओ', kycAsk_2: 'नया bill माँगो', kycAsk_3: 'Photo माँगो', kycAsk_4: 'Signature करवाओ',
+    kycRight: 'सही फैसला.', kycWrong: 'इस बार नहीं.',
+    loanTitle: 'Loan desk: {n}', loanBody: '{n} को {p} के लिए छोटा loan चाहिए.', loanRule: 'Branch rule: सारी EMIs मिलाकर monthly income के 40% से ज़्यादा नहीं.',
+    loanInc: 'Monthly income', loanOld: 'पुरानी EMIs', loanNew: 'नई EMI', loanQ: 'सारी EMIs income का कितना हिस्सा होंगी?',
+    loanApprove: 'Rule के अंदर: loan approve.', loanRefuse: 'Rule से ज़्यादा: politely मना, छोटा amount suggest किया.', loanSum: '({a} + {b}) ÷ {i} = {p}%',
+    rotaTitle: 'Staff rota puzzle', rotaBody: 'चार counters एक line में, बाएँ से 1 से 4. आज का rota note:', rotaQ: 'Counter {k} पर कौन है?', rotaGood: 'Rota set. सबको अपनी chair मिल गई.', rotaBad: 'दो लोग एक ही chair पर बैठ गए. धीरे-धीरे सुलझा.',
+    c_at: '{a} counter {k} पर है.', c_left: '{a}, {b} के ठीक बाएँ बैठता/बैठती है.', c_next: '{a}, {b} के बगल में है.', c_end: '{a} दोनों किनारों में से किसी एक पर है.', c_notEnd: '{a} किसी किनारे पर नहीं है.', c_two: '{a}, {b} से दो counter दाएँ है.', c_not: '{a} counter {k} पर नहीं है.',
+    tut1: 'पहले customer पर tap करो, फिर उसकी ज़रूरत वाले counter पर.', tut2: 'KYC और loan वाले customers के लिए desk card खुलता है. पढ़ो, फिर तय करो.',
+    briefTitle: 'घंटा खत्म', briefSub: 'Hour {n}', brServed: 'Served', brLeft: 'चले गए', brRight: 'सही फैसले', brRating: 'Rating',
+    briefQ: 'Branch manager का quick सवाल', nextHour: 'अगला घंटा', toFinal: 'Shutter गिराओ',
+    mgr: 'Mr Saxena, branch manager', mg_good: '"Smooth घंटा. Printer ने भी साथ दिया."', mg_mid: '"बुरा नहीं. Patience bars पर नज़र रखो."', mg_bad: '"Busy घंटा. पहली बार में सही counter भेजो, आसान हो जाएगा."',
+    adText: 'Banking awareness, reasoning और data interpretation, छोटे daily sets में.', adCta: 'IBPS PO की prep शुरू हो तो बताना',
+    endKicker: 'Monday खत्म', shareLine: 'मैंने Monday at the Branch में पूरा Monday एक bank branch चलाई, {g} मिला और {s} customers serve किए. अब आपकी बारी:',
+    g_Ap: 'Branch of the month', g_A: 'पक्के हाथ', g_B: 'अच्छा Monday', g_C: 'Monday तो था', g_D: 'Tuesday बेहतर होगा',
+    wonLine: 'Regional office ने branch को अच्छी rating दी. Printer को भी आप पर गर्व है.', lostLine: 'मुश्किल Monday, पर हर customer एक कहानी लेकर गया. फिर खेलो: patience bars आसान होते जाएँगे.',
+    st_served: 'Customers served', st_right: 'सही फैसले (KYC, loans, rota)', st_left: 'चले गए customers', st_quiz: 'सही quick सवाल', st_rating: 'Final rating',
+    estNote: 'सिर्फ practice estimate.', voteThanks: 'शुक्रिया. {r} के लिए हर vote गिना जाता है.',
+    keyHint: 'Keys: Left/Right से customer चुनो, 1 से 4 से counter पर भेजो, C चाय, F printer ठीक.',
+    mix: 'Quick सवाल IBPS PO syllabus से हैं: banking awareness, reasoning और data interpretation.',
+    needs: '{w} चाहिए', hintKyc: 'Hint: {x} वाली line देखो.', hintLoan: 'Hint: पहले दोनों EMIs जोड़ो.',
+    x_1: 'नाम', x_2: 'bill की तारीख', x_3: 'photo', x_4: 'signature', x_0: 'पूरी'
+  }
+};
+
+/* ===== Content: recall items, customers, puzzles ===== */
+const S_N = 'IBPS: CRP PO/MT-XVI detailed notification (2026)', S_R = 'RBI: Monetary Policy Statement, 4 December 2026',
+  S_DI = 'DICGC (Wikipedia)', S_NE = 'NEFT (Wikipedia)', S_UP = 'UPI (Wikipedia)', S_MP = 'Monetary Policy Committee, India (Wikipedia)',
+  S_BI = 'Banking in India (Wikipedia)', S_PB = 'Payments bank (Wikipedia)', S_NP = 'NPCI (Wikipedia)', S_RB = 'Reserve Bank of India (Wikipedia)',
+  S_NI = 'Negotiable Instruments Act, 1881 (Wikipedia)', S_JD = 'Pradhan Mantri Jan Dhan Yojana (Wikipedia)', S_GS = 'GST in India (Wikipedia)', S_NA = 'NITI Aayog (Wikipedia)';
+function R(id, lv, s, qe, qh, ae, ah, fe, fh) {
+  return { id, lv, s, q: { en: qe, hi: qh }, a: ae.map((x, i) => ({ en: x, hi: ah ? ah[i] : x })), f: { en: fe, hi: fh } };
+}
+const RECALL = [
+  /* ---- the exam (IBPS notification) ---- */
+  R('x1', 1, S_N, 'How many questions are in the IBPS PO Prelims?', 'IBPS PO Prelims में कितने सवाल होते हैं?', ['100', '120', '200'], null, 'Prelims: 100 questions, 100 marks, 60 minutes.', 'Prelims: 100 सवाल, 100 marks, 60 मिनट.'),
+  R('x2', 1, S_N, 'Which three sections make up the Prelims?', 'Prelims के तीन sections कौन से हैं?', ['English, Quant, Reasoning', 'English, GA, Reasoning', 'Quant, GA, Computer'], ['English, Quant, Reasoning', 'English, GA, Reasoning', 'Quant, GA, Computer'], 'Prelims has English Language, Quantitative Aptitude and Reasoning Ability.', 'Prelims में English Language, Quantitative Aptitude और Reasoning Ability हैं.'),
+  R('x3', 2, S_N, 'How long is each Prelims section?', 'Prelims का हर section कितनी देर का है?', ['20 minutes', '15 minutes', '30 minutes'], ['20 मिनट', '15 मिनट', '30 मिनट'], 'Each Prelims section has its own 20-minute timer.', 'Prelims के हर section का अपना 20 मिनट का timer है.'),
+  R('x4', 2, S_N, 'What does a wrong answer cost in the objective tests?', 'Objective tests में गलत जवाब पर कितना कटता है?', ['One-fourth of its marks', 'Half of its marks', 'Nothing'], ['उसके marks का एक-चौथाई', 'उसके marks का आधा', 'कुछ नहीं'], 'A wrong answer loses one-fourth (0.25) of the marks for that question; a blank loses nothing.', 'गलत जवाब पर उस सवाल के marks का 0.25 कटता है; खाली छोड़ने पर कुछ नहीं.'),
+  R('x5', 2, S_N, 'How many marks is the Mains objective paper?', 'Mains objective paper कितने marks का है?', ['200', '225', '250'], null, 'Mains objective: 170 questions, 200 marks, 160 minutes.', 'Mains objective: 170 सवाल, 200 marks, 160 मिनट.'),
+  R('x6', 2, S_N, 'What is in the Mains descriptive paper?', 'Mains descriptive paper में क्या है?', ['An essay and a comprehension', 'A letter and a précis', 'A group discussion'], ['Essay और comprehension', 'Letter और précis', 'Group discussion'], 'The descriptive paper is an essay and a comprehension: 25 marks in 30 minutes.', 'Descriptive paper: essay और comprehension, 30 मिनट में 25 marks.'),
+  R('x7', 2, S_N, 'Final weightage of Mains to Interview?', 'Final merit में Mains और Interview का weightage?', ['80 : 20', '75 : 25', '50 : 50'], null, 'Mains and Interview count in the ratio 80 : 20.', 'Mains और Interview का ratio 80 : 20 है.'),
+  R('x8', 1, S_N, 'How many marks is the Interview?', 'Interview कितने marks का है?', ['100', '50', '200'], null, 'The Interview carries 100 marks.', 'Interview 100 marks का है.'),
+  R('x9', 1, S_N, 'The age limit for CRP PO/MT-XVI is...', 'CRP PO/MT-XVI की age limit है...', ['20 to 30 years', '21 to 32 years', '18 to 28 years'], ['20 से 30 साल', '21 से 32 साल', '18 से 28 साल'], 'Age 20 to 30, with relaxation for some categories.', 'Age 20 से 30 साल, कुछ categories को छूट.'),
+  R('x10', 3, S_N, 'Age for CRP PO/MT-XVI is counted as on...', 'CRP PO/MT-XVI में age किस तारीख तक गिनी जाती है?', ['01.07.2026', '01.08.2026', '01.01.2026'], null, 'Age is reckoned as on 01.07.2026.', 'Age 01.07.2026 तक गिनी जाती है.'),
+  R('x11', 2, S_N, 'How many banks took part in CRP PO/MT-XVI?', 'CRP PO/MT-XVI में कितने banks शामिल थे?', ['11', '12', '9'], null, 'Eleven public sector banks take part in CRP PO/MT-XVI.', 'CRP PO/MT-XVI में 11 public sector banks हैं.'),
+  R('x12', 3, S_N, 'Mains Data Analysis and Interpretation carries...', 'Mains में Data Analysis & Interpretation कितने marks का है?', ['60 marks', '40 marks', '20 marks'], null, 'DA&I in Mains: 40 questions, 60 marks, 45 minutes.', 'Mains DA&I: 40 सवाल, 60 marks, 45 मिनट.'),
+  R('x13', 3, S_N, 'Mains English Language carries...', 'Mains English Language कितने marks का है?', ['20 marks', '40 marks', '60 marks'], null, 'Mains English: 40 questions but only 20 marks, in 35 minutes.', 'Mains English: 40 सवाल पर सिर्फ 20 marks, 35 मिनट.'),
+  R('x14', 3, S_N, 'Minimum to qualify in the Interview (general category)?', 'Interview में qualify करने के लिए minimum (general)?', ['40%', '35%', '50%'], null, 'Interview minimum: 40%, or 35% for SC, ST, OBC and PwBD candidates.', 'Interview minimum: 40%, SC/ST/OBC/PwBD के लिए 35%.'),
+  /* ---- RBI policy, as of 4 Dec 2026 ---- */
+  R('b1', 1, S_R, 'Repo rate as of the 4 December 2026 policy?', '4 December 2026 की policy के हिसाब से repo rate?', ['6.00%', '5.50%', '6.50%'], null, 'As of 4 December 2026 the repo rate is 6.00%, after a 50 basis point rise.', '4 December 2026 को repo rate 6.00% हुआ, 50 basis points बढ़कर.'),
+  R('b2', 2, S_R, 'Standing Deposit Facility (SDF) rate as of 4 December 2026?', '4 December 2026 को SDF rate?', ['5.75%', '5.50%', '6.25%'], null, 'As of 4 December 2026 the SDF rate is 5.75%.', '4 December 2026 को SDF rate 5.75% है.'),
+  R('b3', 2, S_R, 'MSF rate and Bank Rate as of 4 December 2026?', '4 December 2026 को MSF rate और Bank Rate?', ['6.25%', '6.00%', '6.50%'], null, 'As of 4 December 2026 both the MSF rate and the Bank Rate are 6.25%.', '4 December 2026 को MSF rate और Bank Rate दोनों 6.25% हैं.'),
+  R('b4', 3, S_R, 'Policy stance announced on 4 December 2026?', '4 December 2026 को policy stance क्या था?', ['Calibrated tightening', 'Neutral', 'Accommodative'], null, 'The December 2026 statement kept a stance of "calibrated tightening".', 'December 2026 statement का stance "calibrated tightening" रहा.'),
+  R('b5', 1, S_MP, 'Who chairs the Monetary Policy Committee?', 'Monetary Policy Committee का chair कौन है?', ['The RBI Governor', 'The Finance Minister', 'The Prime Minister'], ['RBI Governor', 'Finance Minister', 'Prime Minister'], 'The RBI Governor chairs the MPC.', 'RBI Governor MPC के chair होते हैं.'),
+  R('b6', 2, S_MP, 'How many members does the MPC have?', 'MPC में कितने members हैं?', ['6', '5', '7'], null, 'The MPC has six members, three of them from the RBI.', 'MPC में 6 members हैं, जिनमें 3 RBI से.'),
+  R('b7', 2, S_MP, 'If the MPC vote is tied...', 'MPC में vote बराबर हो तो...', ['The Governor has a casting vote', 'The Finance Ministry decides', 'They vote again next day'], ['Governor का casting vote', 'Finance Ministry तय करती है', 'अगले दिन फिर vote'], 'In a tie the Governor has the casting vote.', 'Tie होने पर Governor का casting vote चलता है.'),
+  R('b8', 3, S_MP, 'The MPC came into force in...', 'MPC कब लागू हुई?', ['2016', '2014', '2019'], null, 'The MPC came into force on 27 June 2016, after the Finance Act 2016 amended the RBI Act 1934.', 'MPC 27 June 2016 को लागू हुई; Finance Act 2016 ने RBI Act 1934 बदला.'),
+  /* ---- deposit insurance ---- */
+  R('b9', 1, S_DI, 'DICGC insures deposits up to how much per depositor per bank?', 'DICGC हर depositor को हर bank में कितने तक insure करता है?', ['₹5 lakh', '₹1 lakh', '₹10 lakh'], null, 'Deposit insurance covers up to ₹5 lakh per depositor per bank, since 4 February 2020.', '4 February 2020 से ₹5 lakh तक deposit insurance है, हर depositor हर bank.'),
+  R('b10', 2, S_DI, 'Before 4 February 2020, the DICGC cover was...', '4 February 2020 से पहले DICGC cover था...', ['₹1 lakh', '₹50,000', '₹2 lakh'], null, 'The cover rose from ₹1 lakh to ₹5 lakh on 4 February 2020.', 'Cover 4 February 2020 को ₹1 lakh से ₹5 lakh हुआ.'),
+  R('b11', 2, S_DI, 'The DICGC was set up in...', 'DICGC कब बना?', ['1978', '1969', '1991'], null, 'The DICGC was established on 15 July 1978.', 'DICGC 15 July 1978 को बना.'),
+  R('b12', 3, S_DI, 'Two accounts at different branches of the same bank are...', 'एक ही bank की दो branches में दो accounts...', ['Added together under one limit', 'Insured separately', 'Not insured'], ['एक ही limit में जोड़े जाते हैं', 'अलग-अलग insure होते हैं', 'insure नहीं होते'], 'Accounts at different branches of one bank are combined under the same ₹5 lakh limit.', 'एक bank की अलग branches के accounts एक ही ₹5 lakh limit में जुड़ते हैं.'),
+  R('b13', 1, S_DI, 'Who pays the deposit insurance premium?', 'Deposit insurance premium कौन भरता है?', ['The insured bank', 'The depositor', 'The state government'], ['Insured bank', 'Depositor', 'State government'], 'Banks pay the premium; depositors pay nothing for the cover.', 'Premium bank भरता है; depositor कुछ नहीं देता.'),
+  /* ---- payments ---- */
+  R('b14', 1, S_NE, 'NEFT has worked round the clock since...', 'NEFT 24x7 कब से चलता है?', ['December 2019', 'April 2016', 'January 2021'], null, 'NEFT has been available 24x7 since 16 December 2019.', 'NEFT 16 December 2019 से 24x7 है.'),
+  R('b15', 2, S_NE, 'NEFT has a minimum or maximum amount of...', 'NEFT में minimum या maximum amount...', ['Neither', 'Minimum ₹2 lakh', 'Maximum ₹1 crore'], ['कोई नहीं', 'Minimum ₹2 lakh', 'Maximum ₹1 crore'], 'NEFT has no minimum and no maximum amount.', 'NEFT में कोई minimum या maximum नहीं है.'),
+  R('b16', 2, S_NE, 'Who runs NEFT?', 'NEFT कौन चलाता है?', ['The RBI', 'NPCI', 'SEBI'], ['RBI', 'NPCI', 'SEBI'], 'NEFT is run by the RBI; IDRBT set it up.', 'NEFT RBI चलाता है; IDRBT ने इसे बनाया.'),
+  R('b17', 3, S_NE, 'NEFT started in...', 'NEFT कब शुरू हुआ?', ['2005', '2010', '1999'], null, 'NEFT started in November 2005; since April 2016 it settles in half-hourly batches.', 'NEFT November 2005 में शुरू हुआ; April 2016 से हर आधे घंटे में settlement.'),
+  R('b18', 1, S_UP, 'Who developed UPI?', 'UPI किसने बनाया?', ['NPCI', 'The RBI', 'SEBI'], ['NPCI', 'RBI', 'SEBI'], 'UPI was developed by NPCI and is regulated by the RBI.', 'UPI NPCI ने बनाया; RBI इसे regulate करता है.'),
+  R('b19', 2, S_UP, 'The UPI pilot started on...', 'UPI pilot कब शुरू हुआ?', ['11 April 2016', '15 August 2014', '1 July 2017'], null, 'The UPI pilot began on 11 April 2016 in Mumbai with 21 banks.', 'UPI pilot 11 April 2016 को Mumbai में 21 banks के साथ शुरू हुआ.'),
+  R('b20', 1, S_UP, 'Another name for a UPI ID is...', 'UPI ID का दूसरा नाम...', ['VPA', 'IFSC', 'MICR'], null, 'A UPI ID is a Virtual Payment Address (VPA).', 'UPI ID को Virtual Payment Address (VPA) कहते हैं.'),
+  R('b21', 2, S_NP, 'NPCI was promoted by...', 'NPCI को किसने promote किया?', ['The RBI and IBA', 'SEBI and the RBI', 'NABARD and SIDBI'], ['RBI और IBA', 'SEBI और RBI', 'NABARD और SIDBI'], 'NPCI was promoted by the RBI and the Indian Banks\' Association.', 'NPCI को RBI और Indian Banks\' Association ने promote किया.'),
+  R('b22', 2, S_NP, 'NPCI was founded in...', 'NPCI कब बना?', ['2008', '2016', '1999'], null, 'NPCI was founded in December 2008.', 'NPCI December 2008 में बना.'),
+  R('b23', 1, S_NP, 'Which of these is run by NPCI?', 'इनमें से कौन NPCI चलाता है?', ['RuPay', 'NEFT', 'RTGS'], null, 'RuPay, IMPS, UPI, NACH, AePS and BBPS are NPCI products.', 'RuPay, IMPS, UPI, NACH, AePS और BBPS NPCI के products हैं.'),
+  R('b24', 3, S_NP, 'NPCI was set up under the...', 'NPCI किस Act के तहत बना?', ['Payment and Settlement Systems Act, 2007', 'Banking Regulation Act, 1949', 'RBI Act, 1934'], null, 'NPCI was set up under the Payment and Settlement Systems Act, 2007.', 'NPCI Payment and Settlement Systems Act, 2007 के तहत बना.'),
+  /* ---- banking history and structure ---- */
+  R('b25', 1, S_BI, 'Fourteen major banks were nationalised in...', '14 बड़े banks का nationalisation कब हुआ?', ['July 1969', 'January 1949', 'April 1980'], null, 'Fourteen major banks were nationalised from midnight of 19 July 1969.', '19 July 1969 की आधी रात से 14 बड़े banks nationalise हुए.'),
+  R('b26', 2, S_BI, 'In 1980, how many more banks were nationalised?', '1980 में और कितने banks nationalise हुए?', ['6', '14', '4'], null, 'Six more private banks were nationalised in 1980.', '1980 में 6 और private banks nationalise हुए.'),
+  R('b27', 1, S_BI, 'The Banking Regulation Act was passed in...', 'Banking Regulation Act कब पास हुआ?', ['1949', '1935', '1969'], null, 'The Banking Regulation Act, 1949 lets the RBI regulate and inspect banks.', 'Banking Regulation Act, 1949 RBI को banks regulate करने की ताकत देता है.'),
+  R('b28', 2, S_BI, 'In 1969, banks were nationalised if their reserves were above...', '1969 में किन banks का nationalisation हुआ?', ['₹50 crore', '₹10 crore', '₹100 crore'], ['₹50 crore से ज़्यादा reserves वाले', '₹10 crore से ज़्यादा', '₹100 crore से ज़्यादा'], 'The 1969 cut-off was reserves above ₹50 crore; these banks held about 85% of deposits.', '1969 में cut-off ₹50 crore reserves था; इन banks के पास करीब 85% deposits थे.'),
+  R('b29', 2, S_PB, 'A payments bank can hold up to how much per customer?', 'Payments bank एक customer का कितना तक रख सकता है?', ['₹2 lakh', '₹1 lakh', '₹5 lakh'], null, 'Payments banks can hold up to ₹2 lakh per customer (it started at ₹1 lakh).', 'Payments bank हर customer का ₹2 lakh तक रख सकता है (पहले ₹1 lakh था).'),
+  R('b30', 1, S_PB, 'Can a payments bank give loans?', 'क्या payments bank loan दे सकता है?', ['No', 'Yes, up to ₹1 lakh', 'Only gold loans'], ['नहीं', 'हाँ, ₹1 lakh तक', 'सिर्फ gold loan'], 'Payments banks cannot lend or issue credit cards.', 'Payments bank न loan दे सकता है, न credit card.'),
+  R('b31', 3, S_PB, 'Which committee recommended payments banks?', 'Payments banks की सिफारिश किस committee ने की?', ['Nachiket Mor', 'Narasimham', 'Hilton Young'], null, 'The Nachiket Mor committee recommended payments banks in its January 2014 report.', 'Nachiket Mor committee ने January 2014 की report में payments banks की सिफारिश की.'),
+  R('b32', 3, S_BI, 'A small finance bank must give what share of net credit to the priority sector?', 'Small finance bank को net credit का कितना हिस्सा priority sector को देना होता है?', ['75%', '40%', '25%'], null, 'Small finance banks must keep 75% of net credit in priority sector lending.', 'Small finance banks को 75% net credit priority sector में देना होता है.'),
+  R('b33', 3, S_BI, 'At least what share of a small finance bank\'s loans must be under ₹25 lakh?', 'Small finance bank के कितने loans ₹25 lakh से कम होने चाहिए?', ['50%', '25%', '75%'], null, 'Half of a small finance bank\'s loan portfolio must be loans under ₹25 lakh.', 'Small finance bank के आधे loans ₹25 lakh से कम होने चाहिए.'),
+  R('b34', 1, S_RB, 'The RBI was established on...', 'RBI कब बना?', ['1 April 1935', '1 January 1949', '15 August 1947'], null, 'The RBI was set up on 1 April 1935.', 'RBI 1 April 1935 को बना.'),
+  R('b35', 2, S_RB, 'The RBI was nationalised on...', 'RBI का nationalisation कब हुआ?', ['1 January 1949', '19 July 1969', '1 April 1935'], null, 'The RBI was nationalised on 1 January 1949.', 'RBI 1 January 1949 को nationalise हुआ.'),
+  R('b36', 1, S_RB, 'Where is the RBI headquartered?', 'RBI का headquarters कहाँ है?', ['Mumbai', 'New Delhi', 'Kolkata'], null, 'The RBI\'s headquarters is in Mumbai.', 'RBI का headquarters Mumbai में है.'),
+  R('b37', 3, S_RB, 'Which commission\'s report led to the RBI?', 'किस commission की report से RBI बना?', ['Hilton Young Commission', 'Simon Commission', 'Narasimham Committee'], null, 'The RBI grew out of the Hilton Young Commission\'s recommendations.', 'RBI Hilton Young Commission की सिफारिशों से बना.'),
+  R('b38', 2, S_RB, 'Who issues the ₹1 note?', '₹1 का note कौन जारी करता है?', ['The Government of India', 'The RBI', 'SBI'], ['Government of India', 'RBI', 'SBI'], 'The ₹1 note is issued by the Government of India, not the RBI.', '₹1 का note Government of India जारी करती है, RBI नहीं.'),
+  R('b39', 2, S_NI, 'Which is NOT a negotiable instrument under Section 13 of the NI Act?', 'NI Act की Section 13 में कौन negotiable instrument नहीं है?', ['A fixed deposit receipt', 'A cheque', 'A promissory note'], ['Fixed deposit receipt', 'Cheque', 'Promissory note'], 'Section 13 names three: promissory note, bill of exchange and cheque.', 'Section 13 में तीन हैं: promissory note, bill of exchange और cheque.'),
+  R('b40', 3, S_NI, 'Section 138 of the NI Act deals with...', 'NI Act की Section 138 किसके बारे में है?', ['Cheques bounced for lack of funds', 'Lost passbooks', 'Forged signatures'], ['पैसे कम होने से cheque bounce', 'खोई passbook', 'नकली signature'], 'Section 138, added in 1988, makes a cheque bounced for lack of funds an offence.', '1988 में जुड़ी Section 138 में कम पैसे से cheque bounce होना अपराध है.'),
+  R('b41', 2, S_NI, 'The NI Act came into force in...', 'NI Act कब लागू हुआ?', ['1882', '1949', '1935'], null, 'The Negotiable Instruments Act, 1881 came into force on 1 March 1882.', 'Negotiable Instruments Act, 1881, 1 March 1882 को लागू हुआ.'),
+  R('b42', 1, S_JD, 'The Jan Dhan Yojana was launched in...', 'Jan Dhan Yojana कब शुरू हुई?', ['August 2014', 'April 2016', 'July 2017'], null, 'PM Jan Dhan Yojana was announced on 15 August 2014 and launched on 28 August 2014.', 'PM Jan Dhan Yojana 15 August 2014 को announce हुई और 28 August 2014 को शुरू हुई.'),
+  R('b43', 2, S_GS, 'Who chairs the GST Council?', 'GST Council का chair कौन है?', ['The Union Finance Minister', 'The RBI Governor', 'The Prime Minister'], ['Union Finance Minister', 'RBI Governor', 'Prime Minister'], 'The Union Finance Minister chairs the GST Council; GST began on 1 July 2017.', 'GST Council के chair Union Finance Minister हैं; GST 1 July 2017 से लागू है.'),
+  R('b44', 2, S_NA, 'NITI Aayog replaced the...', 'NITI Aayog ने किसकी जगह ली?', ['Planning Commission', 'Finance Commission', 'GST Council'], null, 'NITI Aayog replaced the Planning Commission on 1 January 2015.', 'NITI Aayog ने 1 January 2015 को Planning Commission की जगह ली.')
+];
+
+/* KYC desk: the branch's own checklist (a game rule, not legal advice) */
+const KYC_NAMES = ['Meena Kulkarni', 'Arjun Bhatt', 'Farah Siddiqui', 'Gurpreet Sandhu', 'Lakshmi Iyer', 'Ravi Teja', 'Anita Dsouza', 'Sohan Lal', 'Kavya Menon', 'Imran Qureshi', 'Pooja Yadav', 'Thomas Varghese', 'Neha Joshi', 'Baldev Singh', 'Shabnam Khan', 'Vikram Rao', 'Ritu Agarwal', 'Joseph Lobo', 'Sunita Devi', 'Harish Pillai', 'Zoya Mirza', 'Dinesh Patil', 'Asha Kumari', 'Karan Malhotra'];
+/* name on the ID when it does not match the form */
+const KYC_MIS = ['Meena Kulkarani', 'Arjun Bhat', 'Farha Siddiqui', 'Gurprit Sandhu', 'Laxmi Iyer', 'Ravi Tej', 'Anita D\'Souza', 'Sohanlal', 'Kavya Menen', 'Imraan Qureshi', 'Puja Yadav', 'Tomas Varghese', 'Neha Joshy', 'Baldeo Singh', 'Shabnum Khan', 'Vikram Rau', 'Rithu Agarwal', 'Josef Lobo', 'Sunita Devy', 'Haris Pillai', 'Zoya Mirja', 'Dinesh Patel', 'Asha Kumar', 'Karan Malhotara'];
+const KYC_ID = [{ en: 'Passport', hi: 'Passport' }, { en: 'Driving licence', hi: 'Driving licence' }, { en: 'Voter ID', hi: 'Voter ID' }, { en: 'Aadhaar', hi: 'Aadhaar' }];
+const KYC_ADDR = [{ en: 'Electricity bill', hi: 'बिजली का bill' }, { en: 'Water bill', hi: 'पानी का bill' }, { en: 'Gas bill', hi: 'Gas का bill' }, { en: 'Phone bill', hi: 'Phone bill' }];
+/* flaws: 0 none, 1 name mismatch, 2 old bill, 3 no photo, 4 form unsigned */
+const KYC_WHY = [
+  { en: 'Everything matches. Open the account.', hi: 'सब match करता है. Account खोलो.' },
+  { en: 'The name on the ID differs from the form. Ask for the name to be corrected first.', hi: 'ID पर नाम form से अलग है. पहले नाम ठीक करवाओ.' },
+  { en: 'The bill is older than the branch\'s two-month rule. Ask for a recent one.', hi: 'Bill branch के दो महीने वाले rule से पुराना है. नया bill माँगो.' },
+  { en: 'There is no photo on the form. Ask for a photograph.', hi: 'Form पर photo नहीं है. Photo माँगो.' },
+  { en: 'The form is not signed. Ask the customer to sign it.', hi: 'Form पर signature नहीं है. Customer से sign करवाओ.' }
+];
+const KYC_QUIPS = [
+  { en: '"My cousin\'s friend says you can skip the form."', hi: '"मेरे cousin के दोस्त ने कहा form की ज़रूरत नहीं."' },
+  { en: '"I brought every document I own. Also a tiffin."', hi: '"मैं अपने सारे documents लाया हूँ. Tiffin भी."' },
+  { en: '"First account! My mother is waiting outside to take a photo."', hi: '"पहला account! Mummy बाहर photo लेने के लिए खड़ी हैं."' },
+  { en: '"Is this the line for the new account, or for the fan repair?"', hi: '"ये नए account की line है या पंखा ठीक कराने की?"' },
+  { en: '"I filled it in green ink. Green is lucky."', hi: '"मैंने हरे pen से भरा है. हरा lucky है."' },
+  { en: '"Quick please, my scooter is parked near the chaat stall."', hi: '"जल्दी please, scooter chaat वाले के पास खड़ा है."' }
+];
+
+/* Loan desk: purposes (numbers are made at run time so every answer is right by construction) */
+const LOANS = [
+  { en: 'a sewing machine for a tailoring unit', hi: 'tailoring के लिए sewing machine' }, { en: 'a laptop for a coding course', hi: 'coding course के लिए laptop' },
+  { en: 'a second-hand auto-rickshaw', hi: 'second-hand auto-rickshaw' }, { en: 'a cold-storage fridge for a dairy', hi: 'dairy के लिए cold-storage fridge' },
+  { en: 'a solar water pump', hi: 'solar water pump' }, { en: 'shelves for a kirana shop', hi: 'kirana दुकान के लिए shelves' },
+  { en: 'a delivery bicycle', hi: 'delivery cycle' }, { en: 'an oven for a bakery', hi: 'bakery के लिए oven' },
+  { en: 'a photocopier for a print shop', hi: 'print shop के लिए photocopier' }, { en: 'tractor repairs before sowing', hi: 'बुवाई से पहले tractor repair' },
+  { en: 'a food cart', hi: 'food cart' }, { en: 'a two-wheeler for a nurse\'s night shifts', hi: 'nurse की night shift के लिए two-wheeler' },
+  { en: 'a mobile repair kit', hi: 'mobile repair kit' }, { en: 'chairs for a coaching room', hi: 'coaching room के लिए chairs' },
+  { en: 'a flour mill motor', hi: 'आटा चक्की की motor' }, { en: 'a goat shed roof', hi: 'बकरी शेड की छत' },
+  { en: 'a beauty parlour chair', hi: 'beauty parlour की chair' }, { en: 'drip irrigation pipes', hi: 'drip irrigation pipes' },
+  { en: 'a tea stall counter', hi: 'चाय stall का counter' }, { en: 'a pottery wheel', hi: 'मिट्टी के बर्तनों का चाक' },
+  { en: 'a used delivery van', hi: 'पुरानी delivery van' }, { en: 'sound equipment for a wedding band', hi: 'wedding band का sound system' },
+  { en: 'a computer for a CSC kiosk', hi: 'CSC kiosk के लिए computer' }, { en: 'a weaving loom', hi: 'हथकरघा' }
+];
+const LOAN_NAMES = ['Mrs Bano', 'Mr Gill', 'Ms Rathod', 'Mr Nambiar', 'Mrs Chauhan', 'Mr Ekka', 'Ms Fernandes', 'Mr Hegde', 'Mrs Tiwari', 'Mr Lepcha', 'Ms Sheikh', 'Mr Mahato'];
+
+/* Staff rota: names for the generated seating puzzle */
+const STAFF = ['Asha', 'Bilal', 'Chitra', 'Dev', 'Esha', 'Farid', 'Gauri', 'Hari'];
+
+/* Printer jam steps (game fiction) */
+const JAM_STEPS = [{ en: 'Open the lid', hi: 'ढक्कन खोलो' }, { en: 'Pull out the stuck page', hi: 'फँसा page निकालो' }, { en: 'Press reset', hi: 'Reset दबाओ' }, { en: 'Feed a test page', hi: 'Test page डालो' }];
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Monday at the Branch: game ===================== */
+const HERO = '<svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true"><path d="M10 40 L75 10 L140 40 Z" fill="#d99b16"/><rect x="18" y="40" width="114" height="8" fill="#fffdf7"/><rect x="24" y="50" width="12" height="38" fill="#fffdf7"/><rect x="52" y="50" width="12" height="38" fill="#fffdf7"/><rect x="86" y="50" width="12" height="38" fill="#fffdf7"/><rect x="114" y="50" width="12" height="38" fill="#fffdf7"/><rect x="12" y="88" width="126" height="8" fill="#fffdf7"/><circle cx="75" cy="28" r="7" fill="#1e5b4f"/></svg>';
+const NEEDS = ['cash', 'kyc', 'loan', 'pass'];
+const CTR_K = { cash: '1', kyc: '2', loan: '3', pass: '4' };
+const FACE_COL = ['#7a3e9d', '#1f6f8b', '#b5521f', '#2c7a3f', '#8a5a1e', '#a23b5a', '#3d5a99', '#5f6b2a'];
+const MIX = [ /* weights per hour: cash, kyc, loan, pass */
+  [5, 2, 1, 3], [4, 2, 3, 2], [3, 2, 2, 5], [4, 2, 2, 3]];
+const SHORT_NAMES = ['Mr Verma', 'Mrs Das', 'Uncle Joshi', 'Ms Gill', 'Mr Reddy', 'Aunty Kaur', 'Mr Pinto', 'Ms Roy', 'Mr Bhalla', 'Mrs Nair', 'Mr Ansari', 'Ms Bose', 'Mr Patnaik', 'Mrs Sethi', 'Mr Kamble', 'Ms Lal'];
+
+let S = null, H = null, MODE = 'off';
+function newRun() { S = { hour: 0, served: 0, left: 0, right: 0, total: 0, quizRight: 0, mood: 70, chai: 0, jam: false, jamT: 0, started: false, usedR: new Set(), usedK: new Set(), usedL: new Set(), nid: 0 }; }
+function hours() { return 4; }
+function quota(n) { return PACE === 'rush' ? 5 : [8, 9, 9, 8][n - 1]; }
+function spawnEvery() { return (PACE === 'rush' ? 5000 : DIFF === 'easy' ? 8000 : DIFF === 'hard' ? 6000 : 7000); }
+function patMax() { return (DIFF === 'easy' ? 60000 : DIFF === 'hard' ? 34000 : 45000) * (PACE === 'relaxed' ? 1.5 : PACE === 'rush' ? .85 : 1); }
+function moodAdd(d) { S.mood = clamp(S.mood + d, 0, 100); }
+
+/* ---------- top bar, counters, pad ---------- */
+function buildRun() {
+  const top = $('#bm-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'bm-hr', id: 'bm-hr' }));
+  const mm = h('div', { cls: 'bm-meter' }, [h('span', { id: 'bm-moodt' }), h('div', { cls: 'bm-bar', id: 'bm-mood', role: 'meter', 'aria-label': T('mood'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]);
+  const sm = h('div', { cls: 'bm-meter' }, [h('span', { id: 'bm-servt' }), h('div', { cls: 'bm-bar', id: 'bm-serv', role: 'meter', 'aria-label': T('st_served'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]);
+  top.appendChild(mm); top.appendChild(sm);
+  const cs = $('#bm-counters'); cs.innerHTML = '';
+  NEEDS.forEach(n => cs.appendChild(h('button', { cls: 'bm-ctr', id: 'ctr-' + n, 'data-auto': null, onclick: () => route(n) }, [h('span', { cls: 'k', 'aria-hidden': 'true' }, CTR_K[n]), h('b', null, T('ctr_' + n)), h('span', { cls: 'st' }), h('div', { cls: 'prog' }, h('i'))])));
+  const pad = $('#bm-pad'); pad.innerHTML = '';
+  const cb = h('button', { id: 'bm-chai', onclick: useChai }, [h('span'), h('i')]);
+  const jb = h('button', { id: 'bm-jam', onclick: fixJam }, h('span'));
+  pad.appendChild(cb); pad.appendChild(jb);
+  $('#bm-qlabel').textContent = T('queue');
+}
+function refresh() {
+  if (!S || !H || !$('#bm-hr')) return;
+  $('#bm-hr').textContent = T('lvl', { n: S.hour, t: hours() }) + ' · ' + T('h' + S.hour).split(':')[0];
+  $('#bm-moodt').textContent = T('mood') + ': ' + Math.round(S.mood);
+  const mb = $('#bm-mood'); mb.querySelector('i').style.width = S.mood + '%'; mb.classList.toggle('low', S.mood < 40); mb.setAttribute('aria-valuenow', Math.round(S.mood));
+  const q = quota(S.hour), dn = H.served + H.left;
+  $('#bm-servt').textContent = T('brServed') + ': ' + H.served + '/' + q;
+  const sb = $('#bm-serv'); sb.querySelector('i').style.width = clamp(dn / q * 100, 0, 100) + '%'; sb.setAttribute('aria-valuenow', Math.round(dn / q * 100));
+  ['cash', 'pass'].forEach(n => {
+    const c = H.ctr[n], el = $('#ctr-' + n); if (!el) return;
+    const jam = n === 'pass' && S.jam; el.classList.toggle('jam', jam);
+    el.querySelector('.st').textContent = jam ? T('jam') : c.cur ? c.cur.name + (c.line.length ? ' · ' + T('waiting', { k: c.line.length }) : '') : '';
+    el.querySelector('.prog i').style.width = c.cur ? clamp(c.t / c.dur * 100, 0, 100) + '%' : '0%';
+  });
+  ['kyc', 'loan'].forEach(n => { const el = $('#ctr-' + n); if (el) el.querySelector('.st').textContent = ''; });
+  NEEDS.forEach(n => { const el = $('#ctr-' + n); if (el) { el.classList.toggle('hot', !!(selCust() && selCust().need === n && DIFF === 'easy')); } });
+  const cb = $('#bm-chai'), ready = S.chai >= 1; cb.classList.toggle('ready', ready); cb.disabled = !ready || MODE !== 'play';
+  cb.querySelector('span').textContent = ready ? T('chai') : T('chaiWait'); cb.querySelector('i').style.width = clamp(S.chai * 100, 0, 100) + '%';
+  const jb = $('#bm-jam'); jb.classList.toggle('alert', S.jam); jb.disabled = !S.jam || MODE !== 'play'; jb.querySelector('span').textContent = S.jam ? T('jamFix') : T('ctr_pass');
+}
+function say(t) { const m = $('#bm-msg'); m.textContent = t || ''; clearTimeout(say.t); if (t) say.t = setTimeout(() => { m.textContent = ''; }, 3200 / Math.max(1, SPEED / 2)); }
+
+/* ---------- queue ---------- */
+function selCust() { return H && H.queue[H.sel] || null; }
+function drawQueue() {
+  const q = $('#bm-queue'); if (!q || !H) return; q.innerHTML = '';
+  if (!H.queue.length) { q.appendChild(h('div', { cls: 'small', style: 'align-self:center' }, T('nobody'))); return; }
+  H.queue.forEach((c, i) => {
+    const frac = c.pat / c.max, pt = h('div', { cls: 'pt' + (frac < .25 ? ' low' : frac < .5 ? ' warn' : '') }, h('i', { style: 'width:' + clamp(frac * 100, 0, 100) + '%' }));
+    const el = h('button', { cls: 'bm-cust' + (i === H.sel ? ' sel' : ''), role: 'listitem', 'aria-pressed': i === H.sel ? 'true' : 'false', 'aria-label': c.name + ', ' + T('needs', { w: T('need_' + c.need) }), onclick: () => { H.sel = i; SFX.play('tap'); drawQueue(); refresh(); } },
+      [h('span', { cls: 'face', style: 'background:' + c.col }, c.name.split(' ').pop()[0]), h('span', null, c.name), h('span', { cls: 'nd' }, T('need_' + c.need)), pt]);
+    c.el = el; q.appendChild(el);
+  });
+}
+function updPat() { H.queue.forEach(c => { if (!c.el) return; const frac = c.pat / c.max, pt = c.el.querySelector('.pt'); pt.className = 'pt' + (frac < .25 ? ' low' : frac < .5 ? ' warn' : ''); pt.firstChild.style.width = clamp(frac * 100, 0, 100) + '%'; }); }
+function wpick(w) { const t = w.reduce((a, b) => a + b, 0); let r = Math.random() * t; for (let i = 0; i < w.length; i++) { r -= w[i]; if (r < 0) return i; } return 0; }
+function spawn() {
+  const need = NEEDS[wpick(MIX[S.hour - 1])], id = ++S.nid;
+  let name;
+  if (need === 'kyc') { const pool = KYC_NAMES.map((n, i) => i).filter(i => !S.usedK.has(i)); const i = pool.length ? pick(pool) : ri(0, KYC_NAMES.length - 1); S.usedK.add(i); name = KYC_NAMES[i]; var ki = i; }
+  else if (need === 'loan') name = pick(LOAN_NAMES); else name = pick(SHORT_NAMES);
+  const m = patMax(); H.queue.push({ id, need, name, ki, pat: m, max: m, col: pick(FACE_COL) }); H.spawned++;
+  if (H.sel < 0) H.sel = 0; SFX.play('pop'); drawQueue();
+}
+function removeCust(c) { const i = H.queue.indexOf(c); if (i < 0) return; H.queue.splice(i, 1); if (H.sel >= H.queue.length) H.sel = H.queue.length - 1; if (H.sel < 0 && H.queue.length) H.sel = 0; drawQueue(); }
+
+/* ---------- routing ---------- */
+function route(n) {
+  if (MODE !== 'play') return; const c = selCust(); if (!c) { say(T('tapCust')); return; }
+  if (c.need !== n) { c.pat = Math.max(1500, c.pat - c.max * .25); moodAdd(-2); SFX.play('bad'); say(T('wrongCtr', { n: c.name, w: T('need_' + c.need) })); bump($('#ctr-' + n), 'shake'); drawQueue(); refresh(); return; }
+  if (n === 'cash' || n === 'pass') {
+    const k = H.ctr[n]; if (k.line.length >= 3) { say(T('busy')); SFX.play('tick'); return; }
+    removeCust(c); SFX.play('drop');
+    if (!k.cur) startService(n, c); else k.line.push(c);
+  } else { removeCust(c); SFX.play('drop'); if (n === 'kyc') kycDesk(c); else loanDesk(c); }
+  refresh();
+}
+function startService(n, c) { const k = H.ctr[n]; k.cur = c; k.t = 0; k.dur = n === 'cash' ? 5000 : 3500; }
+function serviceDone(n) {
+  const k = H.ctr[n], c = k.cur; k.cur = null;
+  serveOk(c); SFX.play(n === 'cash' ? 'coin' : 'stamp');
+  if (n === 'pass' && S.hour >= 2 && !S.jam && Math.random() < (S.hour === 3 ? .45 : .25)) { S.jam = true; S.jamT = 0; SFX.play('alarm'); say(T('jam')); }
+  if (k.line.length) startService(n, k.line.shift());
+}
+function serveOk(c) { H.served++; S.served++; moodAdd(2); S.chai = Math.min(1, S.chai + .14); say(T('served', { n: c.name })); }
+
+/* ---------- KYC desk ---------- */
+function kycDesk(c) {
+  MODE = 'desk';
+  const easyFlaws = [0, 1, 3, 4], flaw = Math.random() < .25 ? 0 : (DIFF === 'easy' ? pick(easyFlaws.slice(1)) : ri(1, 4));
+  const ki = c.ki != null ? c.ki : 0, idDoc = pick(KYC_ID), bill = pick(KYC_ADDR);
+  const idName = flaw === 1 ? KYC_MIS[ki] : KYC_NAMES[ki];
+  const age = flaw === 2 ? T('monthsOld', { m: ri(3, 5) }) : (Math.random() < .5 ? T('weeksOld', { m: ri(1, 7) }) : T('monthOld'));
+  const rows = [[T('kycForm'), KYC_NAMES[ki]], [T('kycId', { d: TX(idDoc) }), idName], [T('kycAddr', { d: TX(bill) }), age], [T('kycPhoto'), flaw === 3 ? T('no') : T('yes')], [T('kycSign'), flaw === 4 ? T('no') : T('yes')]];
+  const body = h('div', null, [h('div', { cls: 'bm-quip' }, TX(pick(KYC_QUIPS))), h('div', { cls: 'bm-rule' }, T('kycCheck')),
+    h('div', { cls: 'bm-doc' }, h('table', null, rows.map(r => h('tr', null, [h('td', null, r[0]), h('td', null, r[1])]))))]);
+  if (DIFF === 'easy' && flaw) body.appendChild(h('div', { cls: 'hint' }, T('hintKyc', { x: T('x_' + flaw) })));
+  const keys = [0, flaw]; const others = [1, 2, 3, 4].filter(x => x !== flaw); while (keys.length < 3) { const o = pick(others); if (!keys.includes(o)) keys.push(o); }
+  const uniq = [...new Set(keys)]; while (uniq.length < 3) { const o = pick(others); if (!uniq.includes(o)) uniq.push(o); }
+  const opts = shuffle(uniq).map(k => ({ label: k === 0 ? T('kycOpen') : T('kycAsk_' + k), fn: () => kycDone(c, k === flaw, flaw) }));
+  const tm = PACE === 'relaxed' ? 0 : 22000 * timeMul() * (PACE === 'rush' ? .85 : 1);
+  sheet({ kicker: T('ctr_kyc'), title: T('kycTitle', { n: c.name }), body, options: opts, timeMs: tm, onTimeout: () => kycDone(c, false, flaw, true) });
+}
+function kycDone(c, ok, flaw, timeout) {
+  S.total++; H.tot++;
+  if (ok) { S.right++; H.right++; moodAdd(3); SFX.play('good'); } else { moodAdd(-5); SFX.play('bad'); }
+  setTimeout(() => {
+    sheet({ kicker: T('ctr_kyc'), title: ok ? T('kycRight') : (timeout ? T('timeUp') : T('kycWrong')), body: h('div', { cls: 'fact' }, TX(KYC_WHY[flaw])),
+      options: [{ label: T('cont'), cls: 'pri', fn: () => { H.served++; S.served++; S.chai = Math.min(1, S.chai + .14); MODE = 'play'; refresh(); } }] });
+  }, 30);
+  return true;
+}
+
+/* ---------- loan desk (data interpretation) ---------- */
+function makeLoan() {
+  const incs = DIFF === 'hard' ? [18000, 24000, 36000, 45000, 48000, 52000] : DIFF === 'easy' ? [20000, 30000, 40000, 50000] : [20000, 24000, 25000, 30000, 40000, 50000];
+  const ps = DIFF === 'easy' ? [20, 25, 30, 50, 60] : DIFF === 'hard' ? [36, 38, 40, 42, 44, 45, 48, 35] : [25, 30, 35, 40, 45, 50, 55];
+  for (let tries = 0; tries < 50; tries++) {
+    const I = pick(incs), p = pick(ps), tot = I * p / 100; if (tot % 100) continue;
+    const a = Math.round(tot * rnd(.3, .65) / 100) * 100, b = tot - a; if (b <= 0 || a <= 0) continue;
+    const spread = DIFF === 'hard' ? [2, 3, 4, 5] : DIFF === 'easy' ? [10, 15, 20] : [5, 8, 10, 12];
+    const ds = new Set([p]); while (ds.size < 3) { const d = pick(spread) * (Math.random() < .5 ? -1 : 1), v = p + d; if (v > 5 && v < 95) ds.add(v); }
+    return { I, p, a, b, opts: shuffle([...ds]) };
+  }
+  return { I: 20000, p: 30, a: 3000, b: 3000, opts: shuffle([30, 20, 40]) };
+}
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+function loanDesk(c) {
+  MODE = 'desk';
+  const L0 = makeLoan(), pi = ri(0, LOANS.length - 1); S.usedL.add(pi);
+  const prev = [L0.I - pick([0, 1000, 2000]), L0.I + pick([0, 1000, -1000]), L0.I], mx = Math.max(...prev);
+  const body = h('div', null, [h('p', null, T('loanBody', { n: c.name, p: TX(LOANS[pi]) })), h('div', { cls: 'bm-rule' }, T('loanRule')),
+    h('div', { cls: 'bm-doc' }, h('table', null, [[T('loanInc'), fmt(L0.I)], [T('loanOld'), fmt(L0.a)], [T('loanNew'), fmt(L0.b)]].map(r => h('tr', null, [h('td', null, r[0]), h('td', null, r[1])])))),
+    h('div', { cls: 'bm-bars', 'aria-hidden': 'true' }, prev.map((v, i) => h('div', null, [h('span', { style: 'height:' + Math.round(v / mx * 70) + 'px;background:' + (i === 2 ? 'var(--acc)' : '#9bb8ae') }), (v / 1000) + 'k']))),
+    h('p', { style: 'font-weight:700' }, T('loanQ'))]);
+  if (DIFF === 'easy') body.appendChild(h('div', { cls: 'hint' }, T('hintLoan')));
+  const tm = PACE === 'relaxed' ? 0 : 25000 * timeMul() * (PACE === 'rush' ? .85 : 1);
+  sheet({ kicker: T('ctr_loan'), title: T('loanTitle', { n: c.name }), body, options: L0.opts.map(v => ({ label: v + '%', fn: () => loanDone(c, L0, v === L0.p) })), timeMs: tm, onTimeout: () => loanDone(c, L0, false, true) });
+}
+function loanDone(c, L0, ok, timeout) {
+  S.total++; H.tot++;
+  if (ok) { S.right++; H.right++; moodAdd(3); SFX.play('good'); } else { moodAdd(-5); SFX.play('bad'); }
+  const sum = T('loanSum', { a: fmt(L0.a), b: fmt(L0.b), i: fmt(L0.I), p: L0.p });
+  setTimeout(() => {
+    sheet({ kicker: T('ctr_loan'), title: ok ? T('kycRight') : (timeout ? T('timeUp') : T('kycWrong')), body: h('div', null, [h('div', { cls: 'fact' }, sum), h('p', { style: 'font-weight:700' }, T(L0.p <= 40 ? 'loanApprove' : 'loanRefuse'))]),
+      options: [{ label: T('cont'), cls: 'pri', fn: () => { H.served++; S.served++; S.chai = Math.min(1, S.chai + .14); MODE = 'play'; refresh(); } }] });
+  }, 30);
+  return true;
+}
+
+/* ---------- printer jam ---------- */
+function fixJam() {
+  if (!S.jam || MODE !== 'play') return; MODE = 'desk';
+  const order = shuffle(JAM_STEPS.slice()).slice(0, 3);
+  sheet({ kicker: T('ctr_pass'), title: T('jamTitle'), body: h('div', null, [h('p', null, T('jamBody')), h('ol', { cls: 'bm-steps' }, order.map(s => h('li', null, TX(s))))]),
+    options: [{ label: T('cont'), cls: 'pri', fn: () => { setTimeout(() => jamPress(order, 0), 30); return false; } }] });
+}
+function jamPress(order, k) {
+  const btns = shuffle(order.slice());
+  sheet({ kicker: T('ctr_pass'), title: T('jamGo'), body: h('p', null, (k + 1) + ' / 3'), options: btns.map(s => ({ label: TX(s), fn: () => {
+    if (s !== order[k]) { SFX.play('bad'); setTimeout(() => sheet({ kicker: T('ctr_pass'), title: T('jamBad'), options: [{ label: T('cont'), cls: 'pri', fn: () => { MODE = 'play'; refresh(); } }] }), 30); return; }
+    SFX.play('tick');
+    if (k === 2) { S.jam = false; S.right++; S.total++; H.right++; H.tot++; moodAdd(2); SFX.play('fanfare'); setTimeout(() => sheet({ kicker: T('ctr_pass'), title: T('jamGood'), options: [{ label: T('cont'), cls: 'pri', fn: () => { MODE = 'play'; refresh(); } }] }), 30); }
+    else setTimeout(() => jamPress(order, k + 1), 30);
+  } })) });
+}
+
+/* ---------- chai power-up (recall) ---------- */
+function useChai() {
+  if (S.chai < 1 || MODE !== 'play') return; S.chai = 0; MODE = 'desk'; SFX.play('whoosh');
+  recallCard(drawRecall(RECALL, S.usedR), T('chaiTitle'), ok => {
+    if (ok) { S.quizRight++; moodAdd(4); H.queue.forEach(c => c.pat = c.max); drawQueue(); toast(T('chaiGood')); } else toast(T('chaiBad'));
+    MODE = 'play'; refresh();
+  });
+}
+
+/* ---------- staff rota puzzle (reasoning, generated) ---------- */
+function perms(a) { if (a.length < 2) return [a]; const o = []; a.forEach((x, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).forEach(p => o.push([x].concat(p)))); return o; }
+function clueTrue(cl, p) { const pos = x => p.indexOf(x);
+  switch (cl.t) { case 'at': return pos(cl.a) === cl.k; case 'not': return pos(cl.a) !== cl.k; case 'left': return pos(cl.a) === pos(cl.b) - 1; case 'next': return Math.abs(pos(cl.a) - pos(cl.b)) === 1;
+    case 'end': return pos(cl.a) === 0 || pos(cl.a) === 3; case 'notEnd': return pos(cl.a) === 1 || pos(cl.a) === 2; case 'two': return pos(cl.a) === pos(cl.b) + 2; } return false; }
+function makeRota() {
+  for (let tries = 0; tries < 200; tries++) {
+    const ppl = shuffle(STAFF.slice()).slice(0, 4), sol = shuffle(ppl.slice()), all = perms(ppl);
+    const askK = ri(0, 3), clues = [];
+    const types = DIFF === 'easy' ? ['at', 'left', 'end', 'next'] : DIFF === 'hard' ? ['two', 'next', 'notEnd', 'not', 'left', 'end'] : ['left', 'next', 'end', 'notEnd', 'two', 'not', 'at'];
+    for (let n = 0; n < 12 && clues.length < 6; n++) {
+      const t = pick(types), a = pick(ppl), b = pick(ppl.filter(x => x !== a)), k = ri(0, 3);
+      const cl = { t, a, b, k }; if (t === 'at' && (sol.indexOf(a) === askK)) continue;
+      if (!clueTrue(cl, sol)) continue;
+      const before = all.filter(p => clues.every(c => clueTrue(c, p))).length, after = all.filter(p => clues.concat([cl]).every(c => clueTrue(c, p))).length;
+      if (after < before) clues.push(cl);
+      const left = all.filter(p => clues.every(c => clueTrue(c, p)));
+      if (left.length === 1) break;
+    }
+    const sols = all.filter(p => clues.every(c => clueTrue(c, p)));
+    const minC = DIFF === 'easy' ? 2 : 3;
+    if (sols.length === 1 && clues.length >= minC && clues.length <= (DIFF === 'easy' ? 4 : 5)) {
+      const ans = sol[askK]; return { clues, ans, askK, opts: shuffle([ans].concat(shuffle(ppl.filter(x => x !== ans)).slice(0, 2))) };
+    }
+  }
+  const ppl = STAFF.slice(0, 4); return { clues: [{ t: 'at', a: ppl[0], k: 0 }, { t: 'left', a: ppl[1], b: ppl[2] }, { t: 'at', a: ppl[3], k: 3 }], ans: ppl[1], askK: 1, opts: shuffle(ppl.slice(0, 3)) };
+}
+function clueText(c) { return T('c_' + c.t, { a: c.a, b: c.b, k: c.k + 1 }); }
+function rotaPuzzle(cb) {
+  const P = makeRota(); MODE = 'desk';
+  const body = h('div', null, [h('p', null, T('rotaBody')), h('ul', { cls: 'bm-clues' }, P.clues.map(c => h('li', null, clueText(c)))), h('p', { style: 'font-weight:700' }, T('rotaQ', { k: P.askK + 1 }))]);
+  const tm = PACE === 'relaxed' ? 0 : 40000 * timeMul() * (PACE === 'rush' ? .85 : 1);
+  const done = (ok, to) => { S.total++; H.tot++; if (ok) { S.right++; H.right++; moodAdd(2); SFX.play('good'); } else SFX.play('bad');
+    setTimeout(() => sheet({ kicker: T('rotaTitle'), title: ok ? T('rotaGood') : (to ? T('timeUp') : T('rotaBad')), body: h('div', { cls: 'fact' }, T('rotaQ', { k: P.askK + 1 }) + ' ' + P.ans), options: [{ label: T('startHour'), cls: 'pri', fn: () => { cb(); } }] }), 30); };
+  sheet({ kicker: T('rotaTitle'), title: T('lvl', { n: S.hour, t: hours() }), body, options: P.opts.map(o => ({ label: o, fn: () => done(o === P.ans) })), timeMs: tm, onTimeout: () => done(false, true) });
+}
+
+/* ---------- hours ---------- */
+function startHour(n) {
+  S.hour = n; DAY = n; MODE = 'intro';
+  H = { queue: [], sel: -1, spawned: 0, served: 0, left: 0, right: 0, tot: 0, spawnT: 1200, ctr: { cash: { line: [], cur: null, t: 0, dur: 1 }, pass: { line: [], cur: null, t: 0, dur: 1 } } };
+  closeSheet(); showScreen('s-run'); buildRun(); drawQueue(); refresh();
+  sheet({ kicker: T('lvl', { n, t: hours() }), title: T('h' + n), body: T('h' + n + 'd'), options: [{ label: T('cont'), cls: 'pri', fn: () => { setTimeout(() => rotaPuzzle(beginHour), 30); return false; } }] });
+}
+function beginHour() {
+  MODE = 'play'; IN_RUN = true; SFX.play('horn');
+  if (!S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  if (S.hour === 1) say(T('tut1')); refresh();
+}
+onTick((dt, paused) => {
+  if (!H || paused || MODE !== 'play' || $('#s-run').hidden) return;
+  H.spawnT -= dt;
+  if (H.spawnT <= 0 && H.spawned < quota(S.hour) && H.queue.length < 6) { spawn(); H.spawnT = spawnEvery() * rnd(.75, 1.25); if (S.hour === 1 && H.spawned === 3) say(T('tut2')); }
+  const rate = PACE === 'relaxed' ? .6 : 1; let gone = null;
+  H.queue.forEach(c => { c.pat -= dt * rate; if (c.pat <= 0 && !gone) gone = c; });
+  if (gone) { removeCust(gone); H.left++; S.left++; moodAdd(-8); SFX.play('bad'); say(T('leftQ', { n: gone.name })); }
+  ['cash', 'pass'].forEach(n => { const k = H.ctr[n]; if (!k.cur) return; if (n === 'pass' && S.jam) return; k.t += dt; if (k.t >= k.dur) serviceDone(n); });
+  if (S.jam) { S.jamT += dt; if (S.jamT > 30000) { S.jam = false; } }
+  updPat(); refresh();
+  if (H.spawned >= quota(S.hour) && !H.queue.length && !H.ctr.cash.cur && !H.ctr.pass.cur && !H.ctr.cash.line.length && !H.ctr.pass.line.length) endHour();
+});
+function endHour() {
+  MODE = 'log'; S.jam = false; SFX.play('fanfare');
+  S.log = { n: S.hour, q: PACE === 'rush' ? 1 : (S.hour % 2 ? 2 : 1), asked: 0, served: H.served, left: H.left, right: H.right, tot: H.tot };
+  const acc = H.tot ? H.right / H.tot : 1; S.log.mg = (H.left === 0 && acc >= .75) ? 'mg_good' : (H.left <= 2 && acc >= .5) ? 'mg_mid' : 'mg_bad';
+  renderLog(); showScreen('s-log'); setTimeout(askLog, 400 / SPEED);
+}
+function askLog() {
+  const L0 = S.log; if (!L0 || L0.asked >= L0.q || $('#s-log').hidden) { renderLog(); return; }
+  L0.asked++;
+  recallCard(drawRecall(RECALL, S.usedR), T('briefQ'), ok => { if (ok) { S.quizRight++; moodAdd(2); } renderLog(); setTimeout(askLog, 300 / SPEED); });
+}
+function renderLog() {
+  const b = $('#log-body'); if (!b || !S || !S.log) return; b.innerHTML = ''; const L0 = S.log, last = L0.n === hours();
+  b.appendChild(h('div', { cls: 'bm-log' }, [h('div', { cls: 'sub' }, T('briefSub', { n: L0.n }) + ' · ' + T('h' + L0.n)), h('h2', null, T('briefTitle')),
+    h('div', { cls: 'grid' }, [[T('brServed'), L0.served], [T('brLeft'), L0.left], [T('brRight'), L0.right + '/' + L0.tot], [T('brRating'), Math.round(S.mood)]].map(x => h('div', null, [h('b', null, String(x[1])), x[0]])))]));
+  b.appendChild(h('div', { cls: 'bm-mgr' }, [h('b', null, T('mgr') + ': '), T(L0.mg)]));
+  b.appendChild(h('div', { cls: 'small' }, T('mix')));
+  if (L0.n === 1 || L0.n === 3) b.appendChild(adBox('ad-' + (L0.n === 1 ? 1 : 2), 'adText'));
+  if (L0.asked < L0.q) return;
+  if (!last) b.appendChild(h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]));
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (!last) startHour(L0.n + 1); else finish(); } }, T(last ? 'toFinal' : 'nextHour')));
+}
+
+/* ---------- final ---------- */
+function finish() {
+  MODE = 'off'; const acc = S.total ? Math.round(S.right / S.total * 100) : 0;
+  const metric = S.mood * .6 + acc * .4 + S.quizRight + (DIFF === 'hard' ? 4 : 0) - S.left;
+  const g = metric >= 92 ? 'A+' : metric >= 82 ? 'A' : metric >= 70 ? 'B' : metric >= 56 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g], won = S.mood >= 50;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.hour, gems: S.right, ms: S.served, gov: Math.round(S.mood), diff: DIFF, pace: PACE });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) facts.push(drawRecall(RECALL, S.usedR));
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_served'), S.served], [T('st_right'), S.right + '/' + S.total + ' (' + acc + '%)'], [T('st_left'), S.left], [T('st_quiz'), S.quizRight], [T('st_rating'), Math.round(S.mood) + '/100']],
+    extra: h('div', { cls: 'small' }, T('estNote')),
+    facts, shareLine: T('shareLine', { g, s: S.served }), goodRun: metric >= 82,
+    drawArt: (c, w, hh) => { c.fillStyle = '#1e5b4f'; c.fillRect(0, 0, w, hh); c.fillStyle = '#d99b16'; c.beginPath(); c.moveTo(w * .1, hh * .45); c.lineTo(w * .5, hh * .12); c.lineTo(w * .9, hh * .45); c.fill(); c.fillStyle = '#fffdf7'; for (let i = 0; i < 4; i++) c.fillRect(w * (.16 + i * .2), hh * .5, w * .07, hh * .36); c.fillRect(w * .08, hh * .86, w * .84, hh * .06); },
+    colors: { bg: '#f3f1ea', panel: '#1e5b4f', acc: '#d99b16' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---------- intro ---------- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'bm-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:600' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', HERO); b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'bm-roles' });
+  roles.appendChild(h('div', { cls: 'bm-role on' }, [h('b', null, T('role_po')), h('span', null, T('role_po_d'))]));
+  ['clerk', 'so'].forEach(k => { const box = h('div', { cls: 'bm-role' }, [h('b', null, T('role_' + k)), h('span', null, T('role_' + k + '_d')), h('span', { style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: k }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + k) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x))));
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), p])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'bm-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small', style: d === DIFF ? 'color:#fff' : '' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('p', { cls: 'small' }, T('mix')));
+  if (!('ontouchstart' in window)) b.appendChild(h('p', { cls: 'small' }, T('keyHint')));
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'po'; KNOWN.length = 0; newRun(); startHour(1); }
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (SHEET || $('#s-run').hidden || !H || MODE !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (!H.queue.length) return; H.sel = clamp(H.sel + (e.key === 'ArrowLeft' ? -1 : 1), 0, H.queue.length - 1); drawQueue(); refresh(); }
+  else if (/^[1-4]$/.test(e.key)) { e.preventDefault(); route(NEEDS[+e.key - 1]); }
+  else if (e.key === 'c' || e.key === 'C') useChai();
+  else if (e.key === 'f' || e.key === 'F') fixJam();
+});
+
+/* ---------- test autoplay ---------- */
+AUTO_HOOK = () => {
+  if (!H || SHEET || MODE !== 'play' || $('#s-run').hidden) return false;
+  if (S.jam && Math.random() < .3) { fixJam(); return true; }
+  if (S.chai >= 1 && Math.random() < .3) { useChai(); return true; }
+  if (!H.queue.length) return true;
+  if (Math.random() < .4) return true;
+  let i = 0; H.queue.forEach((c, j) => { if (c.pat < H.queue[i].pat) i = j; }); H.sel = i;
+  const c = H.queue[i]; route(Math.random() < .85 ? c.need : pick(NEEDS)); return true;
+};
+
+/* ---------- boot ---------- */
+langHooks.push(() => { if (!$('#s-intro').hidden) renderIntro(); else if (!$('#s-run').hidden && H) { buildRun(); drawQueue(); refresh(); } else if (!$('#s-log').hidden) renderLog(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

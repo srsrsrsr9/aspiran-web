@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Junction Jam</title>
+<meta name="description" content="Run a busy railway junction in the festival rush: set routes, clear signals, keep the block section safe. A free practice game for RRB NTPC by Aspiran.">
+<meta name="theme-color" content="#7a2e1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Martel Sans";--bg:#f6f0e6;--bg2:#7a2e1d;--acc:#7a2e1d;--acc2:#2a6fa8;--card:#fffaf2;--line:#dccdb6;--gold:#e8a33d}
+.gm .jj-hero{background:linear-gradient(160deg,#7a2e1d,#a4442a);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden;min-height:150px}
+.gm .jj-hero h1{font-size:32px;font-weight:800;line-height:1.15;max-width:70%}
+.gm .jj-hero p{font-size:17px;max-width:62%}
+.gm .jj-hero svg{position:absolute;right:-2px;bottom:0}
+.gm .jj-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gm .jj-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:16px}
+.gm .jj-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .jj-role button{min-height:44px;font-size:16px;padding:4px 8px}
+.gm .jj-diffs{display:grid;gap:8px;margin:8px 0 12px}
+.gm .jj-diffs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:56px}
+/* run */
+.gm #s-run{display:flex;flex-direction:column}
+.gm #s-run[hidden]{display:none}
+.gm .jj-top{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:52px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink);position:relative;font-size:16px}
+.gm .jj-hr{position:absolute;left:10px;top:12px;right:150px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .jj-meter{display:flex;flex-direction:column;gap:2px}
+.gm .jj-bar{height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.gm .jj-bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.gm .jj-bar.low i{background:var(--bad)}
+.gm.rm .jj-bar i{transition:none}
+.gm .jj-yard{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:8px;background:#efe6d6}
+.gm .jj-board{background:#f8f2e6;border:2px solid var(--ink);border-radius:12px;padding:4px}
+.gm .jj-svg{width:100%;height:auto;display:block}
+.gm .jj-svg text{font-family:inherit}
+.gm .jj-msg{min-height:26px;font-size:16px;font-weight:600}
+.gm .jj-lab{font-weight:700;font-size:16px}
+.gm .jj-trains{display:flex;gap:6px;overflow-x:auto;padding:2px;min-height:96px}
+.gm .jj-tc{flex:0 0 150px;min-height:92px;border:2px solid var(--ink);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 8px;font-size:16px;text-align:left;line-height:1.2;border-left-width:8px}
+.gm .jj-tc.k-exp{border-left-color:#c2412b}
+.gm .jj-tc.k-loc{border-left-color:#2a6fa8}
+.gm .jj-tc.k-gds{border-left-color:#6b5a3a}
+.gm .jj-tc.sel{outline:4px solid var(--gold);outline-offset:1px}
+.gm .jj-tc.wait{background:#fde9d6}
+.gm .jj-tc.bk{opacity:.75}
+.gm .jj-tc .kd{font-size:16px;color:var(--ink2)}
+.gm .jj-tc .eta{font-size:16px;font-weight:600}
+.gm .jj-plats{display:grid;gap:8px}
+.gm .jj-pf{min-height:64px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto;gap:0 8px;padding:6px 10px;font-size:16px;text-align:left;align-items:center}
+.gm .jj-pf .k{grid-row:1/3;border:2px solid var(--ink);border-radius:6px;padding:0 8px;font-weight:700}
+.gm .jj-pf .st{grid-column:2;font-size:16px;color:var(--ink2)}
+.gm .jj-pf .go{grid-row:1/3;grid-column:3;font-weight:700;color:var(--acc)}
+.gm .jj-pf .prog{grid-column:1/4;height:6px;border-radius:3px;background:#eadfcd;overflow:hidden;margin-top:4px}
+.gm .jj-pf .prog i{display:block;height:100%;background:var(--acc2)}
+.gm .jj-pf.ready{background:#e3f4e6;border-color:var(--good)}
+.gm .jj-pf.ready .go{color:var(--good)}
+.gm .jj-pf.busy{background:#f4eee4}
+.gm .jj-pf:disabled{opacity:1;color:var(--ink)}
+.gm .jj-pad{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--ink);align-items:center}
+.gm .jj-pad button{min-height:52px;min-width:130px;font-size:16px;position:relative;overflow:hidden}
+.gm .jj-pad button i{position:absolute;left:0;bottom:0;height:5px;background:var(--gold)}
+.gm .jj-pad button.ready{background:var(--gold);color:var(--ink);font-weight:700}
+.gm .jj-rule{font-size:16px;color:var(--ink2);line-height:1.3}
+.gm .jj-ann{margin:6px 0 6px 22px;font-size:16px}
+.gm .jj-ann li{margin:3px 0}
+.gm .jj-annb{display:grid;gap:8px;margin:8px 0}
+.gm .jj-annb button{min-height:48px;text-align:left;font-size:16px}
+.gm .jj-annb button.used{opacity:.45}
+/* log */
+.gm .jj-log{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;margin:52px 0 10px}
+.gm .jj-log h2{font-size:24px}
+.gm .jj-log .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.gm .jj-log .grid div{border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:16px}
+.gm .jj-log .grid b{display:block;font-size:20px}
+.gm .jj-mgr{background:#f3e2d2;border-radius:12px;padding:10px;font-size:16px;margin:8px 0}
+@media (max-width:400px){.gm .jj-log .grid{grid-template-columns:repeat(2,1fr)}.gm .jj-tc{flex-basis:136px}}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-run" hidden>
+  <header class="jj-top" id="jj-top"></header>
+  <div class="scroll jj-yard">
+    <div class="jj-board" id="jj-board"></div>
+    <div class="jj-msg" id="jj-msg" role="status" aria-live="polite"></div>
+    <div class="jj-lab" id="jj-alab"></div>
+    <div class="jj-trains" id="jj-trains" role="list"></div>
+    <div class="jj-lab" id="jj-plab"></div>
+    <div class="jj-plats" id="jj-plats"></div>
+  </div>
+  <nav class="jj-pad" id="jj-pad" aria-label="Station tools"></nav>
+</section>
+<section class="scr" id="s-log" hidden><div class="scroll" id="log-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'junction-jam',
+  exam: 'rrb-ntpc',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    hi: ['Aspiran Indian government exams के लिए एक study app है.', 'इस exam की prep जल्द Aspiran पर आ रही है.', 'शुरू करना free है.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Junction Jam', examShort: 'RRB NTPC', examBody: 'the Railway Recruitment Boards (RRBs) or Indian Railways',
+    tagline: 'Festival rush at a one-chai-stall junction. Every train wants platform 1.',
+    introLede: 'You are the station master of Kulhadpur Junction, a station that exists only in this game. Trains arrive on one approach line, three tracks wait inside, and one line leaves for the next station. Give each train a platform, send it off when the line ahead is clear, and keep the announcements in order. Maths and reasoning gates come between rushes.',
+    pickRole: 'Your post', role_sm: 'Station master', role_sm_d: 'Routes, signals, departures',
+    role_gtm: 'Goods Train Manager', role_gtm_d: 'Ride with the goods', role_cts: 'Ticket Supervisor', role_cts_d: 'Run the booking office',
+    pickDiff: 'Pick a difficulty', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'Trains further apart, hints, gentler sums', diffd_normal: 'A normal festival rush', diffd_hard: 'Tight timings, harder sums, bonus points',
+    lvl: 'Rush {n} of {t}',
+    r1: 'Morning locals', r1d: 'Office-goers, tiffins and one sleepy goods train. Tap a train, then a platform.',
+    r2: 'Festival eve', r2d: 'Everyone is going home for the festival. Expresses, expresses, expresses.',
+    r3: 'Evening fog', r3d: 'Fog rolls in. Drivers creep in at caution, so trains take longer to reach the platform.',
+    r4: 'Night goods', r4d: 'The passengers sleep. The goods trains do not. The loop line is busy tonight.',
+    openStation: 'Open the station', boardAria: 'Track diagram: one approach line, platforms 1 and 2, loop line 3, and one line out to the next station.',
+    pfShort: 'PF {p}', loopShort: 'Loop 3', blockShort: 'Block section',
+    punct: 'Punctuality', handled: 'Trains handled', approaching: 'Approaching trains', platforms: 'Tracks',
+    chai: 'Chai break', chaiWait: 'Chai brewing', rule: 'Expresses use platform 1 or 2. Goods use the loop. Locals fit anywhere.',
+    noTrains: 'No trains in sight. The chai-wala sweeps the platform.',
+    k_exp: 'Express', k_loc: 'Local', k_gds: 'Goods', fromTo: '{a} to {b}',
+    routeHere: 'Route here', pfFree: 'Free', loopFree: 'Free, no platform', sendOff: 'Clear starter', readyGo: 'ready to leave',
+    leaving: 'Leaving', boarding: 'Boarding', arriving: 'Arriving', pfName: 'Platform {p}', loopName: 'Loop line 3',
+    atHome: 'Waiting at the home signal, {m} min late', booked: 'Route set: platform {p}', etaIn: 'Arrives in {s} min',
+    pickTrain: 'Tap an approaching train first.', occupied: 'That track is taken.',
+    gdsLoop: '{n} is a goods train: it goes on the loop line.', expLong: '{n} is too long for the loop line: use platform 1 or 2.',
+    tooEarly: '{n} is still far away. Set the route when it is closer.',
+    routed: 'Points set: {n} to {p}.', noLineClear: 'No line clear yet: a train is still in the block section to {t}. Only one train at a time.',
+    rightTime: '{n} leaves on time.', lateGo: '{n} leaves {m} min late.',
+    chaiTitle: 'Chai stall question', chaiGood: 'The whole station perks up: waiting trains make up 4 minutes.', chaiBad: 'The chai went cold. Nothing lost.',
+    a_attn: 'May I have your attention, please.', a_train: 'The {n} from {a} to {b}', a_plat: 'is arriving on platform {p}.', a_line: 'Please stand behind the yellow line.',
+    a_late: 'is running about {m} minutes late.', a_sorry: 'The inconvenience is regretted.',
+    d_chai: 'The chai is extra sweet today.', d_cow: 'A cow is resting on platform 2.', d_samosa: 'Samosas are hot at the stall.',
+    annK: 'Announcement', annT: 'Announce the {n}', annHow: 'Tap the parts in the order the announcer reads them.', annHowHard: 'Tap the four parts in order. One line does not belong.',
+    annHint: 'Hint: attention first, then the train, then where or when, then the closing line.', annGood: 'Clear as a bell. Even the pigeons listened.', annBad: 'The announcer coughs. Here is the right order.',
+    gateK: 'Between rushes', gateT: 'Quick gate', ansIs: 'Answer: {a}.',
+    g_pole: 'A train {l} m long runs at {v} km/h. In how many seconds does it pass a signal post?', w_pole: '{v} km/h is {ms} m/s (multiply by 5/18). Time = {l} ÷ {ms} = {a} s.',
+    g_plat: 'A train {l} m long at {v} km/h crosses a platform {p} m long. How many seconds does it take?', w_plat: 'It must cover its own length plus the platform: ({l} + {p}) ÷ {ms} m/s = {a} s.',
+    g_opp: 'Trains of {l1} m and {l2} m run towards each other at {v1} km/h and {v2} km/h. In how many seconds do they pass each other?', w_opp: 'Add the speeds: {ms} m/s together. Time = ({l1} + {l2}) ÷ {ms} = {a} s.',
+    g_avg: 'A train goes to the next town at {v1} km/h and comes back at {v2} km/h. What is its average speed in km/h?', w_avg: 'For equal distances, average speed = 2 × {v1} × {v2} ÷ ({v1} + {v2}) = {a} km/h.',
+    g_ser: 'What comes next: {s}, ?', w_ar: 'The same number is added each time.', w_dbl: 'Each term is double the one before.', w_dbl1: 'Each term is double the one before, plus 1.', w_sq: 'They are squares of consecutive numbers.', w_ar2: 'The gap grows by 2 each time.',
+    g_code: 'If {w1} is written as {c1}, how is {w2} written?', w_code: 'Each letter moves {k} forward in the alphabet.',
+    g_code2: 'If {w1} is written as {c1}, how is {w2} written?', w_code2: 'Letters move one forward, then one back, in turn.',
+    tut1: 'A local is coming. Tap it, then tap a free platform to set the points.', tut2: 'A red home signal means the train waits outside, and every minute it waits it runs later.', tut3: 'Boarding done. Tap Clear starter to send it into the block section.',
+    briefTitle: 'Rush over', briefSub: 'Rush {n}', brOn: 'On time', brAvg: 'Average delay', min: 'min', brAnn: 'Announcements right', brGate: 'Gates right',
+    briefQ: 'Divisional office quick question', nextRush: 'Next rush', toFinal: 'Hand over the charge',
+    dm: 'The divisional office', mg_good: '"Every train on time. Someone check the clocks."', mg_mid: '"Decent rush. Set routes a little earlier and the waits shrink."', mg_bad: '"Busy rush. Send trains off as soon as the block clears, and give goods the loop."',
+    adText: 'General awareness, maths and reasoning in short daily sets.', adCta: 'Tell me when RRB NTPC prep opens',
+    endKicker: 'The festival rush is over', shareLine: 'I ran a railway junction through the festival rush in Junction Jam: {p}% on time, grade {g}. Your turn:',
+    g_Ap: 'Clockwork junction', g_A: 'Right-time master', g_B: 'Steady signals', g_C: 'Running a bit late', g_D: 'The chai-wala took over',
+    wonLine: 'Most trains left on time. The announcer has asked for your autograph.', lostLine: 'A lot of waiting at the home signal this time. Set routes earlier and try again.',
+    st_punct: 'Trains on time', st_gate: 'Maths and reasoning gates', st_ann: 'Announcements in order', st_quiz: 'Quick questions right', st_ref: 'Routes refused',
+    estNote: 'Practice estimate only.', voteThanks: 'Thanks. We count every vote for {r}.',
+    keyHint: 'Keys: Up and Down pick a train, 1 to 3 route it or clear that track\'s starter, C for chai.',
+    mix: 'The gates and questions follow the RRB NTPC syllabus: general awareness, mathematics and reasoning.'
+  },
+  hi: {
+    title: 'Junction Jam', examShort: 'RRB NTPC', examBody: 'Railway Recruitment Boards (RRBs) या Indian Railways',
+    tagline: 'एक chai stall वाले junction पर festival rush. हर train को platform 1 चाहिए.',
+    introLede: 'आप Kulhadpur Junction के station master हो, ये station सिर्फ इस game में है. Trains एक approach line से आती हैं, अंदर तीन tracks हैं, और एक line अगले station तक जाती है. हर train को platform दो, आगे की line clear होते ही रवाना करो, और announcements सही क्रम में रखो. हर rush के बीच maths और reasoning के gates.',
+    pickRole: 'आपकी post', role_sm: 'Station master', role_sm_d: 'Routes, signals, departures',
+    role_gtm: 'Goods Train Manager', role_gtm_d: 'Goods train के साथ सफ़र', role_cts: 'Ticket Supervisor', role_cts_d: 'Booking office संभालो',
+    pickDiff: 'Difficulty चुनो', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'Trains में ज़्यादा gap, hints, आसान sums', diffd_normal: 'Normal festival rush', diffd_hard: 'Tight timing, कठिन sums, bonus points',
+    lvl: 'Rush {n} / {t}',
+    r1: 'सुबह की locals', r1d: 'Office वाले, tiffin और एक ऊँघती goods train. Train पर tap करो, फिर platform पर.',
+    r2: 'त्योहार से पहले की शाम', r2d: 'सब त्योहार पर घर जा रहे हैं. Express, express, express.',
+    r3: 'शाम का कोहरा', r3d: 'कोहरा छा गया. Drivers caution पर धीरे आते हैं, तो platform तक पहुँचने में ज़्यादा time लगता है.',
+    r4: 'रात की goods', r4d: 'Passengers सो रहे हैं, goods trains नहीं. आज रात loop line busy है.',
+    openStation: 'Station खोलो', boardAria: 'Track diagram: एक approach line, platform 1 और 2, loop line 3, और अगले station तक जाने वाली एक line.',
+    pfShort: 'PF {p}', loopShort: 'Loop 3', blockShort: 'Block section',
+    punct: 'Punctuality', handled: 'Trains निपटाईं', approaching: 'आने वाली trains', platforms: 'Tracks',
+    chai: 'Chai break', chaiWait: 'Chai बन रही है', rule: 'Express platform 1 या 2 पर. Goods loop पर. Local कहीं भी.',
+    noTrains: 'कोई train नज़र में नहीं. Chai-wala platform पर झाड़ू लगा रहा है.',
+    k_exp: 'Express', k_loc: 'Local', k_gds: 'Goods', fromTo: '{a} से {b}',
+    routeHere: 'यहाँ route', pfFree: 'खाली', loopFree: 'खाली, platform नहीं', sendOff: 'Starter clear', readyGo: 'जाने को तैयार',
+    leaving: 'निकल रही', boarding: 'Boarding', arriving: 'आ रही', pfName: 'Platform {p}', loopName: 'Loop line 3',
+    atHome: 'Home signal पर रुकी, {m} min late', booked: 'Route set: platform {p}', etaIn: '{s} min में आएगी',
+    pickTrain: 'पहले आने वाली train पर tap करो.', occupied: 'वो track भरा है.',
+    gdsLoop: '{n} goods train है: loop line पर जाएगी.', expLong: '{n} loop line के लिए बहुत लंबी है: platform 1 या 2 दो.',
+    tooEarly: '{n} अभी दूर है. पास आने पर route set करो.',
+    routed: 'Points set: {n} को {p}.', noLineClear: 'अभी line clear नहीं: {t} वाले block section में एक train है. एक समय में एक ही train.',
+    rightTime: '{n} समय पर निकली.', lateGo: '{n} {m} min late निकली.',
+    chaiTitle: 'Chai stall का सवाल', chaiGood: 'पूरा station ताज़ा हो गया: रुकी trains ने 4 minute बचा लिए.', chaiBad: 'Chai ठंडी हो गई. कोई नुकसान नहीं.',
+    a_attn: 'यात्रीगण कृपया ध्यान दें.', a_train: '{a} से {b} जाने वाली {n}', a_plat: 'platform संख्या {p} पर आ रही है.', a_line: 'कृपया पीली लाइन के पीछे खड़े रहें.',
+    a_late: 'लगभग {m} minute की देरी से चल रही है.', a_sorry: 'असुविधा के लिए खेद है.',
+    d_chai: 'आज chai में extra चीनी है.', d_cow: 'Platform 2 पर एक गाय आराम कर रही है.', d_samosa: 'Stall पर गरम samose मिल रहे हैं.',
+    annK: 'Announcement', annT: '{n} का announcement', annHow: 'हिस्सों पर उसी क्रम में tap करो जिसमें announcer पढ़ता है.', annHowHard: 'चार हिस्से क्रम से tap करो. एक line इसमें नहीं आती.',
+    annHint: 'Hint: पहले ध्यान, फिर train, फिर कहाँ या कब, फिर आखिरी line.', annGood: 'एकदम साफ़. कबूतरों ने भी सुना.', annBad: 'Announcer को खाँसी आ गई. सही क्रम ये है.',
+    gateK: 'Rushes के बीच', gateT: 'Quick gate', ansIs: 'जवाब: {a}.',
+    g_pole: '{l} m लंबी train {v} km/h से चल रही है. Signal post को कितने second में पार करेगी?', w_pole: '{v} km/h = {ms} m/s (5/18 से गुणा). Time = {l} ÷ {ms} = {a} s.',
+    g_plat: '{l} m लंबी train {v} km/h से {p} m लंबा platform पार करती है. कितने second लगेंगे?', w_plat: 'अपनी लंबाई और platform दोनों पार करने हैं: ({l} + {p}) ÷ {ms} m/s = {a} s.',
+    g_opp: '{l1} m और {l2} m की trains आमने-सामने {v1} km/h और {v2} km/h से चल रही हैं. कितने second में एक-दूसरे को पार करेंगी?', w_opp: 'Speeds जोड़ो: कुल {ms} m/s. Time = ({l1} + {l2}) ÷ {ms} = {a} s.',
+    g_avg: 'Train अगले शहर {v1} km/h से जाती है और {v2} km/h से लौटती है. Average speed कितनी km/h?', w_avg: 'बराबर दूरी के लिए average speed = 2 × {v1} × {v2} ÷ ({v1} + {v2}) = {a} km/h.',
+    g_ser: 'आगे क्या आएगा: {s}, ?', w_ar: 'हर बार एक ही number जुड़ता है.', w_dbl: 'हर term पिछले का दोगुना है.', w_dbl1: 'हर term पिछले का दोगुना और 1 ज़्यादा है.', w_sq: 'ये लगातार numbers के squares हैं.', w_ar2: 'हर बार gap 2 बढ़ता है.',
+    g_code: 'अगर {w1} को {c1} लिखा जाता है, तो {w2} को कैसे लिखेंगे?', w_code: 'हर letter alphabet में {k} आगे जाता है.',
+    g_code2: 'अगर {w1} को {c1} लिखा जाता है, तो {w2} को कैसे लिखेंगे?', w_code2: 'Letters बारी-बारी एक आगे, फिर एक पीछे जाते हैं.',
+    tut1: 'एक local आ रही है. उस पर tap करो, फिर खाली platform पर tap करके points set करो.', tut2: 'Red home signal मतलब train बाहर रुकी है, और हर minute वो और late होती है.', tut3: 'Boarding हो गई. Block section में भेजने के लिए Starter clear दबाओ.',
+    briefTitle: 'Rush खत्म', briefSub: 'Rush {n}', brOn: 'समय पर', brAvg: 'औसत देरी', min: 'min', brAnn: 'सही announcements', brGate: 'सही gates',
+    briefQ: 'Divisional office का छोटा सवाल', nextRush: 'अगला rush', toFinal: 'Charge सौंप दो',
+    dm: 'Divisional office', mg_good: '"हर train समय पर. कोई घड़ियाँ check करो."', mg_mid: '"ठीक rush. Route थोड़ा पहले set करो तो इंतज़ार घटेगा."', mg_bad: '"भारी rush. Block clear होते ही trains भेजो, और goods को loop दो."',
+    adText: 'General awareness, maths और reasoning, रोज़ के छोटे sets में.', adCta: 'RRB NTPC की prep शुरू हो तो बताना',
+    endKicker: 'Festival rush पूरा', shareLine: 'मैंने Junction Jam में festival rush के बीच railway junction चलाया: {p}% समय पर, grade {g}. अब आपकी बारी:',
+    g_Ap: 'घड़ी जैसा junction', g_A: 'Right-time master', g_B: 'पक्के signals', g_C: 'थोड़ा late चल रहे', g_D: 'Chai-wala ने charge ले लिया',
+    wonLine: 'ज़्यादातर trains समय पर निकलीं. Announcer आपका autograph माँग रहा है.', lostLine: 'इस बार home signal पर काफ़ी इंतज़ार हुआ. Route पहले set करो और फिर try करो.',
+    st_punct: 'समय पर trains', st_gate: 'Maths और reasoning gates', st_ann: 'सही क्रम में announcements', st_quiz: 'सही quick सवाल', st_ref: 'Refuse हुए routes',
+    estNote: 'सिर्फ practice का अंदाज़ा.', voteThanks: 'शुक्रिया. {r} के लिए हर vote गिना जाता है.',
+    keyHint: 'Keys: Up और Down से train चुनो, 1 से 3 route या उस track का starter clear, C chai के लिए.',
+    mix: 'Gates और सवाल RRB NTPC syllabus पर हैं: general awareness, mathematics और reasoning.'
+  }
+};
+
+/* ===== Questions: general awareness, railway basics, the exam ===== */
+/* G(id, section, level, source, q_en, q_hi|null, answers_en (correct first), answers_hi|null, fact_en, fact_hi) */
+function G(id, sec, lv, s, qe, qh, ae, ah, fe, fh) { return { id, sec, lv, s, q: { en: qe, hi: qh || qe }, a: ae.map((x, i) => ({ en: x, hi: ah ? ah[i] : x })), f: { en: fe, hi: fh } }; }
+const W = 'Wikipedia: ';
+const S_N = 'RRB: CEN 06/2026 NTPC (Graduate), exam pattern via summaries', S_IR = W + 'Indian Railways', S_SG = 'IRFCA: Signal aspects and indications', S_AB = W + 'Absolute block signalling', S_IL = W + 'Interlocking',
+ 
+  S_FR = W + 'Fundamental Rights, Directive Principles and Fundamental Duties of India', S_PR = W + 'Preamble to the Constitution of India', S_RB = W + 'Reserve Bank of India',
+  S_GS = W + 'Goods and Services Tax (India)', S_NI = W + 'NITI Aayog', S_SM = W + 'Salt March', S_IN = W + 'Indian National Congress', S_PL = W + 'Battle of Plassey',
+  S_QI = W + 'Quit India Movement', S_GE = W + 'Geography of India', S_SC = W + 'Scurvy', S_NU = W + 'Newton (unit)', S_PH = W + 'PH', S_PS = W + 'Photosynthesis',
+  S_RC = W + 'Red blood cell', S_EC = W + 'Election Commission of India', S_PA = W + 'Panchayati raj in India', S_LO = W + 'Lothal', S_OH = W + "Ohm's law";
+const GA = [
+  G('g1', 'ga', 2, S_FR, 'Fundamental Duties were added by which Amendment?', 'Fundamental Duties किस Amendment से जोड़े गए?', ['42nd (1976)', '44th (1978)', '73rd (1992)'], null, 'The 42nd Amendment (1976) added Fundamental Duties, on the Swaran Singh Committee\'s advice.', '42nd Amendment (1976) ने Swaran Singh Committee की सलाह पर Fundamental Duties जोड़े.'),
+  G('g2', 'ga', 3, S_FR, 'How many Fundamental Duties are there now?', 'अभी कितने Fundamental Duties हैं?', ['11', '10', '12'], null, 'The 86th Amendment (2002) raised the duties to eleven.', '86th Amendment (2002) से duties ग्यारह हो गए.'),
+  G('g3', 'ga', 1, S_FR, 'Fundamental Rights are in which Part of the Constitution?', 'Fundamental Rights संविधान के किस Part में हैं?', ['Part III', 'Part IV', 'Part II'], null, 'Fundamental Rights are in Part III; Directive Principles are in Part IV.', 'Fundamental Rights Part III में हैं; Directive Principles Part IV में.'),
+  G('g4', 'ga', 2, S_FR, 'The Directive Principles were inspired by which constitution?', 'Directive Principles किस देश के संविधान से प्रेरित हैं?', ['Irish', 'American', 'Japanese'], ['Ireland', 'America', 'Japan'], 'The Directive Principles were inspired by similar principles in the Irish Constitution.', 'Directive Principles Ireland के संविधान से प्रेरित हैं.'),
+  G('g5', 'ga', 2, S_FR, 'Which Amendment removed the right to property from Fundamental Rights?', 'Right to property को Fundamental Rights से किस Amendment ने हटाया?', ['44th (1978)', '42nd (1976)', '86th (2002)'], null, 'The 44th Amendment (1978) removed it from Part III; it remains a legal right under Article 300A.', '44th Amendment (1978) ने इसे Part III से हटाया; यह Article 300A में legal right है.'),
+  G('g6', 'ga', 1, S_PR, 'The Constituent Assembly adopted the Constitution on...', 'Constituent Assembly ने संविधान कब अपनाया?', ['26 November 1949', '26 January 1950', '15 August 1947'], null, 'Adopted on 26 November 1949; in force from 26 January 1950.', '26 November 1949 को अपनाया; 26 January 1950 से लागू.'),
+  G('g7', 'ga', 1, S_PR, 'The Constitution came into force on...', 'संविधान कब लागू हुआ?', ['26 January 1950', '26 November 1949', '2 October 1950'], null, 'It came into force on 26 January 1950, now Republic Day.', '26 January 1950 को लागू हुआ, जो अब Republic Day है.'),
+  G('g8', 'ga', 3, S_PR, 'Who moved the Objectives Resolution in December 1946?', 'December 1946 में Objectives Resolution किसने पेश किया?', ['Jawaharlal Nehru', 'B. R. Ambedkar', 'Rajendra Prasad'], ['जवाहरलाल नेहरू', 'बी. आर. आंबेडकर', 'राजेन्द्र प्रसाद'], 'Nehru moved the Objectives Resolution on 13 December 1946; the Preamble is based on it.', 'नेहरू ने 13 December 1946 को Objectives Resolution पेश किया; Preamble इसी पर आधारित है.'),
+  G('g9', 'ga', 2, S_PR, 'Which words did the 42nd Amendment add to the Preamble?', '42nd Amendment ने Preamble में कौन से शब्द जोड़े?', ['Socialist and secular', 'Sovereign and democratic', 'Justice and liberty'], ['Socialist और secular', 'Sovereign और democratic', 'Justice और liberty'], 'It added "socialist" and "secular", and changed "unity of the Nation" to "unity and integrity of the Nation".', 'इसने "socialist" और "secular" जोड़े, और "unity" को "unity and integrity" किया.'),
+  G('g10', 'ga', 1, S_RB, 'When was the Reserve Bank of India established?', 'Reserve Bank of India कब बना?', ['1 April 1935', '1 January 1949', '15 August 1947'], null, 'The RBI was established on 1 April 1935, on the Hilton Young Commission\'s recommendations.', 'RBI 1 April 1935 को Hilton Young Commission की सिफारिश पर बना.'),
+  G('g11', 'ga', 2, S_RB, 'In which year was the RBI nationalised?', 'RBI का राष्ट्रीयकरण किस साल हुआ?', ['1949', '1969', '1935'], null, 'The RBI was nationalised on 1 January 1949.', 'RBI का राष्ट्रीयकरण 1 January 1949 को हुआ.'),
+  G('g12', 'ga', 3, S_RB, 'Who issues one-rupee notes in India?', 'भारत में एक रुपये का note कौन जारी करता है?', ['The Government of India', 'The RBI', 'State Bank of India'], ['भारत सरकार', 'RBI', 'State Bank of India'], 'One-rupee notes are issued by the Government of India; the RBI issues other notes.', 'एक रुपये के note भारत सरकार जारी करती है; बाकी notes RBI.'),
+  G('g13', 'ga', 1, S_GS, 'GST came into effect on...', 'GST कब लागू हुआ?', ['1 July 2017', '1 April 2016', '1 January 2018'], null, 'GST came into effect on 1 July 2017, after the 101st Amendment (2016).', 'GST 1 July 2017 से लागू हुआ, 101st Amendment (2016) के बाद.'),
+  G('g14', 'ga', 2, S_GS, 'Who chairs the GST Council?', 'GST Council की अध्यक्षता कौन करता है?', ['The Union Finance Minister', 'The Prime Minister', 'The RBI Governor'], ['Union Finance Minister', 'Prime Minister', 'RBI Governor'], 'The Union Finance Minister chairs the GST Council.', 'GST Council के chairperson Union Finance Minister हैं.'),
+  G('g15', 'ga', 1, S_NI, 'NITI Aayog replaced which body?', 'NITI Aayog ने किसकी जगह ली?', ['The Planning Commission', 'The Finance Commission', 'The Election Commission'], ['Planning Commission', 'Finance Commission', 'Election Commission'], 'NITI Aayog was formed on 1 January 2015 and replaced the Planning Commission; the Prime Minister chairs it.', 'NITI Aayog 1 January 2015 को बना और Planning Commission की जगह ली; PM इसके chairperson हैं.'),
+  G('g16', 'ga', 1, S_SM, 'The Salt March of 1930 went from Sabarmati Ashram to...', '1930 का Salt March Sabarmati Ashram से कहाँ तक गया?', ['Dandi', 'Champaran', 'Bardoli'], ['दांडी', 'चंपारण', 'बारडोली'], 'It ran from 12 March to 6 April 1930, about 387 km, ending at Dandi on the Gujarat coast.', 'यह 12 March से 6 April 1930 तक चला, करीब 387 km, गुजरात तट पर दांडी तक.'),
+  G('g17', 'ga', 3, S_SM, 'How many volunteers started the Salt March with Gandhi?', 'Salt March में गांधी जी के साथ कितने volunteers निकले?', ['78', '12', '500'], null, 'Gandhi started the march with 78 trusted volunteers.', 'गांधी जी 78 भरोसेमंद volunteers के साथ निकले.'),
+  G('g18', 'ga', 2, S_IN, 'Who presided over the first session of the Indian National Congress (1885)?', 'Indian National Congress के पहले session (1885) की अध्यक्षता किसने की?', ['W. C. Bonnerjee', 'Dadabhai Naoroji', 'A. O. Hume'], ['डब्ल्यू. सी. बनर्जी', 'दादाभाई नौरोजी', 'ए. ओ. ह्यूम'], 'The INC was founded on 28 December 1885 in Bombay; W. C. Bonnerjee presided.', 'INC 28 December 1885 को Bombay में बनी; W. C. Bonnerjee ने अध्यक्षता की.'),
+  G('g19', 'ga', 1, S_QI, 'The Quit India Movement was launched on...', 'Quit India Movement कब शुरू हुआ?', ['8 August 1942', '12 March 1930', '15 August 1947'], null, 'Launched on 8 August 1942 in Bombay; Gandhi called for "Do or Die" at Gowalia Tank Maidan.', '8 August 1942 को Bombay में; Gowalia Tank Maidan पर गांधी जी ने "करो या मरो" कहा.'),
+  G('g20', 'ga', 1, S_PL, 'The Battle of Plassey was fought in...', 'Plassey का युद्ध कब हुआ?', ['1757', '1764', '1857'], null, 'On 23 June 1757, Robert Clive\'s forces defeated Siraj-ud-Daulah near the Hooghly River.', '23 June 1757 को Robert Clive की सेना ने Hooghly नदी के पास सिराजुद्दौला को हराया.'),
+  G('g21', 'ga', 1, S_GE, 'The highest point in India is...', 'भारत की सबसे ऊँची चोटी कौन सी है?', ['Kangchenjunga', 'Nanda Devi', 'Anamudi'], ['कंचनजंगा', 'नंदा देवी', 'अनामुडी'], 'Kangchenjunga, in Sikkim, is the highest point in India at 8,586 m.', 'सिक्किम में कंचनजंगा, 8,586 m, भारत का सबसे ऊँचा point है.'),
+  G('g22', 'ga', 2, S_GE, 'India\'s southernmost point is...', 'भारत का सबसे दक्षिणी point कौन सा है?', ['Indira Point', 'Kanyakumari', 'Rameswaram'], ['इंदिरा पॉइंट', 'कन्याकुमारी', 'रामेश्वरम'], 'Indira Point, on Great Nicobar Island, is India\'s southernmost point.', 'Great Nicobar Island पर Indira Point भारत का सबसे दक्षिणी point है.'),
+  G('g23', 'ga', 1, S_GE, 'By area, India is the world\'s...', 'क्षेत्रफल में भारत दुनिया में किस नंबर पर है?', ['Seventh-largest country', 'Second-largest country', 'Tenth-largest country'], ['सातवाँ', 'दूसरा', 'दसवाँ'], 'India is the seventh-largest country in the world by area.', 'क्षेत्रफल में भारत दुनिया का सातवाँ सबसे बड़ा देश है.'),
+  G('g24', 'ga', 2, S_GE, 'The longest river that rises in India is...', 'भारत से निकलने वाली सबसे लंबी नदी कौन सी है?', ['The Ganges', 'The Godavari', 'The Narmada'], ['गंगा', 'गोदावरी', 'नर्मदा'], 'The Ganges is the longest river originating in India, at about 2,525 km.', 'गंगा भारत से निकलने वाली सबसे लंबी नदी है, करीब 2,525 km.'),
+  G('g25', 'ga', 2, S_GE, 'Chilika, a brackish-water lagoon, is in which state?', 'खारे पानी की Chilika lagoon किस राज्य में है?', ['Odisha', 'Kerala', 'Gujarat'], ['ओडिशा', 'केरल', 'गुजरात'], 'Chilika is a brackish lagoon lake in Odisha, about 1,100 km².', 'Chilika ओडिशा में खारे पानी की lagoon है, करीब 1,100 km².'),
+  G('g26', 'ga', 1, S_SC, 'Scurvy is caused by a lack of...', 'Scurvy किसकी कमी से होता है?', ['Vitamin C', 'Vitamin D', 'Iron'], ['Vitamin C', 'Vitamin D', 'Iron'], 'Scurvy is a deficiency disease caused by a lack of vitamin C (ascorbic acid).', 'Scurvy vitamin C (ascorbic acid) की कमी से होने वाली बीमारी है.'),
+  G('g27', 'ga', 1, S_NU, 'The SI unit of force is the...', 'Force की SI unit क्या है?', ['Newton', 'Joule', 'Pascal'], null, 'The newton (N) is the SI unit of force: 1 N = 1 kg·m/s².', 'Force की SI unit newton (N) है: 1 N = 1 kg·m/s².'),
+  G('g28', 'ga', 1, S_PH, 'Pure water at 25 °C has a pH of...', '25 °C पर शुद्ध पानी का pH कितना होता है?', ['7', '1', '14'], null, 'Pure water has a pH of 7 at 25 °C: neutral. Below 7 is acidic, above 7 basic.', '25 °C पर शुद्ध पानी का pH 7, यानी neutral. 7 से कम acidic, ज़्यादा basic.'),
+  G('g29', 'ga', 2, S_RC, 'Mature human red blood cells have no...', 'Mature human red blood cells में क्या नहीं होता?', ['Nucleus', 'Haemoglobin', 'Cell membrane'], null, 'Mature red blood cells lack a nucleus and carry oxygen with haemoglobin; they live about 100 to 120 days.', 'Mature RBC में nucleus नहीं होता; ये haemoglobin से oxygen ले जाते हैं और करीब 100 से 120 दिन जीते हैं.'),
+  G('g30', 'ga', 1, S_PS, 'In plants, photosynthesis takes place in the...', 'पौधों में photosynthesis कहाँ होता है?', ['Chloroplasts', 'Mitochondria', 'Nucleus'], null, 'In plants and algae, photosynthesis happens in chloroplasts and releases oxygen.', 'पौधों और algae में photosynthesis chloroplasts में होता है और oxygen निकलती है.'),
+  G('g31', 'ga', 2, S_EC, 'National Voters\' Day is on 25 January because...', 'National Voters\' Day 25 January को क्यों होता है?', ['The Election Commission was formed that day in 1950', 'The first general election began that day', 'The Constitution was adopted that day'], ['उस दिन 1950 में Election Commission बना था', 'उस दिन पहला आम चुनाव शुरू हुआ', 'उस दिन संविधान अपनाया गया'], 'The Election Commission of India was formed on 25 January 1950; the day is National Voters\' Day.', 'Election Commission 25 January 1950 को बना; यह दिन National Voters\' Day है.'),
+  G('g32', 'ga', 2, S_EC, 'The Election Commission works under which Article?', 'Election Commission किस Article के तहत काम करता है?', ['Article 324', 'Article 280', 'Article 356'], null, 'The Election Commission draws its powers from Article 324 of the Constitution.', 'Election Commission की शक्तियाँ Article 324 से आती हैं.'),
+  G('g33', 'ga', 2, S_PA, 'The 73rd Amendment on Panchayati Raj came into force on...', 'Panchayati Raj वाला 73rd Amendment कब लागू हुआ?', ['24 April 1993', '2 October 1959', '26 January 1950'], null, 'The 73rd Amendment Act of 1992 came into force on 24 April 1993.', '73rd Amendment Act 1992, 24 April 1993 से लागू हुआ.'),
+  G('g34', 'ga', 1, S_PA, 'In Panchayati Raj institutions, what share of seats is reserved for women?', 'Panchayati Raj संस्थाओं में महिलाओं के लिए कितनी seats reserved हैं?', ['At least one-third', 'One-half exactly', 'One-tenth'], ['कम से कम एक-तिहाई', 'ठीक आधी', 'दसवाँ हिस्सा'], 'At least one-third of seats and chairperson posts must be reserved for women.', 'कम से कम एक-तिहाई seats और chairperson posts महिलाओं के लिए reserved हैं.'),
+  G('g35', 'ga', 3, S_PA, 'The Balwant Rai Mehta Committee was appointed in...', 'Balwant Rai Mehta Committee कब बनी?', ['1957', '1977', '1992'], null, 'The Government of India appointed it in January 1957.', 'भारत सरकार ने इसे January 1957 में बनाया.'),
+  G('g36', 'ga', 2, S_LO, 'Lothal, an Indus Valley site known for its dock, is in...', 'अपने dock के लिए मशहूर Indus Valley site Lothal कहाँ है?', ['Gujarat', 'Punjab', 'Rajasthan'], ['गुजरात', 'पंजाब', 'राजस्थान'], 'Lothal is an Indus Valley site in Gujarat; the ASI found it in 1954 and calls its dock one of the oldest known.', 'Lothal गुजरात में Indus Valley site है; ASI ने इसे 1954 में खोजा.'),
+  G('g37', 'ga', 1, S_OH, 'Ohm\'s law says...', 'Ohm का नियम क्या कहता है?', ['V = IR', 'F = ma', 'E = mc²'], null, 'Ohm\'s law: voltage = current × resistance. Resistance is measured in ohms.', 'Ohm का नियम: voltage = current × resistance. Resistance ohm में मापते हैं.'),
+];
+const RAIL = [
+  G('x1', 'ex', 1, S_N, 'How many questions are in RRB NTPC CBT 1?', 'RRB NTPC CBT 1 में कितने सवाल होते हैं?', ['100 in 90 minutes', '120 in 90 minutes', '100 in 60 minutes'], ['90 मिनट में 100', '90 मिनट में 120', '60 मिनट में 100'], 'CBT 1 has 100 questions in 90 minutes.', 'CBT 1 में 90 मिनट में 100 सवाल होते हैं.'),
+  G('x2', 'ex', 1, S_N, 'Which section has the most questions in CBT 1?', 'CBT 1 में सबसे ज़्यादा सवाल किस section में हैं?', ['General Awareness (40)', 'Mathematics (40)', 'Reasoning (40)'], null, 'CBT 1: General Awareness 40, Mathematics 30, General Intelligence and Reasoning 30.', 'CBT 1: General Awareness 40, Mathematics 30, General Intelligence and Reasoning 30.'),
+  G('x3', 'ex', 2, S_N, 'A wrong answer in the NTPC CBTs costs...', 'NTPC CBT में गलत जवाब पर कितना कटता है?', ['One-third of a mark', 'One-quarter of a mark', 'Nothing'], ['एक-तिहाई mark', 'एक-चौथाई mark', 'कुछ नहीं'], 'One-third of a mark is deducted for each wrong answer; a blank costs nothing.', 'हर गलत जवाब पर एक-तिहाई mark कटता है; खाली छोड़ने पर कुछ नहीं.'),
+  G('x4', 'ex', 2, S_N, 'How many questions are in CBT 2?', 'CBT 2 में कितने सवाल होते हैं?', ['120', '100', '150'], null, 'CBT 2 has 120 questions in 90 minutes: GA 50, Maths 35, Reasoning 35.', 'CBT 2 में 90 मिनट में 120 सवाल: GA 50, Maths 35, Reasoning 35.'),
+  G('x5', 'ex', 3, S_N, 'Which of these is a Graduate-level NTPC post in the 2026 notice?', '2026 notice में इनमें से कौन सी Graduate-level NTPC post है?', ['Goods Train Manager', 'Junior Clerk cum Typist', 'Track Maintainer'], null, 'Graduate posts include Goods Train Manager, Chief Commercial cum Ticket Supervisor, Junior Accounts Assistant cum Typist and Senior Clerk cum Typist.', 'Graduate posts में Goods Train Manager, Chief Commercial cum Ticket Supervisor, Junior Accounts Assistant cum Typist और Senior Clerk cum Typist हैं.'),
+  G('x6', 'ex', 2, S_N, 'After CBT 1 and CBT 2, which stages follow?', 'CBT 1 और CBT 2 के बाद कौन से stages आते हैं?', ['Document verification and medical exam', 'An interview', 'A physical race'], ['Document verification और medical exam', 'Interview', 'Physical race'], 'Selection goes CBT 1, CBT 2, document verification and medical examination; there is no interview.', 'Selection: CBT 1, CBT 2, document verification और medical examination; कोई interview नहीं.'),
+  G('r1', 'rw', 1, S_IR, 'India\'s first passenger train ran on 16 April 1853 between...', 'भारत की पहली passenger train 16 April 1853 को कहाँ से कहाँ चली?', ['Bombay and Thane', 'Howrah and Hooghly', 'Madras and Arcot'], ['Bombay और Thane', 'Howrah और Hooghly', 'Madras और Arcot'], 'The first passenger train ran about 34 km from Bombay to Thane; 16 April is marked as Indian Railways Day.', 'पहली passenger train Bombay से Thane तक करीब 34 km चली; 16 April को Indian Railways Day मनाया जाता है.'),
+  G('r2', 'rw', 1, S_IR, 'Indian broad gauge track is how wide?', 'भारत में broad gauge track कितना चौड़ा है?', ['1,676 mm', '1,435 mm', '1,000 mm'], null, 'Broad gauge is 1,676 mm (5 ft 6 in); it made up 96.59% of the network on 31 March 2024.', 'Broad gauge 1,676 mm (5 ft 6 in) है; 31 March 2024 को network का 96.59% यही था.'),
+  G('r3', 'rw', 1, S_IR, 'Where is Rail Bhawan, the headquarters of Indian Railways?', 'Indian Railways का headquarters, Rail Bhawan, कहाँ है?', ['New Delhi', 'Mumbai', 'Kolkata'], null, 'Rail Bhawan in New Delhi is the headquarters of Indian Railways.', 'Indian Railways का headquarters Rail Bhawan, New Delhi में है.'),
+  G('r4', 'rw', 2, S_IR, 'Who heads the Railway Board?', 'Railway Board का head कौन होता है?', ['A chairman cum chief executive officer', 'The President of India', 'The Chief Justice'], ['Chairman cum chief executive officer', 'भारत के राष्ट्रपति', 'Chief Justice'], 'The Railway Board has five members and is headed by a chairman cum CEO.', 'Railway Board में पाँच members हैं, जिसका head chairman cum CEO होता है.'),
+  G('r5', 'rw', 3, S_IR, 'Which railway zone was announced but not yet working as of 2025?', 'कौन सा railway zone announce हुआ पर 2025 तक चालू नहीं था?', ['South Coast', 'Northern', 'Western'], null, 'Indian Railways has 18 zones, of which 17 were operating; the South Coast zone was not yet operational as of 2025.', 'Indian Railways में 18 zones हैं, जिनमें 17 चालू थे; South Coast zone 2025 तक चालू नहीं था.'),
+  G('r6', 'rw', 2, S_IR, 'Kavach is Indian Railways\'...', 'Kavach Indian Railways का क्या है?', ['Automatic train protection system', 'Ticket booking app', 'Luxury tourist train'], ['Automatic train protection system', 'Ticket booking app', 'Luxury tourist train'], 'Kavach is an automatic train protection system; it covered 1,465 km of track on 31 March 2024.', 'Kavach एक automatic train protection system है; 31 March 2024 को ये 1,465 km track पर था.'),
+  G('r7', 'rw', 2, S_IR, 'The Vande Bharat Express was launched in...', 'Vande Bharat Express कब launch हुई?', ['2019', '2014', '2023'], null, 'The Vande Bharat Express launched in 2019; its maximum speed is 180 km/h, with 130 to 160 km/h in service.', 'Vande Bharat Express 2019 में launch हुई; max speed 180 km/h, service में 130 से 160 km/h.'),
+  G('r8', 'rw', 3, S_IR, 'Roughly how long is the Indian Railways route network?', 'Indian Railways का route network लगभग कितना लंबा है?', ['About 69,000 km', 'About 29,000 km', 'About 1,69,000 km'], ['लगभग 69,000 km', 'लगभग 29,000 km', 'लगभग 1,69,000 km'], 'The route length is 69,181 km, with 7,461 stations, as of 31 March 2024.', '31 March 2024 को route length 69,181 km और 7,461 stations.'),
+  G('r9', 'rw', 1, S_IR, 'Indian Railways is owned by the Government of India through the...', 'Indian Railways Government of India के किस ministry के तहत है?', ['Ministry of Railways', 'Ministry of Transport', 'Ministry of Finance'], null, 'Indian Railways is 100% government-owned through the Ministry of Railways.', 'Indian Railways पूरी तरह सरकारी है, Ministry of Railways के तहत.'),
+  G('r10', 'rw', 1, S_SG, 'A stop signal showing red means...', 'Red दिखा रहा stop signal मतलब...', ['Stop dead; do not pass', 'Slow down a little', 'Proceed with care'], ['पूरी तरह रुको; पार मत करो', 'थोड़ा धीमे चलो', 'ध्यान से आगे बढ़ो'], 'A stop signal at its most restrictive indication ordinarily may not be passed: stop dead.', 'Stop signal अपने सबसे सख्त indication पर आम तौर पर पार नहीं होता: पूरी तरह रुको.'),
+  G('r11', 'rw', 2, S_SG, 'Double yellow (attention) tells the driver...', 'Double yellow (attention) driver को क्या बताता है?', ['The train may have to slow at the next signal', 'The line is closed', 'Go at full speed'], ['अगले signal पर train को धीमा करना पड़ सकता है', 'Line बंद है', 'पूरी speed से जाओ'], 'Attention warns that the train may have to be slowed to restricted speed at the next signal.', 'Attention बताता है कि अगले signal पर train को restricted speed तक धीमा करना पड़ सकता है.'),
+  G('r12', 'rw', 2, S_SG, 'Which signal guards the entry to a station?', 'Station में entry की रखवाली कौन सा signal करता है?', ['Home signal', 'Starter signal', 'Distant signal'], null, 'The home signal is the first stop signal on approach (where there is no outer home) and guards entry to the station.', 'Home signal आते हुए पहला stop signal है (outer home न हो तो) और station में entry की रखवाली करता है.'),
+  G('r13', 'rw', 2, S_SG, 'Which signal lets a train leave the station into the block section ahead?', 'कौन सा signal train को station से आगे के block section में जाने देता है?', ['Starter signal', 'Home signal', 'Distant signal'], null, 'The starter governs exit from the station and entry into the block section ahead.', 'Starter, station से exit और आगे के block section में entry तय करता है.'),
+  G('r14', 'rw', 3, S_SG, 'A distant signal at its most restrictive aspect...', 'Distant signal अपने सबसे सख्त aspect पर...', ['May still be passed: it is permissive', 'Must never be passed', 'Means the station is closed'], ['फिर भी पार हो सकता है: ये permissive है', 'कभी पार नहीं होता', 'मतलब station बंद है'], 'A distant signal is permissive and may always be passed; it warns of a more restrictive signal ahead.', 'Distant signal permissive है और हमेशा पार हो सकता है; ये आगे के सख्त signal की चेतावनी देता है.'),
+  G('r15', 'rw', 1, S_AB, 'Under absolute block working, a block section may hold...', 'Absolute block working में एक block section में कितनी trains हो सकती हैं?', ['Only one train at a time', 'Two trains if both are slow', 'Any number of trains'], ['एक समय में सिर्फ एक train', 'दो, अगर दोनों धीमी हों', 'कितनी भी trains'], 'Absolute block signalling allows only one train in a block section at a time.', 'Absolute block signalling में एक block section में एक समय पर सिर्फ एक train होती है.'),
+  G('r16', 'rw', 2, S_IL, 'Interlocking at a junction exists to...', 'Junction पर interlocking किसलिए होती है?', ['Prevent conflicting train movements', 'Lock the ticket counter', 'Heat the rails in winter'], ['आपस में टकराने वाले train movements रोकना', 'Ticket counter lock करना', 'सर्दी में पटरियाँ गरम करना'], 'Interlocking prevents points and signals being changed in an unsafe order, so movements cannot conflict.', 'Interlocking points और signals को गलत क्रम में बदलने से रोकती है, ताकि movements आपस में न टकराएँ.')
+];
+const RECALL = GA.concat(RAIL);
+/* Trains: invented names. kind: exp (express), loc (local), gds (goods) */
+const TRAINS = {
+  exp: ['Kulhad Express', 'Samosa Mail', 'Monsoon Express', 'Jalebi Express', 'Peacock Mail', 'Sunrise Express', 'Mango Mail', 'Rangoli Express', 'Lantern Express', 'Coconut Mail', 'Kite Express', 'Ghazal Mail', 'Pinewood Express', 'Saffron Mail'],
+  loc: ['Pedaganj Local', 'Morning Local', 'Lakeview Local', 'Tiffin Local', 'Riverside Local', 'Mela Special', 'Bazaar Local', 'Office Local', 'Market Local', 'Garden Local', 'College Local', 'Evening Local'],
+  gds: ['Cement goods', 'Coal goods', 'Onion goods', 'Car carrier', 'Container goods', 'Fertiliser goods', 'Steel goods', 'Grain goods', 'Milk tanker', 'Salt goods']
+};
+const TOWNS = ['Pedaganj', 'Laddupur', 'Barfipur', 'Jalebinagar', 'Imartipur', 'Rabdiwadi', 'Malpuaganj', 'Halwagarh'];
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Junction Jam: game ===================== */
+const HERO = '<svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true"><rect x="8" y="78" width="138" height="5" fill="#f6f0e6"/><rect x="20" y="40" width="96" height="34" rx="8" fill="#e8a33d"/><rect x="28" y="47" width="16" height="12" rx="2" fill="#7a2e1d"/><rect x="52" y="47" width="16" height="12" rx="2" fill="#7a2e1d"/><rect x="76" y="47" width="16" height="12" rx="2" fill="#7a2e1d"/><circle cx="36" cy="77" r="6" fill="#2b2b2b"/><circle cx="100" cy="77" r="6" fill="#2b2b2b"/><rect x="128" y="22" width="6" height="56" fill="#f6f0e6"/><rect x="122" y="10" width="18" height="30" rx="5" fill="#2b2b2b"/><circle cx="131" cy="18" r="5" fill="#3fbf5a"/><circle cx="131" cy="31" r="5" fill="#5a1a12"/></svg>';
+const RUSHES = 4, PLAT = [1, 2, 3];
+const MIXW = [{ loc: 5, exp: 2, gds: 1 }, { loc: 2, exp: 5, gds: 1 }, { loc: 3, exp: 3, gds: 2 }, { loc: 2, exp: 2, gds: 4 }];
+let S = null, R = null, MODE = 'off', SEL = -1, DIRTY = true;
+function newRun() { S = { rush: 0, trains: 0, onTime: 0, lateSum: 0, ann: 0, annTot: 0, gate: 0, gateTot: 0, quizRight: 0, chai: 0, refused: 0, started: false, usedR: new Set(), usedN: new Set(), log: null }; }
+function nTrains(n) { return PACE === 'rush' ? 5 : [6, 7, 7, 6][n - 1]; }
+function gap() { return (DIFF === 'easy' ? 12000 : DIFF === 'hard' ? 7600 : 9500) * (PACE === 'relaxed' ? 1.3 : PACE === 'rush' ? (DIFF === 'hard' ? 1 : .85) : 1); }
+function blockMs() { return DIFF === 'hard' ? 6500 : DIFF === 'easy' ? 5000 : 5800; }
+function dwellMs(k) { return { loc: 4000, exp: 6000, gds: 3000 }[k]; }
+function enterMs() { return S.rush === 3 ? 3600 : 2600; }
+function lateOk() { return PACE === 'relaxed' ? 8 : 5; }
+function fitOk(k, p) { return k === 'gds' ? p === 3 : k === 'exp' ? p !== 3 : true; }
+function wpick(o) { const ks = Object.keys(o), t = ks.reduce((a, k) => a + o[k], 0); let r = Math.random() * t; for (const k of ks) { r -= o[k]; if (r < 0) return k; } return ks[0]; }
+function tName(k) { const pool = TRAINS[k].filter(n => !S.usedN.has(n)); const n = pick(pool.length ? pool : TRAINS[k]); S.usedN.add(n); return n; }
+
+/* ---------- schedule ---------- */
+function makeRush(n) {
+  const list = []; let t = 5000;
+  for (let i = 0; i < nTrains(n); i++) {
+    const k = i === 0 && n === 1 ? 'loc' : wpick(MIXW[n - 1]); const tw = shuffle(TOWNS.slice());
+    list.push({ id: i, k, name: tName(k), from: tw[0], to: tw[1], eta: t, st: 'appr', late: 0, p: 0, t: 0, ann: false });
+    t += gap() * rnd(.8, 1.2);
+  }
+  return { n, list, plat: { 1: null, 2: null, 3: null }, entering: null, block: null, blockT: 0, clock: 0 };
+}
+
+/* ---------- board (SVG schematic) ---------- */
+const PY = { 1: 52, 2: 104, 3: 156 };
+function boardSvg() {
+  let s = '<svg viewBox="0 0 360 200" class="jj-svg" role="img" aria-label="' + T('boardAria') + '">';
+  s += '<rect x="112" y="30" width="126" height="12" rx="3" fill="#d9cdb8"/><rect x="112" y="80" width="126" height="12" rx="3" fill="#d9cdb8"/>';
+  s += '<text x="118" y="25" font-size="18" font-weight="600" fill="#4a3a2a">' + T('pfShort', { p: 1 }) + '</text><text x="118" y="76" font-size="18" font-weight="600" fill="#4a3a2a">' + T('pfShort', { p: 2 }) + '</text><text x="118" y="194" font-size="18" font-weight="600" fill="#4a3a2a">' + T('loopShort') + '</text>';
+  s += '<g stroke="#5b4b3a" stroke-width="3" fill="none"><path d="M0 104 H70"/><path d="M70 104 L106 52 H246 L282 104"/><path d="M70 104 H282"/><path d="M70 104 L106 156 H246 L282 104"/><path d="M282 104 H360"/></g>';
+  s += '<g stroke="#5b4b3a" stroke-width="1" stroke-dasharray="3 4"><path d="M296 116 H356"/></g><text x="358" y="130" text-anchor="end" font-size="18" font-weight="600" fill="#4a3a2a" id="jj-blkt">' + T('blockShort') + '</text>';
+  s += sig('jj-sh', 58, 86) + sig('jj-s1', 250, 36) + sig('jj-s2', 250, 88) + sig('jj-s3', 250, 140);
+  s += '<rect id="jj-blk" x="296" y="92" width="60" height="6" rx="3" fill="#3fbf5a"/>';
+  s += '<g id="jj-tr"></g>' + (S.rush === 3 ? '<rect x="0" y="0" width="360" height="200" fill="#ffffff" opacity=".28" pointer-events="none"/>' : '') + '</svg>';
+  return s;
+}
+function sig(id, x, y) { return '<rect x="' + (x - 1) + '" y="' + (y + 8) + '" width="2" height="10" fill="#2b2b2b"/><rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="16" rx="3" fill="#2b2b2b"/><circle id="' + id + '" cx="' + x + '" cy="' + (y + 2) + '" r="4" fill="#d6372b"/>'; }
+const KCOL = { exp: '#c2412b', loc: '#2a6fa8', gds: '#6b5a3a' };
+function trainPos(tr) {
+  if (tr.st === 'wait' || tr.st === 'queued' || ((tr.st === 'appr' || tr.st === 'booked') && tr.eta - R.clock < 3000)) return { x: 2, y: PY[2] };
+  if (tr.st === 'enter') { const f = clamp(tr.t / enterMs(), 0, 1), x = f * 140; return { x, y: x < 70 ? PY[2] : PY[2] + (PY[tr.p] - PY[2]) * clamp((x - 70) / 36, 0, 1) }; }
+  if (tr.st === 'dwell' || tr.st === 'ready') return { x: 140, y: PY[tr.p] };
+  if (tr.st === 'out') { const f = clamp(R.blockT / blockMs(), 0, 1), x = 140 + f * 220; return { x, y: x < 246 ? PY[tr.p] : x < 282 ? PY[tr.p] + (PY[2] - PY[tr.p]) * (x - 246) / 36 : PY[2] }; }
+  return null;
+}
+function drawTrains() {
+  const g = $('#jj-tr'); if (!g || !R) return; let s = '';
+  R.list.forEach(tr => { const p = trainPos(tr); if (!p) return; s += '<rect x="' + p.x.toFixed(1) + '" y="' + (p.y - 6) + '" width="' + (tr.k === 'gds' ? 70 : 56) + '" height="12" rx="4" fill="' + KCOL[tr.k] + '" stroke="' + (R.list.indexOf(tr) === SEL ? '#f2c230' : '#1d1a16') + '" stroke-width="' + (R.list.indexOf(tr) === SEL ? 3 : 1) + '"/>'; });
+  g.innerHTML = s;
+  const col = on => on ? '#3fbf5a' : '#d6372b';
+  $('#jj-sh').setAttribute('fill', col(!!R.entering));
+  PLAT.forEach(p => { $('#jj-s' + p).setAttribute('fill', col(R.block && R.block.p === p && R.blockT < 1200)); });
+  $('#jj-blk').setAttribute('fill', R.block ? '#d6372b' : '#3fbf5a');
+}
+
+/* ---------- controls ---------- */
+function buildRun() {
+  const top = $('#jj-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'jj-hr', id: 'jj-hr' }));
+  top.appendChild(h('div', { cls: 'jj-meter' }, [h('span', { id: 'jj-pt' }), h('div', { cls: 'jj-bar', id: 'jj-pb', role: 'meter', 'aria-label': T('punct'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]));
+  top.appendChild(h('div', { cls: 'jj-meter' }, [h('span', { id: 'jj-dt' }), h('div', { cls: 'jj-bar', id: 'jj-db', role: 'meter', 'aria-label': T('handled'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]));
+  $('#jj-board').innerHTML = boardSvg();
+  $('#jj-alab').textContent = T('approaching'); $('#jj-plab').textContent = T('platforms');
+  const pad = $('#jj-pad'); pad.innerHTML = '';
+  pad.appendChild(h('button', { id: 'jj-chai', onclick: useChai }, [h('span'), h('i')]));
+  pad.appendChild(h('div', { cls: 'jj-rule' }, T('rule')));
+  DIRTY = true;
+}
+function visible() { return R.list.filter(tr => tr.st === 'wait' || (tr.st === 'appr' && tr.eta - R.clock < 30000) || tr.st === 'booked'); }
+function drawControls() {
+  DIRTY = false; const L0 = $('#jj-trains'); if (!L0 || !R) return; L0.innerHTML = '';
+  const vis = visible();
+  if (SEL >= 0 && !vis.includes(R.list[SEL])) SEL = -1;
+  if (SEL < 0) { const c = vis.find(tr => tr.st !== 'booked'); if (c) SEL = R.list.indexOf(c); }
+  if (!vis.length) L0.appendChild(h('div', { cls: 'small' }, T('noTrains')));
+  vis.forEach(tr => {
+    const i = R.list.indexOf(tr);
+    L0.appendChild(h('button', { cls: 'jj-tc k-' + tr.k + (i === SEL ? ' sel' : '') + (tr.st === 'wait' ? ' wait' : '') + (tr.st === 'booked' ? ' bk' : ''), role: 'listitem', 'aria-pressed': i === SEL ? 'true' : 'false', disabled: tr.st === 'booked' ? 'disabled' : null, onclick: () => { SEL = i; SFX.play('tap'); DIRTY = true; } },
+      [h('b', null, tr.name), h('span', { cls: 'kd' }, T('k_' + tr.k) + ' · ' + T('fromTo', { a: tr.from, b: tr.to })), h('span', { cls: 'eta', id: 'eta-' + i })]));
+  });
+  const P0 = $('#jj-plats'); P0.innerHTML = '';
+  PLAT.forEach(p => {
+    const tr = R.plat[p]; let lab, act = null, st = '', cls = 'jj-pf';
+    if (!tr) { lab = T('routeHere'); act = () => routeTo(p); st = T(p === 3 ? 'loopFree' : 'pfFree'); }
+    else if (tr.st === 'ready') { lab = T('sendOff'); act = () => depart(p); st = tr.name + ' · ' + T('readyGo'); cls += ' ready'; }
+    else { lab = tr.st === 'out' ? T('leaving') : tr.st === 'dwell' ? T('boarding') : T('arriving'); st = tr.name; cls += ' busy'; }
+    P0.appendChild(h('button', { cls, id: 'pf-' + p, disabled: act ? null : 'disabled', onclick: act }, [h('span', { cls: 'k', 'aria-hidden': 'true' }, String(p)), h('b', null, T(p === 3 ? 'loopName' : 'pfName', { p })), h('span', { cls: 'st' }, st), h('span', { cls: 'go' }, lab), h('div', { cls: 'prog' }, h('i', { id: 'pp-' + p }))]));
+  });
+  updLive();
+}
+function updLive() {
+  if (!R || !S) return;
+  $('#jj-hr').textContent = T('lvl', { n: S.rush, t: RUSHES }) + ' · ' + T('r' + S.rush).split(':')[0];
+  const done = S.trains, pct = done ? Math.round(S.onTime / done * 100) : 100;
+  $('#jj-pt').textContent = T('punct') + ': ' + pct + '%'; const pb = $('#jj-pb'); pb.querySelector('i').style.width = pct + '%'; pb.classList.toggle('low', pct < 60); pb.setAttribute('aria-valuenow', pct);
+  const gone = R.list.filter(t => t.st === 'gone').length, tot = R.list.length;
+  $('#jj-dt').textContent = T('handled') + ': ' + gone + '/' + tot; const db = $('#jj-db'); db.querySelector('i').style.width = (gone / tot * 100) + '%'; db.setAttribute('aria-valuenow', Math.round(gone / tot * 100));
+  R.list.forEach((tr, i) => { const el = $('#eta-' + i); if (!el) return;
+    el.textContent = tr.st === 'wait' ? T('atHome', { m: Math.ceil(tr.late) }) : tr.st === 'booked' ? T('booked', { p: tr.p }) : T('etaIn', { s: Math.max(0, Math.ceil((tr.eta - R.clock) / 1000)) }); });
+  PLAT.forEach(p => { const el = $('#pp-' + p), tr = R.plat[p]; if (!el) return;
+    el.style.width = !tr ? '0%' : tr.st === 'dwell' ? clamp(tr.t / dwellMs(tr.k) * 100, 0, 100) + '%' : tr.st === 'enter' ? clamp(tr.t / enterMs() * 100, 0, 100) + '%' : tr.st === 'out' ? clamp(R.blockT / blockMs() * 100, 0, 100) + '%' : '100%'; });
+  const cb = $('#jj-chai'), ready = S.chai >= 1; cb.classList.toggle('ready', ready); cb.disabled = !ready || MODE !== 'play';
+  cb.querySelector('span').textContent = ready ? T('chai') : T('chaiWait'); cb.querySelector('i').style.width = clamp(S.chai * 100, 0, 100) + '%';
+  drawTrains();
+}
+function say(t) { const m = $('#jj-msg'); if (!m) return; m.textContent = t || ''; clearTimeout(say.t); if (t) say.t = setTimeout(() => { m.textContent = ''; }, 3400 / Math.max(1, SPEED / 2)); }
+
+/* ---------- actions ---------- */
+function routeTo(p) {
+  if (MODE !== 'play' || !R) return; const tr = R.list[SEL];
+  if (!tr || !(tr.st === 'wait' || tr.st === 'appr')) { say(T('pickTrain')); SFX.play('tick'); return; }
+  if (R.plat[p]) { say(T('occupied')); SFX.play('tick'); return; }
+  if (!fitOk(tr.k, p)) { tr.late += 2; S.refused++; SFX.play('bad'); bump($('#pf-' + p), 'shake'); say(T(tr.k === 'gds' ? 'gdsLoop' : 'expLong', { n: tr.name })); return; }
+  if (tr.st === 'appr' && tr.eta - R.clock > 9000) { say(T('tooEarly', { n: tr.name })); SFX.play('tick'); return; }
+  tr.p = p; R.plat[p] = tr; tr.st = tr.st === 'wait' ? 'queued' : 'booked'; SFX.play('drop'); SEL = -1; DIRTY = true;
+  say(T('routed', { n: tr.name, p: T(p === 3 ? 'loopName' : 'pfName', { p }) }));
+  if (tr.k === 'exp') { tr.ann = true; setTimeout(() => announce(tr), 40); }
+}
+function tryEnter() { /* the single approach line: one train enters at a time */
+  if (R.entering) return;
+  const c = R.list.filter(tr => (tr.st === 'queued') || (tr.st === 'booked' && R.clock >= tr.eta)).sort((a, b) => a.eta - b.eta)[0];
+  if (!c) return; c.st = 'enter'; c.t = 0; R.entering = c; SFX.play('horn'); DIRTY = true;
+}
+function depart(p) {
+  if (MODE !== 'play' || !R) return; const tr = R.plat[p]; if (!tr || tr.st !== 'ready') return;
+  if (R.block) { say(T('noLineClear', { t: R.blockTo })); SFX.play('tick'); bump($('#jj-board'), 'shake'); return; }
+  tr.st = 'out'; R.block = tr; R.blockT = 0; R.blockTo = tr.to; SFX.play('whoosh'); DIRTY = true;
+  S.trains++; S.lateSum += tr.late; const ok = tr.late <= lateOk(); if (ok) { S.onTime++; S.chai = Math.min(1, S.chai + .25); } 
+  say(ok ? T('rightTime', { n: tr.name }) : T('lateGo', { n: tr.name, m: Math.round(tr.late) }));
+}
+function useChai() {
+  if (MODE !== 'play' || S.chai < 1) return;
+  S.chai = 0; MODE = 'chai'; SFX.play('pop');
+  recallCard(drawRecall(RECALL, S.usedR), T('chaiTitle'), ok => {
+    if (ok) { S.quizRight++; R.list.forEach(tr => { if (tr.st === 'wait' || tr.st === 'ready' || tr.st === 'queued') tr.late = Math.max(0, tr.late - 4); }); toast(T('chaiGood')); } else toast(T('chaiBad'));
+    MODE = 'play'; DIRTY = true;
+  });
+}
+
+/* ---------- announcements (put the parts in order) ---------- */
+function announce(tr) {
+  if (!R || MODE !== 'play') return;
+  MODE = 'ann'; const late = tr.late > lateOk();
+  const parts = [T('a_attn'), T('a_train', { n: tr.name, a: tr.from, b: tr.to }), late ? T('a_late', { m: Math.max(5, Math.round(tr.late / 5) * 5) }) : T('a_plat', { p: tr.p }), late ? T('a_sorry') : T('a_line')];
+  const decoy = DIFF === 'hard' ? pick([T('d_chai'), T('d_cow'), T('d_samosa')]) : null;
+  const show = shuffle(parts.map((t, i) => ({ t, i })).concat(decoy ? [{ t: decoy, i: -1 }] : []));
+  let next = 0, failed = false;
+  const box = h('div'), done = h('ol', { cls: 'jj-ann' }), btns = h('div', { cls: 'jj-annb' });
+  box.appendChild(h('p', null, T(decoy ? 'annHowHard' : 'annHow'))); box.appendChild(done); box.appendChild(btns);
+  if (DIFF === 'easy') box.appendChild(h('div', { cls: 'hint' }, T('annHint')));
+  const finish = () => {
+    S.annTot++; if (!failed) { S.ann++; SFX.play('good'); } else SFX.play('bad');
+    setTimeout(() => sheet({ kicker: T('annK'), title: failed ? T('annBad') : T('annGood'), body: h('ol', { cls: 'jj-ann' }, parts.map(p => h('li', null, p))), options: [{ label: T('cont'), cls: 'pri', fn: () => { MODE = 'play'; DIRTY = true; } }] }), 30);
+  };
+  show.forEach(o => { const b = h('button', { 'data-auto': '1', onclick: () => {
+    if (o.i === next) { next++; b.disabled = true; b.classList.add('used'); done.appendChild(h('li', null, o.t)); SFX.play('tap'); if (next === 4) finish(); return true; }
+    failed = true; finish(); return false; } }, o.t); o.btn = b; btns.appendChild(b); });
+  sheet({ kicker: T('annK'), title: T('annT', { n: tr.name }), body: box, options: [] });
+}
+
+/* ---------- maths and reasoning gates (generated) ---------- */
+function gateQ() {
+  const types = DIFF === 'easy' ? ['pole', 'plat', 'ser', 'code'] : DIFF === 'hard' ? ['opp', 'avg', 'plat', 'code2', 'ser2'] : ['pole', 'plat', 'opp', 'avg', 'ser', 'code'];
+  const t = pick(types); let q, a, wrong, why;
+  const sp = [[36, 10], [54, 15], [72, 20], [90, 25], [108, 30]];
+  if (t === 'pole') { const [v, ms] = pick(sp), L = ms * ri(6, 15); a = L / ms; q = T('g_pole', { l: L, v }); why = T('w_pole', { l: L, ms, a, v }); wrong = [a + ri(2, 5), Math.max(1, a - ri(2, 4))]; }
+  else if (t === 'plat') { const [v, ms] = pick(sp), L = ms * ri(5, 10), P = ms * ri(5, 12); a = (L + P) / ms; q = T('g_plat', { l: L, p: P, v }); why = T('w_plat', { l: L, p: P, ms, a, v }); wrong = [L / ms, a + ri(3, 6)]; }
+  else if (t === 'opp') { const a1 = pick(sp), b1 = pick(sp), ms = a1[1] + b1[1], L1 = 10 * ri(10, 25), L2 = ms * ri(8, 16) - L1; if (L2 < 80) return gateQ(); a = (L1 + L2) / ms; q = T('g_opp', { l1: L1, l2: L2, v1: a1[0], v2: b1[0] }); why = T('w_opp', { l1: L1, l2: L2, ms, a }); wrong = [Math.round((L1 + L2) / Math.abs(a1[1] - b1[1] || 5)), a + ri(2, 5)]; }
+  else if (t === 'avg') { const [v1, v2, av] = pick([[40, 60, 48], [30, 60, 40], [60, 90, 72], [20, 30, 24], [45, 90, 60], [40, 120, 60]]); a = av; q = T('g_avg', { v1, v2 }); why = T('w_avg', { v1, v2, a }); wrong = [(v1 + v2) / 2, av + 6]; }
+  else if (t === 'ser' || t === 'ser2') {
+    const m = t === 'ser' ? pick(['ar', 'ar', 'dbl']) : pick(['dbl1', 'sq', 'ar2']); let s = [];
+    if (m === 'ar') { const st = ri(2, 20), d = ri(3, 9); s = [0, 1, 2, 3, 4].map(i => st + i * d); }
+    else if (m === 'dbl') { const st = ri(2, 6); s = [0, 1, 2, 3, 4].map(i => st * 2 ** i); }
+    else if (m === 'dbl1') { let x = ri(2, 5); s = [x]; for (let i = 0; i < 4; i++) { x = x * 2 + 1; s.push(x); } }
+    else if (m === 'sq') { const st = ri(2, 6); s = [0, 1, 2, 3, 4].map(i => (st + i) ** 2); }
+    else { const st = ri(3, 12); let d = ri(2, 4); s = [st]; for (let i = 0; i < 4; i++) { s.push(s[i] + d); d += 2; } }
+    a = s[4]; q = T('g_ser', { s: s.slice(0, 4).join(', ') }); why = T('w_' + m); wrong = [a + ri(1, 4), a - ri(1, 4)];
+  } else {
+    const words = ['TRAIN', 'TRACK', 'SIGNAL', 'GUARD', 'PLATFORM', 'TICKET', 'ENGINE', 'COACH', 'STATION', 'BRAKE'];
+    const [w1, w2] = shuffle(words.slice()), alt = t === 'code2', k = alt ? 1 : ri(1, 2);
+    const enc = w => w.split('').map((c, i) => String.fromCharCode(65 + md26(c.charCodeAt(0) - 65 + (alt ? (i % 2 ? -1 : 1) : k)))).join('');
+    a = enc(w2); q = T(alt ? 'g_code2' : 'g_code', { w1, c1: enc(w1), w2 }); why = T(alt ? 'w_code2' : 'w_code', { k });
+    const bad = w => w.split('').map((c, i) => String.fromCharCode(65 + md26(c.charCodeAt(0) - 65 + (alt ? (i % 2 ? 1 : -1) : k + 1)))).join('');
+    const bad2 = w => w.split('').map(c => String.fromCharCode(65 + md26(c.charCodeAt(0) - 65 - k))).join('');
+    wrong = [bad(w2), bad2(w2)];
+  }
+  const opts = [...new Set([String(a)].concat(wrong.map(String)))]; while (opts.length < 3) opts.push(String((+a || 0) + opts.length * 7));
+  return { t, q, a: String(a), opts: shuffle(opts), why };
+}
+function md26(x) { return ((x % 26) + 26) % 26; }
+function gateCard(cb) {
+  const G0 = gateQ(); const body = h('div', null, [h('p', { style: 'font-size:18px;font-weight:700' }, G0.q)]);
+  const tm = PACE === 'relaxed' ? 0 : 45000 * timeMul() * (PACE === 'rush' ? .85 : 1);
+  const done = (ok, to) => { S.gateTot++; if (ok) { S.gate++; SFX.play('good'); } else SFX.play('bad');
+    setTimeout(() => sheet({ kicker: T('gateK'), title: ok ? T('correct') : (to ? T('timeUp') : T('wrong')), body: h('div', { cls: 'fact' }, T('ansIs', { a: G0.a }) + ' ' + G0.why), options: [{ label: T('cont'), cls: 'pri', fn: () => { cb(); } }] }), 30); };
+  sheet({ kicker: T('gateK'), title: T('gateT'), body, options: G0.opts.map(o => ({ label: o, fn: () => done(o === G0.a) })), timeMs: tm, onTimeout: () => done(false, true) });
+}
+
+/* ---------- rushes ---------- */
+function startRush(n) {
+  S.rush = n; DAY = n; MODE = 'intro'; SEL = -1;
+  R = makeRush(n); closeSheet(); showScreen('s-run'); buildRun(); drawControls();
+  sheet({ kicker: T('lvl', { n, t: RUSHES }), title: T('r' + n), body: T('r' + n + 'd'), options: [{ label: T('openStation'), cls: 'pri', fn: () => { beginRush(); } }] });
+}
+function beginRush() {
+  MODE = 'play'; IN_RUN = true; SFX.play('horn');
+  if (!S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  if (S.rush === 1) say(T('tut1')); DIRTY = true;
+}
+onTick((dt, paused) => {
+  if (!R || paused || MODE !== 'play' || $('#s-run').hidden) return;
+  R.clock += dt; const sec = dt / 1000, lr = PACE === 'relaxed' ? .6 : 1;
+  R.list.forEach(tr => {
+    if (tr.st === 'appr' && R.clock >= tr.eta) { tr.st = 'wait'; DIRTY = true; SFX.play('tick'); if (S.rush === 1 && tr.id === 0) say(T('tut2')); }
+    if (tr.st === 'wait' || tr.st === 'queued' || tr.st === 'ready') tr.late += sec * lr;
+    if (tr.st === 'booked' && R.clock > tr.eta && R.entering && R.entering !== tr) tr.late += sec * lr;
+    if (tr.st === 'enter') { tr.t += dt; if (tr.t >= enterMs()) { tr.st = 'dwell'; tr.t = 0; R.entering = null; SFX.play('stamp'); DIRTY = true; } }
+    else if (tr.st === 'dwell') { tr.t += dt; if (tr.t >= dwellMs(tr.k)) { tr.st = 'ready'; DIRTY = true; SFX.play('pop'); if (S.rush === 1 && tr.id === 0) say(T('tut3')); } }
+  });
+  tryEnter();
+  if (R.block) { R.blockT += dt; if (R.blockT >= blockMs()) { const tr = R.block; tr.st = 'gone'; R.plat[tr.p] = null; R.block = null; DIRTY = true; } }
+  if (DIRTY) drawControls(); else updLive();
+  if (R.list.every(tr => tr.st === 'gone')) endRush();
+});
+function endRush() {
+  MODE = 'log'; SFX.play('fanfare');
+  const n = S.rush, rl = R.list, ot = rl.filter(t => t.late <= lateOk()).length;
+  S.log = { n, gq: 1, gAsked: 0, rq: PACE === 'rush' ? (n % 2 ? 0 : 1) : 1, rAsked: 0, ot, tot: rl.length, avg: Math.round(rl.reduce((a, t) => a + t.late, 0) / rl.length) };
+  S.log.mg = ot === rl.length ? 'mg_good' : ot / rl.length >= .6 ? 'mg_mid' : 'mg_bad';
+  renderLog(); showScreen('s-log'); setTimeout(askLog, 400 / SPEED);
+}
+function askLog() {
+  const L0 = S.log; if (!L0 || $('#s-log').hidden) return;
+  if (L0.gAsked < L0.gq) { L0.gAsked++; gateCard(() => { closeSheet(); renderLog(); setTimeout(askLog, 300 / SPEED); }); return; }
+  if (L0.rAsked < L0.rq) { L0.rAsked++; recallCard(drawRecall(RECALL, S.usedR), T('briefQ'), ok => { if (ok) S.quizRight++; renderLog(); setTimeout(askLog, 300 / SPEED); }); return; }
+  renderLog();
+}
+function renderLog() {
+  const b = $('#log-body'); if (!b || !S || !S.log) return; b.innerHTML = ''; const L0 = S.log, last = L0.n === RUSHES;
+  b.appendChild(h('div', { cls: 'jj-log' }, [h('div', { cls: 'sub' }, T('briefSub', { n: L0.n }) + ' · ' + T('r' + L0.n)), h('h2', null, T('briefTitle')),
+    h('div', { cls: 'grid' }, [[T('brOn'), L0.ot + '/' + L0.tot], [T('brAvg'), L0.avg + ' ' + T('min')], [T('brAnn'), S.ann + '/' + S.annTot], [T('brGate'), S.gate + '/' + S.gateTot]].map(x => h('div', null, [h('b', null, String(x[1])), x[0]])))]));
+  b.appendChild(h('div', { cls: 'jj-mgr' }, [h('b', null, T('dm') + ': '), T(L0.mg)]));
+  b.appendChild(h('div', { cls: 'small' }, T('mix')));
+  if (L0.n === 1 || L0.n === 3) b.appendChild(adBox('ad-' + (L0.n === 1 ? 1 : 2), 'adText'));
+  if (L0.gAsked < L0.gq || L0.rAsked < L0.rq) return;
+  if (!last) b.appendChild(h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]));
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (!last) startRush(L0.n + 1); else finish(); } }, T(last ? 'toFinal' : 'nextRush')));
+}
+
+/* ---------- final ---------- */
+function finish() {
+  MODE = 'off'; R = null;
+  const pct = S.trains ? Math.round(S.onTime / S.trains * 100) : 0, gacc = S.gateTot ? Math.round(S.gate / S.gateTot * 100) : 0, aacc = S.annTot ? Math.round(S.ann / S.annTot * 100) : 100;
+  const metric = pct * .6 + gacc * .25 + aacc * .15 + S.quizRight + (DIFF === 'hard' ? 4 : 0) - S.refused;
+  const g = metric >= 92 ? 'A+' : metric >= 82 ? 'A' : metric >= 70 ? 'B' : metric >= 56 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g], won = pct >= 60;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.rush, gems: S.gate + S.ann, ms: S.trains, gov: pct, diff: DIFF, pace: PACE });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) facts.push(drawRecall(RECALL, S.usedR));
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_punct'), pct + '% (' + S.onTime + '/' + S.trains + ')'], [T('st_gate'), S.gate + '/' + S.gateTot], [T('st_ann'), S.ann + '/' + S.annTot], [T('st_quiz'), S.quizRight], [T('st_ref'), S.refused]],
+    extra: h('div', { cls: 'small' }, T('estNote')),
+    facts, shareLine: T('shareLine', { g, p: pct }), goodRun: metric >= 82,
+    drawArt: (c, w, hh) => { c.fillStyle = '#7a2e1d'; c.fillRect(0, 0, w, hh); c.fillStyle = '#f6f0e6'; c.fillRect(0, hh * .78, w, hh * .04); c.fillStyle = '#e8a33d'; c.fillRect(w * .12, hh * .42, w * .62, hh * .32); c.fillStyle = '#7a2e1d'; for (let i = 0; i < 3; i++) c.fillRect(w * (.18 + i * .18), hh * .5, w * .1, hh * .1); c.fillStyle = '#2b2b2b'; c.fillRect(w * .82, hh * .16, w * .1, hh * .3); c.fillStyle = '#3fbf5a'; c.beginPath(); c.arc(w * .87, hh * .24, w * .03, 0, 7); c.fill(); },
+    colors: { bg: '#f6f0e6', panel: '#7a2e1d', acc: '#e8a33d' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---------- intro ---------- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'jj-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:600' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', HERO); b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'jj-roles' });
+  roles.appendChild(h('div', { cls: 'jj-role on' }, [h('b', null, T('role_sm')), h('span', null, T('role_sm_d'))]));
+  ['gtm', 'cts'].forEach(k => { const box = h('div', { cls: 'jj-role' }, [h('b', null, T('role_' + k)), h('span', null, T('role_' + k + '_d')), h('span', { style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: k }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + k) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x))));
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), p])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'jj-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small', style: d === DIFF ? 'color:#fff' : '' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('p', { cls: 'small' }, T('mix')));
+  if (!('ontouchstart' in window)) b.appendChild(h('p', { cls: 'small' }, T('keyHint')));
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'sm'; KNOWN.length = 0; newRun(); startRush(1); }
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e => {
+  if (SHEET || $('#s-run').hidden || !R || MODE !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const vis = visible().filter(t => t.st !== 'booked');
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); if (!vis.length) return; let i = vis.indexOf(R.list[SEL]); i = clamp(i + (e.key === 'ArrowUp' ? -1 : 1), 0, vis.length - 1); SEL = R.list.indexOf(vis[i]); DIRTY = true; }
+  else if (/^[1-3]$/.test(e.key)) { e.preventDefault(); const p = +e.key, tr = R.plat[p]; if (tr && tr.st === 'ready') depart(p); else routeTo(p); }
+  else if (e.key === 'c' || e.key === 'C') useChai();
+});
+
+/* ---------- test autoplay ---------- */
+AUTO_HOOK = () => {
+  if (!R || SHEET || MODE !== 'play' || $('#s-run').hidden) return false;
+  if (S.chai >= 1 && Math.random() < .3) { useChai(); return true; }
+  if (Math.random() < .35) return true;
+  if (!R.block) { const p = PLAT.find(q => R.plat[q] && R.plat[q].st === 'ready'); if (p) { depart(p); return true; } }
+  const c = visible().filter(t => t.st === 'wait' || (t.st === 'appr' && t.eta - R.clock <= 9000)).sort((a, b) => a.eta - b.eta)[0];
+  if (c) { SEL = R.list.indexOf(c); const free = PLAT.filter(p => !R.plat[p]); const good = free.filter(p => fitOk(c.k, p)); const p = Math.random() < .88 ? good[0] : pick(free); if (p) routeTo(p); }
+  return true;
+};
+
+/* ---------- boot ---------- */
+langHooks.push(() => { if (!$('#s-intro').hidden) renderIntro(); else if (!$('#s-run').hidden && R) { buildRun(); drawControls(); } else if (!$('#s-log').hidden) renderLog(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

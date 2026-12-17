@@ -1,0 +1,70 @@
+{
+ "id": "branch-monday",
+ "brand": "aspiran",
+ "exam": "ibps-po",
+ "title": {
+  "en": "Monday at the Branch",
+  "hi": "Monday at the Branch"
+ },
+ "tagline": {
+  "en": "Your first Monday as a Probationary Officer. The queue is already out the door.",
+  "hi": "Probationary Officer के रूप में पहला Monday. Queue दरवाज़े से बाहर तक है."
+ },
+ "path": "aspiran/branch-monday/",
+ "langs": [
+  "en",
+  "hi"
+ ],
+ "minutes": {
+  "relaxed": 15,
+  "standard": 13,
+  "rush": 7
+ },
+ "recallItems": 58,
+ "events": 48,
+ "roles": [
+  "po"
+ ],
+ "difficulties": [
+  "easy",
+  "normal",
+  "hard"
+ ],
+ "paces": [
+  "relaxed",
+  "standard",
+  "rush"
+ ],
+ "query": {
+  "lang": [
+   "en",
+   "hi"
+  ],
+  "diff": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "pace": [
+   "relaxed",
+   "standard",
+   "rush"
+  ],
+  "from": [
+   "app"
+  ],
+  "embed": [
+   "1"
+  ]
+ },
+ "comingSoonRoles": [
+  "clerk",
+  "so"
+ ],
+ "version": "1.0.0",
+ "made": "2026-12-17",
+ "by": "Claude",
+ "review": {
+  "status": "draft"
+ }
+}

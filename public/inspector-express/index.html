@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inspector Express</title>
+<meta name="description" content="Chase a smuggling ring along a long-distance train. A free practice game for SSC CGL by Aspiran.">
+<meta name="theme-color" content="#16365c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Baloo 2";--bg:#eef1f6;--bg2:#16365c;--acc:#1f4f86;--acc2:#d9542b;--card:#fffefa;--line:#cfd7e3;--gold:#e9a917}
+.gm .ie-hero{background:linear-gradient(160deg,#16365c,#1f4f86);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden}
+.gm .ie-hero h1{font-size:34px;font-weight:800;line-height:1.1}
+.gm .ie-hero p{font-size:17px;max-width:70%}
+.gm .ie-hero svg{position:absolute;right:-6px;bottom:-4px}
+.gm .ie-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gm .ie-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:16px}
+.gm .ie-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .ie-role button{min-height:44px;font-size:16px;padding:4px 8px}
+.gm .ie-diffs{display:grid;gap:8px;margin:8px 0 12px}
+.gm .ie-diffs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:56px}
+/* run screen */
+.gm .ie-top{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;padding:52px 10px 6px;background:var(--card);border-bottom:2px solid var(--ink);position:relative}
+.gm .ie-leg{position:absolute;left:10px;top:12px;right:150px;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .ie-gapm{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.gm .ie-track{position:relative;height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.gm .ie-track i{position:absolute;left:0;top:0;bottom:0;background:var(--acc2);width:50%;transition:width .25s}
+.gm .ie-combo{font-size:20px;font-weight:800;text-align:right;align-self:center}
+.gm .ie-combo.hot{color:var(--acc2)}
+.gm .ie-stage{position:relative;flex:1 1 auto;min-height:190px;background:#dfe6f0;overflow:hidden}
+.gm #ie-canvas{position:absolute;inset:0;width:100%;height:100%}
+.gm .ie-msg{position:absolute;left:8px;right:8px;top:8px;text-align:center;pointer-events:none}
+.gm .ie-msg span{display:inline-block;background:rgba(255,254,250,.95);border-radius:999px;padding:2px 12px;font-size:16px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.gm .ie-gate{background:var(--card);border-top:3px solid var(--acc);padding:10px 10px 8px;max-height:58vh;overflow:auto}
+.gm .ie-gate .sec{font-size:16px;font-weight:700;color:var(--acc)}
+.gm .ie-gate .q{font-size:20px;font-weight:700;margin:4px 0 8px;line-height:1.3}
+.gm .ie-gate .opts{display:grid;gap:8px}
+.gm .ie-gate .opts button{min-height:50px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center}
+.gm .ie-gate .opts button .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.gm .ie-gate .opts button.ok{background:#e6f4ea;border-color:var(--good)}
+.gm .ie-gate .opts button.no{background:#fbeceb;border-color:var(--bad)}
+.gm .ie-gate .row2{display:flex;gap:8px;margin-top:8px}
+.gm .ie-gate .row2 button{flex:1;min-height:48px}
+.gm .ie-pad{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line)}
+.gm .ie-pad button{flex:1;min-height:56px;font-size:18px;font-weight:800;position:relative;overflow:hidden;touch-action:manipulation}
+.gm .ie-pad button i{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);width:0}
+.gm .ie-pad button.ready{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+/* log */
+.gm .ie-log{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:44px}
+.gm .ie-log h2{font-size:24px}
+.gm .ie-log .sub{font-size:16px;color:var(--ink2)}
+.gm .ie-log .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.gm .ie-log .grid div{background:var(--bg);border-radius:10px;padding:6px;text-align:center;font-size:16px}
+.gm .ie-log .grid b{display:block;font-size:22px}
+.gm .ie-secs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;font-size:16px}
+.gm .ie-secs div{background:var(--bg);border-radius:10px;padding:6px 8px}
+.gm .ie-nair{background:#e7eef8;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:17px}
+.gm .ie-result{font-size:19px;font-weight:800;margin:6px 0}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-run" hidden>
+  <header class="ie-top" id="ie-top"></header>
+  <div class="ie-stage" id="ie-stage"><canvas id="ie-canvas" aria-hidden="true"></canvas><div class="ie-msg" id="ie-msg" role="status" aria-live="polite"></div></div>
+  <div class="ie-gate" id="ie-gate" hidden></div>
+  <nav class="ie-pad" id="ie-pad" aria-label="Controls"></nav>
+</section>
+<section class="scr" id="s-log" hidden><div class="scroll" id="log-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'inspector-express',
+  exam: 'ssc-cgl',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    hi: ['Aspiran Indian government exams के लिए एक study app है.', 'इस exam की prep जल्द Aspiran पर आ रही है.', 'शुरू करना free है.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Inspector Express', examShort: 'SSC CGL', examBody: 'the Staff Selection Commission (SSC)',
+    tagline: 'First posting. One long train. One very slippery smuggler.',
+    introLede: 'You are a newly posted inspector on board the Jugnu Express. Somewhere ahead, a courier of the Laddoo Gang is carrying gold hidden in sweet boxes. Run the aisles, jump the suitcases, duck the hanging towels. Every coach door is a speed gate: answer one quick question to burst through. Right answers build a combo and speed you up; mistakes let the smuggler pull ahead.',
+    pickRole: 'Your post', role_cust: 'Customs inspector', role_cust_d: 'On the train, chasing the gang',
+    role_tax: 'Tax assistant', role_tax_d: 'Follow the money trail at the desk', role_audit: 'Audit officer', role_audit_d: 'Check the books at the depot',
+    pickDiff: 'Pick a difficulty', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'More time, gentler questions, hints', diffd_normal: 'The intended chase', diffd_hard: 'Less time, harder questions, no hints, bonus points',
+    lvl: 'Leg {n} of 4', l1: 'Leg 1: Sleeper coaches', l1d: 'Nair madam, your senior, hands you a whistle. "He is six coaches ahead. Every door is a question. Answer fast, answer right."',
+    l2: 'Leg 2: AC coaches', l2d: 'Curtains, cold air and a passenger who has packed three pressure cookers for a two-day trip.',
+    l3: 'Leg 3: Pantry car', l3d: 'Steam, samosas and a cook who shouts "Garam!" at everyone. The courier is somewhere in the cloud of tea.',
+    l4: 'Leg 4: General coaches to the luggage van', l4d: 'The last stretch. The courier is running out of train.',
+    startLeg: 'Start running', jump: 'Jump', duck: 'Duck', whistle: 'Whistle', whistleWait: 'Whistle (charging)',
+    tut1: 'Tap Jump (or press Up or Space) for low things, Duck (Down) for hanging things.', tut2: 'A coach door! Answer to open it. Right answers build your combo.',
+    gap: '{m} m behind him', closeGap: 'Right behind him!', combo: 'Combo x{n}', coach: 'Coach {c}',
+    sec_qa: 'Quantitative Aptitude', sec_gr: 'Reasoning', sec_en: 'English', sec_ga: 'General Awareness',
+    doorOpen: 'Door open! He is {d} m closer.', doorJam: 'The door jams. He gains {d} m.', doorTime: 'Too slow at the door. He gains {d} m.',
+    shortcut: 'Shortcut', fact: 'Remember', nextDoor: 'Run on', hintBtn: 'Hint', hit: 'Oof! You slow down.', whistleUse: 'You blow the whistle. The courier freezes for a moment.',
+    tagTitle: 'Luggage check', tagBody: 'The courier\'s bag tags are in a letter code. One known tag: {w} is written {c}. Which tag reads {t}?', tagGood: 'Found the right bag: the gold is in the sweet box.', tagBad: 'Wrong bag. That one really was just sweets.',
+    tagFact: 'In a letter-shift code, work out the shift from one known pair, then apply it to every letter.',
+    legCaught: 'Caught a courier! The gang loses one more box of gold.', legMissed: 'He slipped into the next section. Keep going.', finalCaught: 'Arrest made in the luggage van. Case closed.', finalMissed: 'He jumped off at the outer signal. The trail is warm, though.',
+    briefTitle: 'Debrief with Nair madam', briefSub: 'Leg {n}', brAcc: 'Gates right', brCombo: 'Best combo', brGap: 'Final gap',
+    secMix: 'Gates this leg by section', briefQ: 'Debrief question', nextLeg: 'Next leg', toFinal: 'Final report',
+    nair: 'Nair madam says', nr_good: '"Fast and accurate. The gang should be worried."', nr_mid: '"Good pace. Use the shortcut tricks: they buy you seconds at every door."', nr_bad: '"Tough leg. Slow down at the doors; a right answer is worth more than a fast wrong one."',
+    adText: 'Aspiran is a study app for Indian government exams. SSC CGL prep is coming to Aspiran. Free to start.', adCta: 'Tell me when it opens',
+    endKicker: 'End of the chase', shareLine: 'I chased the Laddoo Gang in Inspector Express: grade {g}, {a}% gates right. Your turn:',
+    g_Ap: 'Inspector of the year', g_A: 'Sharp and quick', g_B: 'On his tail', g_C: 'Finding your feet', g_D: 'First-day nerves',
+    wonLine: 'Nair madam writes your name on the board in the station office. In marker. Permanent marker.', lostLine: 'The courier got away this time. The questions change every run, and so does the luck.',
+    st_acc: 'Gates right', st_combo: 'Best combo', st_tags: 'Bags found', st_quiz: 'Debrief right', st_dodge: 'Clean dodges',
+    estNote: 'Scores here are practice estimates from this game only.', voteThanks: 'Thanks! We will count your vote for {r}.',
+    keyHint: 'Keys: Up or Space to jump, Down to duck, 1 to 3 to answer, W for whistle.', notAvail: 'Not yet available',
+    mix: 'Doors follow the four Tier-I sections in equal shares, as in the real paper.', propNote: '{qa} maths, {gr} reasoning, {en} English, {ga} awareness', enOnly: 'English questions stay in English, as in the exam.'
+  },
+  hi: {
+    title: 'Inspector Express', examShort: 'SSC CGL', examBody: 'Staff Selection Commission (SSC)',
+    tagline: 'पहली posting. एक लंबी train. एक बहुत चालाक smuggler.',
+    introLede: 'आप नए-नए posted inspector हैं, Jugnu Express में सवार. आगे कहीं Laddoo Gang का एक courier मिठाई के डिब्बों में सोना छुपाकर ले जा रहा है. Aisle में दौड़ो, suitcase के ऊपर से कूदो, लटकते towels के नीचे से झुको. हर coach का दरवाज़ा एक speed gate है: एक छोटा सवाल, सही जवाब और दरवाज़ा खुला. सही जवाबों से combo बनता है और speed बढ़ती है; गलती पर smuggler आगे निकल जाता है.',
+    pickRole: 'आपकी post', role_cust: 'Customs inspector', role_cust_d: 'Train पर, gang के पीछे',
+    role_tax: 'Tax assistant', role_tax_d: 'Desk पर पैसे का trail पकड़ो', role_audit: 'Audit officer', role_audit_d: 'Depot पर हिसाब-किताब जाँचो',
+    pickDiff: 'Difficulty चुनें', diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'ज़्यादा समय, आसान सवाल, hints', diffd_normal: 'असली chase', diffd_hard: 'कम समय, कठिन सवाल, no hints, bonus points',
+    lvl: 'Leg {n} / 4', l1: 'Leg 1: Sleeper coaches', l1d: 'आपकी senior, Nair madam, आपको whistle पकड़ाती हैं. "वो छह coach आगे है. हर दरवाज़ा एक सवाल है. जल्दी और सही जवाब दो."',
+    l2: 'Leg 2: AC coaches', l2d: 'पर्दे, ठंडी हवा और एक यात्री जिसने दो दिन के सफ़र के लिए तीन pressure cooker रखे हैं.',
+    l3: 'Leg 3: Pantry car', l3d: 'भाप, समोसे और एक cook जो सबको "गरम!" चिल्लाकर बताता है. Courier चाय की भाप में कहीं छुपा है.',
+    l4: 'Leg 4: General coaches से luggage van तक', l4d: 'आखिरी हिस्सा. Courier के पास अब train खत्म हो रही है.',
+    startLeg: 'दौड़ शुरू करो', jump: 'कूदो', duck: 'झुको', whistle: 'Whistle', whistleWait: 'Whistle (charging)',
+    tut1: 'नीची चीज़ों के लिए कूदो (Up या Space), लटकती चीज़ों के लिए झुको (Down).', tut2: 'Coach का दरवाज़ा! जवाब दो, दरवाज़ा खुलेगा. सही जवाबों से combo बनता है.',
+    gap: 'उससे {m} m पीछे', closeGap: 'बिल्कुल उसके पीछे!', combo: 'Combo x{n}', coach: 'Coach {c}',
+    sec_qa: 'Quantitative Aptitude', sec_gr: 'Reasoning', sec_en: 'English', sec_ga: 'General Awareness',
+    doorOpen: 'दरवाज़ा खुला! वो {d} m पास आ गया.', doorJam: 'दरवाज़ा अटक गया. वो {d} m आगे निकला.', doorTime: 'दरवाज़े पर देर हो गई. वो {d} m आगे निकला.',
+    shortcut: 'Shortcut', fact: 'याद रखो', nextDoor: 'आगे दौड़ो', hintBtn: 'Hint', hit: 'उफ़! Speed कम हो गई.', whistleUse: 'आपने whistle बजाई. Courier एक पल के लिए रुक गया.',
+    tagTitle: 'Luggage check', tagBody: 'Courier के bag tags एक letter code में हैं. एक tag पता है: {w} को {c} लिखा है. कौन सा tag {t} पढ़ता है?', tagGood: 'सही bag मिला: सोना मिठाई के डिब्बे में है.', tagBad: 'गलत bag. उसमें सच में सिर्फ मिठाई थी.',
+    tagFact: 'Letter-shift code में, एक जाने-पहचाने जोड़े से shift निकालो, फिर हर अक्षर पर लगाओ.',
+    legCaught: 'एक courier पकड़ा गया! Gang का एक और डिब्बा सोना गया.', legMissed: 'वो अगले हिस्से में निकल गया. चलते रहो.', finalCaught: 'Luggage van में गिरफ्तारी. Case closed.', finalMissed: 'वो outer signal पर उतर गया. पर trail अभी ताज़ा है.',
+    briefTitle: 'Nair madam के साथ debrief', briefSub: 'Leg {n}', brAcc: 'सही gates', brCombo: 'Best combo', brGap: 'आखिरी फ़ासला',
+    secMix: 'इस leg के gates, section के हिसाब से', briefQ: 'Debrief सवाल', nextLeg: 'अगली leg', toFinal: 'Final report',
+    nair: 'Nair madam कहती हैं', nr_good: '"तेज़ भी, सही भी. Gang को अब चिंता करनी चाहिए."', nr_mid: '"अच्छी speed. Shortcut tricks इस्तेमाल करो: हर दरवाज़े पर seconds बचते हैं."', nr_bad: '"मुश्किल leg थी. दरवाज़े पर थोड़ा रुककर सोचो; तेज़ गलत से सही जवाब ज़्यादा काम का है."',
+    adText: 'Aspiran Indian government exams के लिए एक study app है. SSC CGL की prep जल्द Aspiran पर आ रही है. शुरू करना free है.', adCta: 'शुरू हो तो बताना',
+    endKicker: 'Chase खत्म', shareLine: 'मैंने Inspector Express में Laddoo Gang का पीछा किया: grade {g}, {a}% gates सही. अब आपकी बारी:',
+    g_Ap: 'Inspector of the year', g_A: 'तेज़ और सटीक', g_B: 'उसकी पूँछ पर', g_C: 'पैर जमा रहे हो', g_D: 'पहले दिन की घबराहट',
+    wonLine: 'Nair madam station office के board पर आपका नाम लिखती हैं. Marker से. Permanent marker से.', lostLine: 'इस बार courier निकल गया. हर run में सवाल बदलते हैं, किस्मत भी.',
+    st_acc: 'सही gates', st_combo: 'Best combo', st_tags: 'सही bags', st_quiz: 'Debrief सही', st_dodge: 'साफ़ बचाव',
+    estNote: 'यहाँ के scores सिर्फ इस game के practice estimate हैं.', voteThanks: 'शुक्रिया! {r} के लिए आपका vote गिना जाएगा.',
+    keyHint: 'Keys: कूदने के लिए Up या Space, झुकने के लिए Down, जवाब के लिए 1 से 3, whistle के लिए W.', notAvail: 'अभी उपलब्ध नहीं',
+    mix: 'दरवाज़ों के सवाल Tier-I के चार sections से बराबर हिस्सों में आते हैं, असली paper की तरह.', propNote: '{qa} maths, {gr} reasoning, {en} English, {ga} awareness', enOnly: 'English के सवाल English में ही रहते हैं, exam की तरह.'
+  }
+};
+
+/* ===== Gate questions and briefing questions (every fact listed in SOURCES.md) ===== */
+/* G(id, section, level, source, q_en, q_hi|null, answers_en (correct first), answers_hi|null, fact_en, fact_hi) */
+function G(id, sec, lv, s, qe, qh, ae, ah, fe, fh) { return { id, sec, lv, s, q: { en: qe, hi: qh || qe }, a: ae.map((x, i) => ({ en: x, hi: ah ? ah[i] : x })), f: { en: fe, hi: fh } }; }
+const W = 'Wikipedia: ';
+const S_N = 'SSC: CGL Examination 2026 notice', S_WK = 'Worked example (check by hand)', S_EN = 'English usage (written for this game)',
+  S_FR = W + 'Fundamental Rights, Directive Principles and Fundamental Duties of India', S_PR = W + 'Preamble to the Constitution of India', S_RB = W + 'Reserve Bank of India',
+  S_GS = W + 'Goods and Services Tax (India)', S_NI = W + 'NITI Aayog', S_SM = W + 'Salt March', S_IN = W + 'Indian National Congress', S_PL = W + 'Battle of Plassey',
+  S_QI = W + 'Quit India Movement', S_GE = W + 'Geography of India', S_SC = W + 'Scurvy', S_NU = W + 'Newton (unit)', S_PH = W + 'PH', S_PS = W + 'Photosynthesis',
+  S_RC = W + 'Red blood cell', S_EC = W + 'Election Commission of India', S_PA = W + 'Panchayati raj in India', S_LO = W + 'Lothal', S_OH = W + "Ohm's law";
+const ITEMS = [
+  /* ---- exam pattern (briefings only) ---- */
+  G('x1', 'brief', 1, S_N, 'How many sections does SSC CGL Tier-I have?', 'SSC CGL Tier-I में कितने sections होते हैं?', ['4', '3', '5', '2'], null, 'Tier-I has four sections: Reasoning, General Awareness, Quantitative Aptitude and English Comprehension.', 'Tier-I में चार sections हैं: Reasoning, General Awareness, Quantitative Aptitude और English Comprehension.'),
+  G('x2', 'brief', 1, S_N, 'How many questions are in each Tier-I section?', 'Tier-I के हर section में कितने questions होते हैं?', ['25', '20', '50', '30'], null, 'Each section has 25 questions worth 50 marks: 100 questions and 200 marks in all.', 'हर section में 25 questions, 50 marks के: कुल 100 questions और 200 marks.'),
+  G('x3', 'brief', 2, S_N, 'What is the penalty for a wrong answer in Tier-I?', 'Tier-I में गलत answer पर कितने marks कटते हैं?', ['0.50 marks', '1 mark', '0.25 marks', 'No penalty'], ['0.50 marks', '1 mark', '0.25 marks', 'कोई penalty नहीं'], 'Tier-I has negative marking of 0.50 marks for each wrong answer.', 'Tier-I में हर गलत answer पर 0.50 marks की negative marking है.'),
+  G('x4', 'brief', 2, S_N, 'How long is Tier-I, as the 2026 notice gives it?', '2026 notice के हिसाब से Tier-I कितने समय का है?', ['1 hour, 15 minutes per section', '2 hours in all', '90 minutes, no section timer', '30 minutes'], ['1 घंटा, हर section के 15 minute', 'कुल 2 घंटे', '90 minute, कोई section timer नहीं', '30 minute'], 'The 2026 notice gives Tier-I one hour, with a sectional timer of 15 minutes for each section.', '2026 notice में Tier-I एक घंटे का है, हर section के लिए 15 minute का sectional timer.'),
+  G('x5', 'brief', 2, S_N, 'Do Tier-I marks count in the final merit list?', 'क्या Tier-I के marks final merit में जुड़ते हैं?', ['No, Tier-I only shortlists', 'Yes, fully', 'Only the English section', 'Only for ties'], ['नहीं, Tier-I सिर्फ shortlist करता है', 'हाँ, पूरे', 'सिर्फ English section', 'सिर्फ tie होने पर'], 'Final merit is prepared on Tier-II performance only; Tier-I is used for shortlisting.', 'Final merit सिर्फ Tier-II performance पर बनती है; Tier-I shortlisting के लिए है.'),
+  G('x6', 'brief', 2, S_N, 'Which Tier-I section is not set in Hindi?', 'Tier-I का कौन सा section Hindi में नहीं आता?', ['English Comprehension', 'General Awareness', 'Reasoning', 'Quantitative Aptitude'], null, 'Tier-I questions come in English and Hindi, except English Comprehension.', 'Tier-I के questions English और Hindi दोनों में आते हैं, English Comprehension को छोड़कर.'),
+  G('x7', 'brief', 3, S_N, 'In Tier-II Paper-I (Sections I to III), what does a wrong answer cost?', 'Tier-II Paper-I (Sections I से III) में गलत answer पर कितने marks कटते हैं?', ['1 mark', '0.50 marks', '0.25 marks', 'Nothing'], ['1 mark', '0.50 marks', '0.25 marks', 'कुछ नहीं'], 'In Tier-II Paper-I, Sections I to III, a wrong answer costs 1 mark.', 'Tier-II Paper-I के Sections I से III में गलत answer पर 1 mark कटता है.'),
+  G('x8', 'brief', 2, S_N, 'About how many vacancies did the 2026 CGL notice give?', '2026 CGL notice में लगभग कितनी vacancies बताई गईं?', ['12,256', '5,000', '25,000', '1,200'], null, 'The 2026 notice gave approximately 12,256 vacancies, as of its date; the Commission may update this.', '2026 notice में लगभग 12,256 vacancies थीं (notice की तारीख तक); Commission इसे update कर सकता है.'),
+  G('x9', 'brief', 3, S_N, 'Tier-II Section III, Computer Knowledge, has how many questions?', 'Tier-II Section III, Computer Knowledge में कितने questions हैं?', ['20', '60', '45', '100'], null, 'Section III (Computer Knowledge Test) has 20 questions for 60 marks, in 15 minutes.', 'Section III (Computer Knowledge Test) में 20 questions, 60 marks, 15 minute.'),
+  G('x10', 'brief', 2, S_N, 'Tier-II Paper-I Section I, Mathematical Abilities and Reasoning, has...', 'Tier-II Paper-I Section I, Mathematical Abilities and Reasoning में...', ['60 questions, 180 marks', '25 questions, 50 marks', '100 questions, 200 marks', '45 questions, 135 marks'], ['60 questions, 180 marks', '25 questions, 50 marks', '100 questions, 200 marks', '45 questions, 135 marks'], 'Section I has 60 questions for 180 marks.', 'Section I में 60 questions, 180 marks.'),
+  G('x11', 'brief', 1, S_N, 'How is Tier-I held?', 'Tier-I कैसे होता है?', ['As a computer based exam', 'On paper', 'As an interview', 'At home online'], ['Computer based exam (CBE)', 'Paper पर', 'Interview', 'घर से online'], 'Tier-I is a Computer Based Examination.', 'Tier-I एक Computer Based Examination है.'),
+  G('x12', 'brief', 3, S_N, 'Tier-II Paper-I Section II covers English and which other subject?', 'Tier-II Paper-I Section II में English के साथ कौन सा subject है?', ['General Awareness', 'Statistics', 'Computer Knowledge', 'Reasoning'], null, 'Section II has English Language and Comprehension (45 questions) and General Awareness (25 questions).', 'Section II में English Language and Comprehension (45) और General Awareness (25) questions.'),
+  /* ---- General Awareness ---- */
+  G('g1', 'ga', 2, S_FR, 'Fundamental Duties were added by which Amendment?', 'Fundamental Duties किस Amendment से जोड़े गए?', ['42nd (1976)', '44th (1978)', '73rd (1992)'], null, 'The 42nd Amendment (1976) added Fundamental Duties, on the Swaran Singh Committee\'s advice.', '42nd Amendment (1976) ने Swaran Singh Committee की सलाह पर Fundamental Duties जोड़े.'),
+  G('g2', 'ga', 3, S_FR, 'How many Fundamental Duties are there now?', 'अभी कितने Fundamental Duties हैं?', ['11', '10', '12'], null, 'The 86th Amendment (2002) raised the duties to eleven.', '86th Amendment (2002) से duties ग्यारह हो गए.'),
+  G('g3', 'ga', 1, S_FR, 'Fundamental Rights are in which Part of the Constitution?', 'Fundamental Rights संविधान के किस Part में हैं?', ['Part III', 'Part IV', 'Part II'], null, 'Fundamental Rights are in Part III; Directive Principles are in Part IV.', 'Fundamental Rights Part III में हैं; Directive Principles Part IV में.'),
+  G('g4', 'ga', 2, S_FR, 'The Directive Principles were inspired by which constitution?', 'Directive Principles किस देश के संविधान से प्रेरित हैं?', ['Irish', 'American', 'Japanese'], ['Ireland', 'America', 'Japan'], 'The Directive Principles were inspired by similar principles in the Irish Constitution.', 'Directive Principles Ireland के संविधान से प्रेरित हैं.'),
+  G('g5', 'ga', 2, S_FR, 'Which Amendment removed the right to property from Fundamental Rights?', 'Right to property को Fundamental Rights से किस Amendment ने हटाया?', ['44th (1978)', '42nd (1976)', '86th (2002)'], null, 'The 44th Amendment (1978) removed it from Part III; it remains a legal right under Article 300A.', '44th Amendment (1978) ने इसे Part III से हटाया; यह Article 300A में legal right है.'),
+  G('g6', 'ga', 1, S_PR, 'The Constituent Assembly adopted the Constitution on...', 'Constituent Assembly ने संविधान कब अपनाया?', ['26 November 1949', '26 January 1950', '15 August 1947'], null, 'Adopted on 26 November 1949; in force from 26 January 1950.', '26 November 1949 को अपनाया; 26 January 1950 से लागू.'),
+  G('g7', 'ga', 1, S_PR, 'The Constitution came into force on...', 'संविधान कब लागू हुआ?', ['26 January 1950', '26 November 1949', '2 October 1950'], null, 'It came into force on 26 January 1950, now Republic Day.', '26 January 1950 को लागू हुआ, जो अब Republic Day है.'),
+  G('g8', 'ga', 3, S_PR, 'Who moved the Objectives Resolution in December 1946?', 'December 1946 में Objectives Resolution किसने पेश किया?', ['Jawaharlal Nehru', 'B. R. Ambedkar', 'Rajendra Prasad'], ['जवाहरलाल नेहरू', 'बी. आर. आंबेडकर', 'राजेन्द्र प्रसाद'], 'Nehru moved the Objectives Resolution on 13 December 1946; the Preamble is based on it.', 'नेहरू ने 13 December 1946 को Objectives Resolution पेश किया; Preamble इसी पर आधारित है.'),
+  G('g9', 'ga', 2, S_PR, 'Which words did the 42nd Amendment add to the Preamble?', '42nd Amendment ने Preamble में कौन से शब्द जोड़े?', ['Socialist and secular', 'Sovereign and democratic', 'Justice and liberty'], ['Socialist और secular', 'Sovereign और democratic', 'Justice और liberty'], 'It added "socialist" and "secular", and changed "unity of the Nation" to "unity and integrity of the Nation".', 'इसने "socialist" और "secular" जोड़े, और "unity" को "unity and integrity" किया.'),
+  G('g10', 'ga', 1, S_RB, 'When was the Reserve Bank of India established?', 'Reserve Bank of India कब बना?', ['1 April 1935', '1 January 1949', '15 August 1947'], null, 'The RBI was established on 1 April 1935, on the Hilton Young Commission\'s recommendations.', 'RBI 1 April 1935 को Hilton Young Commission की सिफारिश पर बना.'),
+  G('g11', 'ga', 2, S_RB, 'In which year was the RBI nationalised?', 'RBI का राष्ट्रीयकरण किस साल हुआ?', ['1949', '1969', '1935'], null, 'The RBI was nationalised on 1 January 1949.', 'RBI का राष्ट्रीयकरण 1 January 1949 को हुआ.'),
+  G('g12', 'ga', 3, S_RB, 'Who issues one-rupee notes in India?', 'भारत में एक रुपये का note कौन जारी करता है?', ['The Government of India', 'The RBI', 'State Bank of India'], ['भारत सरकार', 'RBI', 'State Bank of India'], 'One-rupee notes are issued by the Government of India; the RBI issues other notes.', 'एक रुपये के note भारत सरकार जारी करती है; बाकी notes RBI.'),
+  G('g13', 'ga', 1, S_GS, 'GST came into effect on...', 'GST कब लागू हुआ?', ['1 July 2017', '1 April 2016', '1 January 2018'], null, 'GST came into effect on 1 July 2017, after the 101st Amendment (2016).', 'GST 1 July 2017 से लागू हुआ, 101st Amendment (2016) के बाद.'),
+  G('g14', 'ga', 2, S_GS, 'Who chairs the GST Council?', 'GST Council की अध्यक्षता कौन करता है?', ['The Union Finance Minister', 'The Prime Minister', 'The RBI Governor'], ['Union Finance Minister', 'Prime Minister', 'RBI Governor'], 'The Union Finance Minister chairs the GST Council.', 'GST Council के chairperson Union Finance Minister हैं.'),
+  G('g15', 'ga', 1, S_NI, 'NITI Aayog replaced which body?', 'NITI Aayog ने किसकी जगह ली?', ['The Planning Commission', 'The Finance Commission', 'The Election Commission'], ['Planning Commission', 'Finance Commission', 'Election Commission'], 'NITI Aayog was formed on 1 January 2015 and replaced the Planning Commission; the Prime Minister chairs it.', 'NITI Aayog 1 January 2015 को बना और Planning Commission की जगह ली; PM इसके chairperson हैं.'),
+  G('g16', 'ga', 1, S_SM, 'The Salt March of 1930 went from Sabarmati Ashram to...', '1930 का Salt March Sabarmati Ashram से कहाँ तक गया?', ['Dandi', 'Champaran', 'Bardoli'], ['दांडी', 'चंपारण', 'बारडोली'], 'It ran from 12 March to 6 April 1930, about 387 km, ending at Dandi on the Gujarat coast.', 'यह 12 March से 6 April 1930 तक चला, करीब 387 km, गुजरात तट पर दांडी तक.'),
+  G('g17', 'ga', 3, S_SM, 'How many volunteers started the Salt March with Gandhi?', 'Salt March में गांधी जी के साथ कितने volunteers निकले?', ['78', '12', '500'], null, 'Gandhi started the march with 78 trusted volunteers.', 'गांधी जी 78 भरोसेमंद volunteers के साथ निकले.'),
+  G('g18', 'ga', 2, S_IN, 'Who presided over the first session of the Indian National Congress (1885)?', 'Indian National Congress के पहले session (1885) की अध्यक्षता किसने की?', ['W. C. Bonnerjee', 'Dadabhai Naoroji', 'A. O. Hume'], ['डब्ल्यू. सी. बनर्जी', 'दादाभाई नौरोजी', 'ए. ओ. ह्यूम'], 'The INC was founded on 28 December 1885 in Bombay; W. C. Bonnerjee presided.', 'INC 28 December 1885 को Bombay में बनी; W. C. Bonnerjee ने अध्यक्षता की.'),
+  G('g19', 'ga', 1, S_QI, 'The Quit India Movement was launched on...', 'Quit India Movement कब शुरू हुआ?', ['8 August 1942', '12 March 1930', '15 August 1947'], null, 'Launched on 8 August 1942 in Bombay; Gandhi called for "Do or Die" at Gowalia Tank Maidan.', '8 August 1942 को Bombay में; Gowalia Tank Maidan पर गांधी जी ने "करो या मरो" कहा.'),
+  G('g20', 'ga', 1, S_PL, 'The Battle of Plassey was fought in...', 'Plassey का युद्ध कब हुआ?', ['1757', '1764', '1857'], null, 'On 23 June 1757, Robert Clive\'s forces defeated Siraj-ud-Daulah near the Hooghly River.', '23 June 1757 को Robert Clive की सेना ने Hooghly नदी के पास सिराजुद्दौला को हराया.'),
+  G('g21', 'ga', 1, S_GE, 'The highest point in India is...', 'भारत की सबसे ऊँची चोटी कौन सी है?', ['Kangchenjunga', 'Nanda Devi', 'Anamudi'], ['कंचनजंगा', 'नंदा देवी', 'अनामुडी'], 'Kangchenjunga, in Sikkim, is the highest point in India at 8,586 m.', 'सिक्किम में कंचनजंगा, 8,586 m, भारत का सबसे ऊँचा point है.'),
+  G('g22', 'ga', 2, S_GE, 'India\'s southernmost point is...', 'भारत का सबसे दक्षिणी point कौन सा है?', ['Indira Point', 'Kanyakumari', 'Rameswaram'], ['इंदिरा पॉइंट', 'कन्याकुमारी', 'रामेश्वरम'], 'Indira Point, on Great Nicobar Island, is India\'s southernmost point.', 'Great Nicobar Island पर Indira Point भारत का सबसे दक्षिणी point है.'),
+  G('g23', 'ga', 1, S_GE, 'By area, India is the world\'s...', 'क्षेत्रफल में भारत दुनिया में किस नंबर पर है?', ['Seventh-largest country', 'Second-largest country', 'Tenth-largest country'], ['सातवाँ', 'दूसरा', 'दसवाँ'], 'India is the seventh-largest country in the world by area.', 'क्षेत्रफल में भारत दुनिया का सातवाँ सबसे बड़ा देश है.'),
+  G('g24', 'ga', 2, S_GE, 'The longest river that rises in India is...', 'भारत से निकलने वाली सबसे लंबी नदी कौन सी है?', ['The Ganges', 'The Godavari', 'The Narmada'], ['गंगा', 'गोदावरी', 'नर्मदा'], 'The Ganges is the longest river originating in India, at about 2,525 km.', 'गंगा भारत से निकलने वाली सबसे लंबी नदी है, करीब 2,525 km.'),
+  G('g25', 'ga', 2, S_GE, 'Chilika, a brackish-water lagoon, is in which state?', 'खारे पानी की Chilika lagoon किस राज्य में है?', ['Odisha', 'Kerala', 'Gujarat'], ['ओडिशा', 'केरल', 'गुजरात'], 'Chilika is a brackish lagoon lake in Odisha, about 1,100 km².', 'Chilika ओडिशा में खारे पानी की lagoon है, करीब 1,100 km².'),
+  G('g26', 'ga', 1, S_SC, 'Scurvy is caused by a lack of...', 'Scurvy किसकी कमी से होता है?', ['Vitamin C', 'Vitamin D', 'Iron'], ['Vitamin C', 'Vitamin D', 'Iron'], 'Scurvy is a deficiency disease caused by a lack of vitamin C (ascorbic acid).', 'Scurvy vitamin C (ascorbic acid) की कमी से होने वाली बीमारी है.'),
+  G('g27', 'ga', 1, S_NU, 'The SI unit of force is the...', 'Force की SI unit क्या है?', ['Newton', 'Joule', 'Pascal'], null, 'The newton (N) is the SI unit of force: 1 N = 1 kg·m/s².', 'Force की SI unit newton (N) है: 1 N = 1 kg·m/s².'),
+  G('g28', 'ga', 1, S_PH, 'Pure water at 25 °C has a pH of...', '25 °C पर शुद्ध पानी का pH कितना होता है?', ['7', '1', '14'], null, 'Pure water has a pH of 7 at 25 °C: neutral. Below 7 is acidic, above 7 basic.', '25 °C पर शुद्ध पानी का pH 7, यानी neutral. 7 से कम acidic, ज़्यादा basic.'),
+  G('g29', 'ga', 2, S_RC, 'Mature human red blood cells have no...', 'Mature human red blood cells में क्या नहीं होता?', ['Nucleus', 'Haemoglobin', 'Cell membrane'], null, 'Mature red blood cells lack a nucleus and carry oxygen with haemoglobin; they live about 100 to 120 days.', 'Mature RBC में nucleus नहीं होता; ये haemoglobin से oxygen ले जाते हैं और करीब 100 से 120 दिन जीते हैं.'),
+  G('g30', 'ga', 1, S_PS, 'In plants, photosynthesis takes place in the...', 'पौधों में photosynthesis कहाँ होता है?', ['Chloroplasts', 'Mitochondria', 'Nucleus'], null, 'In plants and algae, photosynthesis happens in chloroplasts and releases oxygen.', 'पौधों और algae में photosynthesis chloroplasts में होता है और oxygen निकलती है.'),
+  G('g31', 'ga', 2, S_EC, 'National Voters\' Day is on 25 January because...', 'National Voters\' Day 25 January को क्यों होता है?', ['The Election Commission was formed that day in 1950', 'The first general election began that day', 'The Constitution was adopted that day'], ['उस दिन 1950 में Election Commission बना था', 'उस दिन पहला आम चुनाव शुरू हुआ', 'उस दिन संविधान अपनाया गया'], 'The Election Commission of India was formed on 25 January 1950; the day is National Voters\' Day.', 'Election Commission 25 January 1950 को बना; यह दिन National Voters\' Day है.'),
+  G('g32', 'ga', 2, S_EC, 'The Election Commission works under which Article?', 'Election Commission किस Article के तहत काम करता है?', ['Article 324', 'Article 280', 'Article 356'], null, 'The Election Commission draws its powers from Article 324 of the Constitution.', 'Election Commission की शक्तियाँ Article 324 से आती हैं.'),
+  G('g33', 'ga', 2, S_PA, 'The 73rd Amendment on Panchayati Raj came into force on...', 'Panchayati Raj वाला 73rd Amendment कब लागू हुआ?', ['24 April 1993', '2 October 1959', '26 January 1950'], null, 'The 73rd Amendment Act of 1992 came into force on 24 April 1993.', '73rd Amendment Act 1992, 24 April 1993 से लागू हुआ.'),
+  G('g34', 'ga', 1, S_PA, 'In Panchayati Raj institutions, what share of seats is reserved for women?', 'Panchayati Raj संस्थाओं में महिलाओं के लिए कितनी seats reserved हैं?', ['At least one-third', 'One-half exactly', 'One-tenth'], ['कम से कम एक-तिहाई', 'ठीक आधी', 'दसवाँ हिस्सा'], 'At least one-third of seats and chairperson posts must be reserved for women.', 'कम से कम एक-तिहाई seats और chairperson posts महिलाओं के लिए reserved हैं.'),
+  G('g35', 'ga', 3, S_PA, 'The Balwant Rai Mehta Committee was appointed in...', 'Balwant Rai Mehta Committee कब बनी?', ['1957', '1977', '1992'], null, 'The Government of India appointed it in January 1957.', 'भारत सरकार ने इसे January 1957 में बनाया.'),
+  G('g36', 'ga', 2, S_LO, 'Lothal, an Indus Valley site known for its dock, is in...', 'अपने dock के लिए मशहूर Indus Valley site Lothal कहाँ है?', ['Gujarat', 'Punjab', 'Rajasthan'], ['गुजरात', 'पंजाब', 'राजस्थान'], 'Lothal is an Indus Valley site in Gujarat; the ASI found it in 1954 and calls its dock one of the oldest known.', 'Lothal गुजरात में Indus Valley site है; ASI ने इसे 1954 में खोजा.'),
+  G('g37', 'ga', 1, S_OH, 'Ohm\'s law says...', 'Ohm का नियम क्या कहता है?', ['V = IR', 'F = ma', 'E = mc²'], null, 'Ohm\'s law: voltage = current × resistance. Resistance is measured in ohms.', 'Ohm का नियम: voltage = current × resistance. Resistance ohm में मापते हैं.'),
+  /* ---- Quantitative Aptitude ---- */
+  G('q1', 'qa', 1, S_WK, '25% of 640 = ?', null, ['160', '120', '180'], null, '25% is one quarter: 640 ÷ 4 = 160.', '25% मतलब एक-चौथाई: 640 ÷ 4 = 160.'),
+  G('q2', 'qa', 1, S_WK, '15% of 80 = ?', null, ['12', '15', '10'], null, '10% is 8, 5% is half of that, 4: 8 + 4 = 12.', '10% = 8, 5% उसका आधा = 4: 8 + 4 = 12.'),
+  G('q3', 'qa', 1, S_WK, '48 × 25 = ?', null, ['1200', '1150', '1250'], null, 'To multiply by 25, multiply by 100 and divide by 4: 4800 ÷ 4.', '25 से गुणा: 100 से गुणा करो, फिर 4 से भाग: 4800 ÷ 4.'),
+  G('q4', 'qa', 1, S_WK, '99 × 7 = ?', null, ['693', '697', '683'], null, '99 × n = 100n − n: 700 − 7 = 693.', '99 × n = 100n − n: 700 − 7 = 693.'),
+  G('q5', 'qa', 1, S_WK, '35² = ?', null, ['1225', '1125', '1325'], null, 'For a number ending in 5: n × (n+1), then 25. 3 × 4 = 12, so 1225.', '5 पर खत्म होने वाली संख्या: n × (n+1), फिर 25. 3 × 4 = 12, यानी 1225.'),
+  G('q6', 'qa', 2, S_WK, 'A price rises 20%, then falls 20%. Net change?', 'कीमत 20% बढ़ी, फिर 20% घटी. कुल बदलाव?', ['4% fall', 'No change', '4% rise'], ['4% कमी', 'कोई बदलाव नहीं', '4% बढ़त'], 'Two changes a% and b%: a + b + ab/100 = 20 − 20 − 4 = −4%.', 'दो बदलाव a% और b%: a + b + ab/100 = 20 − 20 − 4 = −4%.'),
+  G('q7', 'qa', 2, S_WK, 'Bought for ₹400, sold for ₹460. Profit %?', '₹400 में खरीदा, ₹460 में बेचा. Profit %?', ['15%', '12%', '60%'], null, 'Profit % = profit ÷ cost × 100 = 60 ÷ 400 × 100.', 'Profit % = profit ÷ cost × 100 = 60 ÷ 400 × 100.'),
+  G('q8', 'qa', 2, S_WK, 'A finishes a job in 10 days, B in 15. Together?', 'A एक काम 10 दिन में, B 15 दिन में करता है. साथ में?', ['6 days', '12.5 days', '5 days'], ['6 दिन', '12.5 दिन', '5 दिन'], 'Together: (a × b) ÷ (a + b) = 150 ÷ 25 = 6 days.', 'साथ में: (a × b) ÷ (a + b) = 150 ÷ 25 = 6 दिन.'),
+  G('q9', 'qa', 1, S_WK, '₹64 split in the ratio 3 : 5. The larger share?', '₹64 को 3 : 5 में बाँटो. बड़ा हिस्सा?', ['₹40', '₹24', '₹32'], null, 'One part = 64 ÷ 8 = 8; the larger share is 5 parts = 40.', 'एक part = 64 ÷ 8 = 8; बड़ा हिस्सा 5 parts = 40.'),
+  G('q10', 'qa', 2, S_WK, 'Average of 12, 15, 18, 21, 24?', '12, 15, 18, 21, 24 का average?', ['18', '17', '19'], null, 'For evenly spaced numbers, the average is the middle term.', 'बराबर अंतर वाली संख्याओं का average बीच वाला term होता है.'),
+  G('q11', 'qa', 2, S_WK, 'A 150 m train at 54 km/h passes a pole in?', '150 m की train 54 km/h पर एक खंभे को कितने में पार करेगी?', ['10 s', '15 s', '9 s'], null, 'km/h to m/s: × 5/18. 54 → 15 m/s; 150 ÷ 15 = 10 s.', 'km/h से m/s: × 5/18. 54 → 15 m/s; 150 ÷ 15 = 10 s.'),
+  G('q12', 'qa', 2, S_WK, 'Simple interest on ₹5,000 at 8% for 3 years?', '₹5,000 पर 8% की दर से 3 साल का simple interest?', ['₹1,200', '₹1,000', '₹1,240'], null, 'SI = P × R × T ÷ 100 = 5000 × 8 × 3 ÷ 100.', 'SI = P × R × T ÷ 100 = 5000 × 8 × 3 ÷ 100.'),
+  G('q13', 'qa', 3, S_WK, 'Compound interest on ₹10,000 at 10% for 2 years?', '₹10,000 पर 10% की दर से 2 साल का compound interest?', ['₹2,100', '₹2,000', '₹2,200'], null, 'Two years at r%: 2r + r²/100 = 21% of the principal.', '2 साल r% पर: 2r + r²/100 = principal का 21%.'),
+  G('q14', 'qa', 1, S_WK, '1/8 as a percentage?', '1/8 को percentage में लिखो?', ['12.5%', '8%', '18%'], null, 'Learn the eighths: 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%.', 'Eighths याद रखो: 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%.'),
+  G('q15', 'qa', 2, S_WK, 'Which number is divisible by 9?', 'कौन सी संख्या 9 से पूरी कटती है?', ['4518', '4528', '4508'], null, 'A number is divisible by 9 when its digit sum is: 4 + 5 + 1 + 8 = 18.', '9 से तब कटती है जब digits का जोड़ 9 से कटे: 4 + 5 + 1 + 8 = 18.'),
+  G('q16', 'qa', 1, S_WK, '√1764 = ?', null, ['42', '48', '38'], null, 'It ends in 4, so the root ends in 2 or 8; 40² = 1600, so 42.', 'आखिरी अंक 4, तो root 2 या 8 पर खत्म; 40² = 1600, तो 42.'),
+  G('q17', 'qa', 2, S_WK, 'If x + 1/x = 4, then x² + 1/x² = ?', 'अगर x + 1/x = 4, तो x² + 1/x² = ?', ['14', '16', '18'], null, 'Square both sides: x² + 1/x² = 4² − 2 = 14.', 'दोनों तरफ square: x² + 1/x² = 4² − 2 = 14.'),
+  G('q18', 'qa', 2, S_WK, 'A triangle\'s angles are in the ratio 1 : 2 : 3. The largest?', 'Triangle के कोण 1 : 2 : 3 में हैं. सबसे बड़ा?', ['90°', '60°', '120°'], null, 'Angles add to 180°: 180 ÷ 6 = 30 per part; 3 parts = 90°.', 'कोणों का जोड़ 180°: 180 ÷ 6 = 30 प्रति part; 3 parts = 90°.'),
+  G('q19', 'qa', 3, S_WK, 'If sin θ = 3/5 (θ acute), cos θ = ?', 'अगर sin θ = 3/5 (θ acute), तो cos θ = ?', ['4/5', '3/4', '5/3'], null, 'Think of the 3-4-5 right triangle: opposite 3, hypotenuse 5, adjacent 4.', '3-4-5 वाला right triangle सोचो: सामने 3, कर्ण 5, बगल 4.'),
+  G('q20', 'qa', 2, S_WK, 'Area of a circle of radius 7 cm (π = 22/7)?', '7 cm radius वाले circle का area (π = 22/7)?', ['154 cm²', '44 cm²', '144 cm²'], null, 'πr² = 22/7 × 49 = 154. (44 cm is the circumference.)', 'πr² = 22/7 × 49 = 154. (44 cm परिधि है.)'),
+  G('q21', 'qa', 3, S_WK, '(a + b)² − (a − b)² with a = 7, b = 3?', '(a + b)² − (a − b)², जहाँ a = 7, b = 3?', ['84', '42', '100'], null, '(a + b)² − (a − b)² = 4ab = 4 × 7 × 3.', '(a + b)² − (a − b)² = 4ab = 4 × 7 × 3.'),
+  G('q22', 'qa', 1, S_WK, '12.5% of 96 = ?', null, ['12', '8', '16'], null, '12.5% is one eighth: 96 ÷ 8 = 12.', '12.5% मतलब 1/8: 96 ÷ 8 = 12.'),
+  G('q23', 'qa', 2, S_WK, '2 h at 60 km/h, then 3 h at 40 km/h. Average speed?', '2 घंटे 60 km/h, फिर 3 घंटे 40 km/h. Average speed?', ['48 km/h', '50 km/h', '45 km/h'], null, 'Average speed = total distance ÷ total time = 240 ÷ 5 = 48.', 'Average speed = कुल दूरी ÷ कुल समय = 240 ÷ 5 = 48.'),
+  G('q24', 'qa', 3, S_WK, 'Equal distances at 40 km/h and 60 km/h. Average speed?', 'बराबर दूरी 40 km/h और 60 km/h पर. Average speed?', ['48 km/h', '50 km/h', '52 km/h'], null, 'For equal distances: 2ab ÷ (a + b) = 4800 ÷ 100 = 48. Not the simple average.', 'बराबर दूरी के लिए: 2ab ÷ (a + b) = 4800 ÷ 100 = 48. सीधा average नहीं.'),
+  G('q25', 'qa', 2, S_WK, 'Marked ₹500, discount 10%. Selling price?', 'Marked price ₹500, 10% discount. Selling price?', ['₹450', '₹490', '₹400'], null, 'Selling price = marked price × (100 − discount)% = 500 × 0.9.', 'Selling price = marked price × (100 − discount)% = 500 × 0.9.'),
+  G('q26', 'qa', 3, S_WK, 'Two numbers: product 216, HCF 6. Their LCM?', 'दो संख्याएँ: गुणनफल 216, HCF 6. LCM?', ['36', '18', '72'], null, 'HCF × LCM = product of the two numbers: 216 ÷ 6 = 36.', 'HCF × LCM = दोनों संख्याओं का गुणनफल: 216 ÷ 6 = 36.'),
+  G('q27', 'qa', 1, S_WK, '0.25 × 0.4 = ?', null, ['0.1', '1', '0.01'], null, 'Multiply 25 × 4 = 100, then count decimal places (2 + 1 = 3): 0.100 = 0.1.', '25 × 4 = 100, फिर decimal places गिनो (2 + 1 = 3): 0.100 = 0.1.'),
+  /* ---- General Intelligence and Reasoning ---- */
+  G('r1', 'gr', 1, S_WK, '2, 6, 12, 20, 30, ?', null, ['42', '40', '36'], null, 'Differences grow by 2: 4, 6, 8, 10, then 12.', 'अंतर 2-2 बढ़ रहा है: 4, 6, 8, 10, फिर 12.'),
+  G('r2', 'gr', 1, S_WK, 'Odd one out: Mango, Apple, Potato, Banana', 'अलग कौन: आम, सेब, आलू, केला', ['Potato', 'Apple', 'Banana'], ['आलू', 'सेब', 'केला'], 'Three are fruits; the potato is a vegetable (a tuber).', 'तीन फल हैं; आलू सब्ज़ी (कंद) है.'),
+  G('r3', 'gr', 1, S_WK, 'Pen : Write :: Knife : ?', 'कलम : लिखना :: चाकू : ?', ['Cut', 'Kitchen', 'Sharp'], ['काटना', 'रसोई', 'तेज़'], 'Analogy of tool and use: a pen writes, a knife cuts.', 'औज़ार और काम की analogy: कलम लिखती है, चाकू काटता है.'),
+  G('r4', 'gr', 2, S_WK, 'If CAT = 24 (letter positions added), DOG = ?', 'अगर CAT = 24 (अक्षरों की position जोड़कर), तो DOG = ?', ['26', '24', '28'], null, 'C3 + A1 + T20 = 24; D4 + O15 + G7 = 26.', 'C3 + A1 + T20 = 24; D4 + O15 + G7 = 26.'),
+  G('r5', 'gr', 2, S_WK, 'If TRAIN is coded UBSJO, BOOK is...', 'अगर TRAIN का code UBSJO है, तो BOOK का?', ['CPPL', 'APPJ', 'CQQL'], null, 'Each letter moves one step forward: T→U, R→S... so B→C, O→P, K→L.', 'हर अक्षर एक कदम आगे: T→U, R→S... तो B→C, O→P, K→L.'),
+  G('r6', 'gr', 1, S_WK, 'A, C, E, G, ?', null, ['I', 'H', 'J'], null, 'Skip one letter each time: A (b) C (d) E (f) G (h) I.', 'हर बार एक अक्षर छोड़ो: A (b) C (d) E (f) G (h) I.'),
+  G('r7', 'gr', 2, S_WK, 'A is B\'s brother. C is A\'s mother. C is B\'s...', 'A, B का भाई है. C, A की माँ है. C, B की कौन?', ['Mother', 'Aunt', 'Sister'], ['माँ', 'मौसी', 'बहन'], 'A and B are siblings, so A\'s mother is also B\'s mother.', 'A और B भाई-बहन हैं, तो A की माँ ही B की माँ है.'),
+  G('r8', 'gr', 2, S_WK, 'Facing north, you turn right, then right again. You face...', 'उत्तर की ओर मुँह, फिर दाएँ मुड़े, फिर दाएँ. अब मुँह किधर?', ['South', 'East', 'West'], ['दक्षिण', 'पूर्व', 'पश्चिम'], 'Two right turns make a U-turn: north becomes south.', 'दो बार दाएँ = U-turn: उत्तर से दक्षिण.'),
+  G('r9', 'gr', 1, S_WK, '3, 9, 27, 81, ?', null, ['243', '162', '108'], null, 'Each term is three times the last: 81 × 3 = 243.', 'हर term पिछले का तीन गुना: 81 × 3 = 243.'),
+  G('r10', 'gr', 1, S_WK, 'Doctor : Hospital :: Teacher : ?', 'डॉक्टर : अस्पताल :: शिक्षक : ?', ['School', 'Book', 'Student'], ['स्कूल', 'किताब', 'छात्र'], 'Analogy of person and workplace.', 'व्यक्ति और कार्यस्थल की analogy.'),
+  G('r11', 'gr', 2, S_WK, 'All pens are blue. Some blue things are bags. "Some pens are bags":', 'सभी pen नीले हैं. कुछ नीली चीज़ें bag हैं. "कुछ pen bag हैं":', ['Does not follow', 'Follows', 'Follows only if all bags are blue'], ['निष्कर्ष नहीं निकलता', 'निकलता है', 'तभी, जब सब bag नीले हों'], 'The blue bags may not include any pens, so the conclusion is not certain.', 'हो सकता है नीले bags में कोई pen न हो, तो निष्कर्ष पक्का नहीं.'),
+  G('r12', 'gr', 3, S_WK, 'All A are B. All B are C. "All A are C":', 'सभी A, B हैं. सभी B, C हैं. "सभी A, C हैं":', ['Follows', 'Does not follow', 'Only some A are C'], ['निकलता है', 'नहीं निकलता', 'सिर्फ कुछ A, C हैं'], 'A sits inside B, and B inside C, so A sits inside C.', 'A, B के अंदर, B, C के अंदर, तो A, C के अंदर.'),
+  G('r13', 'gr', 2, S_WK, 'At 3:00, the angle between the clock hands is...', '3:00 बजे घड़ी की सुइयों के बीच कोण?', ['90°', '60°', '120°'], null, 'Each hour mark is 30°: 3 × 30 = 90°.', 'हर घंटे का निशान 30°: 3 × 30 = 90°.'),
+  G('r14', 'gr', 2, S_WK, 'Today is Monday. What day is it after 15 days?', 'आज सोमवार है. 15 दिन बाद कौन सा दिन?', ['Tuesday', 'Monday', 'Wednesday'], ['मंगलवार', 'सोमवार', 'बुधवार'], '15 = 2 weeks + 1 day, so one day after Monday.', '15 = 2 हफ्ते + 1 दिन, तो सोमवार के एक दिन बाद.'),
+  G('r15', 'gr', 1, S_WK, 'Odd one out: 121, 144, 169, 180', 'अलग कौन: 121, 144, 169, 180', ['180', '144', '169'], null, '121, 144 and 169 are squares of 11, 12 and 13; 180 is not a square.', '121, 144, 169 क्रमशः 11, 12, 13 के square हैं; 180 नहीं.'),
+  G('r16', 'gr', 2, S_WK, 'Riya is 7th from the top and 12th from the bottom. How many in the class?', 'रिया ऊपर से 7वीं और नीचे से 12वीं है. class में कितने?', ['18', '19', '17'], null, 'Total = top rank + bottom rank − 1 = 7 + 12 − 1.', 'कुल = ऊपर से rank + नीचे से rank − 1 = 7 + 12 − 1.'),
+  G('r17', 'gr', 1, S_WK, '1, 4, 9, 16, 25, ?', null, ['36', '30', '35'], null, 'These are squares: 1², 2², 3²... so 6² = 36.', 'ये squares हैं: 1², 2², 3²... तो 6² = 36.'),
+  G('r18', 'gr', 3, S_WK, '5, 11, 23, 47, ?', null, ['95', '94', '71'], null, 'Each term is double the last, plus 1: 47 × 2 + 1.', 'हर term पिछले का दोगुना + 1: 47 × 2 + 1.'),
+  G('r19', 'gr', 2, S_WK, 'If PLAY is coded YALP, GAME is...', 'अगर PLAY का code YALP है, तो GAME का?', ['EMAG', 'MAGE', 'GMAE'], null, 'The code writes the word backwards.', 'Code शब्द को उल्टा लिखता है.'),
+  G('r20', 'gr', 1, S_WK, 'Which comes first in a dictionary?', 'Dictionary में सबसे पहले कौन आएगा?', ['Brick', 'Bride', 'Brief'], null, 'Compare letter by letter: Bric- before Brid- before Brie-.', 'अक्षर-अक्षर मिलाओ: Bric- फिर Brid- फिर Brie-.'),
+  G('r21', 'gr', 2, S_WK, '8 : 64 :: 5 : ?', null, ['25', '125', '40'], null, '64 is 8 squared, so the pair for 5 is 5 squared.', '64, 8 का square है, तो 5 का जोड़ा 5 का square.'),
+  G('r22', 'gr', 3, S_WK, '3, 7, 15, 31, ?', null, ['63', '62', '47'], null, 'Double and add 1: 31 × 2 + 1 = 63.', 'दोगुना करो और 1 जोड़ो: 31 × 2 + 1 = 63.'),
+  G('r23', 'gr', 2, S_WK, 'Walk 5 km north, 3 km east, 5 km south. How far from the start?', '5 km उत्तर, 3 km पूर्व, 5 km दक्षिण चले. शुरुआत से कितनी दूर?', ['3 km', '13 km', '5 km'], null, 'North and south cancel; only the 3 km east remains.', 'उत्तर और दक्षिण कट गए; सिर्फ 3 km पूर्व बचा.'),
+  G('r24', 'gr', 1, S_WK, 'Odd one out: Mercury, Venus, Moon, Mars', 'अलग कौन: बुध, शुक्र, चंद्रमा, मंगल', ['Moon', 'Venus', 'Mars'], ['चंद्रमा', 'शुक्र', 'मंगल'], 'Three are planets; the Moon is a natural satellite.', 'तीन ग्रह हैं; चंद्रमा प्राकृतिक उपग्रह है.'),
+  G('r25', 'gr', 2, S_WK, '"sky blue" = "ta na" and "blue sea" = "na ko". "blue" = ?', '"sky blue" = "ta na" और "blue sea" = "na ko". "blue" = ?', ['na', 'ta', 'ko'], null, 'The word in both phrases matches the code in both: blue = na.', 'जो शब्द दोनों में है, उसका code भी दोनों में: blue = na.'),
+  G('r26', 'gr', 2, S_WK, 'Odd pair out: 3–9, 4–16, 5–25, 6–30', 'अलग जोड़ा: 3–9, 4–16, 5–25, 6–30', ['6–30', '4–16', '5–25'], null, 'The rule is n and n²; 6² is 36, not 30.', 'नियम n और n² है; 6² = 36, 30 नहीं.'),
+  /* ---- English Comprehension (English only, as in the exam) ---- */
+  G('e1', 'en', 1, S_EN, 'Synonym of RAPID', null, ['Quick', 'Slow', 'Heavy'], null, 'Rapid means quick.', 'Rapid का मतलब quick (तेज़).'),
+  G('e2', 'en', 1, S_EN, 'Antonym of ANCIENT', null, ['Modern', 'Old', 'Ruined'], null, 'Ancient means very old; its opposite is modern.', 'Ancient = बहुत पुराना; उल्टा modern.'),
+  G('e3', 'en', 1, S_EN, 'She is good ___ maths.', null, ['at', 'in', 'on'], null, 'We say "good at" a subject or skill.', 'Subject या skill के लिए "good at" कहते हैं.'),
+  G('e4', 'en', 2, S_EN, 'Find the error: "Each of the boys / have / a ticket."', null, ['have', 'Each of the boys', 'a ticket'], null, '"Each" takes a singular verb: each of the boys has a ticket.', '"Each" के साथ singular verb: each of the boys has.'),
+  G('e5', 'en', 2, S_EN, 'One word: a person who speaks many languages', null, ['Polyglot', 'Pedestrian', 'Philanthropist'], null, 'A polyglot speaks many languages.', 'Polyglot = कई भाषाएँ बोलने वाला.'),
+  G('e6', 'en', 2, S_EN, 'Idiom: "a piece of cake"', null, ['Very easy', 'A reward', 'A small share'], null, '"A piece of cake" means something very easy.', '"A piece of cake" = बहुत आसान काम.'),
+  G('e7', 'en', 1, S_EN, 'Correct spelling', null, ['Accommodate', 'Acommodate', 'Accomodate'], null, 'Accommodate has double c and double m.', 'Accommodate में दो c और दो m.'),
+  G('e8', 'en', 2, S_EN, 'He has been working here ___ 2020.', null, ['since', 'for', 'from'], null, '"Since" goes with a point in time; "for" with a length of time.', 'समय के बिंदु के साथ "since"; अवधि के साथ "for".'),
+  G('e9', 'en', 2, S_EN, 'Synonym of CANDID', null, ['Frank', 'Careful', 'Clever'], null, 'Candid means frank and honest.', 'Candid = frank, साफ़-साफ़ बोलने वाला.'),
+  G('e10', 'en', 2, S_EN, 'Antonym of SCARCE', null, ['Plentiful', 'Rare', 'Small'], null, 'Scarce means in short supply; the opposite is plentiful.', 'Scarce = कम; उल्टा plentiful.'),
+  G('e11', 'en', 3, S_EN, 'One word: fear of heights', null, ['Acrophobia', 'Claustrophobia', 'Hydrophobia'], null, 'Acrophobia is fear of heights; claustrophobia is fear of closed spaces.', 'Acrophobia = ऊँचाई का डर; claustrophobia = बंद जगह का डर.'),
+  G('e12', 'en', 2, S_EN, 'Idiom: "to burn the midnight oil"', null, ['To work or study late at night', 'To waste money', 'To start a fire'], null, 'It means working or studying late into the night.', 'मतलब: रात देर तक पढ़ना या काम करना.'),
+  G('e13', 'en', 1, S_EN, 'He is ___ honest man.', null, ['an', 'a', 'the'], null, 'Use "an" before a vowel sound: "honest" begins with an "o" sound.', 'Vowel sound से पहले "an": "honest" की आवाज़ "o" से शुरू होती है.'),
+  G('e14', 'en', 2, S_EN, 'Active voice: "The letter was written by Meera."', null, ['Meera wrote the letter.', 'Meera writes the letter.', 'Meera had been writing the letter.'], null, 'Keep the tense: "was written" (past) becomes "wrote".', 'Tense वही रहेगा: "was written" (past) से "wrote".'),
+  G('e15', 'en', 2, S_EN, 'Indirect speech: He said, "I am tired."', null, ['He said that he was tired.', 'He said that I am tired.', 'He says that he was tired.'], null, 'After "said", the present "am" usually shifts to "was", and "I" becomes "he".', '"said" के बाद "am" अक्सर "was" हो जाता है, और "I" से "he".'),
+  G('e16', 'en', 3, S_EN, 'Find the error: "Neither the teacher nor the students / was / ready."', null, ['was', 'Neither the teacher', 'ready'], null, 'With "neither ... nor", the verb agrees with the nearer subject: students were.', '"neither ... nor" में verb पास वाले subject से मिलता है: students were.'),
+  G('e17', 'en', 1, S_EN, 'Plural of CHILD', null, ['Children', 'Childs', 'Childes'], null, 'Child has an irregular plural: children.', 'Child का plural irregular है: children.'),
+  G('e18', 'en', 2, S_EN, 'The train arrived ___ the station.', null, ['at', 'in', 'on'], null, 'We "arrive at" a place like a station, and "arrive in" a city or country.', 'Station जैसी जगह पर "arrive at"; शहर या देश में "arrive in".'),
+  G('e19', 'en', 2, S_EN, 'Synonym of OBSOLETE', null, ['Outdated', 'Obvious', 'Complete'], null, 'Obsolete means no longer in use: outdated.', 'Obsolete = अब इस्तेमाल में नहीं, outdated.'),
+  G('e20', 'en', 3, S_EN, 'Idiom: "to cry wolf"', null, ['To raise a false alarm', 'To weep loudly', 'To hunt alone'], null, 'To cry wolf is to raise a false alarm, so people stop believing you.', 'Cry wolf = झूठा अलार्म देना, जिससे लोग यकीन करना छोड़ दें.'),
+  G('e21', 'en', 2, S_EN, 'Antonym of EXPAND', null, ['Contract', 'Extend', 'Explain'], null, 'Expand means grow larger; contract means grow smaller.', 'Expand = फैलना; contract = सिकुड़ना.'),
+  G('e22', 'en', 1, S_EN, 'If it rains, we ___ stay inside.', null, ['will', 'would', 'were'], null, 'First conditional: if + present, will + verb.', 'First conditional: if + present, will + verb.'),
+  G('e23', 'en', 3, S_EN, 'One word: government by a few people', null, ['Oligarchy', 'Monarchy', 'Anarchy'], null, 'Oligarchy is rule by a few; monarchy by one; anarchy is the absence of government.', 'Oligarchy = कुछ लोगों का शासन; monarchy = एक का; anarchy = शासन का न होना.'),
+  G('e24', 'en', 2, S_EN, 'Improve: "He is senior than me."', null, ['senior to me', 'senior from me', 'more senior than me'], null, 'Senior, junior, superior and inferior take "to", not "than".', 'Senior, junior, superior, inferior के साथ "to" आता है, "than" नहीं.'),
+  G('e25', 'en', 2, S_EN, 'Correct spelling', null, ['Necessary', 'Neccessary', 'Necesary'], null, 'Necessary: one c, double s.', 'Necessary: एक c, दो s.'),
+  G('e26', 'en', 1, S_EN, 'Synonym of BRAVE', null, ['Courageous', 'Cruel', 'Careless'], null, 'Brave means courageous.', 'Brave = courageous, बहादुर.')
+];
+const GATES = ITEMS.filter(i => i.sec !== 'brief');
+const BRIEF = ITEMS.filter(i => i.sec === 'brief' || i.sec === 'ga');
+
+/* ===== Luggage-tag code puzzles: the word on the tag and its letter shift ===== */
+const TAGS = ['LADDOO', 'GOLD', 'SWEETS', 'TIFFIN', 'BANGLE', 'PARCEL', 'CARTON', 'POUCH', 'BASKET', 'TRUNK', 'BUNDLE', 'SACHET', 'JALEBI', 'KAJU', 'PEDA', 'BARFI'];
+
+/* ===== Obstacles in the aisle ===== */
+const OBST = [
+  { k: 'case', low: 1 }, { k: 'kettle', low: 1 }, { k: 'feet', low: 1 }, { k: 'ball', low: 1 },
+  { k: 'towel', low: 0 }, { k: 'bag', low: 0 }, { k: 'lamp', low: 0 }
+];
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Inspector Express: game ===================== */
+const TRAIN = '<svg width="170" height="96" viewBox="0 0 170 96" aria-hidden="true"><rect x="6" y="22" width="150" height="52" rx="12" fill="#e9a917"/><rect x="6" y="56" width="150" height="8" fill="#d9542b"/><rect x="18" y="32" width="24" height="18" rx="3" fill="#16365c"/><rect x="50" y="32" width="24" height="18" rx="3" fill="#16365c"/><rect x="82" y="32" width="24" height="18" rx="3" fill="#16365c"/><rect x="114" y="32" width="30" height="30" rx="4" fill="#fff"/><circle cx="36" cy="80" r="9" fill="#0b1f36"/><circle cx="120" cy="80" r="9" fill="#0b1f36"/><circle cx="129" cy="47" r="7" fill="#e9a917"/></svg>';
+const PLAN_LV = { easy: [1, 1, 2, 2], normal: [1, 2, 2, 3], hard: [2, 3, 3, 3] };
+const SECS = ['qa', 'gr', 'en', 'ga'];
+const SEC_T = { qa: 15000, gr: 12000, en: 9000, ga: 8000 };
+const THEME = [
+  { wall: '#dbe5f2', seat: '#2f5f9e', floor: '#9aa8bd', win: '#bfe0f5' },
+  { wall: '#efe6d8', seat: '#7a6a55', floor: '#a59a8b', win: '#cfe7f3', curtain: '#3a6f8f' },
+  { wall: '#e2e5e8', seat: '#8f9aa3', floor: '#8c939b', win: '#d8e8ef', steam: 1 },
+  { wall: '#dfe9dc', seat: '#4f7a4a', floor: '#97a090', win: '#cfe6d4' }
+];
+const VS = 6, CATCH = 20;
+
+let S = null, R = null; /* R: live run state for the current leg */
+function newRun() { S = { leg: 0, pts: 0, right: 0, total: 0, best: 0, tags: 0, quizRight: 0, dodge: 0, hits: 0, legsCaught: 0, finalCaught: false, used: new Set(), usedB: new Set(), sec: { qa: [0, 0], gr: [0, 0], en: [0, 0], ga: [0, 0] }, started: false, whistle: 0 }; }
+
+/* ---- canvas ---- */
+const cv = $('#ie-canvas'), cx = cv.getContext('2d');
+let CW = 360, CH = 200, DPR = 1;
+function layout() { const r = $('#ie-stage').getBoundingClientRect(); CW = Math.max(220, r.width || 360); CH = Math.max(150, r.height || 200); DPR = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR); }
+function rr(c, x, y, w, hh, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + hh, r); c.arcTo(x + w, y + hh, x, y + hh, r); c.arcTo(x, y + hh, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function drawCoach(c, W, H, off, th, t) {
+  c.fillStyle = th.wall; c.fillRect(0, 0, W, H);
+  const fy = H * .78, seg = 150, o = off % seg;
+  for (let x = -o; x < W + seg; x += seg) {
+    c.fillStyle = th.win; rr(c, x + 20, H * .16, 70, H * .26, 8); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(x + 28, H * .19, 10, H * .2);
+    if (th.curtain) { c.fillStyle = th.curtain; c.fillRect(x + 14, H * .12, 16, H * .38); }
+    c.fillStyle = th.seat; rr(c, x + 6, H * .5, 110, H * .2, 8); c.fill(); rr(c, x + 6, H * .1, 6, H * .62, 3); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.arc(x + 70, H * .46, H * .07, 0, 7); c.fill(); rr(c, x + 56, H * .5, 28, H * .1, 6); c.fill();
+  }
+  c.fillStyle = th.floor; c.fillRect(0, fy, W, H - fy);
+  c.fillStyle = 'rgba(0,0,0,.08)'; for (let x = -(off * 1.0 % 40); x < W; x += 40) c.fillRect(x, fy + 6, 20, 3);
+  if (th.steam) { c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 5; i++) { const sx = (i * 97 - off * .4) % (W + 60); c.beginPath(); c.arc((sx + W + 60) % (W + 60) - 30, H * .3 + Math.sin(t * 2 + i) * 6, 18 + (i % 3) * 6, 0, 7); c.fill(); } }
+}
+function drawInspector(c, x, fy, s, t, state, ph) {
+  const jy = state === 'jump' ? -Math.sin(Math.PI * ph) * s * 1.5 : 0, sq = state === 'duck' ? .6 : 1;
+  c.save(); c.translate(x, fy + jy);
+  const leg = state === 'run' ? Math.sin(t * 16) * s * .35 : 0;
+  c.strokeStyle = '#0b1f36'; c.lineWidth = s * .22; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(0, -s * .9 * sq); c.lineTo(leg, 0); c.moveTo(0, -s * .9 * sq); c.lineTo(-leg, 0); c.stroke();
+  c.fillStyle = '#16365c'; rr(c, -s * .38, -s * 2.0 * sq, s * .76, s * 1.15 * sq, s * .2); c.fill();
+  c.fillStyle = '#e9a917'; c.fillRect(-s * .38, -s * 1.5 * sq, s * .76, s * .1);
+  c.fillStyle = '#b07a52'; c.beginPath(); c.arc(0, -s * 2.3 * sq, s * .34, 0, 7); c.fill();
+  c.fillStyle = '#fff'; rr(c, -s * .4, -s * 2.72 * sq, s * .8, s * .22, s * .08); c.fill(); c.fillStyle = '#0b1f36'; c.fillRect(-s * .1, -s * 2.66 * sq, s * .5, s * .1);
+  c.restore();
+}
+function drawSmuggler(c, x, fy, s, t) {
+  c.save(); c.translate(x, fy);
+  const leg = Math.sin(t * 15) * s * .35; c.strokeStyle = '#3b2a1f'; c.lineWidth = s * .22; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(0, -s * .9); c.lineTo(leg, 0); c.moveTo(0, -s * .9); c.lineTo(-leg, 0); c.stroke();
+  c.fillStyle = '#7d4b8f'; rr(c, -s * .38, -s * 2, s * .76, s * 1.15, s * .2); c.fill();
+  c.fillStyle = '#c49a6c'; c.beginPath(); c.arc(0, -s * 2.3, s * .34, 0, 7); c.fill();
+  c.fillStyle = '#111'; c.fillRect(-s * .3, -s * 2.4, s * .6, s * .12);
+  c.fillStyle = '#f4d35e'; rr(c, -s * .9, -s * 1.7, s * .6, s * .45, s * .06); c.fill();
+  c.fillStyle = '#e9861c'; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(-s * .78 + i * s * .18, -s * 1.78, s * .08, 0, 7); c.fill(); }
+  c.restore();
+}
+function drawObst(c, o, x, fy, s) {
+  if (o.low) {
+    if (o.k === 'case') { c.fillStyle = '#8c3b2a'; rr(c, x - s * .6, fy - s * .9, s * 1.2, s * .9, s * .12); c.fill(); c.fillStyle = '#e9a917'; c.fillRect(x - s * .1, fy - s * 1.05, s * .2, s * .15); }
+    else if (o.k === 'kettle') { c.fillStyle = '#9aa3ad'; c.beginPath(); c.arc(x, fy - s * .4, s * .45, 0, 7); c.fill(); c.fillRect(x + s * .3, fy - s * .7, s * .4, s * .12); }
+    else if (o.k === 'feet') { c.fillStyle = '#6b4b3a'; rr(c, x - s * .7, fy - s * .45, s * 1.4, s * .3, s * .14); c.fill(); c.fillStyle = '#3c6e9e'; rr(c, x - s * .9, fy - s * .65, s * .7, s * .5, s * .1); c.fill(); }
+    else { c.fillStyle = '#e15b3a'; c.beginPath(); c.arc(x, fy - s * .4, s * .4, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(x, fy - s * .4, s * .25, 0, 3); c.stroke(); }
+  } else {
+    const y = fy - s * 2.1;
+    c.strokeStyle = '#555'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, y - s * .4); c.stroke();
+    if (o.k === 'towel') { c.fillStyle = '#e94f6b'; c.fillRect(x - s * .5, y - s * .4, s, s * .9); c.fillStyle = '#fff'; c.fillRect(x - s * .5, y + s * .2, s, s * .1); }
+    else if (o.k === 'bag') { c.fillStyle = '#2a7f62'; rr(c, x - s * .55, y - s * .3, s * 1.1, s * .8, s * .2); c.fill(); }
+    else { c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(x, y, s * .4, 0, 7); c.fill(); }
+  }
+}
+function drawDoor(c, x, H, fy, open) {
+  c.fillStyle = '#5c6b7d'; c.fillRect(x - 6, H * .06, 70, fy - H * .06);
+  c.fillStyle = open ? '#2f3a46' : '#c9d2dc'; c.fillRect(x + 4, H * .1, 50, fy - H * .1);
+  if (!open) { c.fillStyle = '#16365c'; c.fillRect(x + 14, H * .2, 30, H * .18); c.fillStyle = '#e9a917'; c.beginPath(); c.arc(x + 44, fy - H * .22, 4, 0, 7); c.fill(); }
+}
+function drawFrame() {
+  if (!cx || $('#s-run').hidden || !R) return;
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const W = CW, H = CH, fy = H * .86, s = Math.max(16, H * .11), t = CLOCK.t / 1000;
+  drawCoach(cx, W, H, R.off, THEME[(S.leg - 1) % 4], t);
+  if (R.door != null) drawDoor(cx, R.door, H, fy, R.mode === 'open');
+  R.obs.forEach(o => drawObst(cx, o, o.x, fy, s));
+  const px = W * .26;
+  drawInspector(cx, px, fy, s, t, R.mode === 'gate' || R.mode === 'end' ? 'idle' : R.act ? R.act.k : 'run', R.act ? R.act.ph : 0);
+  if (R.gap < 14) drawSmuggler(cx, W - 24 - (14 - R.gap) * (W * .03), fy, s * .95, t);
+  if (R.hitT > 0 && !RM) { cx.fillStyle = 'rgba(217,84,43,' + (R.hitT / 1200 * .25) + ')'; cx.fillRect(0, 0, W, H); }
+  if (R.whT > 0) { cx.fillStyle = '#e9a917'; cx.font = '800 ' + Math.round(s) + 'px "Baloo 2"'; cx.textAlign = 'right'; cx.fillText('FWEEET!', W - 10, s * 1.4); cx.textAlign = 'left'; }
+}
+
+/* ---- top bar and pad ---- */
+function buildTop() {
+  const top = $('#ie-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'ie-leg', id: 'ie-leg' }));
+  top.appendChild(h('div', { cls: 'ie-gapm' }, [h('span', { id: 'ie-gapt' }), h('div', { cls: 'ie-track', role: 'meter', id: 'ie-gapbar', 'aria-label': T('gap', { m: '' }).trim(), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('i'))]));
+  top.appendChild(h('div', { cls: 'ie-combo', id: 'ie-combo' }));
+  const pad = $('#ie-pad'); pad.innerHTML = '';
+  pad.appendChild(h('button', { id: 'ie-jump', 'data-auto': '1', onclick: () => act('jump') }, T('jump')));
+  pad.appendChild(h('button', { id: 'ie-duck', 'data-auto': '1', onclick: () => act('duck') }, T('duck')));
+  const wb = h('button', { id: 'ie-wh', 'data-auto': '1', onclick: useWhistle }); wb.appendChild(h('span')); wb.appendChild(h('i')); pad.appendChild(wb);
+}
+function refreshTop() {
+  if (!S || !R || !$('#ie-leg')) return;
+  $('#ie-leg').textContent = T('lvl', { n: S.leg }) + ' · ' + T('coach', { c: Math.min(R.coach + 1, R.coaches) + '/' + R.coaches });
+  const g = Math.max(0, Math.round(R.gap)); $('#ie-gapt').textContent = g <= 6 ? T('closeGap') : T('gap', { m: g });
+  const pc = clamp(100 - g / R.start * 100, 0, 100); const bar = $('#ie-gapbar'); bar.querySelector('i').style.width = pc + '%'; bar.setAttribute('aria-valuenow', Math.round(pc)); bar.setAttribute('aria-valuetext', $('#ie-gapt').textContent);
+  const cb = $('#ie-combo'); cb.textContent = T('combo', { n: R.combo }); cb.classList.toggle('hot', R.combo >= 3);
+  const wb = $('#ie-wh'), ready = S.whistle >= 1; wb.classList.toggle('ready', ready); wb.disabled = !ready || R.mode !== 'run';
+  wb.querySelector('span').textContent = T(ready ? 'whistle' : 'whistleWait'); wb.querySelector('i').style.width = clamp(S.whistle * 100, 0, 100) + '%';
+  const live = R.mode === 'run'; $('#ie-jump').disabled = !live; $('#ie-duck').disabled = !live;
+}
+function say(txt) { const m = $('#ie-msg'); m.innerHTML = ''; if (txt) { m.appendChild(h('span', null, txt)); clearTimeout(say.t); say.t = setTimeout(() => { m.innerHTML = ''; }, 2600 / Math.max(1, SPEED / 2)); } }
+
+/* ---- legs ---- */
+function legCoaches() { return PACE === 'rush' ? 4 : 8; }
+function startLeg(n) {
+  S.leg = n; DAY = n; const coaches = legCoaches();
+  const order = []; for (let i = 0; i < coaches / 4; i++) order.push(...shuffle(SECS.slice()));
+  R = { coaches, coach: 0, order, mode: 'intro', off: 0, obs: [], door: null, gap: coaches * 8, start: coaches * 8, combo: 0, bestLeg: 0, act: null, hitT: 0, whT: 0, segT: 0, spawnT: 0, ls: { right: 0, total: 0, sec: { qa: [0, 0], gr: [0, 0], en: [0, 0], ga: [0, 0] } } };
+  closeSheet(); showScreen('s-run'); $('#ie-gate').hidden = true; buildTop(); layout(); refreshTop();
+  sheet({ kicker: T('lvl', { n }), title: T('l' + n), body: T('l' + n + 'd'), options: [{ label: T('startLeg'), cls: 'pri', fn: () => { beginLeg(); } }] });
+}
+function beginLeg() {
+  IN_RUN = true; SFX.play('horn');
+  if (!S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  if (S.leg === 1) say(T('tut1'));
+  startSegment();
+}
+function segLen() { return (PACE === 'rush' ? 4200 : 5200); }
+function startSegment() {
+  R.mode = 'run'; R.segT = 0; R.door = null; R.spawnT = 900 + rnd(0, 600);
+  R.nObs = DIFF === 'easy' ? 1 : DIFF === 'hard' ? 3 : 2; R.spawned = 0;
+  refreshTop();
+}
+function speedPx() { return CW * .42 * (1 + .12 * Math.min(R.combo, 5)) * (R.hitT > 0 ? .55 : 1); }
+onTick((dt, paused) => {
+  if (!R || paused || $('#s-run').hidden) { if (R && !$('#s-run').hidden) drawFrame(); return; }
+  const sec = dt / 1000;
+  if (R.act) { R.act.ph += dt / 650; if (R.act.ph >= 1) R.act = null; }
+  if (R.hitT > 0) R.hitT -= dt; if (R.whT > 0) R.whT -= dt;
+  if (R.mode === 'run') {
+    const v = speedPx(); R.off += v * sec; R.segT += dt;
+    const vp = VS + .8 * Math.min(R.combo, 5) - (R.hitT > 0 ? 2.5 : 0) + (R.whT > 0 ? 6 : 0);
+    R.gap = Math.max(3, R.gap + (VS - vp) * sec);
+    R.spawnT -= dt;
+    if (R.spawnT <= 0 && R.spawned < R.nObs && R.segT < segLen() - 1400) { R.obs.push(Object.assign({ x: CW + 30, done: false }, pick(OBST))); R.spawned++; R.spawnT = 1100 + rnd(0, 700) / (DIFF === 'hard' ? 1.4 : 1); }
+    const px = CW * .26;
+    R.obs.forEach(o => {
+      o.x -= v * sec;
+      if (!o.done && Math.abs(o.x - px) < CW * .035) {
+        const st = R.act ? R.act.k : 'run', ok = o.low ? st === 'jump' && R.act.ph > .12 && R.act.ph < .9 : st === 'duck';
+        if (ok || Math.abs(o.x - px) < CW * .01) {
+          o.done = true;
+          if (ok) { S.dodge++; SFX.play('tick'); }
+          else { S.hits++; R.hitT = 1200; R.gap += 3; SFX.play('bad'); SFX.vibrate(50); say(T('hit')); }
+        }
+      }
+    });
+    R.obs = R.obs.filter(o => o.x > -60);
+    if (R.segT >= segLen()) { if (R.door == null) R.door = CW + 20; }
+    if (R.door != null) { R.door -= v * sec; if (R.door <= px + 20) { R.door = px + 20; openGate(); } }
+    refreshTop();
+  } else if (R.mode === 'gate' && PACE !== 'relaxed') {
+    R.gap += .8 * sec; R.gateLeft -= dt; const b = $('#ie-gtbar'); if (b) b.style.transform = 'scaleX(' + clamp(R.gateLeft / R.gateMs, 0, 1) + ')';
+    if (R.gateLeft <= 0) answer(-1);
+    refreshTop();
+  } else if (R.mode === 'fb' && R.autoT != null && PACE !== 'relaxed') { R.autoT -= dt; if (R.autoT <= 0) { R.autoT = null; afterGate(); } }
+  drawFrame();
+});
+function act(k) { if (!R || R.mode !== 'run' || R.act) return; R.act = { k, ph: 0 }; SFX.play(k === 'jump' ? 'whoosh' : 'tap'); }
+function useWhistle() { if (!R || R.mode !== 'run' || S.whistle < 1) return; S.whistle = 0; R.whT = 2600; R.gap = Math.max(3, R.gap - 6); SFX.play('alarm'); say(T('whistleUse')); refreshTop(); }
+
+/* ---- gates ---- */
+function pickGate(sec, lv) {
+  const ok = i => i.sec === sec && !S.used.has(i.id);
+  const lvOk = i => DIFF === 'hard' ? i.lv >= Math.max(2, lv - 1) : Math.abs(i.lv - lv) <= (DIFF === 'easy' ? 0 : 1);
+  let pool = GATES.filter(i => ok(i) && lvOk(i)); if (!pool.length) pool = GATES.filter(ok); if (!pool.length) pool = GATES.filter(i => i.sec === sec);
+  const it = pick(pool); S.used.add(it.id); return it;
+}
+function openGate() {
+  R.mode = 'gate'; R.obs = []; SFX.play('stamp');
+  const sec = R.order[R.coach], it = pickGate(sec, PLAN_LV[DIFF][S.leg - 1]);
+  R.it = it; R.opts = shuffle(it.a.slice(0, 3).map((a, i) => ({ a, ok: i === 0 })));
+  R.gateMs = SEC_T[sec] * timeMul() * (PACE === 'rush' ? .85 : 1); R.gateLeft = R.gateMs; R.hinted = false;
+  if (S.leg === 1 && R.coach === 0) say(T('tut2'));
+  renderGate(); refreshTop();
+}
+function renderGate() {
+  const g = $('#ie-gate'); g.innerHTML = ''; g.hidden = false; const it = R.it;
+  g.appendChild(h('div', { cls: 'sec' }, T('coach', { c: R.coach + 1 }) + ' · ' + T('sec_' + it.sec) + (it.sec === 'en' && L !== 'en' ? ' · ' + T('enOnly') : '')));
+  if (PACE !== 'relaxed' && R.mode === 'gate') { const tb = h('div', { cls: 'tbar' }), bar = h('i', { id: 'ie-gtbar' }); tb.appendChild(bar); g.appendChild(tb); }
+  g.appendChild(h('div', { cls: 'q' }, TX(it.q)));
+  const ob = h('div', { cls: 'opts' });
+  R.opts.forEach((o, i) => {
+    const cls = R.mode === 'fb' ? (o.ok ? 'ok' : (R.pickI === i ? 'no' : '')) : '';
+    ob.appendChild(h('button', { cls, 'data-auto': R.mode === 'gate' && !o.gone ? '1' : null, disabled: R.mode !== 'gate' || o.gone ? true : null, onclick: () => answer(i) }, [h('span', { cls: 'k' }, String(i + 1)), h('span', null, TX(o.a))]));
+  });
+  g.appendChild(ob);
+  if (R.mode === 'gate' && DIFF === 'easy' && !R.hinted) g.appendChild(h('div', { cls: 'row2' }, h('button', { cls: 'ghost', 'data-auto': '1', onclick: useHint }, T('hintBtn'))));
+  if (R.mode === 'fb') {
+    g.appendChild(h('div', { cls: 'fact' + (R.lastOk ? '' : ' no') }, [h('b', null, R.fbHead + ' '), h('br'), h('b', null, T(it.sec === 'qa' || it.sec === 'gr' ? 'shortcut' : 'fact') + ': '), TX(it.f)]));
+    g.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + it.s));
+    g.appendChild(h('div', { cls: 'row2' }, h('button', { cls: 'pri', 'data-auto': '1', id: 'ie-next', onclick: afterGate }, T('nextDoor'))));
+  }
+  if (!('ontouchstart' in window) && R.coach === 0 && S.leg === 1) g.appendChild(h('div', { cls: 'small', style: 'margin-top:6px' }, T('keyHint')));
+}
+function useHint() { if (!R || R.mode !== 'gate' || R.hinted) return; R.hinted = true; const w = R.opts.find(o => !o.ok); if (w) w.gone = true; SFX.play('pop'); renderGate(); }
+function answer(i) {
+  if (!R || R.mode !== 'gate') return;
+  const ok = i >= 0 && R.opts[i].ok, sec = R.it.sec, frac = clamp(R.gateLeft / R.gateMs, 0, 1);
+  R.mode = 'fb'; R.pickI = i; R.lastOk = ok; KNOWN.push(R.it);
+  S.total++; R.ls.total++; S.sec[sec][1]++; R.ls.sec[sec][1]++;
+  let d;
+  if (ok) {
+    R.combo++; S.right++; R.ls.right++; S.sec[sec][0]++; R.ls.sec[sec][0]++; S.best = Math.max(S.best, R.combo);
+    d = 10 + 2 * Math.min(R.combo, 5); R.gap = Math.max(3, R.gap - d);
+    S.whistle = Math.min(1, S.whistle + .25);
+    S.pts += Math.round((100 + 10 * Math.min(R.combo, 5) + (PACE === 'relaxed' ? 20 : 40 * frac)) * scoreMul());
+    R.fbHead = T('doorOpen', { d }); SFX.play(R.combo >= 3 ? 'fanfare' : 'good'); if (R.combo === 5) confetti();
+    R.autoT = 5200;
+  } else {
+    R.combo = 0; d = 10; R.gap += d; R.fbHead = T(i < 0 ? 'doorTime' : 'doorJam', { d }); SFX.play('bad'); SFX.vibrate(80); R.autoT = null;
+  }
+  renderGate(); refreshTop(); bump($('#ie-combo'));
+  if (!TEST) setTimeout(() => { const nb = $('#ie-next'); if (nb) try { nb.focus({ preventScroll: true }); } catch (_) { } }, 40);
+}
+function afterGate() {
+  if (!R || R.mode !== 'fb') return; R.autoT = null;
+  $('#ie-gate').hidden = true; R.mode = 'open'; R.coach++; SFX.play('whoosh');
+  setTimeout(() => { if (!R) return; R.door = null; if (R.coach >= R.coaches) endLegRun(); else startSegment(); }, 350 / SPEED);
+  refreshTop();
+}
+
+/* ---- leg end: luggage tag puzzle ---- */
+function shiftWord(w, k) { return w.split('').map(ch => String.fromCharCode((ch.charCodeAt(0) - 65 + k + 26) % 26 + 65)).join(''); }
+function endLegRun() {
+  R.mode = 'end'; IN_RUN = true;
+  const k = ri(1, 3) * (Math.random() < .5 ? 1 : -1), pair = shuffle(TAGS.slice()).slice(0, 2);
+  const right = shiftWord(pair[1], k), wrong1 = shiftWord(pair[1], -k), wrong2 = shiftWord(pair[1], k + (k > 0 ? 1 : -1));
+  const opts = shuffle([{ t: right, ok: true }, { t: wrong1 }, { t: wrong2 }]);
+  const body = h('div', null, [h('p', null, T('tagBody', { w: pair[0], c: shiftWord(pair[0], k), t: pair[1] }))]);
+  const done = ok => {
+    if (ok) { S.tags++; S.pts += Math.round(60 * scoreMul()); R.gap = Math.max(3, R.gap - 8); SFX.play('coin'); } else SFX.play('bad');
+    sheet({ kicker: T('tagTitle'), title: T(ok ? 'tagGood' : 'tagBad'), body: h('div', null, [h('div', { cls: 'fact' }, T('tagFact')), h('div', { cls: 'src' }, T('source') + ': ' + S_N)]), options: [{ label: T('cont'), cls: 'pri', fn: () => { legResult(); } }] });
+  };
+  sheet({ kicker: T('tagTitle'), title: T('tagTitle'), body, options: opts.map(o => ({ label: o.t, fn: () => { done(!!o.ok); } })) });
+}
+function legResult() {
+  const caught = R.gap <= CATCH, last = S.leg === 4;
+  if (caught) S.legsCaught++; if (last) S.finalCaught = caught;
+  if (caught) { SFX.play('fanfare'); if (last) confetti(); }
+  S.log = { n: S.leg, caught, gap: Math.round(R.gap), acc: R.ls.total ? Math.round(R.ls.right / R.ls.total * 100) : 0, q: PACE === 'rush' ? 1 : (S.leg % 2 ? 2 : 1), asked: 0 };
+  S.log.nr = S.log.acc >= 80 ? 'nr_good' : S.log.acc >= 55 ? 'nr_mid' : 'nr_bad';
+  renderLog(); showScreen('s-log'); setTimeout(askLog, 400 / SPEED);
+}
+function askLog() {
+  const L0 = S.log; if (!L0 || L0.asked >= L0.q || $('#s-log').hidden) { renderLog(); return; }
+  L0.asked++;
+  recallCard(drawRecall(BRIEF, S.usedB), T('briefQ'), ok => { if (ok) { S.quizRight++; S.pts += Math.round(20 * scoreMul()); } renderLog(); setTimeout(askLog, 300 / SPEED); });
+}
+function renderLog() {
+  const b = $('#log-body'); if (!b || !S || !S.log) return; b.innerHTML = ''; const L0 = S.log, last = L0.n === 4;
+  const secs = h('div', { cls: 'ie-secs' }, SECS.map(s => h('div', null, T('sec_' + s) + ': ' + R.ls.sec[s][0] + '/' + R.ls.sec[s][1])));
+  b.appendChild(h('div', { cls: 'ie-log' }, [h('div', { cls: 'sub' }, T('briefSub', { n: L0.n }) + ' · ' + T('l' + L0.n)), h('h2', null, T('briefTitle')),
+    h('div', { cls: 'ie-result' }, T(last ? (L0.caught ? 'finalCaught' : 'finalMissed') : (L0.caught ? 'legCaught' : 'legMissed'))),
+    h('div', { cls: 'grid' }, [[T('brAcc'), R.ls.right + '/' + R.ls.total], [T('brCombo'), 'x' + S.best], [T('brGap'), L0.gap + ' m']].map(x => h('div', null, [h('b', null, String(x[1])), x[0]]))),
+    h('div', { cls: 'small' }, T('secMix')), secs, h('div', { cls: 'small' }, T('mix'))]));
+  b.appendChild(h('div', { cls: 'ie-nair' }, [h('b', null, T('nair') + ': '), T(L0.nr)]));
+  b.appendChild(h('div', { cls: 'small' }, T('estNote')));
+  if (L0.n === 1 || L0.n === 3) b.appendChild(adBox('ad-' + (L0.n === 1 ? 1 : 2), 'adText'));
+  if (L0.asked < L0.q) return;
+  if (!last) b.appendChild(h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]));
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (!last) startLeg(L0.n + 1); else finish(); } }, T(last ? 'toFinal' : 'nextLeg')));
+}
+
+/* ---- final ---- */
+function finish() {
+  const acc = S.total ? Math.round(S.right / S.total * 100) : 0;
+  const metric = acc + Math.min(8, S.best) + S.quizRight * .8 + S.tags * 2 + (DIFF === 'hard' ? 4 : 0) + (S.finalCaught ? 4 : 0);
+  const g = metric >= 100 ? 'A+' : metric >= 88 ? 'A' : metric >= 72 ? 'B' : metric >= 56 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g]; const won = S.finalCaught;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.leg, gems: S.best, ms: S.right, gov: S.pts, diff: DIFF, pace: PACE });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) facts.push(drawRecall(BRIEF, S.usedB));
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_acc'), S.right + '/' + S.total + ' (' + acc + '%)'], [T('st_combo'), 'x' + S.best], [T('st_tags'), S.tags + '/4'], [T('st_quiz'), S.quizRight], [T('st_dodge'), S.dodge]],
+    extra: h('div', { cls: 'small' }, T('estNote')),
+    facts, shareLine: T('shareLine', { g, a: acc }), goodRun: metric >= 88,
+    drawArt: (c, w, hh) => { drawCoach(c, w, hh, 40, THEME[0], 1); drawInspector(c, w * .3, hh * .86, hh * .11, 1, 'run', 0); drawSmuggler(c, w * .72, hh * .86, hh * .1, 1.3); },
+    colors: { bg: '#eef1f6', panel: '#16365c', acc: '#e9a917' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---- intro ---- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'ie-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:700' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', TRAIN); b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'ie-roles' });
+  roles.appendChild(h('div', { cls: 'ie-role on' }, [h('b', null, T('role_cust')), h('span', null, T('role_cust_d'))]));
+  [['tax', 'tax'], ['audit', 'audit']].forEach(([k, r]) => { const box = h('div', { cls: 'ie-role' }, [h('b', null, T('role_' + k)), h('span', null, T('role_' + k + '_d')), h('span', { style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: r }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + k) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x))));
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), p])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'ie-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small', style: d === DIFF ? 'color:#fff' : '' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('p', { cls: 'small' }, T('mix')));
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'cust'; KNOWN.length = 0; newRun(); startLeg(1); }
+
+/* ---- keyboard ---- */
+document.addEventListener('keydown', e => {
+  if (SHEET || $('#s-run').hidden || !R || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (R.mode === 'run') {
+    if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); act('jump'); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); act('duck'); }
+    else if (e.key === 'w' || e.key === 'W') useWhistle();
+  } else if (R.mode === 'gate' && /^[1-3]$/.test(e.key)) { e.preventDefault(); const i = +e.key - 1; if (R.opts[i] && !R.opts[i].gone) answer(i); }
+  else if (R.mode === 'fb' && e.key === 'Enter') { e.preventDefault(); afterGate(); }
+});
+let swipe = null;
+$('#ie-stage').addEventListener('pointerdown', e => { swipe = { y: e.clientY, t: Date.now() }; });
+$('#ie-stage').addEventListener('pointerup', e => { if (!swipe || !R || R.mode !== 'run') { swipe = null; return; } const dy = e.clientY - swipe.y; act(dy > 30 ? 'duck' : 'jump'); swipe = null; });
+
+/* ---- test autoplay ---- */
+AUTO_HOOK = () => {
+  if (!R || SHEET || $('#s-run').hidden || !IN_RUN) return false;
+  if (R.mode === 'run') {
+    if (S.whistle >= 1 && Math.random() < .1) { useWhistle(); return true; }
+    const px = CW * .26, o = R.obs.find(o => !o.done && o.x > px && o.x - px < CW * .12);
+    if (o && !R.act) { act(Math.random() < .85 ? (o.low ? 'jump' : 'duck') : (o.low ? 'duck' : 'jump')); return true; }
+    return true;
+  }
+  if (R.mode === 'gate') {
+    if (Math.random() < .35) return true;
+    if (DIFF === 'easy' && !R.hinted && Math.random() < .1) { useHint(); return true; }
+    const good = R.opts.findIndex(o => o.ok), live = R.opts.map((o, i) => i).filter(i => !R.opts[i].gone);
+    answer(Math.random() < .74 ? good : pick(live)); return true;
+  }
+  if (R.mode === 'fb') { if (Math.random() < .5) afterGate(); return true; }
+  return false;
+};
+
+/* ---- boot ---- */
+window.addEventListener('resize', () => { if (!$('#s-run').hidden) layout(); });
+langHooks.push(() => { if (!$('#s-intro').hidden) renderIntro(); else if (!$('#s-run').hidden && R) { buildTop(); refreshTop(); if (R.mode === 'gate' || R.mode === 'fb') renderGate(); } else if (!$('#s-log').hidden) renderLog(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

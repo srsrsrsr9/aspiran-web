@@ -1,0 +1,26 @@
+{
+  "name": "Junction Jam",
+  "short_name": "Junction Jam",
+  "description": "Run a busy railway junction in the festival rush: set routes, clear signals, keep the block section safe. A free practice game for RRB NTPC by Aspiran.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#7a2e1d",
+  "background_color": "#f6f0e6",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

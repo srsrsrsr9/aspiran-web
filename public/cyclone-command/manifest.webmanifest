@@ -1,0 +1,26 @@
+{
+  "name": "Cyclone Command",
+  "short_name": "Cyclone Cmd",
+  "description": "Run a coastal control room through one cyclone. A free practice game for APPSC Group 1 by Aspiran.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f4c5c",
+  "background_color": "#e6f0ee",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

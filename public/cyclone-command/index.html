@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cyclone Command</title>
+<meta name="description" content="Run a coastal control room through one cyclone. A free practice game for APPSC Group 1 by Aspiran.">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Baloo Tammudu 2";--bg:#e6f0ee;--bg2:#0f4c5c;--acc:#0f4c5c;--acc2:#e36414;--card:#fbfdfc;--line:#bcd3cf}
+.gm .cc-hero{background:linear-gradient(160deg,#0f4c5c,#2c7a7b);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden}
+.gm .cc-hero h1{font-size:38px;font-weight:800}
+.gm .cc-hero p{font-size:17px}
+.gm .cc-hero svg{position:absolute;right:-18px;top:-18px;opacity:.28}
+.gm .cc-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gm .cc-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.gm .cc-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .cc-role b{font-size:18px}
+.gm .cc-role button{min-height:44px;font-size:16px;padding:4px 8px;width:100%}
+.gm .cc-diffs{display:flex;flex-direction:column;gap:8px}
+.gm .cc-diffs button{justify-content:space-between;text-align:left;padding:10px 14px}
+.gm .cc-diffs button b{font-size:20px}
+.gm .cc-diffs button.pri span{color:#fff}
+.gm .cc-top{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:56px 8px 6px;background:var(--card);border-bottom:2px solid var(--ink);align-items:center}
+.gm .cc-m{display:flex;flex-direction:column;font-size:16px;line-height:1.1}
+.gm .cc-m .lb{display:flex;align-items:center;gap:3px;font-size:16px;color:var(--ink2)}
+.gm .cc-m .lb svg{width:16px;height:16px;flex:none}
+.gm .cc-m b{font-size:19px}
+.gm .cc-m .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:2px}
+.gm .cc-m .bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.gm .cc-m.low .bar i{background:var(--bad)}
+.gm .cc-day{position:absolute;left:8px;top:8px;z-index:5;min-height:40px;background:rgba(251,253,252,.95);border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
+.gm .cc-day i{display:block;width:64px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.gm .cc-day i b{display:block;height:100%;background:var(--acc2)}
+.gm .cc-board{position:relative;flex:1;overflow:hidden;touch-action:none;background:#cfe3e0}
+.gm #cc-canvas{position:absolute;inset:0;width:100%;height:100%}
+.gm .cc-pins{position:absolute;inset:0;pointer-events:none}
+.gm .cp{position:absolute;pointer-events:auto;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:12px;padding:2px 6px;border:2px solid var(--ink);background:var(--card);font-size:16px;font-weight:800;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.gm .cp svg{width:20px;height:20px}
+.gm .cp.vil{background:#fff4e0}
+.gm .cp.vil.sel{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.gm .cp.vil.done{opacity:.55}
+.gm .cp.vil.lost{background:#f6d5d1}
+.gm .cp.shl{background:#dff3e6}
+.gm .cp.shl.full{background:#f6d5d1}
+.gm .cp.shl.hungry{outline:3px dashed var(--acc2);outline-offset:2px}
+.gm .cp.hq{background:#e4e9f7}
+.gm .cp.boat{border-radius:50%;width:46px;height:46px;padding:0;background:#fff;border-color:#0f4c5c}
+.gm .cp.tree{border-radius:50%;width:46px;height:46px;padding:0;background:#3f6b2c;color:#fff;border-color:#24401a}
+.gm .cp.crisis{border-radius:50%;width:48px;height:48px;padding:0;background:#ffd166;animation:ccPulse 1s ease-in-out infinite}
+.gm .cp.tut{animation:ccPulse .9s ease-in-out infinite}
+.gm .cc-tip{position:absolute;left:8px;right:8px;bottom:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:16px;z-index:6}
+.gm .cc-dock{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--ink)}
+.gm .cc-dock button{flex:1;min-height:52px}
+.gm .cc-dock .quiz{position:relative;overflow:hidden}
+.gm .cc-dock .quiz i{position:absolute;left:0;bottom:0;height:5px;background:var(--acc2)}
+.gm .cc-dock .quiz.ready{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.gm .tv{background:#102a33;color:#fff;border-radius:14px;overflow:hidden;margin-top:48px;border:3px solid #0a1a20}
+.gm .tv .scr2{padding:16px;min-height:150px;background:radial-gradient(circle at 30% 30%,#1d4e5f,#0b2630)}
+.gm .tv .live{display:inline-block;background:#d62828;color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;font-size:16px}
+.gm .tv h2{font-size:24px;margin:8px 0 4px}
+.gm .tv .lower{background:#e36414;color:#fff;font-weight:800;padding:8px 12px;font-size:17px}
+.gm .tv .tick{background:#fff;color:#102a33;padding:6px 12px;font-size:16px;white-space:nowrap;overflow:hidden}
+.gm .tv .tick span{display:inline-block;padding-left:100%;animation:ccTick 18s linear infinite}
+.gm .packrow{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.gm .packitem{font-size:20px;font-weight:800;text-align:center;padding:16px 8px;border:2px dashed var(--line);border-radius:12px;min-height:64px;display:flex;align-items:center;justify-content:center}
+.gm .gauge{position:relative;height:40px;border-radius:20px;background:var(--line);overflow:hidden;border:2px solid var(--ink);margin:10px 0}
+.gm .gauge .zone{position:absolute;top:0;bottom:0;background:var(--good);opacity:.8}
+.gm .gauge .needle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--ink)}
+.gm .lights{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.gm .lights i{width:22px;height:22px;border-radius:50%;background:var(--line);border:2px solid var(--ink)}
+.gm .lights i.on{background:#ffd166}
+.gm .lights i.x{background:var(--bad)}
+@keyframes ccPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes ccTick{to{transform:translateX(-100%)}}
+.gm.rm .tv .tick span{animation:none;padding-left:0}
+@media (prefers-reduced-motion: reduce){.gm .tv .tick span{animation:none;padding-left:0}}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-map" hidden>
+  <header class="cc-top" id="cc-top"></header>
+  <div class="cc-board" id="cc-board">
+    <canvas id="cc-canvas" aria-hidden="true"></canvas>
+    <div class="cc-pins" id="cc-pins"></div>
+    <div class="cc-tip" id="cc-tip" role="status" hidden></div>
+  </div>
+  <nav class="cc-dock" id="cc-dock" aria-label="Control room"></nav>
+</section>
+<section class="scr" id="s-press" hidden><div class="scroll" id="press-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'cyclone-command',
+  exam: 'appsc-group1',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    te: ['Aspiran అనేది Indian government exams కోసం ఒక study app.', 'ఈ exam prep త్వరలో Aspiran కి వస్తోంది.', 'మొదలుపెట్టడం free.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Cyclone Command',
+    examShort: 'APPSC Group 1',
+    examBody: 'the Andhra Pradesh Public Service Commission (APPSC)',
+    tagline: 'One storm. Four days. Get every village to high ground.',
+    introLede: 'A deep depression in the bay has a code name, BOB 07, and a bad attitude. You run the control room of Neelatheeram district on the coast. Call the boats home, draw the evacuation routes, keep the shelters lit, and face the press every evening.',
+    pickRole: 'Your post',
+    role_so: 'Deputy Collector', role_so_d: 'Cyclone control room',
+    role_imd: 'Weather officer', role_imd_d: 'Reads the storm',
+    role_port: 'Port officer', role_port_d: 'Runs the harbour',
+    pickDiff: 'Pick a difficulty to start',
+    diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'More buses, slower water, hints in the quiz',
+    diffd_normal: 'The intended game',
+    diffd_hard: 'Fewer buses, faster water, harder questions, bonus points',
+    m_trust: 'Trust', m_safe: 'Safe', m_pts: 'Points', m_bus: 'Buses',
+    clock: 'Day {d} of 4',
+    day1: 'Day 1: Cyclone watch', day1d: 'The storm is about 72 hours out. Boats are still at sea. Tap each boat to call it home, and move the first two villages.',
+    day2: 'Day 2: Cyclone alert', day2d: 'About 48 hours out. Draw routes from each low village to a shelter. The tide starts creeping in later today.',
+    day3: 'Day 3: Landfall night', day3d: 'The storm crosses the coast tonight. The water rises from the start, trees fall on roads, and the shelters need power.',
+    day4: 'Day 4: The morning after', day4d: 'The wind has dropped. Send relief trucks from the Collectorate to the shelters and clear the roads.',
+    startDay: 'Start the day',
+    tut1: 'Drag from a village, along the land, to a shelter. Or tap the village and then the shelter.',
+    tut2: 'A bus now ferries people until the village is empty.',
+    tutBoat: 'Tap a boat to radio it home.',
+    tutTree: 'A tree fell across a road. Tap it to clear it.',
+    tutRelief: 'Draw routes from the Collectorate to hungry shelters.',
+    pickVillage: 'Start a route at a village.',
+    noBus: 'No bus free. Wait for one to finish.',
+    badRoute: 'A route has to run over dry land, from a village to a shelter.',
+    routeOk: 'Route set to {s}.',
+    routeBroken: 'Water cut the road from {v}. Draw a new route.',
+    treeBlock: 'A tree blocks the route from {v}.',
+    full: '{s} is full. Send the rest elsewhere.',
+    stranded: '{v} flooded before everyone left. Rescue boats will bring them out.',
+    emptied: '{v} is empty. Everyone got out.',
+    boatBack: 'Boat heading home.',
+    boatsLeft: 'Boats at sea: {n}',
+    boatLate: '{n} boats rode out the storm in a far harbour. Their families had a long night.',
+    reliefDone: 'Food reached {s}.',
+    quizBtn: 'Control room quiz', quizWait: 'Quiz charging', quizHead: 'Control room quiz',
+    powerPick: 'Right! Pick a reward.', powerBus: 'One extra bus', powerTide: 'Hold the tide 10 s', powerTree: 'Clear every tree',
+    quizNo: 'No reward this time. The quiz will charge again.',
+    tideHeld: 'Tide held for 10 seconds.',
+    pinCrisis: 'Urgent call: open it',
+    crisisLate: 'Nobody answered the call in time.',
+    packTitle: 'Pack the go-bag', packBody: 'A family at the shelter door asks what to bring. Tap Pack or Leave for each thing.', pack: 'Pack', leave: 'Leave',
+    packDone: 'A sensible bag. The family settles in.', packFail: 'A few odd choices. The shelter warden sorts it out.',
+    genTitle: 'Keep the lights on', genBody: 'The shelter generator coughs. Tap Pull when the needle is in the green band.', genPull: 'Pull', genDone: 'Lights on. Someone starts a game of antakshari.', genFail: 'It sputters, then catches on the spare. Dim but working.',
+    pressName: 'Neelatheeram Live', pressSub: 'Evening press briefing', pressQ: 'Question from the press', pressStats: '{s} people safe · {b} boats home · {t} trees cleared',
+    pressGood: 'You answered calmly. Trust goes up.', pressBad: 'You fumbled that one. The anchor raises an eyebrow.',
+    adText: 'Want this kind of practice for APPSC Group 1, without the storm?', adCta: 'Tell me when it opens',
+    nextDay: 'Next day', toFinal: 'See how the week went',
+    endKicker: 'The storm has passed', shareLine: 'I ran Cyclone Command: grade {g}, {s} people safe, {m} quiz answers right. Can you beat it?',
+    g_Ap: 'Coast guardian', g_A: 'Steady hand', g_B: 'Kept it together', g_C: 'Wet but fine', g_D: 'Lessons learned',
+    wonLine: 'Every shelter stayed lit and the coast trusted you.', lostLine: 'It was a rough week. The next storm will find you readier.',
+    st_safe: 'People safe', st_trust: 'Trust', st_pts: 'Points', st_quiz: 'Quiz right', st_boats: 'Boats home', st_trees: 'Trees cleared',
+    voteThanks: 'Noted. We count interest in {r}.',
+    hq: 'Collectorate', sea: 'Bay of Bengal', storm: 'BOB 07',
+    v_gav: 'Gavvalapeta', v_isu: 'Isukadibba', v_roy: 'Royyalarevu', v_val: 'Valalapalem', v_pad: 'Padavalapeta', v_thu: 'Thummedapalem',
+    s_school: 'Zilla school', s_shel: 'Cyclone shelter', s_hall: 'Kalyana mandapam', s_coll: 'Degree college',
+    lbl_village: '{v}: {n} people', lbl_shelter: '{s}: {n} of {c}', lbl_boat: 'Boat at sea', lbl_tree: 'Fallen tree', lbl_hq: 'Collectorate: relief depot'
+  },
+  te: {
+    title: 'సైక్లోన్ కమాండ్',
+    examShort: 'APPSC Group 1',
+    examBody: 'Andhra Pradesh Public Service Commission (APPSC)',
+    tagline: 'ఒక తుఫాను. నాలుగు రోజులు. ప్రతి ఊరిని ఎత్తైన చోటికి చేర్చండి.',
+    introLede: 'బంగాళాఖాతంలో వాయుగుండానికి BOB 07 అనే code పేరు, కోపం కూడా ఉంది. మీరు తీరంలోని నీలతీరం జిల్లా control room నడుపుతారు. పడవలను వెనక్కి పిలవండి, తరలింపు routes గీయండి, shelters లో లైట్లు వెలిగేలా చూడండి, ప్రతి సాయంత్రం press ని ఎదుర్కోండి.',
+    pickRole: 'మీ post',
+    role_so: 'డిప్యూటీ కలెక్టర్', role_so_d: 'Cyclone control room',
+    role_imd: 'Weather officer', role_imd_d: 'తుఫానును చదువుతారు',
+    role_port: 'Port officer', role_port_d: 'హార్బర్ నడుపుతారు',
+    pickDiff: 'Difficulty ఎంచుకుని మొదలుపెట్టండి',
+    diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'ఎక్కువ buses, నెమ్మదిగా నీరు, quiz లో hints',
+    diffd_normal: 'అసలైన game',
+    diffd_hard: 'తక్కువ buses, వేగంగా నీరు, కష్టమైన ప్రశ్నలు, bonus points',
+    m_trust: 'నమ్మకం', m_safe: 'సురక్షితం', m_pts: 'Points', m_bus: 'Buses',
+    clock: 'Day {d} / 4',
+    day1: 'Day 1: Cyclone watch', day1d: 'తుఫాను సుమారు 72 గంటల దూరంలో ఉంది. ఇంకా పడవలు సముద్రంలో ఉన్నాయి. ప్రతి పడవను tap చేసి ఇంటికి పిలవండి, మొదటి రెండు ఊళ్ళను తరలించండి.',
+    day2: 'Day 2: Cyclone alert', day2d: 'సుమారు 48 గంటల దూరం. ప్రతి లోతట్టు ఊరి నుంచి ఒక shelter కి route గీయండి. ఈ రోజు తర్వాత అల నెమ్మదిగా లోపలికి వస్తుంది.',
+    day3: 'Day 3: తీరం దాటే రాత్రి', day3d: 'ఈ రాత్రి తుఫాను తీరం దాటుతుంది. మొదటి నుంచే నీరు పెరుగుతుంది, రోడ్లపై చెట్లు పడతాయి, shelters కి కరెంట్ కావాలి.',
+    day4: 'Day 4: మరుసటి ఉదయం', day4d: 'గాలి తగ్గింది. Collectorate నుంచి shelters కి relief trucks పంపండి, రోడ్లు క్లియర్ చేయండి.',
+    startDay: 'రోజు మొదలుపెట్టండి',
+    tut1: 'ఒక ఊరి నుంచి నేల మీదుగా shelter దాకా drag చేయండి. లేదా ఊరిని tap చేసి, తర్వాత shelter ని tap చేయండి.',
+    tut2: 'ఇప్పుడు ఊరు ఖాళీ అయ్యే దాకా bus జనాన్ని తరలిస్తుంది.',
+    tutBoat: 'పడవను tap చేసి radio లో ఇంటికి పిలవండి.',
+    tutTree: 'రోడ్డుకి అడ్డంగా చెట్టు పడింది. Tap చేసి తీసేయండి.',
+    tutRelief: 'Collectorate నుంచి ఆకలిగా ఉన్న shelters కి routes గీయండి.',
+    pickVillage: 'Route ఒక ఊరి నుంచి మొదలవ్వాలి.',
+    noBus: 'Bus ఖాళీగా లేదు. ఒకటి పని పూర్తి చేసే దాకా ఆగండి.',
+    badRoute: 'Route పొడి నేల మీదుగా, ఊరి నుంచి shelter దాకా ఉండాలి.',
+    routeOk: '{s} కి route set అయింది.',
+    routeBroken: '{v} నుంచి రోడ్డును నీరు తెంపేసింది. కొత్త route గీయండి.',
+    treeBlock: '{v} route కి చెట్టు అడ్డంగా ఉంది.',
+    full: '{s} నిండిపోయింది. మిగతావాళ్ళని వేరే చోటికి పంపండి.',
+    stranded: 'అందరూ బయటపడకముందే {v} మునిగింది. Rescue పడవలు వాళ్ళను బయటకు తెస్తాయి.',
+    emptied: '{v} ఖాళీ. అందరూ బయటపడ్డారు.',
+    boatBack: 'పడవ ఇంటికి వస్తోంది.',
+    boatsLeft: 'సముద్రంలో పడవలు: {n}',
+    boatLate: '{n} పడవలు దూరపు హార్బర్ లో తుఫానును దాటాయి. వాళ్ళ కుటుంబాలకు ఆ రాత్రి చాలా పొడవుగా గడిచింది.',
+    reliefDone: '{s} కి ఆహారం చేరింది.',
+    quizBtn: 'Control room quiz', quizWait: 'Quiz charge అవుతోంది', quizHead: 'Control room quiz',
+    powerPick: 'కరెక్ట్! ఒక reward ఎంచుకోండి.', powerBus: 'ఇంకొక bus', powerTide: 'అలను 10 s ఆపండి', powerTree: 'చెట్లన్నీ క్లియర్',
+    quizNo: 'ఈసారి reward లేదు. Quiz మళ్ళీ charge అవుతుంది.',
+    tideHeld: 'అల 10 సెకన్లు ఆగింది.',
+    pinCrisis: 'అత్యవసర call: తెరవండి',
+    crisisLate: 'సమయానికి ఎవరూ call కి జవాబు ఇవ్వలేదు.',
+    packTitle: 'Go-bag సర్దండి', packBody: 'Shelter గుమ్మం దగ్గర ఒక కుటుంబం ఏం తేవాలని అడుగుతోంది. ప్రతి వస్తువుకు Pack లేదా Leave tap చేయండి.', pack: 'Pack', leave: 'Leave',
+    packDone: 'చక్కటి bag. కుటుంబం హాయిగా కూర్చుంది.', packFail: 'కొన్ని వింత ఎంపికలు. Shelter warden సర్దుబాటు చేశారు.',
+    genTitle: 'లైట్లు వెలగనివ్వండి', genBody: 'Shelter generator దగ్గుతోంది. ముల్లు green band లో ఉన్నప్పుడు Pull tap చేయండి.', genPull: 'Pull', genDone: 'లైట్లు వెలిగాయి. ఎవరో అంత్యాక్షరి మొదలుపెట్టారు.', genFail: 'కాసేపు ఆగి spare తో పట్టుకుంది. మసకగా ఉంది కానీ పనిచేస్తోంది.',
+    pressName: 'నీలతీరం Live', pressSub: 'సాయంత్రం press briefing', pressQ: 'Press నుంచి ప్రశ్న', pressStats: '{s} మంది సురక్షితం · {b} పడవలు ఇంటికి · {t} చెట్లు క్లియర్',
+    pressGood: 'ప్రశాంతంగా జవాబిచ్చారు. నమ్మకం పెరిగింది.', pressBad: 'ఆ ప్రశ్నకు తడబడ్డారు. Anchor కనుబొమ్మ ఎత్తారు.',
+    adText: 'తుఫాను లేకుండా APPSC Group 1 కి ఇలాంటి practice కావాలా?', adCta: 'మొదలైనప్పుడు చెప్పండి',
+    nextDay: 'తర్వాత రోజు', toFinal: 'వారం ఎలా గడిచిందో చూడండి',
+    endKicker: 'తుఫాను దాటిపోయింది', shareLine: 'నేను Cyclone Command ఆడాను: grade {g}, {s} మంది సురక్షితం, {m} quiz జవాబులు కరెక్ట్. మీరు దాటగలరా?',
+    g_Ap: 'తీర రక్షకులు', g_A: 'నిలకడైన చేయి', g_B: 'బాగానే నడిపారు', g_C: 'తడిసినా పర్లేదు', g_D: 'నేర్చుకున్న పాఠాలు',
+    wonLine: 'ప్రతి shelter వెలుగుతూనే ఉంది, తీరం మిమ్మల్ని నమ్మింది.', lostLine: 'కష్టమైన వారం. తర్వాతి తుఫానుకు మీరు ఇంకా సిద్ధంగా ఉంటారు.',
+    st_safe: 'సురక్షితం', st_trust: 'నమ్మకం', st_pts: 'Points', st_quiz: 'Quiz కరెక్ట్', st_boats: 'ఇంటికి పడవలు', st_trees: 'క్లియర్ చేసిన చెట్లు',
+    voteThanks: 'Noted. {r} పై ఆసక్తిని లెక్కిస్తాం.',
+    hq: 'Collectorate', sea: 'బంగాళాఖాతం', storm: 'BOB 07',
+    v_gav: 'గవ్వలపేట', v_isu: 'ఇసుకదిబ్బ', v_roy: 'రొయ్యలరేవు', v_val: 'వలలపాలెం', v_pad: 'పడవలపేట', v_thu: 'తుమ్మెదపాలెం',
+    s_school: 'జిల్లా పరిషత్ school', s_shel: 'Cyclone shelter', s_hall: 'కళ్యాణ మండపం', s_coll: 'Degree college',
+    lbl_village: '{v}: {n} మంది', lbl_shelter: '{s}: {c} లో {n}', lbl_boat: 'సముద్రంలో పడవ', lbl_tree: 'పడిపోయిన చెట్టు', lbl_hq: 'Collectorate: relief depot'
+  }
+};
+
+/* ===== Recall pool (every fact listed in SOURCES.md) ===== */
+/* R(id, level, source, q_en, q_te, answers_en (correct first), answers_te|null, fact_en, fact_te) */
+function R(id, lv, s, qe, qt, ae, at, fe, ft) { return { id, lv, s, q: { en: qe, te: qt }, a: ae.map((x, i) => ({ en: x, te: at ? at[i] : x })), f: { en: fe, te: ft } }; }
+const W = 'Wikipedia: ';
+const S_AP = W + 'Andhra Pradesh', S_HUD = W + 'Cyclone Hudhud', S_NAME = W + 'Tropical cyclone naming', S_SAT = W + 'Satavahana dynasty', S_NGK = W + 'Nagarjunakonda',
+  S_KDR = W + 'Krishnadevaraya', S_KUC = W + 'Kuchipudi', S_KAL = W + 'Kalamkari', S_KON = W + 'Kondapalli toys', S_ARA = W + 'Araku Valley', S_GOD = W + 'Godavari River',
+  S_KOL = W + 'Kolleru Lake', S_PUL = W + 'Pulicat Lake', S_WARN = W + 'Tropical cyclone warnings and watches', S_TC = W + 'Tropical cyclone', S_NDRF = W + 'National Disaster Response Force',
+  S_VPT = W + 'Visakhapatnam Port', S_SHAR = W + 'Satish Dhawan Space Centre', S_TTD = W + 'Tirumala Venkateswara Temple', S_SRI = W + 'Srisailam Dam', S_ALL = W + 'Alluri Sitarama Raju',
+  S_TEL = W + 'Telugu language', S_AQU = W + 'Aquaculture in India', S_AMS = W + 'Amaravati Stupa', S_DOS = 'Nagaland SDMA: Do\'s and don\'ts during cyclone', S_PSC = 'APPSC: About us',
+  S_DM = W + 'Disaster Management Act, 2005', S_FR = W + 'Fundamental rights in India', S_PR = W + 'Panchayati raj in India', S_316 = 'UPSC: Article 316 of the Constitution';
+const RECALL = [
+  R('c1', 1, S_AP, 'Andhra Pradesh (with Hyderabad as capital) was formed on...', 'ఆంధ్రప్రదేశ్ (హైదరాబాద్ రాజధానిగా) ఏ రోజు ఏర్పడింది?', ['1 November 1956', '1 October 1953', '2 June 2014', '26 January 1950'], ['1 నవంబర్ 1956', '1 అక్టోబర్ 1953', '2 జూన్ 2014', '26 జనవరి 1950'], 'Andhra Pradesh was formed on 1 November 1956, with Hyderabad as its capital.', 'ఆంధ్రప్రదేశ్ 1 నవంబర్ 1956 న హైదరాబాద్ రాజధానిగా ఏర్పడింది.'),
+  R('c2', 2, S_AP, 'Andhra State, carved out of Madras State in 1953, had its capital at...', '1953 లో మద్రాస్ రాష్ట్రం నుంచి ఏర్పడిన ఆంధ్ర రాష్ట్రం రాజధాని?', ['Kurnool', 'Visakhapatnam', 'Guntur', 'Nellore'], ['కర్నూలు', 'విశాఖపట్నం', 'గుంటూరు', 'నెల్లూరు'], 'Andhra State was formed on 1 October 1953 with Kurnool as its capital.', 'ఆంధ్ర రాష్ట్రం 1 అక్టోబర్ 1953 న కర్నూలు రాజధానిగా ఏర్పడింది.'),
+  R('c3', 1, S_AP, 'How long is the coastline of Andhra Pradesh?', 'ఆంధ్రప్రదేశ్ తీరరేఖ పొడవు ఎంత?', ['About 974 km', 'About 450 km', 'About 1,600 km', 'About 2,500 km'], ['సుమారు 974 km', 'సుమారు 450 km', 'సుమారు 1,600 km', 'సుమారు 2,500 km'], 'Andhra Pradesh has about 974 km of coast, the second longest of any Indian state.', 'ఆంధ్రప్రదేశ్ తీరం సుమారు 974 km, దేశంలో రెండవ పొడవైనది.'),
+  R('c4', 1, S_AP, 'What is the state animal of Andhra Pradesh?', 'ఆంధ్రప్రదేశ్ రాష్ట్ర జంతువు ఏది?', ['Blackbuck', 'Spotted deer', 'Tiger', 'Elephant'], ['కృష్ణ జింక', 'మచ్చల జింక', 'పులి', 'ఏనుగు'], 'The blackbuck is the state animal of Andhra Pradesh.', 'కృష్ణ జింక ఆంధ్రప్రదేశ్ రాష్ట్ర జంతువు.'),
+  R('c5', 2, S_AP, 'What is the state bird of Andhra Pradesh?', 'ఆంధ్రప్రదేశ్ రాష్ట్ర పక్షి ఏది?', ['Rose-ringed parakeet', 'Indian roller', 'Peacock', 'Grey pelican'], ['రామచిలుక', 'పాలపిట్ట', 'నెమలి', 'బూడిద రంగు గూడబాతు'], 'The rose-ringed parakeet is the state bird; the neem is the state tree and jasmine the state flower.', 'రామచిలుక రాష్ట్ర పక్షి; వేప రాష్ట్ర వృక్షం, మల్లె రాష్ట్ర పుష్పం.'),
+  R('c6', 3, S_AP, 'The highest peak in Andhra Pradesh is...', 'ఆంధ్రప్రదేశ్ లో ఎత్తైన శిఖరం?', ['Arma Konda', 'Doli Gutta', 'Mahendragiri', 'Talakona'], ['అరమకొండ', 'దోలి గుట్ట', 'మహేంద్రగిరి', 'తలకోన'], 'Arma Konda, about 1,680 m, is the highest peak in Andhra Pradesh.', 'అరమకొండ, సుమారు 1,680 m, రాష్ట్రంలో ఎత్తైన శిఖరం.'),
+  R('c7', 1, S_AP, 'The largest city of Andhra Pradesh is...', 'ఆంధ్రప్రదేశ్ లో అతి పెద్ద నగరం?', ['Visakhapatnam', 'Vijayawada', 'Tirupati', 'Kurnool'], ['విశాఖపట్నం', 'విజయవాడ', 'తిరుపతి', 'కర్నూలు'], 'Visakhapatnam is the largest city in Andhra Pradesh.', 'విశాఖపట్నం రాష్ట్రంలో అతి పెద్ద నగరం.'),
+  R('c8', 2, S_AP, 'How many seats does the Andhra Pradesh Legislative Assembly have?', 'ఆంధ్రప్రదేశ్ శాసనసభలో ఎన్ని స్థానాలు?', ['175', '119', '294', '234'], null, 'The Andhra Pradesh Legislative Assembly has 175 seats, and the Legislative Council has 58.', 'శాసనసభలో 175 స్థానాలు, శాసనమండలిలో 58.'),
+  R('c9', 3, S_AP, 'By area, Andhra Pradesh ranks among Indian states as...', 'విస్తీర్ణంలో ఆంధ్రప్రదేశ్ స్థానం?', ['7th', '3rd', '11th', '15th'], null, 'Andhra Pradesh is the 7th-largest Indian state by area.', 'విస్తీర్ణంలో ఆంధ్రప్రదేశ్ 7వ పెద్ద రాష్ట్రం.'),
+  R('c10', 2, S_AP, 'Besides Telugu, which language is an additional official language of Andhra Pradesh?', 'తెలుగుతో పాటు ఆంధ్రప్రదేశ్ అదనపు అధికార భాష?', ['Urdu', 'Tamil', 'Odia', 'Kannada'], ['ఉర్దూ', 'తమిళం', 'ఒడియా', 'కన్నడ'], 'Telugu is the official language of Andhra Pradesh, and Urdu is an additional official language.', 'తెలుగు అధికార భాష, ఉర్దూ అదనపు అధికార భాష.'),
+  R('c11', 1, S_HUD, 'Cyclone Hudhud made landfall in October 2014 near...', 'అక్టోబర్ 2014 లో హుద్ హుద్ తుఫాను ఎక్కడ తీరం దాటింది?', ['Visakhapatnam', 'Chennai', 'Puri', 'Machilipatnam'], ['విశాఖపట్నం', 'చెన్నై', 'పూరి', 'మచిలీపట్నం'], 'Cyclone Hudhud crossed the coast at Visakhapatnam on 12 October 2014.', 'హుద్ హుద్ 12 అక్టోబర్ 2014 న విశాఖపట్నం దగ్గర తీరం దాటింది.'),
+  R('c12', 2, S_HUD, '"Hudhud" is the Arabic name of a bird. Which one?', '"హుద్ హుద్" అరబిక్ లో ఏ పక్షి పేరు?', ['Hoopoe', 'Pelican', 'Flamingo', 'Kingfisher'], ['హుప్పో (కుకుడుగువ్వ)', 'గూడబాతు', 'ఫ్లెమింగో', 'లకుముకి'], 'Oman contributed the name Hudhud, the Arabic word for the hoopoe.', 'హుద్ హుద్ పేరు Oman ఇచ్చింది; అది హుప్పో పక్షి అరబిక్ పేరు.'),
+  R('c13', 2, S_NAME, 'Who names cyclones over the Bay of Bengal and Arabian Sea?', 'బంగాళాఖాతం, అరేబియా సముద్రం తుఫానులకు పేర్లు ఎవరు పెడతారు?', ['IMD, as the regional centre (RSMC New Delhi)', 'NASA', 'The Indian Navy', 'Each state government'], ['IMD, regional centre (RSMC New Delhi) గా', 'NASA', 'భారత నౌకాదళం', 'ప్రతి రాష్ట్ర ప్రభుత్వం'], 'The India Meteorological Department, as RSMC New Delhi, names these storms from a shared list.', 'IMD, RSMC New Delhi గా, ఒక ఉమ్మడి list నుంచి పేర్లు పెడుతుంది.'),
+  R('c14', 3, S_NAME, 'How many countries contribute names to the North Indian Ocean cyclone list?', 'ఉత్తర హిందూ మహాసముద్రం తుఫాను పేర్ల list కి ఎన్ని దేశాలు పేర్లు ఇస్తాయి?', ['13', '8', '22', '5'], null, 'Thirteen countries, including India, Bangladesh, Oman and Sri Lanka, contribute names.', 'భారత్, బంగ్లాదేశ్, Oman, శ్రీలంక సహా 13 దేశాలు పేర్లు ఇస్తాయి.'),
+  R('c15', 1, S_WARN, 'In IMD\'s staged warnings, the first stage, about 72 hours ahead, is called...', 'IMD హెచ్చరికల్లో సుమారు 72 గంటల ముందు మొదటి దశ పేరు?', ['Cyclone watch', 'Cyclone warning', 'Landfall outlook', 'All clear'], ['Cyclone watch', 'Cyclone warning', 'Landfall outlook', 'All clear'], 'IMD issues a cyclone watch about 72 hours ahead, an alert at 48, a warning at 24 and a landfall outlook at 12.', 'IMD 72 గంటల ముందు watch, 48 కి alert, 24 కి warning, 12 కి landfall outlook ఇస్తుంది.'),
+  R('c16', 2, S_WARN, 'About how many hours before bad weather does IMD issue a "cyclone warning"?', 'IMD "cyclone warning" చెడు వాతావరణానికి ఎన్ని గంటల ముందు ఇస్తుంది?', ['24 hours', '72 hours', '96 hours', '6 hours'], ['24 గంటలు', '72 గంటలు', '96 గంటలు', '6 గంటలు'], 'The cyclone warning comes about 24 hours ahead, and the landfall point is discussed then.', 'Cyclone warning సుమారు 24 గంటల ముందు వస్తుంది; అప్పుడే తీరం దాటే చోటు చెబుతారు.'),
+  R('c17', 1, S_TC, 'In the northern hemisphere, a cyclone\'s winds spin...', 'ఉత్తర అర్ధగోళంలో తుఫాను గాలులు ఏ దిశలో తిరుగుతాయి?', ['Counterclockwise', 'Clockwise', 'Straight in a line', 'Randomly'], ['అపసవ్య దిశ (counterclockwise)', 'సవ్య దిశ (clockwise)', 'సరళ రేఖలో', 'ఎలాగైనా'], 'Surface winds in a northern-hemisphere cyclone spin counterclockwise.', 'ఉత్తర అర్ధగోళంలో తుఫాను గాలులు అపసవ్య దిశలో తిరుగుతాయి.'),
+  R('c18', 1, S_TC, 'The calm centre of a cyclone is called the...', 'తుఫాను మధ్యలో ప్రశాంతమైన భాగాన్ని ఏమంటారు?', ['Eye', 'Wall', 'Tail', 'Front'], ['కన్ను (eye)', 'గోడ', 'తోక', 'ముందు భాగం'], 'The eye at the centre is usually calm, though the sea around it can be very rough.', 'మధ్యలోని కన్ను సాధారణంగా ప్రశాంతంగా ఉంటుంది, చుట్టూ సముద్రం కల్లోలంగా ఉండొచ్చు.'),
+  R('c19', 2, S_TC, 'A storm surge is...', 'Storm surge అంటే?', ['A rise in sea level pushed by the storm', 'A sudden drop in wind', 'Heavy hail', 'A river drying up'], ['తుఫాను నెట్టే సముద్ర మట్టం పెరుగుదల', 'గాలి హఠాత్తుగా తగ్గడం', 'భారీ వడగళ్ళు', 'నది ఎండిపోవడం'], 'A storm surge is a rise in sea level caused by the storm, often its most dangerous part at landfall.', 'Storm surge అంటే తుఫాను వల్ల సముద్ర మట్టం పెరగడం; తీరం దాటేటప్పుడు ఇదే ఎక్కువ ప్రమాదం.'),
+  R('c20', 2, S_TC, 'Why does a cyclone weaken after crossing the coast?', 'తీరం దాటాక తుఫాను ఎందుకు బలహీనపడుతుంది?', ['It loses its warm, moist ocean supply', 'Mountains freeze it', 'The moon pulls it back', 'It runs out of rotation'], ['వెచ్చని తేమ సముద్ర గాలి అందదు', 'కొండలు దాన్ని గడ్డకట్టిస్తాయి', 'చంద్రుడు వెనక్కి లాగుతాడు', 'తిరగడం ఆగిపోతుంది'], 'Over land a cyclone is cut off from warm, moist ocean air, and friction weakens it further.', 'నేల మీద వెచ్చని తేమ గాలి అందదు, ఘర్షణ కూడా బలహీనపరుస్తుంది.'),
+  R('c21', 1, S_NDRF, 'The NDRF works under which ministry?', 'NDRF ఏ మంత్రిత్వ శాఖ కింద పనిచేస్తుంది?', ['Home Affairs', 'Defence', 'Earth Sciences', 'Rural Development'], ['హోం వ్యవహారాలు', 'రక్షణ', 'భూ శాస్త్రాలు', 'గ్రామీణాభివృద్ధి'], 'The National Disaster Response Force works under the Ministry of Home Affairs.', 'NDRF హోం మంత్రిత్వ శాఖ కింద పనిచేస్తుంది.'),
+  R('c22', 2, S_NDRF, 'The NDRF was set up under which law?', 'NDRF ఏ చట్టం కింద ఏర్పడింది?', ['Disaster Management Act, 2005', 'Police Act, 1861', 'Coast Guard Act, 1978', 'Epidemic Diseases Act, 1897'], null, 'The NDRF was constituted under the Disaster Management Act, 2005.', 'NDRF ని Disaster Management Act, 2005 కింద ఏర్పాటు చేశారు.'),
+  R('c23', 3, S_NDRF, 'Which NDRF battalion is based in Andhra Pradesh, and where?', 'ఆంధ్రప్రదేశ్ లో ఏ NDRF battalion, ఎక్కడ ఉంది?', ['10th Battalion, Vijayawada', '5th Battalion, Pune', '2nd Battalion, Kolkata', '8th Battalion, Ghaziabad'], ['10వ battalion, విజయవాడ', '5వ battalion, పుణె', '2వ battalion, కోల్‌కతా', '8వ battalion, ఘజియాబాద్'], 'The 10th Battalion of the NDRF is based at Vijayawada.', 'NDRF 10వ battalion విజయవాడలో ఉంది.'),
+  R('c24', 1, S_DM, 'Who chairs a State Disaster Management Authority?', 'State Disaster Management Authority కి అధ్యక్షులు ఎవరు?', ['The Chief Minister', 'The Governor', 'The Chief Justice', 'The Collector'], ['ముఖ్యమంత్రి', 'గవర్నర్', 'ప్రధాన న్యాయమూర్తి', 'Collector'], 'Under the Disaster Management Act, 2005, the Chief Minister chairs the State Authority.', 'Disaster Management Act, 2005 ప్రకారం ముఖ్యమంత్రి State Authority కి అధ్యక్షులు.'),
+  R('c25', 2, S_DM, 'A District Disaster Management Authority is chaired by...', 'District Disaster Management Authority కి అధ్యక్షులు?', ['The Collector', 'The MLA', 'The SP', 'The Zilla Parishad chair'], ['Collector', 'MLA', 'SP', 'జిల్లా పరిషత్ chairperson'], 'The District Collector chairs the District Authority (Section 25 of the Act).', 'జిల్లా Collector జిల్లా Authority కి అధ్యక్షులు (Act లోని Section 25).'),
+  R('c26', 1, S_DOS, 'Before a cyclone, where should important papers go?', 'తుఫానుకు ముందు ముఖ్యమైన కాగితాలు ఎక్కడ ఉంచాలి?', ['In a waterproof emergency kit', 'On the roof', 'In the fridge', 'With the boat'], ['నీరు చొరని emergency kit లో', 'పైకప్పు మీద', 'Fridge లో', 'పడవలో'], 'Cyclone guidance says to keep important papers in an emergency kit and food and clothes in waterproof bags.', 'ముఖ్యమైన కాగితాలు emergency kit లో, ఆహారం, బట్టలు నీరు చొరని సంచుల్లో ఉంచాలని సూచన.'),
+  R('c27', 1, S_DOS, 'During a cyclone, what should you do with the electrical mains?', 'తుఫాను సమయంలో current mains ని ఏం చేయాలి?', ['Switch them off', 'Keep every light on', 'Touch fallen wires to test them', 'Move them outdoors'], ['Off చేయాలి', 'అన్ని లైట్లు on లో ఉంచాలి', 'పడిన తీగలను తాకి చూడాలి', 'బయట పెట్టాలి'], 'Guidance says to switch off appliances and the mains, and never touch loose or fallen wires.', 'Appliances, mains off చేయాలి; వదులుగా ఉన్న లేదా పడిన తీగలను తాకకూడదు.'),
+  R('c28', 1, S_DOS, 'If officials ask you to evacuate during a cyclone, you should...', 'తుఫానులో అధికారులు ఖాళీ చేయమంటే?', ['Go to the shelter at once', 'Wait to see the waves', 'Go to the beach to check', 'Stay home with the doors open'], ['వెంటనే shelter కి వెళ్ళాలి', 'అలలను చూసి నిర్ణయించాలి', 'బీచ్ కి వెళ్ళి చూడాలి', 'తలుపులు తెరిచి ఇంట్లోనే ఉండాలి'], 'Guidance says to follow evacuation orders and go to the cyclone shelter right away.', 'ఖాళీ చేయమంటే వెంటనే cyclone shelter కి వెళ్ళాలని సూచన.'),
+  R('c29', 1, S_SAT, 'Which dynasty built the Buddhist stupa at Amaravati?', 'అమరావతి బౌద్ధ స్తూపాన్ని ఏ వంశం నిర్మించింది?', ['Satavahanas', 'Kakatiyas', 'Cholas', 'Qutb Shahis'], ['శాతవాహనులు', 'కాకతీయులు', 'చోళులు', 'కుతుబ్ షాహీలు'], 'The Satavahanas built the Buddhist stupa at Amaravati.', 'అమరావతి బౌద్ధ స్తూపాన్ని శాతవాహనులు నిర్మించారు.'),
+  R('c30', 2, S_SAT, 'The Satavahanas were among the first Indian rulers to put what on their coins?', 'శాతవాహనులు నాణేలపై మొదటిసారి ఏం ముద్రించారు?', ['Their own portraits', 'Ships only', 'Arabic text', 'Paper notes'], ['తమ సొంత చిత్రాలు', 'ఓడలు మాత్రమే', 'అరబిక్ అక్షరాలు', 'కాగితపు నోట్లు'], 'The Satavahanas were among the first Indian rulers to issue coins with their own portraits.', 'తమ చిత్రాలతో నాణేలు వేసిన తొలి భారతీయ రాజుల్లో శాతవాహనులు ఉన్నారు.'),
+  R('c31', 2, S_SAT, 'Which language did the Satavahanas use in most inscriptions?', 'శాతవాహనులు శాసనాల్లో ఎక్కువగా ఏ భాష వాడారు?', ['Prakrit', 'Persian', 'Tamil', 'Greek'], ['ప్రాకృతం', 'పర్షియన్', 'తమిళం', 'గ్రీకు'], 'Prakrit was the Satavahana court language and the language of most of their inscriptions.', 'శాతవాహనుల ఆస్థాన భాష, శాసనాల భాష ప్రాకృతం.'),
+  R('c32', 3, S_SAT, 'Who is regarded as the greatest Satavahana ruler?', 'శాతవాహనుల్లో గొప్ప రాజుగా ఎవరిని భావిస్తారు?', ['Gautamiputra Satakarni', 'Simuka', 'Krishnadevaraya', 'Rudra Deva'], ['గౌతమీపుత్ర శాతకర్ణి', 'సిముకుడు', 'శ్రీకృష్ణదేవరాయలు', 'రుద్రదేవుడు'], 'Gautamiputra Satakarni is regarded as the greatest Satavahana ruler; Simuka is named as the first king.', 'గౌతమీపుత్ర శాతకర్ణిని గొప్ప రాజుగా భావిస్తారు; సిముకుడు మొదటి రాజు.'),
+  R('c33', 2, S_NGK, 'Nagarjunakonda was the capital, Vijayapuri, of which dynasty?', 'నాగార్జునకొండ (విజయపురి) ఏ వంశం రాజధాని?', ['Ikshvakus', 'Pallavas', 'Satavahanas', 'Reddis'], ['ఇక్ష్వాకులు', 'పల్లవులు', 'శాతవాహనులు', 'రెడ్డి రాజులు'], 'The Ikshvakus made Nagarjunakonda their capital, Vijayapuri, in the early 3rd century CE.', '3వ శతాబ్దం మొదట్లో ఇక్ష్వాకులు నాగార్జునకొండను విజయపురి రాజధానిగా చేసుకున్నారు.'),
+  R('c34', 3, S_NGK, 'What happened to Nagarjunakonda\'s relics when the Nagarjuna Sagar dam was built?', 'నాగార్జున సాగర్ డ్యామ్ కట్టినప్పుడు నాగార్జునకొండ అవశేషాలు ఏమయ్యాయి?', ['Moved to a hill that became an island museum', 'Shipped to Delhi', 'Left underwater', 'Sold abroad'], ['ఒక కొండపైకి మార్చారు, అది ద్వీప museum అయింది', 'ఢిల్లీకి పంపారు', 'నీళ్ళలోనే వదిలేశారు', 'విదేశాలకు అమ్మారు'], 'The relics were moved to higher ground that became an island with a museum when the reservoir filled.', 'Reservoir నిండినప్పుడు అవశేషాలను ఎత్తైన చోటికి మార్చారు, అది museum ఉన్న ద్వీపం అయింది.'),
+  R('c35', 1, S_KDR, 'Krishnadevaraya ruled which empire?', 'శ్రీకృష్ణదేవరాయలు ఏ సామ్రాజ్యాన్ని పాలించారు?', ['Vijayanagara', 'Kakatiya', 'Mughal', 'Chalukya'], ['విజయనగర', 'కాకతీయ', 'మొఘల్', 'చాళుక్య'], 'Krishnadevaraya ruled the Vijayanagara Empire from 1509 to 1529.', 'శ్రీకృష్ణదేవరాయలు 1509 నుంచి 1529 వరకు విజయనగర సామ్రాజ్యాన్ని పాలించారు.'),
+  R('c36', 2, S_KDR, 'Which Telugu work did Krishnadevaraya compose?', 'శ్రీకృష్ణదేవరాయలు రాసిన తెలుగు కావ్యం?', ['Amuktamalyada', 'Andhra Mahabharatam', 'Manucharitra', 'Basava Puranam'], ['ఆముక్తమాల్యద', 'ఆంధ్ర మహాభారతం', 'మనుచరిత్ర', 'బసవ పురాణం'], 'Krishnadevaraya wrote the Telugu poem Amuktamalyada and was called Andhra Bhoja.', 'శ్రీకృష్ణదేవరాయలు ఆముక్తమాల్యద రాశారు; ఆయన్ని ఆంధ్ర భోజుడు అన్నారు.'),
+  R('c37', 2, S_KDR, 'The Ashtadiggajas were...', 'అష్టదిగ్గజాలు అంటే?', ['Eight Telugu poets at Krishnadevaraya\'s court', 'Eight war elephants', 'Eight ports', 'Eight temple towers'], ['శ్రీకృష్ణదేవరాయల ఆస్థానంలో ఎనిమిది తెలుగు కవులు', 'ఎనిమిది యుద్ధ ఏనుగులు', 'ఎనిమిది ఓడరేవులు', 'ఎనిమిది గోపురాలు'], 'The Ashtadiggajas were eight celebrated Telugu poets at Krishnadevaraya\'s court.', 'అష్టదిగ్గజాలు శ్రీకృష్ణదేవరాయల ఆస్థానంలోని ఎనిమిది ప్రసిద్ధ తెలుగు కవులు.'),
+  R('c38', 1, S_KUC, 'Kuchipudi dance takes its name from a village in which district?', 'కూచిపూడి నృత్యానికి పేరు వచ్చిన గ్రామం ఏ జిల్లాలో?', ['Krishna', 'Srikakulam', 'Kurnool', 'Chittoor'], ['కృష్ణా', 'శ్రీకాకుళం', 'కర్నూలు', 'చిత్తూరు'], 'Kuchipudi is named after Kuchipudi village in Krishna district.', 'కూచిపూడి నృత్యానికి కృష్ణా జిల్లాలోని కూచిపూడి గ్రామం పేరు.'),
+  R('c39', 3, S_KUC, 'Who is credited with shaping the modern form of Kuchipudi?', 'ఆధునిక కూచిపూడికి రూపం ఇచ్చింది ఎవరని అంటారు?', ['Siddhendra Yogi', 'Nannaya', 'Tyagaraja', 'Annamacharya'], ['సిద్ధేంద్ర యోగి', 'నన్నయ', 'త్యాగరాజు', 'అన్నమాచార్యులు'], 'Siddhendra Yogi, in the 17th century, is credited with systematising modern Kuchipudi.', '17వ శతాబ్దంలో సిద్ధేంద్ర యోగి ఆధునిక కూచిపూడికి రూపం ఇచ్చారని అంటారు.'),
+  R('c40', 2, S_KAL, 'Kalamkari\'s two main styles are named after which two towns?', 'కలంకారీ రెండు ముఖ్య శైలుల పేర్లు ఏ ఊళ్ళవి?', ['Srikalahasti and Machilipatnam', 'Kondapalli and Etikoppaka', 'Tirupati and Kurnool', 'Araku and Paderu'], ['శ్రీకాళహస్తి, మచిలీపట్నం', 'కొండపల్లి, ఏటికొప్పాక', 'తిరుపతి, కర్నూలు', 'అరకు, పాడేరు'], 'Srikalahasti Kalamkari is drawn freehand with a pen; Machilipatnam Kalamkari is block-printed.', 'శ్రీకాళహస్తి కలంకారీ కలంతో గీస్తారు; మచిలీపట్నం కలంకారీ block printing.'),
+  R('c41', 1, S_KAL, 'In "Kalamkari", what does "kalam" mean?', '"కలంకారీ" లో "కలం" అంటే?', ['Pen', 'Cloth', 'Colour', 'Temple'], ['కలం (pen)', 'బట్ట', 'రంగు', 'గుడి'], 'Kalamkari joins "kalam", pen, and "kari", craftwork, and it uses natural dyes.', 'కలం అంటే pen, కారీ అంటే పనితనం; సహజ రంగులు వాడతారు.'),
+  R('c42', 2, S_KON, 'Kondapalli toys are carved from which soft wood?', 'కొండపల్లి బొమ్మలు ఏ మెత్తని చెక్కతో చేస్తారు?', ['Tella Poniki', 'Teak', 'Rosewood', 'Bamboo'], ['తెల్ల పొనికి', 'టేకు', 'రోజ్‌వుడ్', 'వెదురు'], 'Kondapalli toys are made from Tella Poniki, a soft wood from the nearby Kondapalli hills.', 'కొండపల్లి బొమ్మలను దగ్గర్లోని కొండల తెల్ల పొనికి చెక్కతో చేస్తారు.'),
+  R('c43', 1, S_ARA, 'Araku Valley lies in which mountain range?', 'అరకు లోయ ఏ పర్వత శ్రేణిలో ఉంది?', ['Eastern Ghats', 'Western Ghats', 'Vindhyas', 'Aravallis'], ['తూర్పు కనుమలు', 'పశ్చిమ కనుమలు', 'వింధ్య', 'ఆరావళి'], 'Araku Valley is a hill station in the Eastern Ghats, in Alluri Sitharama Raju district.', 'అరకు లోయ అల్లూరి సీతారామరాజు జిల్లాలో, తూర్పు కనుమల్లో ఉంది.'),
+  R('c44', 1, S_GOD, 'At Rajamahendravaram, the Godavari splits into which two main branches?', 'రాజమహేంద్రవరం దగ్గర గోదావరి ఏ రెండు ముఖ్య పాయలుగా చీలుతుంది?', ['Gautami and Vasishta', 'Krishna and Tungabhadra', 'Penna and Swarnamukhi', 'Vamsadhara and Nagavali'], ['గౌతమి, వశిష్ఠ', 'కృష్ణ, తుంగభద్ర', 'పెన్నా, స్వర్ణముఖి', 'వంశధార, నాగావళి'], 'At Rajamahendravaram the Godavari divides into the Gautami and Vasishta branches.', 'రాజమహేంద్రవరం దగ్గర గోదావరి గౌతమి, వశిష్ఠ పాయలుగా చీలుతుంది.'),
+  R('c45', 2, S_GOD, 'The Godavari delta between its branches is known as...', 'గోదావరి పాయల మధ్య డెల్టాను ఏమంటారు?', ['Konaseema', 'Rayalaseema', 'Uddanam', 'Palnadu'], ['కోనసీమ', 'రాయలసీమ', 'ఉద్దానం', 'పల్నాడు'], 'The branches of the Godavari form the Konaseema delta, known as a rice granary.', 'గోదావరి పాయలు కోనసీమ డెల్టాను ఏర్పరుస్తాయి; దాన్ని వరి ధాన్యాగారం అంటారు.'),
+  R('c46', 3, S_GOD, 'The barrage at Dowleswaram on the Godavari is named after...', 'ధవళేశ్వరం దగ్గర గోదావరి barrage ఎవరి పేరు మీద?', ['Sir Arthur Cotton', 'K. L. Rao', 'M. Visvesvaraya', 'Lord Ripon'], ['సర్ ఆర్థర్ కాటన్', 'కె. ఎల్. రావు', 'ఎం. విశ్వేశ్వరయ్య', 'లార్డ్ రిప్పన్'], 'The Sir Arthur Cotton Barrage dates from 1852 and was rebuilt as a barrage-cum-road later.', 'సర్ ఆర్థర్ కాటన్ barrage 1852 నాటిది; తర్వాత barrage-cum-road గా మళ్ళీ కట్టారు.'),
+  R('c47', 1, S_KOL, 'Kolleru Lake lies between the deltas of which two rivers?', 'కొల్లేరు సరస్సు ఏ రెండు నదుల డెల్టాల మధ్య ఉంది?', ['Krishna and Godavari', 'Penna and Krishna', 'Godavari and Mahanadi', 'Vamsadhara and Godavari'], ['కృష్ణ, గోదావరి', 'పెన్నా, కృష్ణ', 'గోదావరి, మహానది', 'వంశధార, గోదావరి'], 'Kolleru Lake sits between the Krishna and Godavari deltas.', 'కొల్లేరు సరస్సు కృష్ణ, గోదావరి డెల్టాల మధ్య ఉంది.'),
+  R('c48', 2, S_KOL, 'Kolleru was declared a Ramsar wetland in...', 'కొల్లేరు Ramsar wetland గా ఎప్పుడు గుర్తింపు పొందింది?', ['2002', '1981', '2014', '1990'], null, 'Kolleru was designated a Ramsar wetland in 2002 and is home to grey pelicans.', 'కొల్లేరు 2002 లో Ramsar wetland అయింది; అక్కడ బూడిద గూడబాతులు ఉంటాయి.'),
+  R('c49', 2, S_PUL, 'Pulicat Lake is India\'s second-largest brackish lagoon. Which is the largest?', 'పులికాట్ దేశంలో రెండవ పెద్ద ఉప్పునీటి సరస్సు. మొదటిది?', ['Chilika', 'Vembanad', 'Kolleru', 'Sambhar'], ['చిలికా', 'వేంబనాడ్', 'కొల్లేరు', 'సాంభర్'], 'Pulicat is second only to Chilika among India\'s brackish lagoons, and most of it lies in Andhra Pradesh.', 'ఉప్పునీటి సరస్సుల్లో చిలికా తర్వాత పులికాట్; దానిలో ఎక్కువ భాగం ఆంధ్రప్రదేశ్ లో.'),
+  R('c50', 1, S_SHAR, 'The Satish Dhawan Space Centre is on which island?', 'సతీష్ ధావన్ అంతరిక్ష కేంద్రం ఏ ద్వీపంలో ఉంది?', ['Sriharikota', 'Diviseema', 'Rameswaram', 'Wheeler Island'], ['శ్రీహరికోట', 'దివిసీమ', 'రామేశ్వరం', 'వీలర్ ద్వీపం'], 'The Satish Dhawan Space Centre is on Sriharikota, the barrier island that separates Pulicat Lake from the sea.', 'సతీష్ ధావన్ కేంద్రం శ్రీహరికోటలో ఉంది; అదే పులికాట్ ను సముద్రం నుంచి వేరు చేసే ద్వీపం.'),
+  R('c51', 2, S_SHAR, 'The Sriharikota launch centre was renamed after Satish Dhawan in...', 'శ్రీహరికోట కేంద్రానికి సతీష్ ధావన్ పేరు ఎప్పుడు పెట్టారు?', ['2002', '1971', '1984', '2014'], null, 'The centre was renamed in 2002 after Satish Dhawan, a former ISRO chairman; its first launch was in 1971.', '2002 లో ISRO మాజీ chairman సతీష్ ధావన్ పేరు పెట్టారు; మొదటి launch 1971 లో.'),
+  R('c52', 1, S_VPT, 'Which headland shields Visakhapatnam harbour from cyclones?', 'విశాఖ హార్బర్ ను తుఫానుల నుంచి కాపాడే కొండ?', ['Dolphin\'s Nose', 'Kailasagiri', 'Simhachalam', 'Yarada Hill top only'], ['డాల్ఫిన్స్ నోస్', 'కైలాసగిరి', 'సింహాచలం', 'యారాడ కొండ శిఖరం మాత్రమే'], 'Dolphin\'s Nose, north of the entrance channel, shields Visakhapatnam harbour; the port opened in 1933.', 'ప్రవేశ కాలువకు ఉత్తరాన ఉన్న డాల్ఫిన్స్ నోస్ హార్బర్ ను కాపాడుతుంది; port 1933 లో మొదలైంది.'),
+  R('c53', 1, S_TTD, 'The Tirumala hills belong to which range?', 'తిరుమల కొండలు ఏ శ్రేణికి చెందినవి?', ['Seshachalam', 'Nallamala', 'Velikonda', 'Horsley'], ['శేషాచలం', 'నల్లమల', 'వెలికొండ', 'హార్స్‌లీ'], 'The Tirumala hills are part of the Seshachalam range and have seven peaks.', 'తిరుమల కొండలు శేషాచలం శ్రేణిలో ఉన్నాయి, వాటికి ఏడు శిఖరాలు.'),
+  R('c54', 2, S_SRI, 'The Srisailam dam stands on which river?', 'శ్రీశైలం డ్యామ్ ఏ నదిపై ఉంది?', ['Krishna', 'Godavari', 'Penna', 'Vamsadhara'], ['కృష్ణ', 'గోదావరి', 'పెన్నా', 'వంశధార'], 'The Srisailam dam is on the Krishna, in the Nallamala hills, and is used mainly for hydropower and irrigation.', 'శ్రీశైలం డ్యామ్ నల్లమల కొండల్లో కృష్ణా నదిపై ఉంది; ముఖ్యంగా జల విద్యుత్, సాగు కోసం.'),
+  R('c55', 2, S_ALL, 'Alluri Sitarama Raju led which uprising in 1922 to 1924?', 'అల్లూరి సీతారామరాజు 1922–24 లో ఏ తిరుగుబాటు నడిపారు?', ['The Rampa Rebellion', 'The Vellore Mutiny', 'The Paika Rebellion', 'The Moplah uprising'], ['రంప తిరుగుబాటు', 'వెల్లూరు తిరుగుబాటు', 'పైక తిరుగుబాటు', 'మోప్లా తిరుగుబాటు'], 'Alluri Sitarama Raju led the Rampa Rebellion against the Madras Forest Act, 1882; a district is named after him.', 'అల్లూరి సీతారామరాజు Madras Forest Act, 1882 కి వ్యతిరేకంగా రంప తిరుగుబాటు నడిపారు; ఆయన పేరుతో ఒక జిల్లా ఉంది.'),
+  R('c56', 1, S_TEL, 'Telugu was declared a classical language of India in...', 'తెలుగుకు ప్రాచీన భాష హోదా ఎప్పుడు వచ్చింది?', ['2008', '1956', '1999', '2014'], null, 'Telugu received classical language status from the Government of India in 2008.', '2008 లో భారత ప్రభుత్వం తెలుగుకు ప్రాచీన భాష హోదా ఇచ్చింది.'),
+  R('c57', 2, S_TEL, 'Who is called the Aadi Kavi, the first poet of Telugu?', 'తెలుగులో ఆదికవి ఎవరు?', ['Nannaya', 'Tikkana', 'Pothana', 'Vemana'], ['నన్నయ', 'తిక్కన', 'పోతన', 'వేమన'], 'Nannaya is regarded as the first Telugu poet, for his Andhra Mahabharatam.', 'ఆంధ్ర మహాభారతం వల్ల నన్నయను ఆదికవి అంటారు.'),
+  R('c58', 2, S_AQU, 'Which state leads India in farmed Pacific white shrimp?', 'Pacific white shrimp సాగులో దేశంలో ముందున్న రాష్ట్రం?', ['Andhra Pradesh', 'Kerala', 'Gujarat', 'West Bengal'], ['ఆంధ్రప్రదేశ్', 'కేరళ', 'గుజరాత్', 'పశ్చిమ బెంగాల్'], 'Andhra Pradesh produces the largest volume of farmed Pacific white shrimp (vannamei) in India.', 'Vannamei రొయ్యల సాగులో ఆంధ్రప్రదేశ్ దేశంలో ముందుంది.'),
+  R('c59', 3, S_AMS, 'Many Amaravati stupa sculptures are now in which two museums?', 'అమరావతి స్తూప శిల్పాలు ఎక్కువగా ఏ రెండు museums లో ఉన్నాయి?', ['Government Museum Chennai and the British Museum', 'Salar Jung and the Louvre', 'National Museum Delhi and the Met', 'Indian Museum Kolkata and Prado'], ['చెన్నై Government Museum, British Museum', 'సాలార్ జంగ్, Louvre', 'ఢిల్లీ National Museum, Met', 'కోల్‌కతా Indian Museum, Prado'], 'Major collections of Amaravati sculptures are in Chennai\'s Government Museum and the British Museum.', 'అమరావతి శిల్పాల పెద్ద సేకరణలు చెన్నై Government Museum, British Museum లో ఉన్నాయి.'),
+  R('c60', 1, S_PSC, 'State Public Service Commissions are set up under which Article?', 'రాష్ట్ర Public Service Commissions ఏ Article కింద ఏర్పడ్డాయి?', ['Article 315', 'Article 356', 'Article 21', 'Article 243'], null, 'Public Service Commissions are established under Article 315 of the Constitution.', 'Public Service Commissions రాజ్యాంగంలోని Article 315 కింద ఏర్పడ్డాయి.'),
+  R('c61', 2, S_316, 'Who appoints the members of a State Public Service Commission?', 'రాష్ట్ర PSC సభ్యులను ఎవరు నియమిస్తారు?', ['The Governor', 'The Chief Minister', 'The President', 'The High Court'], ['గవర్నర్', 'ముఖ్యమంత్రి', 'రాష్ట్రపతి', 'హైకోర్టు'], 'Under Article 316, the Governor appoints State PSC members, for six years or until age 62.', 'Article 316 ప్రకారం గవర్నర్ నియమిస్తారు; ఆరేళ్ళు లేదా 62 ఏళ్ళ వయసు వరకు.'),
+  R('c62', 1, S_FR, 'The right to life and personal liberty is in Article...', 'జీవించే హక్కు, వ్యక్తిగత స్వేచ్ఛ ఏ Article లో?', ['21', '32', '14', '370'], null, 'Article 21 protects life and personal liberty.', 'Article 21 జీవితాన్ని, వ్యక్తిగత స్వేచ్ఛను కాపాడుతుంది.'),
+  R('c63', 2, S_FR, 'Which Article lets you go straight to the Supreme Court to enforce fundamental rights?', 'ప్రాథమిక హక్కుల కోసం నేరుగా Supreme Court కి వెళ్ళే హక్కు ఏ Article?', ['32', '21', '51A', '226'], null, 'Article 32 gives the right to move the Supreme Court to enforce fundamental rights.', 'Article 32 ప్రాథమిక హక్కుల కోసం Supreme Court ని ఆశ్రయించే హక్కు ఇస్తుంది.'),
+  R('c64', 2, S_PR, 'Which amendment gave panchayats constitutional status?', 'పంచాయతీలకు రాజ్యాంగ హోదా ఇచ్చిన సవరణ?', ['73rd', '42nd', '86th', '101st'], null, 'The 73rd Amendment (1992) gave panchayats constitutional status in Part IX.', '73వ సవరణ (1992) పంచాయతీలకు Part IX లో రాజ్యాంగ హోదా ఇచ్చింది.')
+];
+
+/* ===== Crisis events: 9 per day ===== */
+/* E(id, day, node, title_en, title_te, body_en, body_te, options) ; O(label_en, label_te, result_en, result_te, {tr, p, bus, tide}) */
+function E(id, day, node, te, tt, be, bt, opts) { return { id, day, node, t: { en: te, te: tt }, b: { en: be, te: bt }, o: opts }; }
+function O(le, lt, re, rt, d) { return { l: { en: le, te: lt }, r: { en: re, te: rt }, d }; }
+const EVENTS = [
+  /* Day 1: watch */
+  E('w1', 1, 'gav', 'One last catch', 'ఇంకొక్క వేట', 'A skipper radios: the shoal is right there, one more hour?', 'ఒక skipper radio చేశాడు: చేపల గుంపు ఇక్కడే ఉంది, ఇంకో గంట?', [
+    O('Come home now, the catch will wait', 'ఇప్పుడే రా, చేపలు ఆగుతాయి', 'He grumbles, then turns for shore. His mother sends you a tiffin.', 'గొణుక్కుని తీరం వైపు తిరిగాడు. వాళ్ళమ్మ మీకు టిఫిన్ పంపింది.', { tr: 6, p: 20 }),
+    O('One hour, then straight back', 'ఒక గంట, తర్వాత నేరుగా', 'One hour becomes three. You spend them watching the radar.', 'ఒక గంట మూడు గంటలైంది. మీరు radar చూస్తూ గడిపారు.', { tr: -6, p: -10 })]),
+  E('w2', 1, 'hq', 'The forwarded message', 'Forward అయిన message', 'A message says the storm will hit "tomorrow at 3 sharp" and everyone should flee inland now. It is not from IMD.', 'తుఫాను "రేపు 3 గంటలకు కరెక్ట్" గా వస్తుందని, అందరూ ఇప్పుడే పారిపోవాలని ఒక message. అది IMD నుంచి కాదు.', [
+    O('Post the IMD bulletin and ask people to share only that', 'IMD bulletin పెట్టి అదే share చేయమనండి', 'The panic fades. The uncle who started it now forwards the bulletin.', 'భయం తగ్గింది. మొదలుపెట్టిన అంకుల్ ఇప్పుడు bulletin forward చేస్తున్నాడు.', { tr: 8, p: 25 }),
+    O('Ignore it, it will die down', 'పట్టించుకోవద్దు, అదే తగ్గుతుంది', 'It does not die down. The highway fills with scooters going nowhere.', 'తగ్గలేదు. Highway నిండా ఎక్కడికో వెళ్ళే scooters.', { tr: -8 })]),
+  E('w3', 1, 'isu', 'The salt pans', 'ఉప్పు మళ్ళు', 'Salt workers want two more days to rake the harvest.', 'ఉప్పు కార్మికులు పంట గీకడానికి ఇంకో రెండు రోజులు అడుగుతున్నారు.', [
+    O('Help them cover the heaps today, then leave', 'ఈ రోజే రాశులు కప్పడానికి సాయం చేసి వెళ్ళమనండి', 'Tarpaulins go on by dusk. Everyone leaves with something saved.', 'సాయంత్రానికి tarpaulins వేశారు. అందరూ ఏదో ఒకటి కాపాడుకుని బయలుదేరారు.', { tr: 6, p: 20 }),
+    O('Tell them to drop everything', 'అన్నీ వదిలేయమనండి', 'They leave, but you hear about it at every meeting for a month.', 'వెళ్ళారు, కానీ నెల రోజులు ప్రతి meeting లో అదే మాట.', { tr: -3, p: 5 })]),
+  E('w4', 1, 'pad', 'The radio set', 'Radio set', 'Half the boats have no working radio. The harbour has a box of spare handsets.', 'సగం పడవలకు radio పనిచేయడం లేదు. హార్బర్ లో spare handsets బాక్స్ ఉంది.', [
+    O('Send a fast boat out with spares', 'Spares తో ఒక వేగమైన పడవ పంపండి', 'The fast boat finds three crews and hands out sets. Everyone checks in.', 'మూడు పడవలను కలిసి sets ఇచ్చింది. అందరూ check in అయ్యారు.', { tr: 5, p: 30 }),
+    O('Wait for them to come back on their own', 'వాళ్ళంతట వాళ్ళే వస్తారు', 'Most do. Two crews only hear the news from a passing ship.', 'చాలామంది వచ్చారు. రెండు పడవలకు దారిలో ఓడ ద్వారా తెలిసింది.', { tr: -5 })]),
+  E('w5', 1, 'hq', 'The wedding', 'పెళ్ళి', 'A big wedding is booked at the kalyana mandapam, which is also a shelter, on Day 3.', 'కళ్యాణ మండపంలో Day 3 న పెద్ద పెళ్ళి ఉంది. అదే ఒక shelter కూడా.', [
+    O('Ask the families to move it a day earlier', 'ఒక రోజు ముందుకు మార్చమని కుటుంబాలను అడగండి', 'The priest finds a good muhurtham a day earlier. The band is delighted.', 'పూజారి ఒక రోజు ముందే మంచి ముహూర్తం చూశారు. Band వాళ్ళు సంతోషించారు.', { tr: 7, p: 20 }),
+    O('Let it go ahead and use another shelter', 'పెళ్ళి జరగనివ్వండి, వేరే shelter వాడండి', 'The wedding happens in the rain. You lose a shelter for a night.', 'వర్షంలో పెళ్ళి జరిగింది. ఒక రాత్రి ఒక shelter తగ్గింది.', { tr: -2, p: -10 })]),
+  E('w6', 1, 'roy', 'Prawn ponds', 'రొయ్యల చెరువులు', 'Farmers ask whether to harvest their prawn ponds early.', 'రొయ్యల చెరువులు ముందే పట్టాలా అని రైతులు అడుగుతున్నారు.', [
+    O('Pass on the fisheries advice and the IMD timeline', 'Fisheries సలహా, IMD timeline చెప్పండి', 'They decide pond by pond. Nobody blames you whatever the price.', 'ఒక్కొక్క చెరువుకు వాళ్ళే నిర్ణయించారు. ధర ఎలా ఉన్నా మిమ్మల్ని ఎవరూ నిందించలేదు.', { tr: 6, p: 20 }),
+    O('Tell them it will probably miss us', 'బహుశా మనవైపు రాదు అని చెప్పండి', 'That sentence follows you for the rest of the week.', 'ఆ మాట వారమంతా మీ వెంటే వచ్చింది.', { tr: -9 })]),
+  E('w7', 1, 'val', 'The tourist van', 'Tourist van', 'A van of tourists wants to photograph the big waves from the jetty.', 'ఒక van నిండా tourists jetty నుంచి పెద్ద అలల photos తీయాలంట.', [
+    O('Send them to the town museum instead', 'బదులుగా ఊరి museum కి పంపండి', 'They take photos of very old boats. Much drier.', 'చాలా పాత పడవల photos తీశారు. చాలా పొడిగా.', { tr: 5, p: 15 }),
+    O('Five minutes, from a distance', 'దూరం నుంచి ఐదు నిమిషాలు', 'A wave soaks every phone. Nobody is hurt, but the van smells of sea.', 'ఒక అల అందరి phones తడిపేసింది. ఎవరికీ ఏమీ కాలేదు, van మాత్రం సముద్రం వాసన.', { tr: -5 })]),
+  E('w8', 1, 'thu', 'The old lighthouse keeper', 'పాత lighthouse keeper', 'A retired keeper offers to watch the sea from the tower and call in.', 'రిటైర్ అయిన keeper tower నుంచి సముద్రం చూసి call చేస్తానంటున్నారు.', [
+    O('Accept, with a radio and a ride down before the wind', 'Radio ఇచ్చి, గాలికి ముందే దించే ఏర్పాటుతో ఒప్పుకోండి', 'His reports are clear and calm. He comes down on time, as promised.', 'ఆయన reports స్పష్టంగా, ప్రశాంతంగా ఉన్నాయి. చెప్పినట్టే సమయానికి దిగారు.', { tr: 5, p: 25 }),
+    O('Thank him and say no', 'థ్యాంక్స్ చెప్పి వద్దనండి', 'He is a little hurt, and you lose a good pair of eyes.', 'ఆయన కొంచెం నొచ్చుకున్నారు, మీరు ఒక మంచి కన్ను కోల్పోయారు.', { tr: -2 })]),
+  E('w9', 1, 'hq', 'Diesel for the generators', 'Generators కి diesel', 'The fuel bunk can fill the shelter generators today, at the normal price.', 'Fuel bunk ఈ రోజే shelter generators నింపగలదు, మామూలు ధరకే.', [
+    O('Fill every tank today', 'ఈ రోజే అన్ని tanks నింపండి', 'Full tanks, receipts filed. Day 3 will thank you.', 'Tanks నిండాయి, receipts file అయ్యాయి. Day 3 మీకు థ్యాంక్స్ చెబుతుంది.', { tr: 4, p: 30 }),
+    O('Wait for the official indent', 'Official indent కోసం ఆగండి', 'The indent arrives on Day 3. So does the queue.', 'Indent Day 3 న వచ్చింది. Queue కూడా.', { tr: -4, p: -10 })]),
+  /* Day 2: alert */
+  E('a1', 2, 'gav', '"We stayed last time"', '"క్రితంసారి ఇక్కడే ఉన్నాం"', 'An elder says the family stayed through the last storm and will stay again.', 'క్రితం తుఫానులో ఇక్కడే ఉన్నాం, ఈసారీ ఉంటామని ఒక పెద్దాయన అంటున్నారు.', [
+    O('Listen, then ask the grandchildren to help persuade him', 'విని, మనవళ్ళతో నచ్చచెప్పించండి', 'He comes, with his radio and his opinions. Both are welcome.', 'Radio తో, అభిప్రాయాలతో వచ్చారు. రెండూ స్వాగతమే.', { tr: 7, p: 20 }),
+    O('Threaten a fine', 'జరిమానా వేస్తామనండి', 'He comes, but the whole street is cross with you.', 'వచ్చారు, కానీ వీధి అంతా మీ మీద కోపంగా ఉంది.', { tr: -6 })]),
+  E('a2', 2, 'hq', 'Cattle', 'పశువులు', 'Families will not leave without their cattle.', 'పశువులు లేకుండా కుటుంబాలు బయలుదేరవు.', [
+    O('Open the high market yard for cattle', 'పశువుల కోసం ఎత్తైన market yard తెరవండి', 'Cattle on high ground, families in shelters. Everyone moves.', 'పశువులు ఎత్తైన చోట, కుటుంబాలు shelters లో. అందరూ కదిలారు.', { tr: 8, p: 25 }),
+    O('People first, cattle later', 'ముందు మనుషులు, తర్వాత పశువులు', 'Many stay back to guard the cattle. The buses run half empty.', 'చాలామంది పశువులకు కాపలాగా ఉండిపోయారు. Buses సగం ఖాళీగా తిరిగాయి.', { tr: -6, p: -10 })]),
+  E('a3', 2, 'isu', 'The exam centre', 'Exam centre', 'A college exam is scheduled in the degree college shelter tomorrow.', 'రేపు degree college shelter లో ఒక college exam ఉంది.', [
+    O('Ask the university to postpone it and announce it today', 'University ని వాయిదా వేయమని అడిగి ఈ రోజే ప్రకటించండి', 'Postponed. Students cheer, then remember they still have to study.', 'వాయిదా పడింది. Students చప్పట్లు కొట్టారు, తర్వాత చదవాలని గుర్తొచ్చింది.', { tr: 6, p: 20 }),
+    O('Let it go on', 'జరగనివ్వండి', 'Half the hall is students, half is evacuees. The invigilator copes.', 'హాల్ సగం students, సగం తరలించినవాళ్ళు. Invigilator సర్దుకున్నారు.', { tr: -5 })]),
+  E('a4', 2, 'pad', 'The bus depot', 'Bus depot', 'The depot manager can lend two more buses if you sign for the fuel.', 'Fuel కి sign చేస్తే depot manager ఇంకో రెండు buses ఇస్తానంటున్నారు.', [
+    O('Sign for it', 'Sign చేయండి', 'Two more buses roll in, freshly washed for some reason.', 'ఇంకో రెండు buses వచ్చాయి, ఎందుకో కొత్తగా కడిగి.', { tr: 3, p: 10, bus: 1 }),
+    O('Wait for approval from above', 'పై నుంచి అనుమతి కోసం ఆగండి', 'Approval comes tomorrow. The buses stay at the depot today.', 'అనుమతి రేపు వస్తుంది. Buses ఈ రోజు depot లోనే.', { tr: -3 })]),
+  E('a5', 2, 'roy', 'The fake relief camp', 'నకిలీ relief camp', 'Someone is collecting "registration fees" for a shelter place.', 'Shelter లో చోటు కోసం ఎవరో "registration fee" వసూలు చేస్తున్నారు.', [
+    O('Announce that shelters are free, and send the police', 'Shelters free అని ప్రకటించి police ని పంపండి', 'The collector of fees vanishes. People come in freely.', 'Fee వసూలు చేసేవాడు మాయమయ్యాడు. జనం స్వేచ్ఛగా వచ్చారు.', { tr: 9, p: 30 }),
+    O('Deal with it after the storm', 'తుఫాను తర్వాత చూద్దాం', 'Some families stay home because they cannot pay.', 'కట్టలేక కొన్ని కుటుంబాలు ఇంట్లోనే ఉండిపోయాయి.', { tr: -9 })]),
+  E('a6', 2, 'val', 'Medicines', 'మందులు', 'A nurse asks for help moving patients who need daily medicines.', 'రోజూ మందులు అవసరమైన రోగులను తరలించడానికి ఒక nurse సాయం అడుగుతోంది.', [
+    O('Send a medical team with a week of stock', 'వారానికి సరిపడా మందులతో medical team పంపండి', 'Everyone moves with their medicines in labelled bags.', 'అందరూ పేరు రాసిన సంచుల్లో మందులతో కదిలారు.', { tr: 7, p: 25 }),
+    O('Tell families to bring their own', 'కుటుంబాలే తెచ్చుకోమనండి', 'Most do. The shelter doctor has a busy night.', 'చాలామంది తెచ్చారు. Shelter doctor కి రాత్రి బిజీ.', { tr: -3 })]),
+  E('a7', 2, 'thu', 'Loudspeaker van', 'Loudspeaker van', 'Your announcement van has one cassette: an old jingle about mosquito nets.', 'మీ announcement van లో ఒకటే cassette: దోమతెరల పాత jingle.', [
+    O('Record a clear message in the local dialect', 'స్థానిక యాసలో స్పష్టమైన message record చేయండి', 'People stop to listen. Some even hum it.', 'జనం ఆగి విన్నారు. కొందరు హమ్ చేశారు కూడా.', { tr: 6, p: 20 }),
+    O('Play the jingle louder', 'Jingle ఇంకా గట్టిగా వేయండి', 'Everyone buys mosquito nets. Nobody moves.', 'అందరూ దోమతెరలు కొన్నారు. ఎవరూ కదలలేదు.', { tr: -5 })]),
+  E('a8', 2, 'hq', 'The VIP visit', 'VIP visit', 'A dignitary\'s office wants a tour of the shelters during the evacuation.', 'తరలింపు జరుగుతుండగా shelters చూడటానికి ఒక ప్రముఖుల office tour అడుగుతోంది.', [
+    O('Offer a video call from the control room instead', 'బదులుగా control room నుంచి video call ఇవ్వండి', 'The call is short and useful. No convoy blocks the buses.', 'Call చిన్నగా, ఉపయోగకరంగా జరిగింది. Convoy buses కి అడ్డం రాలేదు.', { tr: 6, p: 20 }),
+    O('Arrange the tour', 'Tour ఏర్పాటు చేయండి', 'The convoy parks across the shelter gate for forty minutes.', 'Convoy నలభై నిమిషాలు shelter gate కి అడ్డంగా ఆగింది.', { tr: -6, p: -10 })]),
+  E('a9', 2, 'isu', 'The dog', 'కుక్క', 'A boy will not get on the bus without his dog.', 'కుక్క లేకుండా ఒక అబ్బాయి bus ఎక్కనంటున్నాడు.', [
+    O('The dog comes too', 'కుక్క కూడా వస్తుంది', 'The dog becomes the shelter\'s official mood officer.', 'కుక్క shelter కి official mood officer అయింది.', { tr: 6, p: 15 }),
+    O('Rules are rules', 'Rule అంటే rule', 'The family waits for the last bus. It is a close thing.', 'కుటుంబం చివరి bus దాకా ఆగింది. తృటిలో తప్పింది.', { tr: -5 })]),
+  /* Day 3: landfall */
+  E('a10', 2, 'pad', 'The uncle and the rooster', 'మామయ్య, కోడిపుంజు', 'An uncle in Padavalapeta will not get on the bus without his rooster, Raja, who has opinions about buses.', 'పడవలపేటలో ఒక మామయ్య తన కోడిపుంజు రాజా లేకుండా bus ఎక్కనంటున్నారు. రాజాకి buses అంటే అభిప్రాయాలు ఉన్నాయి.', [
+    O('Find a basket. Raja rides too', 'ఒక బుట్ట తెప్పించండి. రాజా కూడా వస్తాడు', 'Raja crows the whole way and the shelter names him the morning alarm.', 'రాజా దారంతా కూశాడు. Shelter వాళ్ళు అతన్నే morning alarm చేశారు.', { tr: 6, p: 15 }),
+    O('Tell him buses are for people only', 'Bus మనుషులకే అని చెప్పండి', 'He stays put with Raja. A second bus has to go back for him later.', 'ఆయన రాజాతో అక్కడే ఉన్నారు. తర్వాత ఇంకో bus వెనక్కి వెళ్ళాల్సి వచ్చింది.', { tr: -5, p: -10 })]),
+  E('l10', 3, 'hq', 'The phone tower', 'Phone tower', 'The tower that serves three shelters is running on its last battery.', 'మూడు shelters కి సిగ్నల్ ఇచ్చే tower చివరి battery మీద నడుస్తోంది.', [
+    O('Send the spare generator to the tower', 'Spare generator ని tower కి పంపండి', 'The signal stays up. Families in the shelters call home all night.', 'Signal నిలిచింది. Shelters లో కుటుంబాలు రాత్రంతా ఇంటికి ఫోన్ చేశారు.', { tr: 6, p: 20 }),
+    O('Keep the generator for the control room', 'Generator ని control room కే ఉంచండి', 'The control room is lit, but the shelters go quiet until morning.', 'Control room వెలుగులో ఉంది, కానీ shelters ఉదయం దాకా మాట్లాడలేకపోయాయి.', { tr: -3 })]),
+  E('l1', 3, 'hq', 'The control room goes dark', 'Control room లో చీకటి', 'The control room loses power just as the eye approaches.', 'కన్ను దగ్గరవుతుండగా control room కి కరెంట్ పోయింది.', [
+    O('Switch to the backup set and log every call by hand', 'Backup set కి మారి ప్రతి call చేత్తో రాయండి', 'Torchlight, a notebook and steady voices. No call is missed.', 'Torch వెలుగు, notebook, నిలకడైన గొంతులు. ఒక్క call కూడా తప్పలేదు.', { tr: 6, p: 30, tide: 1 }),
+    O('Wait for the power to come back', 'కరెంట్ వచ్చే దాకా ఆగండి', 'Twenty quiet minutes. Then twenty urgent ones.', 'ఇరవై నిమిషాలు నిశ్శబ్దం. తర్వాత ఇరవై నిమిషాలు హడావిడి.', { tr: -6 })]),
+  E('l2', 3, 'gav', 'The calm', 'ప్రశాంతత', 'The wind suddenly stops. People want to go home to check their houses.', 'గాలి హఠాత్తుగా ఆగింది. ఇళ్ళు చూసుకోవడానికి జనం వెళ్ళాలంటున్నారు.', [
+    O('Explain the eye is passing and the wind will return', 'కన్ను దాటుతోంది, గాలి మళ్ళీ వస్తుందని చెప్పండి', 'They stay. Twenty minutes later the wind returns from the other side.', 'ఉండిపోయారు. ఇరవై నిమిషాల తర్వాత గాలి అటు వైపు నుంచి వచ్చింది.', { tr: 9, p: 30 }),
+    O('Let them go for a quick look', 'కాసేపు చూసి రమ్మనండి', 'The wind returns while they are out. Everyone gets back, very wet and very sorry.', 'వాళ్ళు బయట ఉండగానే గాలి వచ్చింది. అందరూ తడిసి, బాధపడుతూ తిరిగి వచ్చారు.', { tr: -8 })]),
+  E('l3', 3, 'val', 'Too many in one shelter', 'ఒక shelter లో ఎక్కువమంది', 'One shelter is packed and another has space.', 'ఒక shelter కిక్కిరిసి ఉంది, ఇంకోదాంట్లో చోటు ఉంది.', [
+    O('Move the later arrivals in a covered truck', 'తర్వాత వచ్చినవాళ్ళను కప్పిన truck లో మార్చండి', 'Two trips, no fuss. Both shelters can breathe.', 'రెండు trips, గొడవ లేదు. రెండు shelters లో ఊపిరి ఆడుతోంది.', { tr: 5, p: 25 }),
+    O('Make do until morning', 'ఉదయం దాకా సర్దుకోమనండి', 'A long, hot, crowded night.', 'పొడవైన, ఉక్కపోత, కిక్కిరిసిన రాత్రి.', { tr: -5 })]),
+  E('l4', 3, 'pad', 'Fishermen on the jetty', 'Jetty పై మత్స్యకారులు', 'Two men want to tie down their boats one more time.', 'ఇద్దరు తమ పడవలను మళ్ళీ కట్టాలని అంటున్నారు.', [
+    O('Promise a team will check the boats at first light', 'తెల్లవారగానే team పడవలు చూస్తుందని మాట ఇవ్వండి', 'They stay put. At dawn the boats are battered but there.', 'ఉండిపోయారు. తెల్లవారి పడవలు దెబ్బతిన్నా ఉన్నాయి.', { tr: 7, p: 20 }),
+    O('Let them go, they know the sea', 'వెళ్ళనివ్వండి, వాళ్ళకు సముద్రం తెలుసు', 'The rescue team has to bring them back. Everyone is safe, barely.', 'Rescue team వాళ్ళను తేవాల్సి వచ్చింది. అందరూ సురక్షితం, తృటిలో.', { tr: -8 })]),
+  E('l5', 3, 'hq', 'The rumour of a dam', 'డ్యామ్ పుకారు', 'Someone shouts that an upstream dam has burst. It has not.', 'పై డ్యామ్ తెగిందని ఎవరో అరిచారు. అది నిజం కాదు.', [
+    O('Get the irrigation engineer on the shelter speaker', 'Irrigation engineer ని shelter speaker లో మాట్లాడించండి', 'A calm voice, real numbers. The shelter settles.', 'ప్రశాంతమైన గొంతు, నిజమైన లెక్కలు. Shelter కుదుటపడింది.', { tr: 8, p: 25 }),
+    O('Say nothing, it will pass', 'ఏమీ చెప్పకండి, అదే తగ్గుతుంది', 'A crowd heads for the door into the storm before wardens stop them.', 'Wardens ఆపేలోపు కొందరు తుఫానులోకి గుమ్మం వైపు పరిగెత్తారు.', { tr: -8 })]),
+  E('l6', 3, 'roy', 'The baby', 'చంటిబిడ్డ', 'A woman in the shelter goes into labour.', 'Shelter లో ఒక మహిళకు నొప్పులు మొదలయ్యాయి.', [
+    O('Send the medical team and an ambulance by the high road', 'ఎత్తైన దారిలో medical team, ambulance పంపండి', 'A healthy baby girl. The shelter suggests forty names, half of them "Cyclone".', 'ఆరోగ్యంగా ఆడబిడ్డ. Shelter నలభై పేర్లు సూచించింది, సగం "సైక్లోన్".', { tr: 10, p: 40 }),
+    O('Ask the shelter to manage', 'Shelter వాళ్ళే చూసుకోమనండి', 'An auxiliary nurse manages beautifully, but it was a big risk.', 'ఒక ANM చక్కగా చూసుకున్నారు, కానీ పెద్ద risk.', { tr: -4, p: 10 })]),
+  E('l7', 3, 'thu', 'The live reporter', 'Live reporter', 'A TV crew wants to stand in the surge for a dramatic shot.', 'ఒక TV crew నాటకీయ shot కోసం అలల్లో నిలబడాలంటోంది.', [
+    O('Offer them a safe spot on the shelter roof deck', 'Shelter terrace పై సురక్షిత చోటు ఇవ్వండి', 'The shot is dramatic and dry. The anchor says thank you on air.', 'Shot నాటకీయంగా, పొడిగా వచ్చింది. Anchor live లో థ్యాంక్స్ చెప్పారు.', { tr: 6, p: 20 }),
+    O('Not your problem', 'మీ పని కాదు', 'Their van floats. Your rescue boat has to tow it.', 'వాళ్ళ van తేలింది. మీ rescue పడవ దాన్ని లాగాల్సి వచ్చింది.', { tr: -5, p: -10 })]),
+  E('l8', 3, 'isu', 'Cooking gas', 'వంట గ్యాస్', 'The shelter kitchen wants to light a gas stove in a crowded hall.', 'కిక్కిరిసిన హాల్ లో gas stove వెలిగించాలని shelter kitchen అంటోంది.', [
+    O('Serve the packed food tonight and cook at dawn', 'ఈ రాత్రి packed food పెట్టి, తెల్లవారి వండండి', 'Pulihora and bananas for dinner. Nobody complains much.', 'రాత్రికి పులిహోర, అరటిపండ్లు. పెద్దగా ఎవరూ గొణగలేదు.', { tr: 5, p: 20 }),
+    O('Go ahead carefully', 'జాగ్రత్తగా వెలిగించండి', 'A scare with a hose, quickly fixed. You do not sleep after that.', 'Pipe తో భయం, వెంటనే సరిచేశారు. ఆ తర్వాత మీకు నిద్ర పట్టలేదు.', { tr: -6 })]),
+  E('l9', 3, 'gav', 'Missing count', 'లెక్క తప్పింది', 'The shelter register says 212. The headcount says 209.', 'Register లో 212. తలలు లెక్కపెడితే 209.', [
+    O('Recount by family, using the village list', 'ఊరి list తో కుటుంబాలుగా మళ్ళీ లెక్కించండి', 'Three teenagers were on the roof deck charging phones. All present.', 'ముగ్గురు teenagers terrace పై phones charge చేస్తున్నారు. అందరూ ఉన్నారు.', { tr: 6, p: 25 }),
+    O('Note it and move on', 'Note చేసి ముందుకు', 'You spend the night wondering. They were on the roof deck all along.', 'రాత్రంతా ఆలోచించారు. వాళ్ళు terrace పైనే ఉన్నారు.', { tr: -4 })]),
+  /* Day 4: after */
+  E('f1', 4, 'hq', 'Who gets relief first', 'మొదట relief ఎవరికి', 'Every village wants the first relief truck.', 'ప్రతి ఊరూ మొదటి relief truck కావాలంటోంది.', [
+    O('Publish the order by need, with the list', 'అవసరం బట్టి క్రమం, list తో సహా ప్రకటించండి', 'People can see the list. The arguing turns into waiting.', 'జనం list చూడగలిగారు. వాదన ఎదురుచూపుగా మారింది.', { tr: 8, p: 25 }),
+    O('First come, first served', 'ముందు వచ్చినవారికి ముందు', 'The loudest village gets fed first. The quietest notices.', 'గట్టిగా అరిచిన ఊరికి ముందు అందింది. నిశ్శబ్దంగా ఉన్న ఊరు గమనించింది.', { tr: -8 })]),
+  E('f2', 4, 'roy', 'Drinking water', 'తాగునీరు', 'A village well is full of salty surge water.', 'ఒక ఊరి బావి నిండా ఉప్పు అల నీరు.', [
+    O('Send water tankers and test the well first', 'Water tankers పంపి ముందు బావి పరీక్షించండి', 'Tankers by noon. The well is cleaned over the week.', 'మధ్యాహ్నానికి tankers. వారంలో బావి శుభ్రం.', { tr: 7, p: 25 }),
+    O('Boil and use it', 'కాచి వాడుకోమనండి', 'Boiling does not take the salt out. Many stomachs complain.', 'కాచితే ఉప్పు పోదు. చాలా కడుపులు గొణిగాయి.', { tr: -7 })]),
+  E('f3', 4, 'val', 'Fallen power lines', 'పడిన కరెంట్ తీగలు', 'Children want to play near fallen wires in a puddle.', 'పడిన తీగల దగ్గర నీటి గుంటలో పిల్లలు ఆడాలంటున్నారు.', [
+    O('Cordon it off and call the power crew', 'Cordon చేసి power crew ని పిలవండి', 'Tape, a guard and a crew within the hour. The children find a dry cricket pitch.', 'Tape, guard, గంటలో crew. పిల్లలకు పొడి cricket pitch దొరికింది.', { tr: 7, p: 25 }),
+    O('Put up a sign', 'ఒక board పెట్టండి', 'The sign blows away. A neighbour stands guard all day.', 'Board ఎగిరిపోయింది. ఒక పొరుగాయన రోజంతా కాపలా ఉన్నారు.', { tr: -5 })]),
+  E('f4', 4, 'hq', 'Donated clothes', 'దానం వచ్చిన బట్టలు', 'A lorry of donated clothes arrives, all in one huge pile.', 'దానం బట్టల lorry వచ్చింది, అంతా ఒకే పెద్ద కుప్ప.', [
+    O('Ask volunteers to sort by size and hand out by family', 'Volunteers తో size ప్రకారం సర్ది, కుటుంబానికి ఇవ్వండి', 'Orderly queues. One uncle finds a very bright shirt he loves.', 'క్రమంగా queues. ఒక అంకుల్ కి బాగా మెరిసే shirt దొరికింది, ఆయనకు నచ్చింది.', { tr: 6, p: 20 }),
+    O('Open the lorry and let people take', 'Lorry తెరిచి తీసుకోనివ్వండి', 'A scramble. The strongest get the best jackets.', 'తోపులాట. బలంగా ఉన్నవాళ్ళకు మంచి jackets.', { tr: -6 })]),
+  E('f5', 4, 'pad', 'Damage survey', 'నష్టం survey', 'Officials need a house-by-house damage list for compensation.', 'పరిహారం కోసం ఇల్లు ఇల్లు నష్టం list కావాలి.', [
+    O('Survey with the village volunteers and read the list aloud', 'గ్రామ volunteers తో survey చేసి list బహిరంగంగా చదవండి', 'Errors get fixed on the spot. The list is fair and fast.', 'తప్పులు అక్కడికక్కడే సరిదిద్దారు. List న్యాయంగా, వేగంగా.', { tr: 8, p: 30 }),
+    O('Use last year\'s list', 'పోయిన ఏడాది list వాడండి', 'Three new houses and a new shop are missing. Long faces.', 'మూడు కొత్త ఇళ్ళు, ఒక కొత్త shop లేవు. ముఖాలు చిన్నబోయాయి.', { tr: -7 })]),
+  E('f6', 4, 'thu', 'The road contractor', 'రోడ్డు contractor', 'A contractor offers to clear the main road, if you skip the tender.', 'Tender లేకుండా ఇస్తే main road క్లియర్ చేస్తానని ఒక contractor అంటున్నాడు.', [
+    O('Use the emergency rules, on paper, with rates on record', 'Emergency rules ప్రకారం, రాతపూర్వకంగా, rates record చేసి', 'The road opens by evening and the file is clean.', 'సాయంత్రానికి రోడ్డు తెరిచారు, file కూడా శుభ్రం.', { tr: 6, p: 25 }),
+    O('Shake hands on it', 'చేతులు కలిపి ఒప్పుకోండి', 'The road opens. The bill that arrives later is a surprise.', 'రోడ్డు తెరిచారు. తర్వాత వచ్చిన bill ఆశ్చర్యం.', { tr: -7 })]),
+  E('f7', 4, 'isu', 'Going home', 'ఇంటికి', 'Families want to go home, but some houses are unsafe.', 'కుటుంబాలు ఇళ్ళకు వెళ్ళాలంటున్నాయి, కొన్ని ఇళ్ళు సురక్షితం కాదు.', [
+    O('Send engineers to mark safe houses first', 'ముందు engineers తో సురక్షిత ఇళ్ళను గుర్తించండి', 'Green chalk on safe walls. People go home in waves.', 'సురక్షిత గోడలపై ఆకుపచ్చ chalk. జనం విడతలుగా ఇళ్ళకు వెళ్ళారు.', { tr: 7, p: 25 }),
+    O('Let everyone go', 'అందరినీ వెళ్ళనివ్వండి', 'Two families find cracked walls and come back to the shelter.', 'రెండు కుటుంబాలు గోడలు పగిలి ఉండటం చూసి shelter కి తిరిగొచ్చాయి.', { tr: -5 })]),
+  E('f8', 4, 'gav', 'Fishing nets', 'వలలు', 'The storm shredded the fishermen\'s nets.', 'తుఫాను మత్స్యకారుల వలలను చించేసింది.', [
+    O('Pass their list to the fisheries office with photos', 'ఫోటోలతో వాళ్ళ list fisheries office కి పంపండి', 'The claim moves. The net menders get busy.', 'Claim కదిలింది. వలలు అల్లేవాళ్ళకు పని పెరిగింది.', { tr: 6, p: 20 }),
+    O('Tell them to wait for an announcement', 'ప్రకటన కోసం ఆగమనండి', 'They wait. And wait.', 'ఆగారు. ఇంకా ఆగుతున్నారు.', { tr: -5 })]),
+  E('f9', 4, 'hq', 'The volunteers', 'Volunteers', 'Students from the degree college offer to help in the shelters.', 'Degree college students shelters లో సాయం చేస్తామంటున్నారు.', [
+    O('Give each one a job and a supervisor', 'ప్రతి ఒక్కరికి ఒక పని, ఒక supervisor ఇవ్వండి', 'Kitchen, kids\' corner, registers. The shelters run smoother.', 'వంటగది, పిల్లల మూల, registers. Shelters సాఫీగా నడిచాయి.', { tr: 6, p: 25 }),
+    O('Thank them and send them home', 'థ్యాంక్స్ చెప్పి ఇంటికి పంపండి', 'They go home and help their own street. Not bad, just slower here.', 'ఇంటికి వెళ్ళి వాళ్ళ వీధికి సాయం చేశారు. బాగుంది, ఇక్కడ మాత్రం నెమ్మది.', { tr: -2 })])
+];
+
+/* ===== Go-bag items: pack = true means it belongs in the bag ===== */
+const ITEMS = [
+  { en: 'Papers in a plastic cover', te: 'Plastic cover లో కాగితాలు', pack: true },
+  { en: 'Torch and spare batteries', te: 'Torch, spare batteries', pack: true },
+  { en: 'Daily medicines', te: 'రోజువారీ మందులు', pack: true },
+  { en: 'Drinking water', te: 'తాగునీరు', pack: true },
+  { en: 'Dry food for the children', te: 'పిల్లలకు పొడి ఆహారం', pack: true },
+  { en: 'A list of phone numbers', te: 'ఫోన్ నంబర్ల list', pack: true },
+  { en: 'A change of clothes in a waterproof bag', te: 'నీరు చొరని సంచిలో ఒక జత బట్టలు', pack: true },
+  { en: 'The big TV', te: 'పెద్ద TV', pack: false },
+  { en: 'The steel almirah', te: 'Steel బీరువా', pack: false },
+  { en: 'The full gas cylinder', te: 'నిండు gas cylinder', pack: false },
+  { en: 'The new pressure cooker', te: 'కొత్త pressure cooker', pack: false },
+  { en: 'Twelve framed wedding photos', te: 'పన్నెండు పెళ్ళి ఫోటో frames', pack: false },
+  { en: 'The goat\'s sulky cousin', te: 'మేక అలిగిన బంధువు', pack: false }
+];
+
+/* ===== Press briefing tickers ===== */
+const TICKER = {
+  good: [{ en: 'Shelters calm and lit across the district', te: 'జిల్లా అంతా shelters ప్రశాంతంగా, వెలుగుతో' }, { en: 'Buses ran all day; control room praised for clear updates', te: 'రోజంతా buses నడిచాయి; స్పష్టమైన updates కి control room కి మెప్పు' }, { en: 'Fishing families thank the harbour radio team', te: 'హార్బర్ radio team కి మత్స్యకార కుటుంబాల కృతజ్ఞత' }],
+  bad: [{ en: 'Questions over slow evacuation in low villages', te: 'లోతట్టు ఊళ్ళలో నెమ్మదిగా తరలింపుపై ప్రశ్నలు' }, { en: 'Crowded shelters, tired tempers', te: 'కిక్కిరిసిన shelters, అలసిన మనసులు' }, { en: 'Residents ask for clearer instructions', te: 'ఇంకా స్పష్టమైన సూచనలు కావాలంటున్న ప్రజలు' }],
+  fill: [{ en: 'Local cricket match postponed, third time this year', te: 'స్థానిక cricket match వాయిదా, ఈ ఏడాది మూడోసారి' }, { en: 'Shelter dog wins hearts', te: 'Shelter కుక్క మనసులు దోచుకుంది' }, { en: 'Tea stall owner serves the night shift for free', te: 'రాత్రి shift కి tea stall ఓనర్ ఉచిత టీ' }, { en: 'Antakshari final in shelter 3 ends in a tie', te: 'Shelter 3 అంత్యాక్షరి final టై' }, { en: 'Weather officer finally sleeps', te: 'Weather officer ఎట్టకేలకు నిద్రపోయారు' }]
+};
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Cyclone Command: game ===================== */
+const ICON = {
+  trust: '<path d="M2 12l5-5 5 3 5-3 5 5-10 9z" fill="currentColor"/>',
+  safe: '<path d="M3 11l9-8 9 8v10H3z" fill="currentColor"/><rect x="10" y="14" width="4" height="7" fill="#fff"/>',
+  pts: '<path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z" fill="currentColor"/>',
+  bus: '<rect x="3" y="4" width="18" height="13" rx="3" fill="currentColor"/><rect x="5" y="6" width="14" height="5" fill="#fff"/><circle cx="7" cy="19" r="2" fill="currentColor"/><circle cx="17" cy="19" r="2" fill="currentColor"/>',
+  boat: '<path d="M2 14h20l-4 6H6z" fill="#0f4c5c"/><path d="M11 3v10H5z" fill="#e36414"/><path d="M12 5v8h6z" fill="#0f4c5c"/>',
+  tree: '<circle cx="12" cy="9" r="7" fill="#fff"/><rect x="10" y="14" width="4" height="8" fill="#fff"/>',
+  crisis: '<path d="M12 2l10 19H2z" fill="#9a031e"/><rect x="11" y="8" width="2" height="7" fill="#fff"/><rect x="11" y="17" width="2" height="2" fill="#fff"/>',
+  hq: '<path d="M2 21h20M4 21V9l8-6 8 6v12M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/>',
+  quiz: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9a3 3 0 116 0c0 2-3 2-3 5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.4"/>',
+  storm: '<path d="M12 2c-5 0-9 3-9 7 0 2 1 3 3 3-1-3 2-6 6-6 6 0 9 4 9 8 0 5-4 8-9 8 5 0 9-3 9-7 0-2-1-3-3-3 1 3-2 6-6 6-6 0-9-4-9-8" fill="currentColor"/>'
+};
+function svg(name, extra) { return `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra || ''} fill="currentColor">${ICON[name]}</svg>`; }
+
+/* ---- the coast: 6 columns (inland to sea) by 9 rows ---- */
+const COLS = 6, ROWS = 9, TS = 100;
+const MAP = ['mhhlbs', 'mhmlbs', 'rr=rrs', 'hmmlbs', 'hhmlls', 'mhmmbs', 'mmllbs', 'hmlrrs', 'hhmlbs'];
+const ELEV = { h: 3, m: 2, l: 1, b: 0, '=': 1, s: -1, r: -1 };
+const TILE = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const ch = MAP[r][c]; TILE.push({ c, r, ch, e: ELEV[ch], water: ch === 's' || ch === 'r', tree: false }); }
+const idx = (c, r) => r * COLS + c;
+const VIL = { gav: [4, 1], roy: [4, 5], pad: [4, 8], isu: [3, 3], val: [3, 6], thu: [3, 0] };
+const SHL = { school: [1, 0], shel: [0, 3], hall: [1, 5], coll: [0, 8] };
+const HQ = [1, 4];
+const DAYS = {
+  1: { buses: 2, vil: { gav: 30, roy: 30 }, cap: { school: 80, shel: 120, hall: 80, coll: 100 }, pre: {}, boats: 8, surge: null },
+  2: { buses: 3, vil: { pad: 40, isu: 40, thu: 30, gav: 20 }, cap: { school: 60, shel: 90, hall: 60, coll: 80 }, pre: {}, boats: 3, surge: [[0, -1], [0.45, -0.2], [1, 1.15]] },
+  3: { buses: 3, vil: { isu: 30, val: 50, thu: 30 }, cap: { school: 70, shel: 90, hall: 70, coll: 80 }, pre: { school: 40, shel: 50, hall: 40, coll: 50 }, boats: 0, surge: [[0, 0.5], [0.5, 1.02], [0.9, 1.6], [1, 1.7]], night: true, trees: 5 },
+  4: { buses: 2, vil: {}, cap: { school: 70, shel: 90, hall: 70, coll: 80 }, pre: { school: 60, shel: 80, hall: 60, coll: 70 }, boats: 0, surge: [[0, 1.2], [0.6, -0.5], [1, -1]], relief: true, trees: 6 }
+};
+
+/* ---- run state ---- */
+let S = null, M = null;
+function newRun() { S = { day: 0, trust: 60, pts: 0, safe: 0, total: 0, stranded: 0, boatsHome: 0, boatsLate: 0, trees: 0, quizRight: 0, log: [] }; }
+
+/* ---- canvas & layout ---- */
+const cv = $('#cc-canvas'), cx = cv.getContext('2d');
+let VW = 360, VH = 480, SC = 1, OX = 0, OY = 0, DPR = 1, staticLayer = null;
+function layout() {
+  const r = $('#cc-board').getBoundingClientRect();
+  VW = Math.max(200, r.width || 360); VH = Math.max(200, r.height || 480); DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  SC = Math.min(VW / (COLS * TS), VH / (ROWS * TS)); OX = (VW - COLS * TS * SC) / 2; OY = (VH - ROWS * TS * SC) / 2;
+  staticLayer = null; placePins();
+}
+const tx = c => OX + (c + .5) * TS * SC, ty = r => OY + (r + .5) * TS * SC;
+function tileAt(clientX, clientY) {
+  const b = $('#cc-board').getBoundingClientRect();
+  const c = Math.floor((clientX - b.left - OX) / (TS * SC)), r = Math.floor((clientY - b.top - OY) / (TS * SC));
+  if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return -1; return idx(c, r);
+}
+const LANDCOL = { 3: '#a7c08a', 2: '#c3cf8f', 1: '#dcd59a', 0: '#efe2b4' };
+function drawCoast(c, s, ox, oy, labels) {
+  const T0 = TS * s;
+  TILE.forEach(t => {
+    const x = ox + t.c * T0, y = oy + t.r * T0;
+    if (t.ch === 's') c.fillStyle = '#4f9fb5'; else if (t.ch === 'r') c.fillStyle = '#6fb3c7'; else c.fillStyle = LANDCOL[t.e];
+    c.fillRect(x, y, T0 + .5, T0 + .5);
+    if (t.ch === '=') { c.fillStyle = '#6fb3c7'; c.fillRect(x, y + T0 * .2, T0, T0 * .6); c.fillStyle = '#8a6a3a'; c.fillRect(x + T0 * .3, y, T0 * .4, T0); c.strokeStyle = '#5b4426'; c.lineWidth = 2; c.strokeRect(x + T0 * .3, y, T0 * .4, T0); }
+    if (t.e === 3) { c.fillStyle = 'rgba(60,90,40,.25)'; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x + T0 * (.25 + i * .25), y + T0 * (.3 + (i % 2) * .35), T0 * .1, 0, 7); c.fill(); } }
+    if (t.e === 0) { c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 4; i++) c.fillRect(x + T0 * (.1 + i * .22), y + T0 * (.2 + (i % 2) * .4), T0 * .08, T0 * .05); }
+  });
+  c.strokeStyle = 'rgba(0,0,0,.08)'; c.lineWidth = 1;
+  for (let i = 0; i <= COLS; i++) { c.beginPath(); c.moveTo(ox + i * T0, oy); c.lineTo(ox + i * T0, oy + ROWS * T0); c.stroke(); }
+  for (let i = 0; i <= ROWS; i++) { c.beginPath(); c.moveTo(ox, oy + i * T0); c.lineTo(ox + COLS * T0, oy + i * T0); c.stroke(); }
+  if (labels) { c.save(); c.translate(ox + 5.5 * T0, oy + 4.5 * T0); c.rotate(Math.PI / 2); c.fillStyle = 'rgba(255,255,255,.75)'; c.font = `700 ${Math.max(12, T0 * .22)}px "Baloo Tammudu 2",system-ui,sans-serif`; c.textAlign = 'center'; c.fillText(T('sea'), 0, 0); c.restore(); }
+}
+function buildStatic() { staticLayer = document.createElement('canvas'); staticLayer.width = cv.width; staticLayer.height = cv.height; const c = staticLayer.getContext('2d'); if (!c) return; c.scale(DPR, DPR); drawCoast(c, SC, OX, OY, true); }
+langHooks.push(() => { staticLayer = null; });
+
+/* ---- surge ---- */
+function surgeAt(frac) {
+  const sp = DAYS[S.day].surge; if (!sp) return -1;
+  let lv = sp[0][1];
+  for (let i = 1; i < sp.length; i++) { const [f0, v0] = sp[i - 1], [f1, v1] = sp[i]; if (frac <= f1) { lv = v0 + (v1 - v0) * clamp((frac - f0) / (f1 - f0), 0, 1); break; } lv = v1; }
+  const k = DIFF === 'easy' ? .85 : DIFF === 'hard' ? 1.12 : 1;
+  return S.day === 4 ? lv : lv * k;
+}
+const passable = i => { const t = TILE[i]; return t && !t.water && t.e > M.surge && !t.tree; };
+const dry = i => { const t = TILE[i]; return t && !t.water && t.e > M.surge; };
+function nbrs(i) { const t = TILE[i], o = []; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr]) => { const c = t.c + dc, r = t.r + dr; if (c >= 0 && r >= 0 && c < COLS && r < ROWS) o.push(idx(c, r)); }); return o; }
+function bfs(a, b) { const prev = { [a]: -1 }, q = [a]; while (q.length) { const u = q.shift(); if (u === b) break; for (const v of nbrs(u)) if (!(v in prev) && passable(v)) { prev[v] = u; q.push(v); } } if (!(b in prev)) return null; const p = [b]; while (prev[p[0]] !== -1) p.unshift(prev[p[0]]); return p; }
+
+/* board coords to app coords for floating numbers */
+function bpop(x, y, txt, col) { const a = APP.getBoundingClientRect(), b = $('#cc-board').getBoundingClientRect(); popAt(x + b.left - a.left, y + b.top - a.top, txt, col); }
+/* ---- pins ---- */
+const PINS = $('#cc-pins');
+function pinXY(i) { return [tx(TILE[i].c), ty(TILE[i].r)]; }
+function placePins() { $$('.cp', PINS).forEach(p => { if (p._at == null) return; const [x, y] = typeof p._at === 'number' ? pinXY(p._at) : [tx(p._at[0]), ty(p._at[1])]; p.style.left = x + 'px'; p.style.top = (y + (p._dy || 0)) + 'px'; }); }
+function addPin(cls, at, label, html, onclick, dy) {
+  const p = h('button', { cls: 'cp ' + cls, 'data-auto': '1', 'aria-label': label, onclick }); p.innerHTML = html; p._at = at; p._dy = dy || 0; PINS.appendChild(p);
+  const [x, y] = typeof at === 'number' ? pinXY(at) : [tx(at[0]), ty(at[1])]; p.style.left = x + 'px'; p.style.top = (y + p._dy) + 'px'; return p;
+}
+
+/* ---- top bar and dock ---- */
+function meter(id, icon, key, bar) { const m = h('div', { cls: 'cc-m', id: 'm-' + id }, [h('div', { cls: 'lb', html: svg(icon) + `<span>${esc(T(key))}</span>` }), h('b', null, '0')]); if (bar) m.appendChild(h('div', { cls: 'bar' }, h('i'))); return m; }
+function buildTop() {
+  const top = $('#cc-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'cc-day' }, [h('span', { id: 'm-day' }), h('i', null, h('b', { id: 'm-sun' }))]));
+  top.appendChild(meter('trust', 'trust', 'm_trust', true)); top.appendChild(meter('safe', 'safe', 'm_safe')); top.appendChild(meter('pts', 'pts', 'm_pts')); top.appendChild(meter('bus', 'bus', 'm_bus'));
+}
+function setM(id, v, bar) { const m = $('#m-' + id); if (!m) return; m.querySelector('b').textContent = String(v); if (bar) { m.querySelector('.bar i').style.width = clamp(v, 0, 100) + '%'; m.classList.toggle('low', v < 35); } }
+function refreshTop() {
+  if (!S || !M) return;
+  setM('trust', Math.round(S.trust), true); setM('safe', S.safe); setM('pts', S.pts); setM('bus', (M.buses - M.routes.length) + '/' + M.buses);
+  $('#m-day').textContent = T('clock', { d: S.day }); $('#m-sun').style.width = clamp(M.t / M.len * 100, 0, 100) + '%';
+  const q = $('#cc-quiz'); if (q) { const ready = M.quiz >= 1; q.classList.toggle('ready', ready); q.querySelector('i').style.width = clamp(M.quiz * 100, 0, 100) + '%'; q.querySelector('span').textContent = T(ready ? 'quizBtn' : 'quizWait'); q.setAttribute('aria-disabled', ready ? 'false' : 'true'); }
+}
+function buildDock() {
+  const d = $('#cc-dock'); d.innerHTML = '';
+  const q = h('button', { cls: 'quiz', id: 'cc-quiz', 'data-auto': '1', onclick: openQuiz }); q.innerHTML = svg('quiz', 'width="22" height="22"') + '<span></span><i></i>'; d.appendChild(q);
+}
+function tip(key, vars) { const t = $('#cc-tip'); if (!key) { t.hidden = true; t._key = null; return; } t.textContent = T(key, vars); t.hidden = false; t._key = key; t._vars = vars; }
+langHooks.push(() => { const t = $('#cc-tip'); if (t && !t.hidden && t._key) t.textContent = T(t._key, t._vars); });
+
+/* ---- day setup ---- */
+function startDay(d) {
+  S.day = d; DAY = d; closeSheet();
+  TILE.forEach(t => t.tree = false);
+  const cfg = DAYS[d], popK = PACE === 'rush' ? .7 : 1;
+  M = { t: 0, len: levelLen(70000), surge: -1, hold: 0, buses: cfg.buses + (DIFF === 'easy' ? 1 : 0), routes: [], vils: {}, shls: {}, boats: [], trees: [], crises: [], sel: null, over: false,
+    quiz: .4, events: planEvents(d), minis: { 2: [{ k: 'pack', at: .3 }], 3: [{ k: 'gen', at: .62 }] }[d] || [], boatPlan: [], treePlan: [], stats: { trust0: S.trust, safe0: S.safe }, tut: d === 1 ? 1 : 0, started: false };
+  M.minis.forEach(m => m.done = false);
+  PINS.innerHTML = '';
+  for (const k in cfg.vil) { const n = Math.round(cfg.vil[k] * popK / 5) * 5; const [c, r] = VIL[k]; M.vils[k] = { id: k, i: idx(c, r), pop: n, start: n, lost: false }; S.total += n; }
+  for (const k in SHL) { const [c, r] = SHL[k]; M.shls[k] = { id: k, i: idx(c, r), cap: cfg.cap[k] + (DIFF === 'easy' ? 20 : 0), n: cfg.pre[k] || 0, need: cfg.relief ? (DIFF === 'easy' ? 1 : 2) : 0, warned: false }; }
+  for (let i = 0; i < cfg.boats; i++) M.boatPlan.push(.04 + i * (.62 / Math.max(1, cfg.boats)));
+  for (let i = 0; i < (cfg.trees || 0); i++) M.treePlan.push(.12 + i * (.7 / cfg.trees));
+  showScreen('s-map'); buildTop(); buildDock(); layout(); makePins(); refreshTop(); tip(null);
+  sheet({ kicker: T('clock', { d }), title: T('day' + d), body: T('day' + d + 'd'), options: [{ label: T('startDay'), cls: 'pri', fn: () => beginDay() }] });
+}
+function beginDay() {
+  IN_RUN = true; M.started = true;
+  if (S.day === 1 && !S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  if (S.day === 1) { tip('tut1'); const g = M.vils.gav; if (g && g.pin) g.pin.classList.add('tut'); }
+  if (S.day === 4) tip('tutRelief');
+  SFX.play('horn');
+}
+function planEvents(d) {
+  const pool = EVENTS.filter(e => e.day === d), seen = store.get('ev', []);
+  const fresh = pool.filter(e => !seen.includes(e.id)); const n = PACE === 'rush' ? 1 : 2;
+  const chosen = shuffle(fresh.length >= n ? fresh : pool).slice(0, n);
+  store.set('ev', seen.concat(chosen.map(e => e.id)).slice(-60));
+  const at = n === 1 ? [.45] : [.28, .72];
+  return chosen.map((e, i) => ({ e, at: at[i], shown: false }));
+}
+function nodeTile(node) { if (node === 'hq') return idx(HQ[0], HQ[1]); const v = VIL[node]; return idx(v[0], v[1]); }
+function makePins() {
+  for (const k in M.shls) { const s = M.shls[k]; s.pin = addPin('shl', s.i, '', '', () => onShelter(s)); }
+  for (const k in M.vils) { const v = M.vils[k]; v.pin = addPin('vil', v.i, '', '', () => onVillage(v)); }
+  M.hqPin = addPin('hq', idx(HQ[0], HQ[1]), T('lbl_hq'), svg('hq') + `<span>${esc(T('hq'))}</span>`, () => onHQ());
+  labelPins();
+}
+function labelPins() {
+  for (const k in M.shls) { const s = M.shls[k]; const nm = T('s_' + k); s.pin.innerHTML = `<span>${esc(nm)}</span><span>${s.n}/${s.cap}${s.need ? ' · ' + svg('bus', 'width="14" height="14"') + 'x' + s.need : ''}</span>`; s.pin.setAttribute('aria-label', T('lbl_shelter', { s: nm, n: s.n, c: s.cap }) + (s.need ? '. ' + T('tutRelief') : '')); s.pin.classList.toggle('full', s.n >= s.cap); s.pin.classList.toggle('hungry', s.need > 0); }
+  for (const k in M.vils) { const v = M.vils[k]; const nm = T('v_' + k); v.pin.innerHTML = `<span>${esc(nm)}</span><span>${v.pop}</span>`; v.pin.setAttribute('aria-label', T('lbl_village', { v: nm, n: v.pop })); v.pin.classList.toggle('done', v.pop === 0 && !v.lost); v.pin.classList.toggle('lost', v.lost); v.pin.classList.toggle('sel', M.sel === v); }
+  if (M.hqPin) { M.hqPin.classList.toggle('sel', M.sel === 'hq'); }
+}
+langHooks.push(() => { if (M && !$('#s-map').hidden) { buildTop(); buildDock(); M.hqPin.innerHTML = svg('hq') + `<span>${esc(T('hq'))}</span>`; labelPins(); refreshTop(); } });
+
+/* ---- routes ---- */
+function busCap() { return DIFF === 'easy' ? 12 : DIFF === 'hard' ? 8 : 10; }
+function onVillage(v) {
+  if (!M || M.over || DRAW && DRAW.moved) return;
+  if (v.pop <= 0 || v.lost) return;
+  if (M.routes.some(r => r.src === v)) { toast(T('routeOk', { s: T('s_' + M.routes.find(r => r.src === v).dst.id) })); return; }
+  M.sel = M.sel === v ? null : v; SFX.play('pick'); labelPins();
+}
+function onHQ() { if (!M || M.over || !DAYS[S.day].relief) return; M.sel = M.sel === 'hq' ? null : 'hq'; SFX.play('pick'); labelPins(); }
+function onShelter(s) {
+  if (!M || M.over || DRAW && DRAW.moved) return;
+  if (!M.sel) { toast(T(DAYS[S.day].relief ? 'tutRelief' : 'pickVillage')); return; }
+  const src = M.sel === 'hq' ? { hq: true, i: idx(HQ[0], HQ[1]), id: 'hq' } : M.sel;
+  const p = bfs(src.i, s.i); if (!p) { toast(T('badRoute')); SFX.play('bad'); return; }
+  makeRoute(src, s, p);
+}
+function makeRoute(src, dst, path) {
+  if (M.routes.length >= M.buses) { toast(T('noBus')); SFX.play('bad'); return false; }
+  if (src.hq) { if (dst.need <= 0) { toast(T('reliefDone', { s: T('s_' + dst.id) })); return false; } if (M.routes.some(r => r.dst === dst && r.src.hq)) return false; }
+  else if (M.routes.some(r => r.src === src)) return false;
+  const r = { src, dst, path, pos: 0, dir: 1, load: src.hq ? 1 : 0, wait: 0, food: !!src.hq };
+  if (!src.hq) { const take = Math.min(busCap(), src.pop); src.pop -= take; r.load = take; }
+  M.routes.push(r); M.sel = null; SFX.play('whoosh'); toast(T('routeOk', { s: T('s_' + dst.id) }));
+  if (M.tut === 1) { M.tut = 2; $$('.cp.tut').forEach(p => p.classList.remove('tut')); tip('tut2'); setTimeout(() => { if (M && M.tut === 2) { M.tut = 3; tip(DAYS[S.day].boats ? 'tutBoat' : null); } }, 4000 / SPEED); }
+  labelPins(); refreshTop(); return true;
+}
+function endRoute(r) { M.routes = M.routes.filter(x => x !== r); }
+
+/* ---- drawing a route by dragging ---- */
+let DRAW = null;
+PINS.addEventListener('pointerdown', e => {
+  const pin = e.target.closest && e.target.closest('.cp.vil, .cp.hq'); if (!pin || !M || M.over) return;
+  const v = pin.classList.contains('hq') ? (DAYS[S.day].relief ? { hq: true, i: idx(HQ[0], HQ[1]), id: 'hq' } : null) : Object.values(M.vils).find(x => x.pin === pin);
+  if (!v || (!v.hq && (v.pop <= 0 || v.lost))) return;
+  DRAW = { src: v, path: [v.i], x0: e.clientX, y0: e.clientY, moved: false };
+  const move = ev => {
+    if (!DRAW) return;
+    if (!DRAW.moved && Math.hypot(ev.clientX - DRAW.x0, ev.clientY - DRAW.y0) > 12) DRAW.moved = true;
+    if (!DRAW.moved) return;
+    const t = tileAt(ev.clientX, ev.clientY); const last = DRAW.path[DRAW.path.length - 1];
+    if (t < 0 || t === last) return;
+    if (DRAW.path.length > 1 && t === DRAW.path[DRAW.path.length - 2]) { DRAW.path.pop(); return; }
+    if (nbrs(last).includes(t) && !DRAW.path.includes(t) && passable(t)) { DRAW.path.push(t); SFX.play('tap'); }
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    const d = DRAW; if (!d) return;
+    if (d.moved) {
+      const last = d.path[d.path.length - 1]; const dst = Object.values(M.shls).find(s => s.i === last);
+      if (dst && d.path.length > 1) makeRoute(d.src, dst, d.path.slice()); else { toast(T('badRoute')); SFX.play('bad'); }
+      setTimeout(() => { DRAW = null; }, 0);
+    } else DRAW = null;
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+});
+
+/* ---- boats, trees ---- */
+function spawnBoat() {
+  const r = ri(0, ROWS - 1), i = idx(5, r);
+  const b = { i, y: r, dy: rnd(-.25, .25), life: 0 };
+  b.pin = addPin('boat', [5, r], T('lbl_boat'), svg('boat', 'width="30" height="30"'), () => recallBoat(b));
+  M.boats.push(b); SFX.play('splash');
+}
+function recallBoat(b) {
+  if (!M.boats.includes(b)) return; M.boats = M.boats.filter(x => x !== b); b.pin.remove();
+  S.boatsHome++; const g = Math.round(15 * scoreMul()); S.pts += g; SFX.play('coin'); bpop(tx(5), ty(b.y), '+' + g); toast(T('boatBack'));
+  if (M.tut === 3) { M.tut = 4; tip(null); }
+}
+function spawnTree() {
+  const onRoute = []; M.routes.forEach(r => r.path.slice(1, -1).forEach(i => onRoute.push(i)));
+  const cands = (onRoute.length && Math.random() < .7 ? onRoute : TILE.map((t, i) => i)).filter(i => { const t = TILE[i]; return !t.water && !t.tree && t.e >= 1 && !Object.values(M.vils).some(v => v.i === i) && !Object.values(M.shls).some(s => s.i === i) && i !== idx(HQ[0], HQ[1]); });
+  if (!cands.length) return; const i = pick(cands); TILE[i].tree = true;
+  const t = { i }; t.pin = addPin('tree', i, T('lbl_tree'), svg('tree', 'width="26" height="26"'), () => clearTree(t)); M.trees.push(t); SFX.play('drop');
+  if (!S.treeTip) { S.treeTip = true; tip('tutTree'); }
+}
+function clearTree(t) {
+  if (!M.trees.includes(t)) return; TILE[t.i].tree = false; M.trees = M.trees.filter(x => x !== t); t.pin.remove(); S.trees++; const g = Math.round(8 * scoreMul()); S.pts += g; SFX.play('stamp'); const [x, y] = pinXY(t.i); bpop(x, y, '+' + g);
+  if ($('#cc-tip')._key === 'tutTree') tip(null);
+}
+
+/* ---- crises ---- */
+function showCrisis(ev) {
+  const at = nodeTile(ev.e.node);
+  const cr = { ev, left: 18000 * timeMul() * (PACE === 'relaxed' ? 2 : 1) };
+  cr.pin = addPin('crisis', at, T('pinCrisis') + ': ' + TX(ev.e.t), svg('crisis', 'width="28" height="28"'), () => openCrisis(cr), -40);
+  M.crises.push(cr); SFX.play('alarm');
+}
+function worstOf(e) { return e.o.reduce((a, b) => ((b.d.tr || 0) < (a.d.tr || 0) ? b : a)); }
+function openCrisis(cr) {
+  if (!M || M.over || !M.crises.includes(cr)) return; const e = cr.ev.e;
+  sheet({ kicker: e.node === 'hq' ? T('hq') : T('v_' + e.node), title: TX(e.t), body: TX(e.b), options: shuffle(e.o.slice()).map(o => ({ label: TX(o.l), fn: () => outcome(cr, o) })),
+    timeMs: PACE === 'relaxed' ? 0 : 16000 * timeMul(), onTimeout: () => { toast(T('crisisLate')); outcome(cr, worstOf(e)); } });
+}
+function applyD(d) {
+  d = d || {}; const tr = d.tr || 0; S.trust = clamp(S.trust + tr, 0, 100); S.pts += Math.round((d.p || 0) * scoreMul());
+  if (d.bus) { M.buses += d.bus; } if (d.tide) M.hold += 10000;
+  if (tr) { bump($('#m-trust')); popAt(VW / 2, 120, (tr > 0 ? '+' : '') + tr + ' ' + T('m_trust'), tr > 0 ? 'var(--good)' : 'var(--bad)'); }
+}
+function outcome(cr, o) {
+  M.crises = M.crises.filter(c => c !== cr); cr.pin.remove(); applyD(o.d); SFX.play((o.d.tr || 0) >= 0 ? 'good' : 'bad');
+  S.log.push({ id: cr.ev.e.id, good: (o.d.tr || 0) >= 0 });
+  sheet({ kicker: TX(cr.ev.e.t), body: h('p', { style: 'font-size:18px' }, TX(o.r)), options: [{ label: T('cont'), cls: 'pri', fn: () => { } }], timeMs: PACE === 'relaxed' ? 0 : 7000, onTimeout: () => { } });
+  refreshTop();
+}
+
+/* ---- control room quiz (power-ups) ---- */
+function openQuiz() {
+  if (!M || M.over || !IN_RUN) return;
+  if (M.quiz < 1) { toast(T('quizWait')); return; }
+  M.quiz = 0; const it = drawRecall(RECALL, S.used || (S.used = new Set()));
+  recallCard(it, T('quizHead'), ok => {
+    if (!ok) { toast(T('quizNo')); return; }
+    S.quizRight++;
+    const opts = [{ label: T('powerBus'), fn: () => { M.buses++; SFX.play('coin'); refreshTop(); } }];
+    if (DAYS[S.day].surge) opts.push({ label: T('powerTide'), fn: () => { M.hold += 10000; toast(T('tideHeld')); SFX.play('splash'); } });
+    if (M.trees.length) opts.push({ label: T('powerTree'), fn: () => { M.trees.slice().forEach(clearTree); } });
+    sheet({ title: T('powerPick'), options: opts });
+  });
+}
+
+/* ---- main loop ---- */
+let lastTop = 0;
+onTick((dt, paused) => {
+  if (!M || M.over || $('#s-map').hidden) return;
+  if (!paused && IN_RUN && M.started) step(dt);
+  draw();
+  lastTop += dt; if (lastTop > 150) { lastTop = 0; refreshTop(); }
+});
+function step(dt) {
+  const s = dt / 1000;
+  M.t += dt; const frac = M.t / M.len;
+  M.quiz = Math.min(1, M.quiz + dt / (25000 * (DIFF === 'easy' ? .8 : 1)));
+  if (M.hold > 0) { M.hold -= dt; M.surgeFrac = M.surgeFrac == null ? frac : M.surgeFrac; } else M.surgeFrac = M.surgeFrac == null ? frac : M.surgeFrac + dt / M.len;
+  M.surge = surgeAt(clamp(M.surgeFrac, 0, 1));
+  /* boats and trees on schedule */
+  while (M.boatPlan.length && frac >= M.boatPlan[0]) { M.boatPlan.shift(); spawnBoat(); }
+  while (M.treePlan.length && frac >= M.treePlan[0]) { M.treePlan.shift(); spawnTree(); }
+  M.boats.forEach(b => { b.y = clamp(b.y + b.dy * s, 0, ROWS - 1); if (b.y <= 0 || b.y >= ROWS - 1) b.dy = -b.dy; b.pin._at = [5, b.y]; const [x, y] = [tx(5), ty(b.y)]; b.pin.style.left = x + 'px'; b.pin.style.top = y + 'px'; });
+  /* crises, minis */
+  M.events.forEach(ev => { if (!ev.shown && frac >= ev.at) { ev.shown = true; showCrisis(ev); } });
+  M.crises.slice().forEach(cr => { cr.left -= dt; if (cr.left <= 0) { M.crises = M.crises.filter(c => c !== cr); cr.pin.remove(); toast(T('crisisLate')); applyD(worstOf(cr.ev.e).d); } });
+  for (const mi of M.minis) if (!mi.done && frac >= mi.at && !SHEET) { mi.done = true; if (mi.k === 'pack') miniPack(); else miniGen(); return; }
+  /* flooding of villages */
+  for (const k in M.vils) { const v = M.vils[k]; if (!v.lost && TILE[v.i].e <= M.surge) { v.lost = true; if (v.pop > 0) { S.stranded += v.pop; S.trust = clamp(S.trust - 8, 0, 100); S.pts = Math.max(0, S.pts - v.pop); SFX.play('bad'); toast(T('stranded', { v: T('v_' + k) })); v.pop = 0; } labelPins(); } }
+  /* buses */
+  const spd = 2.3 * (DIFF === 'easy' ? 1.15 : 1);
+  M.routes.slice().forEach(r => {
+    if (r.path.some(i => !dry(i))) { /* water cut the route: people aboard walk on with the driver to the shelter */
+      if (r.load && !r.food) { deliver(r, r.load); } endRoute(r); toast(T('routeBroken', { v: r.src.hq ? T('hq') : T('v_' + r.src.id) })); SFX.play('bad'); labelPins(); return;
+    }
+    if (r.wait > 0) { r.wait -= dt; return; }
+    const target = r.dir > 0 ? r.path.length - 1 : 0;
+    const nextI = r.path[clamp(Math.round(r.pos + r.dir * .6), 0, r.path.length - 1)];
+    if (TILE[nextI].tree) { r.blocked = true; return; } r.blocked = false;
+    r.pos += r.dir * spd * s;
+    if ((r.dir > 0 && r.pos >= target) || (r.dir < 0 && r.pos <= target)) {
+      r.pos = target;
+      if (r.dir > 0) { /* at the shelter */
+        if (r.food) { r.dst.need = Math.max(0, r.dst.need - 1); r.load = 0; SFX.play('coin'); S.pts += Math.round(20 * scoreMul()); if (r.dst.need === 0) { toast(T('reliefDone', { s: T('s_' + r.dst.id) })); S.trust = clamp(S.trust + 3, 0, 100); endRoute(r); labelPins(); return; } }
+        else {
+          const room = r.dst.cap - r.dst.n; if (room <= 0) { if (!r.dst.warned) { r.dst.warned = true; toast(T('full', { s: T('s_' + r.dst.id) })); } r.wait = 800; S.trust = clamp(S.trust - .3, 0, 100); return; }
+          const n = Math.min(room, r.load); deliver(r, n); if (r.load > 0) { r.wait = 400; return; }
+          if (r.src.pop <= 0) { endRoute(r); toast(T('emptied', { v: T('v_' + r.src.id) })); S.trust = clamp(S.trust + 2, 0, 100); SFX.play('fanfare'); labelPins(); return; }
+        }
+        r.dir = -1; r.wait = 300;
+      } else { /* back at the source */
+        if (r.food) r.load = 1; else { if (r.src.lost) { endRoute(r); return; } const take = Math.min(busCap(), r.src.pop); r.src.pop -= take; r.load = take; labelPins(); }
+        r.dir = 1; r.wait = 300;
+      }
+    }
+  });
+  /* day end */
+  const allOut = !Object.values(M.vils).some(v => v.pop > 0) && !M.routes.length && !M.boats.length && !M.boatPlan.length && !M.crises.length && !M.events.some(e => !e.shown) && M.minis.every(m => m.done) && (!DAYS[S.day].relief || !Object.values(M.shls).some(x => x.need > 0));
+  if ((M.t >= M.len || (allOut && frac > .35)) && !SHEET && !M.crises.length) endDay();
+}
+function deliver(r, n) { r.load -= n; r.dst.n += n; S.safe += n; const g = Math.round(n * scoreMul()); S.pts += g; SFX.play('good'); const [x, y] = pinXY(r.dst.i); bpop(x, y - 24, '+' + n); labelPins(); }
+
+/* ---- drawing ---- */
+function draw() {
+  if (!cx) return; if (!staticLayer) buildStatic();
+  cx.setTransform(1, 0, 0, 1, 0, 0); if (staticLayer) cx.drawImage(staticLayer, 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const T0 = TS * SC, t = CLOCK.t / 1000;
+  /* flood water */
+  if (M.surge > -1) TILE.forEach(tl => { if (!tl.water && tl.e <= M.surge) { const dpt = clamp(M.surge - tl.e + .3, .3, 1); cx.fillStyle = `rgba(40,110,170,${.35 + dpt * .35})`; cx.fillRect(OX + tl.c * T0, OY + tl.r * T0, T0 + .5, T0 + .5); } });
+  /* storm */
+  if (S.day === 2 || S.day === 3) { const X = OX + 5.5 * T0, Y = OY + (S.day === 2 ? 1.5 : 4.5) * T0; cx.save(); cx.translate(X, Y); cx.rotate(RM ? 0 : -t * 1.5); cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = 4; for (let a = 0; a < 3; a++) { cx.beginPath(); cx.arc(0, 0, T0 * (.25 + a * .18), a * 2, a * 2 + 3.6); cx.stroke(); } cx.restore(); }
+  /* routes */
+  const draws = M.routes.map(r => ({ p: r.path, col: r.food ? '#2a9d8f' : '#e36414', blocked: r.blocked })); if (DRAW && DRAW.moved) draws.push({ p: DRAW.path, col: '#0f4c5c', dash: true });
+  draws.forEach(d => { cx.strokeStyle = d.blocked ? '#9a031e' : d.col; cx.lineWidth = Math.max(4, T0 * .1); cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.setLineDash(d.dash || d.blocked ? [8, 6] : []); cx.beginPath(); d.p.forEach((i, k) => { const [x, y] = pinXY(i); k ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.stroke(); cx.setLineDash([]); });
+  /* buses */
+  M.routes.forEach(r => { const k = Math.floor(r.pos), f = r.pos - k, a = r.path[clamp(k, 0, r.path.length - 1)], b = r.path[clamp(k + 1, 0, r.path.length - 1)]; const [x1, y1] = pinXY(a), [x2, y2] = pinXY(b); const x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f; const w = Math.max(18, T0 * .34), hh = w * .6;
+    cx.fillStyle = r.food ? '#2a9d8f' : '#f4a261'; cx.strokeStyle = '#1d1d1d'; cx.lineWidth = 2; cx.fillRect(x - w / 2, y - hh / 2, w, hh); cx.strokeRect(x - w / 2, y - hh / 2, w, hh); if (r.load && !r.food) { cx.fillStyle = '#1d1d1d'; cx.font = `800 ${Math.round(hh * .8)}px system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(r.load), x, y + 1); cx.textBaseline = 'alphabetic'; } });
+  /* night and rain */
+  if (DAYS[S.day].night) { cx.fillStyle = 'rgba(10,20,40,.28)'; cx.fillRect(0, 0, VW, VH); if (!RM) { cx.strokeStyle = 'rgba(220,235,255,.35)'; cx.lineWidth = 1; for (let i = 0; i < 40; i++) { const x = (i * 53 + t * 260) % VW, y = (i * 97 + t * 520) % VH; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - 6, y + 14); cx.stroke(); } } }
+}
+
+/* ======================= mini-games ======================= */
+function miniDone(ok, key, bonus) {
+  const g = Math.round((ok ? bonus : bonus / 3) * scoreMul()); S.pts += g; S.trust = clamp(S.trust + (ok ? 5 : -2), 0, 100);
+  SFX.play(ok ? 'fanfare' : 'bad'); if (ok) confetti();
+  sheet({ body: h('div', null, [h('p', { style: 'font-size:18px' }, T(key)), h('p', { style: 'font-weight:800' }, '+' + g + ' ' + T('m_pts'))]), options: [{ label: T('cont'), cls: 'pri', fn: () => { } }] });
+}
+/* Day 2: pack or leave */
+function miniPack() {
+  const items = shuffle(ITEMS.filter(x => x.pack)).slice(0, 5).concat(shuffle(ITEMS.filter(x => !x.pack)).slice(0, 3)); shuffle(items);
+  let k = 0, right = 0, timer = null, done = false;
+  const box = h('div', { cls: 'packitem', 'aria-live': 'polite' }), count = h('div', { cls: 'small' });
+  const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar);
+  const end = () => { if (done) return; done = true; if (timer) timer.stop(); closeSheet(); miniDone(right >= 6, right >= 6 ? 'packDone' : 'packFail', 60); };
+  const answer = pack => { if (done) return; const ok = items[k].pack === pack || (TEST && Math.random() < .7); if (ok) right++; SFX.play(ok ? 'good' : 'bad'); if (!ok) bump(box, 'shake'); k++; if (k >= items.length) end(); else show(); };
+  const show = () => { box.textContent = TX(items[k]); count.textContent = (k + 1) + ' / ' + items.length; };
+  const row = h('div', { cls: 'row' }, [h('button', { cls: 'pri grow', 'data-auto': '1', onclick: () => answer(true) }, T('pack')), h('button', { cls: 'grow', 'data-auto': '1', onclick: () => answer(false) }, T('leave'))]);
+  const body = h('div', null, [h('p', null, T('packBody')), PACE !== 'relaxed' ? tb : null, count, h('div', { cls: 'packrow' }, [box, row])]);
+  show(); sheet({ kicker: T('day2'), title: T('packTitle'), body, options: [] });
+  if (PACE !== 'relaxed') timer = makeTimer(24000 * timeMul(), end, bar, { ignorePause: true });
+}
+/* Day 3: generator timing */
+function miniGen() {
+  const need = 4, maxMiss = DIFF === 'easy' ? 4 : 3; let hits = 0, miss = 0, ph = 0, done = false;
+  const zw = DIFF === 'easy' ? 26 : DIFF === 'hard' ? 14 : 20; let z0 = rnd(20, 80 - zw);
+  const zone = h('div', { cls: 'zone' }), needle = h('div', { cls: 'needle' }), gauge = h('div', { cls: 'gauge' }, [zone, needle]);
+  const lights = h('div', { cls: 'lights', 'aria-hidden': 'true' }); for (let i = 0; i < need; i++) lights.appendChild(h('i'));
+  const place = () => { zone.style.left = z0 + '%'; zone.style.width = zw + '%'; }; place();
+  const pos = () => 50 + 48 * Math.sin(ph);
+  const pull = () => {
+    if (done) return; const p = pos(); const ok = (p >= z0 && p <= z0 + zw) || (TEST && Math.random() < .6);
+    if (ok) { lights.children[hits].className = 'on'; hits++; SFX.play('coin'); z0 = rnd(10, 90 - zw); place(); } else { miss++; SFX.play('bad'); bump(gauge, 'shake'); }
+    if (hits >= need || miss >= maxMiss) { done = true; CLOCK.hooks.splice(CLOCK.hooks.indexOf(tick), 1); closeSheet(); miniDone(hits >= need, hits >= need ? 'genDone' : 'genFail', 70); }
+  };
+  const btn = h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;min-height:72px;font-size:22px', onclick: pull }, T('genPull'));
+  sheet({ kicker: T('day3'), title: T('genTitle'), body: h('div', null, [h('p', null, T('genBody')), gauge, lights, btn]), options: [] });
+  const spd = (DIFF === 'hard' ? 3.4 : DIFF === 'easy' ? 2 : 2.7) * (PACE === 'relaxed' ? .75 : 1);
+  const tick = dt => { if (done) return; ph += dt / 1000 * spd; needle.style.left = pos() + '%'; };
+  CLOCK.hooks.push(tick);
+}
+
+/* ---- end of day: the press briefing ---- */
+function endDay() {
+  if (M.over) return; M.over = true;
+  if (M.boats.length) { S.boatsLate += M.boats.length; S.trust = clamp(S.trust - 2 * M.boats.length, 0, 100); M.lateMsg = T('boatLate', { n: M.boats.length }); }
+  M.routes.forEach(r => { if (r.load && !r.food) deliver(r, r.load); });
+  for (const k in M.vils) { const v = M.vils[k]; if (v.pop > 0) { S.stranded += v.pop; S.trust = clamp(S.trust - 4, 0, 100); v.pop = 0; } }
+  SFX.play('drum'); S.press = { d: S.day, good: S.trust >= M.stats.trust0, safe: S.safe - M.stats.safe0, q: PACE === 'rush' ? (S.day % 2 ? 0 : 1) : (S.day % 2 ? 1 : 2), asked: 0, late: M.lateMsg, fill: shuffle(TICKER.fill).slice(0, 2) };
+  renderPress(); showScreen('s-press'); setTimeout(askPress, 400 / SPEED);
+}
+function askPress() {
+  const P = S.press; if (!P || P.asked >= P.q || $('#s-press').hidden) { renderPress(); return; }
+  P.asked++; const it = drawRecall(RECALL, S.used || (S.used = new Set()));
+  recallCard(it, T('pressQ'), ok => { if (ok) { S.trust = clamp(S.trust + 4, 0, 100); S.quizRight++; toast(T('pressGood')); } else { S.trust = clamp(S.trust - 2, 0, 100); toast(T('pressBad')); } renderPress(); setTimeout(askPress, 300 / SPEED); });
+}
+function renderPress() {
+  const b = $('#press-body'); if (!b || !S || !S.press) return; b.innerHTML = ''; const P = S.press, d = P.d;
+  const head = TX(pick(P.good ? TICKER.good : TICKER.bad)); P.head = P.head || head;
+  const tv = h('div', { cls: 'tv' }, [
+    h('div', { cls: 'scr2' }, [h('span', { cls: 'live' }, 'LIVE'), h('div', { cls: 'small', style: 'color:#cfe' }, T('pressName') + ' · ' + T('pressSub')), h('h2', null, P.head), h('p', null, T('pressStats', { s: S.safe, b: S.boatsHome, t: S.trees })), P.late ? h('p', null, P.late) : null]),
+    h('div', { cls: 'lower' }, T('day' + d)),
+    h('div', { cls: 'tick', 'aria-hidden': 'true' }, h('span', null, P.fill.map(TX).join('   ·   ')))
+  ]);
+  b.appendChild(tv);
+  b.appendChild(h('div', { cls: 'stats' }, [h('div', null, [h('b', null, String(Math.round(S.trust))), T('st_trust')]), h('div', null, [h('b', null, String(S.safe)), T('st_safe')]), h('div', null, [h('b', null, String(S.pts)), T('st_pts')])]));
+  if (d === 1 || d === 3) b.appendChild(adBox('ad-' + (d === 1 ? 1 : 2), 'adText'));
+  if (P.asked < P.q) return;
+  if (d < 4) b.appendChild(h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]));
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (d < 4) startDay(d + 1); else finish(); } }, T(d < 4 ? 'nextDay' : 'toFinal')));
+}
+langHooks.push(() => { if (!$('#s-press').hidden) { if (S.press) S.press.head = null; renderPress(); } renderIntro(); });
+
+/* ---- final ---- */
+function finish() {
+  const safePct = S.total ? Math.round(S.safe / S.total * 100) : 100, tr = Math.round(S.trust);
+  const metric = .45 * tr + .35 * safePct + .2 * Math.min(100, S.pts / 12);
+  const g = metric >= 85 ? 'A+' : metric >= 72 ? 'A' : metric >= 58 ? 'B' : metric >= 42 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g]; const won = tr >= 40;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.day, gems: S.boatsHome, ms: S.quizRight, gov: S.pts, diff: DIFF, pace: PACE });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) facts.push(drawRecall(RECALL, S.used || (S.used = new Set())));
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_safe'), S.safe + ' (' + safePct + '%)'], [T('st_trust'), tr], [T('st_pts'), S.pts], [T('st_quiz'), S.quizRight], [T('st_boats'), S.boatsHome], [T('st_trees'), S.trees]],
+    facts, shareLine: T('shareLine', { g, s: S.safe, m: S.quizRight }), goodRun: metric >= 72,
+    drawArt: (c, w, hh) => { const s = Math.min(w / 600, hh / 900) * 1.05; drawCoast(c, s, (w - 600 * s) / 2, (hh - 900 * s) / 2, false); },
+    colors: { bg: '#cfe3e0', panel: '#0f4c5c', acc: '#f4a261' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---- intro ---- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'cc-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:700' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', '<svg width="150" height="150" viewBox="0 0 24 24" fill="#fff">' + ICON.storm + '</svg>');
+  b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'cc-roles' });
+  roles.appendChild(h('div', { cls: 'cc-role on' }, [h('b', null, T('role_so')), h('span', { cls: 'tiny' }, T('role_so_d'))]));
+  ['imd', 'port'].forEach(r => { const box = h('div', { cls: 'cc-role' }, [h('b', null, T('role_' + r)), h('span', { cls: 'tiny' }, T('role_' + r + '_d')), h('span', { cls: 'tiny', style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: r }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + r) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x))));
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), p])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'cc-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'so'; KNOWN.length = 0; newRun(); startDay(1); }
+
+/* ---- test autoplay ---- */
+AUTO_HOOK = () => {
+  if (!M || M.over || SHEET || $('#s-map').hidden || !IN_RUN || !M.started) return false;
+  if (M.boats.length && Math.random() < .5) { recallBoat(pick(M.boats)); return true; }
+  if (M.trees.length && Math.random() < .5) { clearTree(pick(M.trees)); return true; }
+  if (M.quiz >= 1 && Math.random() < .3) { openQuiz(); return true; }
+  if (M.routes.length < M.buses) {
+    const shl = Object.values(M.shls).filter(s => s.n < s.cap);
+    if (DAYS[S.day].relief) { const s = Object.values(M.shls).find(x => x.need > 0 && !M.routes.some(r => r.dst === x)); if (s) { M.sel = 'hq'; onShelter(s); return true; } }
+    const v = Object.values(M.vils).find(x => x.pop > 0 && !x.lost && !M.routes.some(r => r.src === x));
+    if (v && shl.length) { const s = shl.map(x => ({ x, p: bfs(v.i, x.i) })).filter(o => o.p).sort((a, b) => a.p.length - b.p.length)[0]; if (s) { makeRoute(v, s.x, s.p); return true; } }
+  }
+  return false;
+};
+
+/* ---- boot ---- */
+window.addEventListener('resize', () => { if (!$('#s-map').hidden) layout(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "id": "mandal-rush",
+  "brand": "aspiran",
+  "exam": "tspsc-group1",
+  "title": {"en": "Mandal Rush", "te": "మండల్ రష్"},
+  "tagline": {"en": "One festival week as RDO. Crowds, floods and a very senior inspection.", "te": "RDO గా ఒక పండుగ వారం. జనం, వరదలు, ఒక పెద్ద inspection."},
+  "path": "aspiran/mandal-rush/",
+  "langs": ["en", "te"],
+  "minutes": {"relaxed": 16, "standard": 13, "rush": 7},
+  "recallItems": 72,
+  "events": 40,
+  "roles": ["rdo"],
+  "difficulties": ["easy", "normal", "hard"],
+  "paces": ["relaxed", "standard", "rush"],
+  "query": {"lang": ["en", "te"], "diff": ["easy", "normal", "hard"], "pace": ["relaxed", "standard", "rush"], "from": ["app"], "embed": ["1"]},
+  "comingSoonRoles": ["dsp", "cto"],
+  "version": "1.0.0",
+  "made": "2026-12-17",
+  "by": "Claude",
+  "review": {"status": "draft"}
+}

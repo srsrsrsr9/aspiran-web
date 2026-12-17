@@ -1,0 +1,46 @@
+{
+ "en": {
+  "pill": "Free game · APPSC Group 1",
+  "headline": "Cyclone Command",
+  "lede": "Run the cyclone control room in Neelatheeram for four days: call the boats home, draw bus routes to the shelters before the tide, keep the lights on through landfall night and get food out the morning after. Andhra Pradesh and polity facts come up in the control room quiz.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "days"
+   },
+   {
+    "n": 64,
+    "label": "recall questions"
+   },
+   {
+    "n": 13,
+    "label": "minutes a run"
+   }
+  ],
+  "button": "Play Cyclone Command",
+  "small": "An independent practice game by Aspiran. Not affiliated with the Andhra Pradesh Public Service Commission (APPSC).",
+  "posterAlt": "A coastal map tile grid with an orange bus route, a storm swirl over the sea and the title Cyclone Command"
+ },
+ "te": {
+  "pill": "Free game · APPSC Group 1",
+  "headline": "సైక్లోన్ కమాండ్",
+  "lede": "నీలతీరం cyclone control room ని నాలుగు రోజులు నడపండి: పడవలను ఇంటికి పిలవండి, అల రాకముందే shelters కి bus routes గీయండి, landfall రాత్రి lights ఆరిపోకుండా చూడండి, మరుసటి ఉదయం ఆహారం పంపండి. ఆంధ్రప్రదేశ్, polity facts control room quiz లో వస్తాయి.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "రోజులు"
+   },
+   {
+    "n": 64,
+    "label": "recall ప్రశ్నలు"
+   },
+   {
+    "n": 13,
+    "label": "ఒక run కి నిమిషాలు"
+   }
+  ],
+  "button": "సైక్లోన్ కమాండ్ ఆడండి",
+  "small": "Aspiran చేసిన ఒక independent practice game. Andhra Pradesh Public Service Commission (APPSC) తో సంబంధం లేదు.",
+  "posterAlt": "నారింజ bus route, సముద్రం మీద తుఫాను సుడి, Cyclone Command అనే title ఉన్న తీర ప్రాంత పటం"
+ }
+}
