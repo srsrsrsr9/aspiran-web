@@ -1,0 +1,68 @@
+{
+ "schema": "upsc-pods/long-read@1",
+ "id": "ap1-core-read-andhra-timeline",
+ "exam": "appsc-group1",
+ "tone": "NEUTRAL",
+ "title": {
+  "en": "From the Andhra movement to bifurcation, 1913 to 2014: a revision timeline"
+ },
+ "topic": "Andhra movement and bifurcation",
+ "minutes": 4,
+ "free": true,
+ "en": {
+  "dek": "A one-sitting revision of how Andhra State, then Andhra Pradesh, and then today's state came about.",
+  "sections": [
+   {
+    "head": "1913 to 1937: the demand for a province",
+    "body": "The first Andhra Mahasabha met at Bapatla in 1913 and asked for a separate Andhra province within Madras Presidency. Telugu newspapers, Andhra University (1926) and the Congress's linguistic provincial committees kept the idea alive.\n\nIn 1928 the Nandyal conference adopted the name Rayalaseema for the Ceded Districts. In 1937 the Sri Bagh Pact, signed at Kasinathuni Nageswara Rao's house in Madras, promised Rayalaseema a share in universities, the High Court or capital, and irrigation, to unite both regions behind the demand."
+   },
+   {
+    "head": "1948 to 1953: Andhra State",
+    "body": "After independence the Dar Commission (1948) advised against linguistic states for the time being, and the JVP Committee of Nehru, Patel and Pattabhi Sitaramayya (1949) agreed, while leaving room for Andhra if Madras city was not claimed.\n\nPotti Sriramulu fasted from 19 October 1952 and died on 15 December 1952. Riots followed, and Nehru announced that Andhra State would be formed. It came into being on 1 October 1953 with Kurnool as capital, the High Court at Guntur and Tanguturi Prakasam as Chief Minister."
+   },
+   {
+    "head": "1956: Andhra Pradesh",
+    "body": "Following the States Reorganisation Commission and the Gentlemen's Agreement with Telangana leaders, Andhra State and the Telugu-speaking districts of Hyderabad State were merged into Andhra Pradesh on 1 November 1956. Hyderabad became the capital and Neelam Sanjiva Reddy the first Chief Minister.\n\nThe Visakhapatnam steel plant agitation of 1966, with the slogan 'Visakha Ukku, Andhrula Hakku', is a landmark of this period."
+   },
+   {
+    "head": "1972 to 1973: Jai Andhra and the Six-Point Formula",
+    "body": "When the Supreme Court upheld the Mulki rules in Telangana in 1972, people in coastal Andhra and Rayalaseema demanded a separate state in the Jai Andhra movement. The Six-Point Formula of 1973 settled both agitations, and the 32nd Amendment added Article 371D, with a Presidential Order in 1975 creating local cadres and zones."
+   },
+   {
+    "head": "2014: bifurcation",
+    "body": "The Andhra Pradesh Reorganisation Act, 2014 divided the state with effect from 2 June 2014. Hyderabad went to Telangana and was the common capital for up to ten years, a period that ended on 2 June 2024.\n\nThe Act declares Polavaram a national project (Section 90) and lists institutions and support for the successor state of Andhra Pradesh in its schedules. Some of these promises, and the division of assets under the Ninth and Tenth Schedules, are still discussed today, so check the latest position from official sources before writing about them."
+   }
+  ],
+  "keyFacts": [
+   "1913: first Andhra Mahasabha at Bapatla.",
+   "1928: the name Rayalaseema adopted at Nandyal.",
+   "1937: Sri Bagh Pact between coastal Andhra and Rayalaseema leaders.",
+   "15 December 1952: Potti Sriramulu dies after a 58-day fast.",
+   "1 October 1953: Andhra State formed, capital Kurnool, Chief Minister T. Prakasam.",
+   "1 November 1956: Andhra Pradesh formed, capital Hyderabad, Chief Minister Neelam Sanjiva Reddy.",
+   "1972 to 1973: Jai Andhra movement; Six-Point Formula; Article 371D.",
+   "2 June 2014: the state divided under the Andhra Pradesh Reorganisation Act, 2014.",
+   "Section 90 of the 2014 Act declares Polavaram a national project."
+  ],
+  "examAngle": "APPSC asks about the Andhra movement in Paper I Part A and about bifurcation and its effects on the economy in Part C. Expect matching questions (pact, place, year) and statement questions on the 2014 Act.",
+  "selfCheck": [
+   "What did the Sri Bagh Pact promise Rayalaseema?",
+   "Where was the capital of Andhra State in 1953, and why there?",
+   "What did the Jai Andhra movement demand, and what ended it?",
+   "Which section of the 2014 Act deals with Polavaram?"
+  ]
+ },
+ "sources": {
+  "en": "The Andhra State Act, 1953; the States Reorganisation Act, 1956; the Constitution (Thirty-second Amendment) Act, 1973; the Andhra Pradesh Reorganisation Act, 2014; APPSC Group I syllabus, notification 07/2026."
+ },
+ "review": {
+  "status": "draft",
+  "checkedBy": null,
+  "checkedOn": null,
+  "note": "Written for Aspiran from the named sources. No Telugu yet."
+ },
+ "provenance": {
+  "createdOn": "2026-12-17",
+  "note": "Written from the named sources, not copied from them."
+ }
+}

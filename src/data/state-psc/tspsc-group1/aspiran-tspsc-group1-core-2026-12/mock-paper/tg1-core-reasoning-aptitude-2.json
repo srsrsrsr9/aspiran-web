@@ -1,0 +1,448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-reasoning-aptitude-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Reasoning and aptitude 2: series, arithmetic, puzzles"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "Logical reasoning, analytical ability and data interpretation",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What comes next: 2, 5, 4, 7, 6, 9, ?",
+        "options": [
+          "7",
+          "11",
+          "8",
+          "10"
+        ],
+        "why": "The pattern alternates +3 and -1: 2, 5, 4, 7, 6, 9, so next is 9 - 1 = 8."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 5, 6, 9, 14, 21, ?",
+        "options": [
+          "28",
+          "32",
+          "29",
+          "30"
+        ],
+        "why": "The gaps are 1, 3, 5, 7, the odd numbers. The next gap is 9, so 21 + 9 = 30."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Blood relations",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Pointing to a man, Kavya says, 'His mother is the only daughter of my mother.' How is Kavya related to the man?",
+        "options": [
+          "Sister",
+          "Mother",
+          "Grandmother",
+          "Aunt"
+        ],
+        "why": "The only daughter of Kavya's mother is Kavya herself (she is a woman speaking of her mother's only daughter). So the man's mother is Kavya."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Directions",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ravi walks 6 km east, then 8 km north, then 2 km west, then 5 km south. How far is he from his starting point?",
+        "options": [
+          "5",
+          "4",
+          "7",
+          "3"
+        ],
+        "why": "Net east = 6 - 2 = 4 km and net north = 8 - 5 = 3 km. Distance = √(4² + 3²) = √25 = 5 km."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Clocks",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the angle between the hour and minute hands of a clock at 3:40?",
+        "options": [
+          "140°",
+          "125°",
+          "130°",
+          "120°"
+        ],
+        "why": "Angle = |30H - 5.5M| = |30 × 3 - 5.5 × 40| = |90 - 220| = 130°."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Calendar",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "26 January 2026 is a Monday. What day of the week is 26 January 2027?",
+        "options": [
+          "Tuesday",
+          "Thursday",
+          "Monday",
+          "Wednesday"
+        ],
+        "why": "2026 is not a leap year, so the 365 days between the two dates are 52 weeks and 1 odd day. The day moves one forward: Monday → Tuesday."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ages",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A father is four times as old as his son. In five years he will be three times as old as his son. How old is the father now?",
+        "options": [
+          "45",
+          "40",
+          "32",
+          "36"
+        ],
+        "why": "Let the son be x. Then 4x + 5 = 3(x + 5), so x = 10. The father is 4 × 10 = 40."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Time and work",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A can finish a job in 12 days and B in 18 days. Working together, how many days will they take?",
+        "options": [
+          "15 days",
+          "6 days",
+          "8 days",
+          "7.2 days"
+        ],
+        "why": "In one day they finish 1/12 + 1/18 = 5/36 of the job, so together they need 36/5 = 7.2 days."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Pipes and cisterns",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "One pipe fills a tank in 6 hours and another empties it in 10 hours. If both are open, how long will the empty tank take to fill?",
+        "options": [
+          "4 hours",
+          "16 hours",
+          "15 hours",
+          "12 hours"
+        ],
+        "why": "Net rate = 1/6 - 1/10 = 1/15 of the tank per hour, so it fills in 15 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A car goes from Hyderabad to a town at 40 km/h and returns by the same road at 60 km/h. What is its average speed for the whole trip?",
+        "options": [
+          "48 km/h",
+          "50 km/h",
+          "52 km/h",
+          "45 km/h"
+        ],
+        "why": "For equal distances the average speed is 2ab/(a + b) = 2 × 40 × 60 / 100 = 48 km/h, not the simple average of 50."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Boats and streams",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A boat goes downstream at 18 km/h and upstream at 12 km/h. What is the speed of the stream?",
+        "options": [
+          "6 km/h",
+          "3 km/h",
+          "15 km/h",
+          "4 km/h"
+        ],
+        "why": "Stream speed = (downstream - upstream)/2 = (18 - 12)/2 = 3 km/h. The boat's speed in still water is (18 + 12)/2 = 15 km/h."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Simple interest",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is the simple interest on ₹15,000 at 8% a year for 3 years?",
+        "options": [
+          "₹3,240",
+          "₹3,000",
+          "₹4,000",
+          "₹3,600"
+        ],
+        "why": "SI = P × R × T / 100 = 15,000 × 8 × 3 / 100 = ₹3,600."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Compound interest",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the difference between compound interest (compounded yearly) and simple interest on ₹10,000 at 10% a year for 2 years?",
+        "options": [
+          "100",
+          "210",
+          "200",
+          "50"
+        ],
+        "why": "CI = 10,000 × 1.1² - 10,000 = ₹2100; SI = ₹2000. Difference = ₹100, which equals P × (R/100)²."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ratio and proportion",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "₹1,260 is divided among three people in the ratio 2:3:4. What is the largest share?",
+        "options": [
+          "₹630",
+          "₹560",
+          "₹480",
+          "₹420"
+        ],
+        "why": "There are 2+3+4 = 9 parts, each worth ₹140. The largest is 4 parts = ₹560."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Averages",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The average marks of 10 students is 42. When one more student joins, the average becomes 44. What did the new student score?",
+        "options": [
+          "44",
+          "54",
+          "64",
+          "46"
+        ],
+        "why": "Total before = 10 × 42 = 420. Total after = 11 × 44 = 484. New student = 484 - 420 = 64."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mixtures",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A 40-litre mixture has milk and water in the ratio 3:1. How much water must be added to make the ratio 1:1?",
+        "options": [
+          "10",
+          "15",
+          "30",
+          "20"
+        ],
+        "why": "The mixture has 30 L of milk and 10 L of water. For 1:1 the water must also be 30 L, so add 30 - 10 = 20 L."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Probability",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Two fair dice are thrown. What is the probability that the sum is 7?",
+        "options": [
+          "7/36",
+          "5/36",
+          "1/6",
+          "1/12"
+        ],
+        "why": "Six of the 36 equally likely outcomes give 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Permutations",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "In how many different ways can the letters of the word TELUGU be arranged?",
+        "options": [
+          "180",
+          "360",
+          "120",
+          "720"
+        ],
+        "why": "There are 6 letters with U repeated twice, so 6!/2! = 720/2 = 360."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "LCM and HCF",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Three bells ring at intervals of 12, 15 and 20 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+        "options": [
+          "9:00 a.m.",
+          "9:15 a.m.",
+          "8:45 a.m.",
+          "8:30 a.m."
+        ],
+        "why": "They ring together after LCM(12, 15, 20) = 60 minutes, that is at 9:00 a.m.."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Syllogisms",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Statements: All farmers are voters. Some voters are teachers. Which conclusion follows?",
+        "options": [
+          "All teachers are farmers",
+          "Some farmers are teachers",
+          "Both 'Some farmers are teachers' and 'All teachers are farmers' follow",
+          "Neither 'Some farmers are teachers' nor 'All teachers are farmers' follows"
+        ],
+        "why": "The teachers who are voters may all be among the voters who are not farmers, so 'some farmers are teachers' is not certain. Nothing says all teachers are farmers either. Neither conclusion follows."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ranking",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In a row of students, Sai is 14th from the front and 23rd from the back. How many students are in the row?",
+        "options": [
+          "37",
+          "35",
+          "36",
+          "38"
+        ],
+        "why": "Total = 14 + 23 - 1 = 36, since Sai is counted twice."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Seating arrangement",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Five friends A, B, C, D and E sit in a row facing north. C is in the middle. A is at the left end. E is to the immediate right of C. B is not next to A. Who sits second from the left?",
+        "options": [
+          "B",
+          "D",
+          "E",
+          "C"
+        ],
+        "why": "Seats 1 to 5 from the left: A is 1, C is 3, E is 4. B and D take seats 2 and 5. B is not next to A, so B is 5 and D is 2."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A co-operative's sales (₹ lakh) were: 2022: 240, 2023: 300, 2024: 330, 2025: 396. In which year was the growth over the previous year the highest in per cent terms?",
+        "options": [
+          "2023",
+          "2025",
+          "2022",
+          "2024"
+        ],
+        "why": "Growth: 2023 = 25%, 2024 = 10%, 2025 = 20%. The highest is 2023, at 25%."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Percentages",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A candidate needs 40% to pass. She scores 160 marks and fails by 40 marks. What are the maximum marks?",
+        "options": [
+          "600",
+          "450",
+          "400",
+          "500"
+        ],
+        "why": "Pass mark = 160 + 40 = 200, which is 40% of the maximum. So maximum = 200 × 100/40 = 500."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Analogy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "8 : 512 :: 6 : ?",
+        "options": [
+          "36",
+          "216",
+          "196",
+          "256"
+        ],
+        "why": "512 is 8 cubed (8 × 8 × 8), so the answer is 6 cubed = 216."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Standard methods; every answer is computed in the source file."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

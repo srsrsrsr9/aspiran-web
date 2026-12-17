@@ -1,0 +1,465 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-reorganisation-2014-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "The 2014 division: the AP Reorganisation Act and after"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "Andhra Pradesh Reorganisation Act, 2014 and its working (Constitution, governance, state issues)",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Article 3",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A Bill to form a new State, such as the Bill that created Telangana, can be introduced in Parliament only:",
+        "options": [
+          "As a constitutional amendment under Article 368",
+          "On the recommendation of the President, after the President has referred it to the Legislature of the affected State for its views",
+          "After the affected State Legislature has passed a resolution approving it",
+          "After a referendum in the affected State"
+        ],
+        "why": "The proviso to Article 3 needs the President's recommendation and a reference to the affected State's Legislature for its views within a set time. Parliament is not bound by those views. Article 4 says such a law is not an amendment under Article 368, so a simple majority is enough."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Article 3",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about laws made under Article 3:",
+        "statements": [
+          "Parliament cannot pass a Bill under Article 3 if the affected State Legislature rejects it.",
+          "A law under Article 3 that changes the First and Fourth Schedules is not treated as a constitutional amendment under Article 368."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "Neither 1 nor 2",
+          "1 and 2",
+          "2 only",
+          "1 only"
+        ],
+        "why": "Parliament may go ahead even if the State Legislature opposes the Bill, which is what happened with Telangana, so statement 1 is wrong. Article 4 says such a law is not an amendment for the purposes of Article 368, even though it changes the First and Fourth Schedules, so statement 2 is right."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Passage",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Andhra Pradesh Reorganisation Bill received the President's assent in:",
+        "options": [
+          "March 2014",
+          "February 2013",
+          "December 2013",
+          "June 2014"
+        ],
+        "why": "The Bill was passed by the Lok Sabha on 18 February 2014 and the Rajya Sabha on 20 February 2014, and received assent on 1 March 2014. The two States came into being on the appointed day, 2 June 2014."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sharing",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "For dividing assets, liabilities and revenues, the Act defines the 'population ratio' between Andhra Pradesh and Telangana as:",
+        "options": [
+          "Equal shares, with adjustments by an expert committee",
+          "52 : 48, based on the 2011 Census",
+          "60 : 40, based on the 2001 Census",
+          "58.32 : 41.68, based on the 2011 Census"
+        ],
+        "why": "Section 2(h) of the Act defines the population ratio as 58.32 : 41.68 as per the 2011 Census, Andhra Pradesh first. It is used to divide many assets, debts and revenues where the Act gives no other rule."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Common capital",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "During the common capital period, who did the Act make specially responsible for the security of life, liberty and property of people living in the common capital area?",
+        "options": [
+          "The Chief Justice of the High Court",
+          "The Commissioner of Police, Hyderabad",
+          "The Union Home Minister",
+          "The Governor"
+        ],
+        "why": "Section 8 gave the Governor special responsibility for the security of life, liberty and property of residents of the common capital area, including law and order and internal security, with two advisers appointed by the Centre."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Legislature",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "After the division, how many Lok Sabha seats do Telangana and Andhra Pradesh have?",
+        "options": [
+          "Telangana 19 and Andhra Pradesh 23",
+          "Telangana 15 and Andhra Pradesh 27",
+          "Telangana 17 and Andhra Pradesh 25",
+          "Telangana 17 and Andhra Pradesh 24"
+        ],
+        "why": "The undivided State had 42 Lok Sabha seats, split 17 to Telangana and 25 to Andhra Pradesh. In the Rajya Sabha the split is 7 and 11."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Legislature",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "How many seats do the Legislative Assemblies of Telangana and Andhra Pradesh have?",
+        "options": [
+          "119 and 175",
+          "119 and 294",
+          "175 and 119",
+          "153 and 225"
+        ],
+        "why": "The undivided Assembly had 294 seats: 119 went to Telangana and 175 to Andhra Pradesh. Section 26 provides for raising them to 153 and 225, subject to Article 170, but that has not yet been done."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Legislature",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Section 26 of the Act provides for increasing the Assembly seats of Andhra Pradesh and Telangana to:",
+        "options": [
+          "250 and 175",
+          "225 and 153",
+          "200 and 140",
+          "294 and 119"
+        ],
+        "why": "Section 26 provides for raising the seats from 175 and 119 to 225 and 153, with delimitation by the Election Commission. It is made subject to Article 170, which ties fresh delimitation to the first census after 2026."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Until a separate High Court was set up for Andhra Pradesh, both States were served by the High Court at Hyderabad. The High Court of Andhra Pradesh began functioning at Amaravati on:",
+        "options": [
+          "1 November 2016",
+          "2 June 2014",
+          "2 June 2024",
+          "1 January 2019"
+        ],
+        "why": "Under Sections 30 and 31 the High Court at Hyderabad served both States until a separate High Court was constituted. The High Court of Andhra Pradesh began working at Amaravati on 1 January 2019, and the Hyderabad court became the High Court for the State of Telangana."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Act, where are the headquarters of the two river management boards to be located?",
+        "options": [
+          "Both in Hyderabad",
+          "Godavari River Management Board in Telangana; Krishna River Management Board in Andhra Pradesh",
+          "Godavari River Management Board in Andhra Pradesh; Krishna River Management Board in Telangana",
+          "Both in New Delhi, under the Central Water Commission"
+        ],
+        "why": "Section 85 sets up the two boards and places the Godavari board's headquarters in Telangana and the Krishna board's in Andhra Pradesh. In 2021 the Ministry of Jal Shakti notified the jurisdiction of both boards over listed projects."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Apex Council set up under Section 84 to supervise the river management boards is chaired by:",
+        "options": [
+          "A retired judge of the Supreme Court",
+          "The Chief Ministers of the two States by turns",
+          "The Union Minister in charge of water resources",
+          "The Governor of Telangana"
+        ],
+        "why": "The Apex Council is chaired by the Union Minister of Water Resources (now Jal Shakti), with the Chief Ministers of Telangana and Andhra Pradesh as members."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Section 89 extended the term of which tribunal to divide water between Andhra Pradesh and Telangana project by project?",
+        "options": [
+          "The Krishna Water Disputes Tribunal headed by Justice Brijesh Kumar",
+          "The Godavari Water Disputes Tribunal headed by Justice Bachawat",
+          "The Cauvery Water Disputes Tribunal",
+          "The Vansadhara Water Disputes Tribunal"
+        ],
+        "why": "Section 89 extended the term of the Krishna Water Disputes Tribunal (the second, headed by Justice Brijesh Kumar) to make project-wise allocations and set an operating protocol for years of deficit flows. The first Krishna tribunal was headed by Justice R. S. Bachawat."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polavaram",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Why were seven mandals of Khammam district transferred from Telangana to Andhra Pradesh in 2014?",
+        "options": [
+          "To settle a forest boundary dispute with Chhattisgarh",
+          "To give Andhra Pradesh land for a new capital",
+          "To bring the areas to be submerged by the Polavaram project into one State",
+          "Because they had voted to join Andhra Pradesh"
+        ],
+        "why": "An ordinance, later the Andhra Pradesh Reorganisation (Amendment) Act, 2014, moved seven mandals that fall in Polavaram's submergence area to Andhra Pradesh, so that resettlement and construction could be handled by one State."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polavaram",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Polavaram, declared a national project by the Act, is a multipurpose project on which river?",
+        "options": [
+          "Krishna",
+          "Vamsadhara",
+          "Penna",
+          "Godavari"
+        ],
+        "why": "Polavaram is on the Godavari. Section 90 declared it a national project, with the Union to execute it and take care of its approvals. It is meant to supply irrigation, drinking water, hydropower and a link to the Krishna basin."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Thirteenth Schedule of the Act lists the educational institutions to be set up in the two States. Which of these was promised to both States?",
+        "options": [
+          "An IIT",
+          "A tribal university",
+          "An AIIMS",
+          "A petroleum university"
+        ],
+        "why": "The Thirteenth Schedule promised a tribal university to each State, and a horticulture university to Telangana. The IIT, IIM, IISER, AIIMS, NIT, central university and petroleum university in the list were for Andhra Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Thirteenth Schedule, which Andhra Pradesh city was named for the petroleum university and later got an IIM?",
+        "options": [
+          "Visakhapatnam",
+          "Guntur",
+          "Tirupati",
+          "Vijayawada"
+        ],
+        "why": "The Indian Institute of Petroleum and Energy and IIM Visakhapatnam are both in Visakhapatnam. Tirupati got the IIT and IISER, and AIIMS is at Mangalagiri."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Infrastructure",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following commitments in the Thirteenth Schedule of the Act:",
+        "statements": [
+          "SAIL was to examine the feasibility of an integrated steel plant in Khammam district of Telangana.",
+          "NTPC was to set up a 4,000 MW power facility in Telangana.",
+          "Indian Railways was to set up a new railway zone with headquarters in Telangana."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 only",
+          "1 and 2 only",
+          "1, 2 and 3",
+          "2 and 3 only"
+        ],
+        "why": "The Schedule asks the Centre to examine the feasibility of an integrated steel plant in Khammam district (Bayyaram) for Telangana and to have NTPC set up a 4,000 MW power plant there, so statements 1 and 2 are right. A new railway zone was to be examined for Andhra Pradesh, not Telangana, so statement 3 is wrong; the South Coast Railway zone was announced in 2019 with its headquarters at Visakhapatnam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fiscal measures",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Act asks the Centre to give a special development package for backward areas of Andhra Pradesh. Which regions does it name?",
+        "options": [
+          "The north coastal region and Prakasam district only",
+          "Rayalaseema and the Godavari delta",
+          "Rayalaseema and the north coastal region",
+          "Coastal Andhra and the Krishna delta"
+        ],
+        "why": "The Act's fiscal measures include a special development package for the backward areas of Andhra Pradesh, in particular the Rayalaseema districts and the north coastal region, modelled on the packages for Bundelkhand and the KBK districts of Odisha."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Special category status",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements:",
+        "statements": [
+          "Special Category Status for Andhra Pradesh was an assurance given in Parliament, not a provision of the Act.",
+          "The Fourteenth Finance Commission's approach to tax devolution did not distinguish special category States.",
+          "The Act itself named Amaravati as the capital of Andhra Pradesh."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 3 only",
+          "2 only",
+          "1, 2 and 3",
+          "1 and 2 only"
+        ],
+        "why": "Special Category Status was promised by the then Prime Minister in the Rajya Sabha on 20 February 2014; it is not a provision of the Act, so statement 1 is right. The Fourteenth Finance Commission did away with the distinction between special and general category States in tax devolution, so statement 2 is right. Section 5 made Hyderabad the common capital, so statement 3 is wrong; the Act left the choice of Andhra Pradesh's new capital to the State, guided by an expert committee."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Capital",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The expert committee set up under the Act to suggest options for Andhra Pradesh's new capital was headed by:",
+        "options": [
+          "K. C. Sivaramakrishnan",
+          "M. Veerappa Moily",
+          "Justice B. N. Srikrishna",
+          "Y. V. Reddy"
+        ],
+        "why": "Section 6 asked the Centre to set up an expert committee on alternatives for a new capital. It was headed by K. C. Sivaramakrishnan, a former Union urban development secretary, and reported in 2014. The Srikrishna Committee (2010) had examined the Telangana demand itself."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Formation",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who was the first Chief Minister of Telangana?",
+        "options": [
+          "N. Chandrababu Naidu",
+          "Revanth Reddy",
+          "K. Chandrashekar Rao",
+          "N. Kiran Kumar Reddy"
+        ],
+        "why": "K. Chandrashekar Rao was sworn in on 2 June 2014. N. Chandrababu Naidu became Chief Minister of the residuary Andhra Pradesh on 8 June 2014, and N. Kiran Kumar Reddy was the last Chief Minister of the undivided State."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Formation",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who was the Governor of both Telangana and Andhra Pradesh when they were divided in 2014?",
+        "options": [
+          "E. S. L. Narasimhan",
+          "Rameshwar Thakur",
+          "Biswabhusan Harichandan",
+          "Tamilisai Soundararajan"
+        ],
+        "why": "E. S. L. Narasimhan, Governor of the undivided State, continued as Governor of both successor States until 2019. Biswabhusan Harichandan and Tamilisai Soundararajan were their next Governors."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Formation",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "When it was formed in 2014, Telangana became India's:",
+        "options": [
+          "26th State",
+          "28th State",
+          "30th State",
+          "29th State"
+        ],
+        "why": "Telangana became the 29th State. The number of States fell to 28 in 2019 when Jammu and Kashmir became a Union Territory."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Services",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "How were the posts and employees of the undivided State shared between the two successor States?",
+        "options": [
+          "By the High Court on each employee's petition",
+          "Through advisory committees set up by the Centre, using guidelines that considered employees' options and local status",
+          "By transferring every employee to the State where their office was on the appointed day, with no exceptions",
+          "By lottery among all employees"
+        ],
+        "why": "Sections 77 and 80 had the Centre set up advisory committees (the Kamalanathan Committee for State cadre employees) to allocate employees, taking into account their options and local or non-local status, under guidelines issued by the Centre."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Local status",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Under the Act, what happened to Article 371D, which provides for equal opportunity in public employment and education by local area?",
+        "options": [
+          "It was repealed for both States",
+          "It applies only to Telangana",
+          "It applies only to Andhra Pradesh",
+          "It continues to apply to both successor States"
+        ],
+        "why": "Section 97 amended Article 371D so that it continues to apply to both Andhra Pradesh and Telangana. Each State has its own local areas and zonal arrangements for public jobs and admissions under it."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Andhra Pradesh Reorganisation Act, 2014 (Act 6 of 2014, Legislative Department text); Constitution of India, Articles 3 and 4; Ministry of Jal Shakti notifications on the river management boards."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

@@ -1,0 +1,83 @@
+---
+// /tgpsc-group-1/how-to-start/ and /appsc-group-1/how-to-start/: a free twelve-week starting plan that links the
+// practice sets for each block. Written for people searching how to begin; it promises no result.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import JoinGate from '../JoinGate.astro';
+import { type StateExam, stateSets } from '../../lib/statePsc';
+import { startPlan } from '../../lib/stateStart';
+interface Props { exam: StateExam }
+const { exam } = Astro.props;
+const plan = startPlan(exam.id);
+const sets = stateSets(exam.id);
+const base = `/${exam.slug}/`;
+const url = `${base}how-to-start/`;
+const setFor = (id: string) => sets.find((s) => s.slug === `practice-${id}`);
+const title = `How to start preparing for ${exam.name}: a free 12-week plan`;
+const description = `Where to begin with ${exam.name} Prelims: the first week, the basic books, a twelve-week subject order with practice sets to match, a daily routine and tips for ${exam.state}.`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: exam.name, href: base }, { name: 'How to start' }];
+const ld = [
+  { '@type': 'HowTo', name: title, description, step: plan.weeks.map((w, i) => ({ '@type': 'HowToStep', position: i + 1, name: `${w.weeks}: ${w.focus}`, text: `Read: ${w.read}.` })) },
+  { '@type': 'FAQPage', mainEntity: plan.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<SiteLayout title={`${title} | Aspiran`} description={description} lang="en" alternates={{ en: url }} crumbs={crumbs} jsonLd={ld} current="free" where={`state-start-${exam.slug}`}>
+  <div class="wrap">
+    <header class="sec-head narrow" style="margin-top:8px">
+      <p class="kick">{exam.state} · Group 1 · Free study plan</p>
+      <h1>How to start preparing for {exam.name}</h1>
+      <p class="lede">{plan.lede}</p>
+    </header>
+
+    <section class="narrow">
+      <h2>Your first week</h2>
+      <ol class="start-list">{plan.firstWeek.map((t) => <li>{t}</li>)}</ol>
+    </section>
+
+    <section class="narrow">
+      <h2>The basic books</h2>
+      <table class="state-facts">{plan.books.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</table>
+      <p class="small mute">Start with the NCERT books; they are free to read on the NCERT website.</p>
+    </section>
+
+    <section class="narrow">
+      <h2>A twelve-week subject order</h2>
+      {plan.weeks.map((w) => (
+        <div class="start-block">
+          <p class="kick">{w.weeks}</p>
+          <h3>{w.focus}</h3>
+          <p><strong>Read:</strong> {w.read}.</p>
+          <p><strong>Practise:</strong></p>
+          <ul>{w.practise.map((id) => setFor(id)).filter(Boolean).map((s) => <li><a href={`${base}${s!.slug}/`}>{s!.title}</a> <span class="small mute">· {s!.questions.length} questions{s!.free ? ' · free, open to all' : ''}</span></li>)}</ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="narrow">
+      <h2>A day on this plan</h2>
+      <table class="state-facts">{plan.day.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</table>
+    </section>
+
+    <section class="narrow">
+      <h2>Tips for {exam.name}</h2>
+      <ul class="start-list">{plan.stateTips.map((t) => <li>{t}</li>)}</ul>
+      <p class="small mute">The exam pattern on the <a href={base}>{exam.name} page</a> comes from the commission's own documents. Always check the notification for your cycle.</p>
+    </section>
+
+    <section class="narrow">
+      <h2>Questions people ask</h2>
+      {plan.faq.map(([q, a]) => <details class="state-faq"><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+    <div class="narrow"><JoinGate lang="en" where={`state-start-${exam.slug}`} /></div>
+  </div>
+</SiteLayout>
+<style is:global>
+  .start-list li { margin: 8px 0; font-size: 17px; line-height: 1.55; }
+  .start-block { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .start-block h3 { margin: 4px 0 8px; }
+  .start-block p { margin: 6px 0; }
+  .state-facts { width: 100%; border-collapse: collapse; font-size: 17px; margin: 12px 0; }
+  .state-facts th, .state-facts td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .state-facts th { width: 40%; font-weight: 600; }
+  .state-faq { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .state-faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+</style>

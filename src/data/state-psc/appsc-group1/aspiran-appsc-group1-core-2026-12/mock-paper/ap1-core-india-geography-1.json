@@ -1,0 +1,460 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-india-geography-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Geography of India: set 1"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "Geography: India, physical and economic",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Location",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Tropic of Cancer passes through how many Indian states?",
+        "options": [
+          "Seven",
+          "Eight",
+          "Six",
+          "Nine"
+        ],
+        "why": "It crosses Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram: eight states."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Location",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's Standard Meridian, 82°30' E, passes close to which city?",
+        "options": [
+          "Nagpur",
+          "Hyderabad",
+          "Mirzapur (Prayagraj region)",
+          "Bhopal"
+        ],
+        "why": "82°30' E runs near Mirzapur in Uttar Pradesh. Indian Standard Time is 5 hours 30 minutes ahead of GMT, because 82.5° divided by 15° per hour gives 5.5 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physiography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which is the highest peak of peninsular India?",
+        "options": [
+          "Mahendragiri",
+          "Dhupgarh",
+          "Doddabetta",
+          "Anamudi"
+        ],
+        "why": "Anamudi (about 2,695 m) in the Anaimalai hills of Kerala is the highest peak south of the Himalaya. Doddabetta (about 2,637 m) is the highest in the Nilgiris; Mahendragiri is in the Eastern Ghats in Odisha; Dhupgarh is the highest point of the Satpuras."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Physiography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Eastern and Western Ghats:",
+        "statements": [
+          "The Western Ghats are more continuous than the Eastern Ghats.",
+          "The Eastern Ghats are higher on average than the Western Ghats.",
+          "Large east-flowing rivers cut through the Eastern Ghats."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 3 only",
+          "1, 2 and 3",
+          "2 and 3 only",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: the Western Ghats are continuous, broken only by passes such as Thal, Bhor and Pal Ghat; the Eastern Ghats are cut up by rivers.\n2. Wrong: the Western Ghats are higher on average (about 900 to 1,600 m) than the Eastern Ghats (about 600 m).\n3. Correct: the Godavari, Krishna, Kaveri and Mahanadi cut through the Eastern Ghats on their way to the Bay of Bengal."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which river is known as the 'Dakshin Ganga'?",
+        "options": [
+          "Mahanadi",
+          "Kaveri",
+          "Krishna",
+          "Godavari"
+        ],
+        "why": "The Godavari, rising at Trimbakeshwar near Nashik, is the longest peninsular river (about 1,465 km) and has the largest peninsular basin, so it is called Dakshin Ganga."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these rivers flows west into the Arabian Sea through a rift valley?",
+        "options": [
+          "Narmada",
+          "Mahanadi",
+          "Tungabhadra",
+          "Krishna"
+        ],
+        "why": "The Narmada and the Tapi flow westward through rift valleys and form estuaries, not deltas. The Mahanadi and the Krishna flow east into the Bay of Bengal; the Tungabhadra is a tributary of the Krishna."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Krishna rises near which place?",
+        "options": [
+          "Talakaveri",
+          "Trimbakeshwar",
+          "Mahabaleshwar",
+          "Amarkantak"
+        ],
+        "why": "The Krishna rises near Mahabaleshwar in the Western Ghats of Maharashtra. The Godavari rises at Trimbakeshwar, the Kaveri at Talakaveri in Kodagu, and the Narmada at Amarkantak."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 'October heat' in India is caused by:",
+        "options": [
+          "Western disturbances from the Mediterranean",
+          "High temperature and humidity after the monsoon retreats",
+          "Loo winds from the Thar desert",
+          "Cyclones from the Arabian Sea"
+        ],
+        "why": "As the monsoon retreats in October, skies clear, temperatures rise and the ground is still moist, so the weather is hot and humid. Western disturbances bring winter rain to the northwest; the loo is a hot dry wind of May and June."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which part of India gets most of its rain from the retreating (northeast) monsoon in October to December?",
+        "options": [
+          "Western Rajasthan",
+          "Meghalaya plateau",
+          "Coastal Tamil Nadu",
+          "Konkan coast"
+        ],
+        "why": "The southwest monsoon largely misses the Coromandel coast, which lies in the rain shadow. Northeast winds pick up moisture over the Bay of Bengal and bring Tamil Nadu most of its rain from October to December."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Soils",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Black soil, good for cotton, is also called:",
+        "options": [
+          "Regur",
+          "Bhangar",
+          "Khadar",
+          "Laterite"
+        ],
+        "why": "Black soil (regur) forms from Deccan basalt, holds moisture well and suits cotton. Bhangar is old alluvium and khadar new alluvium; laterite forms under heavy rain and high temperature with intense leaching."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Natural vegetation",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Mangrove forests of the Sundarbans are named after which tree?",
+        "options": [
+          "Rosewood",
+          "Sal",
+          "Teak",
+          "Sundari"
+        ],
+        "why": "The sundari tree, which grows well in brackish tidal water, gives the Sundarbans its name. The Sundarbans in the Ganga-Brahmaputra delta are the world's largest mangrove forest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a rabi crop?",
+        "options": [
+          "Jute",
+          "Wheat",
+          "Cotton",
+          "Bajra"
+        ],
+        "why": "Rabi crops are sown in winter (October to December) and harvested in spring; wheat, gram, barley and mustard are rabi crops. In the usual classification, bajra, cotton and jute are kharif crops, sown with the onset of the southwest monsoon and harvested in autumn."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Agriculture",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about crops in India:",
+        "statements": [
+          "Tea needs well-drained soil and is grown on hill slopes.",
+          "West Bengal is the leading producer of jute.",
+          "Kerala is the largest producer of coffee in India."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 only",
+          "1 and 3 only",
+          "1, 2 and 3",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: tea is grown on well-drained hill slopes, mainly in Assam, West Bengal (Darjeeling) and the Nilgiris.\n2. Correct: jute grows best on the flood plains of the Ganga-Brahmaputra delta, chiefly in West Bengal.\n3. Wrong: Karnataka is the largest producer of coffee, well ahead of Kerala."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kolar and Hutti are known for mining of:",
+        "options": [
+          "Iron ore",
+          "Bauxite",
+          "Gold",
+          "Mica"
+        ],
+        "why": "Kolar Gold Fields (closed in 2001) and Hutti, both in Karnataka, are India's historic gold mines; Hutti still works. Iron ore is mined at places such as Bailadila and Kudremukh; mica in Jharkhand, Rajasthan and Andhra Pradesh; bauxite in Odisha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which river valley in India holds the largest coal reserves, such as at Jharia and Raniganj?",
+        "options": [
+          "Damodar",
+          "Mahanadi",
+          "Son",
+          "Godavari"
+        ],
+        "why": "The Damodar valley (Jharkhand and West Bengal) holds the Jharia, Bokaro and Raniganj fields. The Godavari valley has Singareni in Telangana; the Mahanadi valley has Talcher."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Energy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which nuclear power station is in Tamil Nadu?",
+        "options": [
+          "Kaiga",
+          "Kudankulam",
+          "Tarapur",
+          "Narora"
+        ],
+        "why": "Kudankulam and Kalpakkam are in Tamil Nadu. Tarapur is in Maharashtra, Kaiga in Karnataka and Narora in Uttar Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Population",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "According to the 2011 Census, which state has the highest sex ratio?",
+        "options": [
+          "Haryana",
+          "Kerala",
+          "Tamil Nadu",
+          "Andhra Pradesh"
+        ],
+        "why": "Kerala had 1,084 females per 1,000 males in 2011; India's overall figure was 943. Haryana had the lowest among states (879)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Population",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "According to the 2011 Census, India's literacy rate was about:",
+        "options": [
+          "80 per cent",
+          "65 per cent",
+          "74 per cent",
+          "69 per cent"
+        ],
+        "why": "The 2011 Census put literacy at 74.04 per cent (males about 82 per cent, females about 65 per cent), up from about 65 per cent in 2001."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Transport",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which major port is the deepest landlocked and protected natural harbour on India's east coast?",
+        "options": [
+          "Chennai",
+          "Paradip",
+          "Haldia",
+          "Visakhapatnam"
+        ],
+        "why": "Visakhapatnam, in Andhra Pradesh, is a deep, landlocked harbour protected by the Dolphin's Nose headland. Chennai is an artificial harbour, Paradip in Odisha handles iron ore, and Haldia is a subsidiary port of Kolkata."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Transport",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "National Waterway 1 runs on which river system?",
+        "options": [
+          "Ganga-Bhagirathi-Hooghly from Prayagraj to Haldia",
+          "Godavari-Krishna system",
+          "Brahmaputra from Dhubri to Sadiya",
+          "West Coast Canal in Kerala"
+        ],
+        "why": "NW-1 runs about 1,620 km on the Ganga-Bhagirathi-Hooghly between Prayagraj and Haldia. NW-2 is the Brahmaputra (Dhubri-Sadiya) and NW-3 the West Coast Canal. The Godavari and Krishna are part of NW-4."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Islands",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of the following is India's only active volcano?",
+        "options": [
+          "Narcondam",
+          "Great Nicobar",
+          "Barren Island",
+          "Minicoy"
+        ],
+        "why": "Barren Island in the Andaman Sea is India's only active volcano. Narcondam is a dormant volcano. Minicoy is in Lakshadweep; Great Nicobar has Indira Point, India's southernmost point."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Lakes",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kolleru, one of India's largest freshwater lakes, lies between the deltas of which two rivers?",
+        "options": [
+          "Kaveri and Vaigai",
+          "Krishna and Pennar",
+          "Mahanadi and Godavari",
+          "Godavari and Krishna"
+        ],
+        "why": "Kolleru lies between the Godavari and Krishna deltas in Andhra Pradesh and is a wildlife sanctuary and Ramsar site. Pulicat lake, on the Andhra-Tamil Nadu border, is a brackish lagoon."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Protected areas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which tiger reserve, India's largest by area, lies in the Nallamala hills?",
+        "options": [
+          "Amrabad",
+          "Nagarjunasagar-Srisailam",
+          "Similipal",
+          "Kawal"
+        ],
+        "why": "Nagarjunasagar-Srisailam Tiger Reserve in Andhra Pradesh is the largest tiger reserve in India. Amrabad, on the Telangana side of the Nallamala hills, was once part of the same reserve. Kawal is in Telangana's Adilabad region; Similipal is in Odisha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Map",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Arrange these passes from west to east: 1. Shipki La, 2. Nathu La, 3. Zoji La, 4. Bomdi La.",
+        "options": [
+          "3, 1, 2, 4",
+          "3, 1, 4, 2",
+          "1, 3, 2, 4",
+          "1, 3, 4, 2"
+        ],
+        "why": "Zoji La (Ladakh) is farthest west, then Shipki La (Himachal Pradesh), Nathu La (Sikkim) and Bomdi La (Arunachal Pradesh)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Map",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which state shares borders with the largest number of other Indian states?",
+        "options": [
+          "Chhattisgarh",
+          "Uttar Pradesh",
+          "Madhya Pradesh",
+          "Assam"
+        ],
+        "why": "Uttar Pradesh borders eight states (Uttarakhand, Himachal Pradesh, Haryana, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, Bihar) and the Union territory of Delhi."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 9 'Contemporary India I', Class 11 'India: Physical Environment', Class 12 'India: People and Economy'; Census of India 2011."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

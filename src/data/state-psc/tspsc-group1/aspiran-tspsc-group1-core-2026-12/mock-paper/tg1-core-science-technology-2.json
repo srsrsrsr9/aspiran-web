@@ -1,0 +1,448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-science-technology-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Science and technology subject test: space, health, energy and digital"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "Science and technology",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The rover carried by Chandrayaan-3's Vikram lander was named:",
+        "options": [
+          "Shukrayaan",
+          "Mangalyaan",
+          "Vikram",
+          "Pragyan"
+        ],
+        "why": "Pragyan (wisdom) was the six-wheeled rover; Vikram, named after Vikram Sarabhai, was the lander. Mangalyaan is the Mars Orbiter Mission of 2013."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The NISAR Earth-observation satellite is a joint mission of ISRO and:",
+        "options": [
+          "Roscosmos of Russia",
+          "NASA",
+          "the European Space Agency",
+          "JAXA of Japan"
+        ],
+        "why": "NISAR (NASA-ISRO Synthetic Aperture Radar) carries radars from both agencies to map changes in land, ice and crops. It was launched from Sriharikota on a GSLV in July 2025."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "NavIC, India's own satellite navigation system, was earlier known as:",
+        "options": [
+          "IRNSS",
+          "GAGAN",
+          "GSAT",
+          "INSAT"
+        ],
+        "why": "NavIC (Navigation with Indian Constellation) is the operational name of the Indian Regional Navigation Satellite System. GAGAN is a system that improves GPS accuracy for aviation."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which launch vehicle is used for India's Gaganyaan human spaceflight programme?",
+        "options": [
+          "GSLV Mk II",
+          "SSLV",
+          "A human-rated version of LVM3",
+          "PSLV"
+        ],
+        "why": "Gaganyaan uses a human-rated LVM3 (HLVM3). LVM3 also launched Chandrayaan-3 and OneWeb satellites. SSLV is the small satellite launcher."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Defence technology",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Agni-series missiles developed by DRDO are:",
+        "options": [
+          "Surface-to-surface ballistic missiles",
+          "Air-to-air missiles",
+          "Anti-tank guided missiles",
+          "Surface-to-air missiles"
+        ],
+        "why": "Agni missiles are long-range surface-to-surface ballistic missiles. Nag is anti-tank, Astra is air-to-air and Akash is a surface-to-air missile."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Nuclear",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kudankulam nuclear power plant, built with Russian cooperation, is in:",
+        "options": [
+          "Maharashtra",
+          "Rajasthan",
+          "Tamil Nadu",
+          "Gujarat"
+        ],
+        "why": "Kudankulam is in Tirunelveli district, Tamil Nadu, and uses VVER pressurised water reactors. Tarapur is in Maharashtra, Rawatbhata in Rajasthan and Kakrapar in Gujarat."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Nuclear",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "India's three-stage nuclear power programme aims finally to use which large domestic resource?",
+        "options": [
+          "Plutonium imports",
+          "Thorium",
+          "Uranium-238 only",
+          "Deuterium from seawater"
+        ],
+        "why": "Homi Bhabha's plan runs from natural uranium reactors to fast breeders using plutonium, and then to reactors using thorium. India has some of the world's largest thorium reserves, found in monazite sands of Kerala, Tamil Nadu, Odisha and Andhra Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Energy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under India's updated climate pledge and energy plans, the target for non-fossil power capacity by 2030 is:",
+        "options": [
+          "175 GW",
+          "100 GW",
+          "1,000 GW",
+          "500 GW"
+        ],
+        "why": "India's target is 500 GW of non-fossil capacity by 2030, announced at COP26 (Glasgow, 2021). The earlier goal was 175 GW of renewables by 2022."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Energy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The National Green Hydrogen Mission (2023) mainly aims to produce hydrogen by:",
+        "options": [
+          "Refining crude oil",
+          "Splitting water with electricity from renewable sources",
+          "Cracking natural gas without capturing carbon",
+          "Burning coal with steam"
+        ],
+        "why": "Green hydrogen is made by electrolysis powered by renewable electricity. The mission targets about 5 million tonnes a year by 2030. Hydrogen from natural gas without carbon capture is called grey hydrogen."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biotechnology",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which tool, recognised with the 2020 Nobel Prize in Chemistry, lets scientists cut DNA at a chosen site?",
+        "options": [
+          "DNA microarrays",
+          "Gel electrophoresis",
+          "Polymerase chain reaction",
+          "CRISPR-Cas9"
+        ],
+        "why": "Emmanuelle Charpentier and Jennifer Doudna won the 2020 prize for the CRISPR-Cas9 gene editing method. PCR copies DNA; it won the 1993 prize for Kary Mullis."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biotechnology",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Bt cotton is resistant to bollworm because it carries a gene from:",
+        "options": [
+          "The tobacco plant",
+          "A fungus",
+          "The bacterium Bacillus thuringiensis",
+          "A wild cotton species"
+        ],
+        "why": "The Bt gene makes a protein toxic to certain insect larvae. Bt cotton is the only genetically modified crop approved for commercial cultivation in India, since 2002."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Health",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which disease is caused by a protozoan transmitted by the female Anopheles mosquito?",
+        "options": [
+          "Malaria",
+          "Dengue",
+          "Chikungunya",
+          "Japanese encephalitis"
+        ],
+        "why": "Malaria is caused by Plasmodium protozoa. Dengue and chikungunya are viral diseases spread by Aedes mosquitoes; Japanese encephalitis is viral and spread by Culex mosquitoes."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Health",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Vitamin K is needed in the body mainly for:",
+        "options": [
+          "Blood clotting",
+          "Preventing scurvy",
+          "Calcium absorption",
+          "Night vision"
+        ],
+        "why": "Vitamin K helps make clotting factors. Vitamin A supports night vision, vitamin D helps calcium absorption and lack of vitamin C causes scurvy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Health",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India was certified free of which disease by the WHO in March 2014?",
+        "options": [
+          "Measles",
+          "Polio",
+          "Smallpox",
+          "Leprosy"
+        ],
+        "why": "The WHO South-East Asia region, including India, was certified polio-free in March 2014; India's last case was in January 2011. Smallpox was eradicated worldwide by 1980."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The unit of electrical resistance is the:",
+        "options": [
+          "Ampere",
+          "Watt",
+          "Volt",
+          "Ohm"
+        ],
+        "why": "Resistance is measured in ohms. Current is measured in amperes, potential difference in volts and power in watts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A pencil in a glass of water looks bent at the surface because of:",
+        "options": [
+          "Diffraction of light",
+          "Total internal reflection",
+          "Refraction of light",
+          "Reflection of light"
+        ],
+        "why": "Light changes speed and bends as it passes from water into air, so the part under water appears shifted. Total internal reflection is what keeps light inside an optical fibre."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The main gas in compressed natural gas (CNG) is:",
+        "options": [
+          "Methane",
+          "Propane",
+          "Hydrogen",
+          "Butane"
+        ],
+        "why": "CNG is mostly methane. LPG, used in cooking cylinders, is mainly propane and butane."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which element is found in chlorophyll, the green pigment of plants?",
+        "options": [
+          "Zinc",
+          "Iron",
+          "Calcium",
+          "Magnesium"
+        ],
+        "why": "A magnesium ion sits at the centre of each chlorophyll molecule. Iron plays the matching role in haemoglobin in human blood."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Digital",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Unified Payments Interface (UPI) was developed by:",
+        "options": [
+          "Reserve Bank of India directly",
+          "National Payments Corporation of India",
+          "State Bank of India",
+          "Securities and Exchange Board of India"
+        ],
+        "why": "NPCI, set up by banks under the guidance of the RBI, launched UPI in 2016. It also runs RuPay and the Bharat Bill Payment System."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Digital",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Digital Personal Data Protection Act was passed by Parliament in:",
+        "options": [
+          "2017",
+          "2019",
+          "2023",
+          "2021"
+        ],
+        "why": "The DPDP Act, 2023 sets rules for processing personal data and sets up the Data Protection Board of India. The Supreme Court had held privacy to be a fundamental right in 2017."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Digital",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which technology lets many computers keep the same tamper-resistant record of transactions without a central owner?",
+        "options": [
+          "Optical fibre",
+          "A relational database on one server",
+          "Cloud storage",
+          "Blockchain"
+        ],
+        "why": "A blockchain links blocks of records with cryptographic hashes and copies them across many nodes, so changing an old entry is very hard."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telecom",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "5G mobile services were launched in India in:",
+        "options": [
+          "January 2024",
+          "August 2020",
+          "October 2022",
+          "March 2019"
+        ],
+        "why": "The Prime Minister launched 5G services at the India Mobile Congress on 1 October 2022, after the spectrum auction earlier that year."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment and tech",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a biodegradable plastic used in some packaging?",
+        "options": [
+          "Polylactic acid (PLA)",
+          "Polystyrene",
+          "Polyethylene terephthalate (PET)",
+          "Polyvinyl chloride (PVC)"
+        ],
+        "why": "PLA is made from plant starch such as maize and breaks down in industrial composting. PVC, polystyrene and PET are made from petroleum and last for a very long time."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Scientists",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "C. V. Raman won the 1930 Nobel Prize in Physics for work on:",
+        "options": [
+          "Quantum statistics",
+          "The scattering of light",
+          "Radioactivity",
+          "Semiconductor theory"
+        ],
+        "why": "The Raman effect, announced on 28 February 1928, is the change in wavelength of light scattered by molecules. India marks 28 February as National Science Day."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Centre for Cellular and Molecular Biology (CCMB), a CSIR laboratory, is in:",
+        "options": [
+          "Hyderabad",
+          "Bengaluru",
+          "Pune",
+          "Lucknow"
+        ],
+        "why": "CCMB is in Hyderabad, along with other national labs such as the Indian Institute of Chemical Technology (IICT) and the National Institute of Nutrition (NIN)."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 9 and 10 Science; ISRO, Department of Biotechnology, Ministry of New and Renewable Energy and MeitY public pages."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

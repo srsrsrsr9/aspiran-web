@@ -1,0 +1,121 @@
+---
+// /<exam>/practice-<set>/ and /<exam>/<sheet>/: one practice set (questions with tap-to-reveal answers and worked
+// explanations) or one revision sheet. Locked ones show the opening and the free sign-up.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import JoinGate from '../JoinGate.astro';
+import AppBox from '../AppBox.astro';
+import { type StateExam, type StateSet, type StateRead, LETTERS, questionLines, stateSets } from '../../lib/statePsc';
+interface Props { exam: StateExam; set?: StateSet; read?: StateRead }
+const { exam, set, read } = Astro.props;
+const base = `/${exam.slug}/`;
+const title = set ? set.title : read!.title;
+const free = set ? set.free : read!.free;
+const slug = set ? set.slug : read!.slug;
+const crumbs = [{ name: 'Home', href: '/' }, { name: exam.name, href: base }, { name: title }];
+const shown = set ? (free ? set.questions : set.questions.slice(0, 3)) : [];
+const others = stateSets(exam.id).filter((s) => s.slug !== slug && s.free).slice(0, 3);
+const ld = set
+  ? { '@type': 'Quiz', name: `${exam.name}: ${title}`, about: set.section, educationalLevel: `${exam.name} Prelims`, isAccessibleForFree: free,
+      hasPart: shown.map((q) => ({ '@type': 'Question', eduQuestionType: 'Multiple choice', text: questionLines(q).join(' '),
+        acceptedAnswer: { '@type': 'Answer', text: q.en.options[q.answer] }, suggestedAnswer: q.en.options.filter((_: string, i: number) => i !== q.answer).map((o: string) => ({ '@type': 'Answer', text: o })) })) }
+  : { '@type': 'Article', headline: title.slice(0, 110), inLanguage: 'en-IN', author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, isAccessibleForFree: free };
+const desc = set
+  ? `${set.questions.length} ${exam.name} Prelims practice questions on ${set.section.toLowerCase()}, each with a worked explanation.${free ? ' Free, no sign-up.' : ''}`
+  : `${read!.en.dek} A ${exam.name} revision sheet.`;
+---
+<SiteLayout title={`${title} | ${exam.name} | Aspiran`} description={desc} lang="en" alternates={{ en: `${base}${slug}/` }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`state-${exam.slug}-${slug}`}>
+  <article class="wrap narrow article">
+    <header class="article-head">
+      <p class="kick">{exam.name} · {set ? 'Practice set' : 'Revision sheet'}{free ? ' · Free' : ''}</p>
+      <h1>{title}</h1>
+      {set && <div class="meta"><span>{set.questions.length} questions</span><span>{set.minutes} minutes</span><span>{set.marking.wrong < 0 ? 'A third of a mark off for a wrong answer' : 'No negative marking'}</span></div>}
+      {read && <div class="meta"><span>{read.topic}</span><span>About {read.minutes} min read</span></div>}
+    </header>
+
+    {set && (
+      <div class="prose">
+        <p>Try each question before you open the answer. Time yourself: {set.minutes} minutes for the set.</p>
+        {set.te && (
+          <div class="lang-switch" data-lang-switch>
+            <span class="small">Read in:</span>
+            <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-set-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+            <p class="small mute te-only" lang="te">తెలుగు అనువాదం ముసాయిదా మాత్రమే. ఏదైనా సందేహం ఉంటే ఇంగ్లీష్ ప్రశ్నను అనుసరించండి.</p>
+            <p class="small mute te-only">The Telugu translation is a draft that a Telugu-speaking editor hasn't checked yet. If the two differ, go by the English.</p>
+          </div>
+        )}
+        {set.te && set.titleTe && <p class="te-only te-title" lang="te"><b>{set.titleTe}</b></p>}
+        <ol class="state-qs">
+          {shown.map((q) => (
+            <li>
+              {(set.te ? (['en', 'te'] as const) : (['en'] as const)).map((lg) => (
+                <div class={`${lg}-only`} lang={lg}>
+                  {questionLines(q, lg).map((l) => <p>{l}</p>)}
+                  <ol class="state-opts" type="A">{q[lg].options.map((o: string) => <li>{o}</li>)}</ol>
+                  <details><summary>{lg === 'te' ? 'జవాబు చూపించు' : 'Show the answer'}</summary><p><b>{lg === 'te' ? 'జవాబు' : 'Answer'}: {LETTERS[q.answer]}. {q[lg].options[q.answer]}</b></p>{String(q[lg].why).split('\n').map((l: string) => <p>{l}</p>)}</details>
+                </div>
+              ))}
+            </li>
+          ))}
+        </ol>
+        {!free && <p>The other {set.questions.length - shown.length} questions open with a free sign-up.</p>}
+        <p class="small mute en-only">{set.note}</p>
+        {set.te && set.noteTe && <p class="small mute te-only" lang="te">{set.noteTe}</p>}
+        <p class="small mute">Sources: {set.sources}</p>
+      </div>
+    )}
+
+    {read && (
+      <div class={free ? 'prose' : 'prose locked-body'}>
+        <p class="lede">{read.en.dek}</p>
+        {(free ? read.en.sections : read.en.sections.slice(0, 1)).map((s: any) => (<><h2>{s.head}</h2>{String(s.body).split('\n\n').map((p: string) => <p>{p.split('\n').map((l: string, i: number) => (<>{i > 0 && <br />}{l}</>))}</p>)}</>))}
+        {free && (<>
+          <h2>Key facts</h2><ul>{read.en.keyFacts.map((k: string) => <li>{k}</li>)}</ul>
+          <h2>How the exam uses it</h2><p>{read.en.examAngle}</p>
+          <h2>Check yourself</h2><ul>{read.en.selfCheck.map((k: string) => <li>{k}</li>)}</ul>
+          <p class="small mute">Sources: {read.sources}</p>
+        </>)}
+      </div>
+    )}
+
+    {!free && <JoinGate lang="en" where={`state-${exam.slug}-${slug}`} />}
+    <AppBox lang="en" where={`state-${exam.slug}-${slug}`} feature="revise" />
+    {others.length > 0 && (
+      <section>
+        <h2 style="font-size:24px;margin-top:40px">More free {exam.name} practice</h2>
+        <ul class="index-list">{others.map((m) => <li><a href={`${base}${m.slug}/`}>{m.title}</a></li>)}</ul>
+        <p style="margin-top:16px"><a href={base}>Everything for {exam.name} →</a></p>
+      </section>
+    )}
+    <p class="small mute">Spotted a mistake? Write to <a href="mailto:hello@aspiran.in">hello@aspiran.in</a> and we'll fix it.</p>
+  </article>
+</SiteLayout>
+<script is:inline>
+  (() => {
+    const box = document.querySelector('[data-lang-switch]');
+    if (!box) return;
+    const art = box.closest('article');
+    const pick = (lg) => {
+      art.dataset.setLang = lg;
+      box.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lg)));
+      try { localStorage.setItem('state-set-lang', lg); } catch (e) {}
+    };
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-set-lang]'); if (b) pick(b.dataset.setLang); });
+    let saved = 'en';
+    try { saved = localStorage.getItem('state-set-lang') || 'en'; } catch (e) {}
+    pick(saved === 'te' ? 'te' : 'en');
+  })();
+</script>
+<style is:global>
+  article:not([data-set-lang="te"]) .te-only { display: none; }
+  article[data-set-lang="te"] .en-only { display: none; }
+  .lang-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+  .lang-switch p { flex-basis: 100%; margin: 0; }
+  .lang-switch button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; cursor: pointer; font: inherit; }
+  .lang-switch button[aria-pressed="true"] { background: var(--ink, #111); color: var(--bg, #fff); }
+  .state-qs > li { margin: 0 0 32px; }
+  .state-qs p { margin: 0 0 8px; }
+  .state-opts { margin: 8px 0 12px; }
+  .state-qs details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .state-qs summary { cursor: pointer; font-weight: 600; }
+</style>

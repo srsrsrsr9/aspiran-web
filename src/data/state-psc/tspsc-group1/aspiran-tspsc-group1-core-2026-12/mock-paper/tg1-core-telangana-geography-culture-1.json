@@ -1,0 +1,448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-telangana-geography-culture-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Telangana geography, society and culture: set 1"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "Geography of Telangana; Telangana society, culture, heritage, arts and literature",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Location",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which of these states does NOT share a border with Telangana?",
+        "options": [
+          "Karnataka",
+          "Maharashtra",
+          "Odisha",
+          "Chhattisgarh"
+        ],
+        "why": "Telangana borders Maharashtra (north and north-west), Chhattisgarh (north-east), Andhra Pradesh (east and south) and Karnataka (west). Odisha borders Andhra Pradesh and Chhattisgarh but not Telangana. Telangana has no coastline."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Administration",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many districts does Telangana have?",
+        "options": [
+          "31",
+          "10",
+          "26",
+          "33"
+        ],
+        "why": "Telangana began with 10 districts in 2014, reorganised them into 31 in October 2016, and reached 33 when Mulugu and Narayanpet were formed in February 2019. Andhra Pradesh has 26 since 2022."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which two rivers drain most of Telangana?",
+        "options": [
+          "Godavari and Mahanadi",
+          "Godavari and Krishna",
+          "Tungabhadra and Kaveri",
+          "Krishna and Pennar"
+        ],
+        "why": "The Godavari drains the north and the Krishna the south. Their tributaries in Telangana include the Manjira, Pranahita and Kinnerasani (Godavari) and the Musi, Dindi and Paleru (Krishna)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Hyderabad stands on the banks of which river?",
+        "options": [
+          "Musi",
+          "Manjira",
+          "Dindi",
+          "Paleru"
+        ],
+        "why": "The Musi, a tributary of the Krishna, flows through Hyderabad. The Manjira, a Godavari tributary, supplies water to the city through the Singur and Manjira reservoirs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sriram Sagar Project (Pochampad) is built across which river?",
+        "options": [
+          "Pranahita",
+          "Godavari",
+          "Krishna",
+          "Manjira"
+        ],
+        "why": "Sriram Sagar is on the Godavari in Nizamabad district. Nagarjuna Sagar is on the Krishna on the Telangana-Andhra border. Nizam Sagar is on the Manjira."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kaleshwaram Lift Irrigation Project draws water from the Godavari near its meeting point with which tributary?",
+        "options": [
+          "Kinnerasani",
+          "Manjira",
+          "Pranahita",
+          "Indravati"
+        ],
+        "why": "The project starts at Medigadda, downstream of the Godavari-Pranahita confluence at Kaleshwaram in Jayashankar Bhupalpally district, and lifts water in stages to reservoirs across the state."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Soils and crops",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which soil covers the largest area of Telangana?",
+        "options": [
+          "Saline soils",
+          "Alluvial soils",
+          "Laterite soils",
+          "Red soils (chalkas and dubbas)"
+        ],
+        "why": "Red soils dominate Telangana's plateau, with black cotton soils in the north and north-west, such as Adilabad. Alluvium is limited to river valleys."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Singareni Collieries, Telangana's major coal miner, is headquartered at:",
+        "options": [
+          "Kothagudem",
+          "Mancherial",
+          "Manuguru",
+          "Ramagundam"
+        ],
+        "why": "Singareni Collieries Company Limited, owned jointly by the Telangana and central governments, is based at Kothagudem in Bhadradri Kothagudem district and mines the Godavari valley coalfield. Ramagundam hosts a large NTPC power station."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Forests and wildlife",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which two tiger reserves are in Telangana?",
+        "options": [
+          "Nagarjunasagar-Srisailam and Kawal",
+          "Amrabad and Indravati",
+          "Tadoba and Kawal",
+          "Amrabad and Kawal"
+        ],
+        "why": "Amrabad Tiger Reserve (Nallamala hills, Nagarkurnool and Nalgonda) and Kawal Tiger Reserve (Nirmal and Mancherial) are in Telangana. Nagarjunasagar-Srisailam is in Andhra Pradesh, Indravati in Chhattisgarh and Tadoba in Maharashtra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "State symbols",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which bird is the state bird of Telangana?",
+        "options": [
+          "Indian roller (palapitta)",
+          "Indian peafowl",
+          "Blackbuck",
+          "Rose-ringed parakeet"
+        ],
+        "why": "The palapitta, or Indian roller, is the state bird. It is sighted at Dasara, which is why it is considered lucky. The spotted deer (jinka) is the state animal, the jammi (Prosopis cineraria) the state tree and the tangedu (Senna auriculata) the state flower."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Festivals",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which festival, in which women arrange flowers in tiers and sing around them, is Telangana's state festival?",
+        "options": [
+          "Ugadi",
+          "Bonalu",
+          "Bathukamma",
+          "Sankranti"
+        ],
+        "why": "Bathukamma is celebrated for nine days before Dasara with stacked flower arrangements and songs. Bonalu, in Ashada month, offers food to the goddess Mahankali and is also a state festival."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Festivals",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sammakka Saralamma Jatara, held every two years, takes place at:",
+        "options": [
+          "Yadagirigutta",
+          "Medaram",
+          "Vemulavada",
+          "Basara"
+        ],
+        "why": "The Medaram Jatara in Mulugu district honours the Koya mother and daughter Sammakka and Saralamma. It is among the largest tribal gatherings in the world. Yadagirigutta has a Narasimha temple, Vemulavada a Shiva temple and Basara a Saraswati temple."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Tribes",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Gussadi dance is performed by which community of the Adilabad region?",
+        "options": [
+          "Raj Gonds",
+          "Chenchus",
+          "Koyas",
+          "Lambadas"
+        ],
+        "why": "Raj Gond men perform Gussadi with peacock-feather headgear during the Dandari festival around Diwali. The Chenchus live in the Nallamala forests and are a particularly vulnerable tribal group; the Koyas live along the Godavari."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these crafts of Telangana has a Geographical Indication (GI) tag?",
+        "options": [
+          "Etikoppaka toys",
+          "Pochampally ikat",
+          "Kondapalli toys",
+          "Kalamkari of Srikalahasti"
+        ],
+        "why": "Pochampally ikat, Gadwal sarees, Nirmal toys and paintings, Karimnagar silver filigree, Cheriyal scroll paintings and Pembarthi metal craft are among Telangana's GI products. Kondapalli toys, Srikalahasti Kalamkari and Etikoppaka toys are from Andhra Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Cheriyal is known for:",
+        "options": [
+          "Silver filigree",
+          "Bidri ware",
+          "Scroll paintings that tell folk tales",
+          "Brass metalwork"
+        ],
+        "why": "Cheriyal scrolls, painted by the Nakashi artists of Cheriyal in Siddipet district, were used by storytellers. Pembarthi is known for brass and sheet metal work and Karimnagar for silver filigree. Bidri ware comes from Bidar in Karnataka."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Literature",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Telangana poet wrote 'Agnidhara' and the line 'Naa Telangana koti ratnala veena'?",
+        "options": [
+          "Pothana",
+          "Suravaram Pratapa Reddy",
+          "Kaloji Narayana Rao",
+          "Dasarathi Krishnamacharyulu"
+        ],
+        "why": "Dasarathi wrote 'Agnidhara' while jailed for opposing the Nizam's rule, including the line 'My Telangana is a veena of a crore jewels'. Bammera Pothana, of the 15th century, wrote the Telugu Bhagavatam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Literature",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Suravaram Pratapa Reddy, a leading figure of Telangana's literary revival, founded which newspaper?",
+        "options": [
+          "Imroz",
+          "Andhra Patrika",
+          "Golconda Patrika",
+          "Meezan"
+        ],
+        "why": "He started Golconda Patrika in 1926 and wrote 'Andhrula Sanghika Charitra', a social history of the Telugu people, which won the first Sahitya Akademi award for Telugu. Imroz was Shoebullah Khan's paper, which opposed the Razakars."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Heritage",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Charminar was built by Muhammad Quli Qutb Shah in:",
+        "options": [
+          "1518",
+          "1687",
+          "1724",
+          "1591"
+        ],
+        "why": "The Charminar dates from 1591, the founding year of Hyderabad. 1687 is when Aurangzeb took Golconda, ending Qutb Shahi rule; 1724 is when the Asaf Jahi dynasty began."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Heritage",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which museum in Hyderabad grew from the private collection of Mir Yousuf Ali Khan?",
+        "options": [
+          "Telangana State Archaeology Museum",
+          "Salar Jung Museum",
+          "Birla Science Museum",
+          "Nizam's Museum"
+        ],
+        "why": "The Salar Jung Museum, opened in 1951, holds the collection of Mir Yousuf Ali Khan, Salar Jung III, a Prime Minister of the Nizam. It is one of India's national museums."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Culture",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Telangana's capital region, Hyderabad, is known for which cuisine tradition linked to the Nizams?",
+        "options": [
+          "Hyderabadi biryani and haleem",
+          "Malabar cuisine",
+          "Chettinad cuisine",
+          "Udupi cuisine"
+        ],
+        "why": "Hyderabadi dum biryani and haleem come from the Asaf Jahi court kitchens. Hyderabadi haleem was the first non-vegetarian dish in India to receive a GI tag (2010)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a major pharmaceutical and bulk-drug hub near Hyderabad?",
+        "options": [
+          "Genome Valley and the pharma clusters around the city",
+          "Pithampur",
+          "Sriperumbudur",
+          "Bidadi"
+        ],
+        "why": "Hyderabad is a leading centre for bulk drugs and vaccines; Genome Valley in Shamirpet is a life-sciences cluster. Bidadi is in Karnataka, Sriperumbudur in Tamil Nadu (electronics and cars) and Pithampur in Madhya Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Language",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Telangana's official languages are:",
+        "options": [
+          "Telugu only",
+          "Telugu and Hindi",
+          "Telugu, Urdu and English",
+          "Telugu and Urdu"
+        ],
+        "why": "The Telangana Official Language Act makes Telugu the official language, with Urdu as the second official language, reflecting Hyderabad's history."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Map",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which district of Telangana is home to the Bhadrachalam Sri Sita Ramachandra Swamy temple?",
+        "options": [
+          "Khammam",
+          "Bhadradri Kothagudem",
+          "Mulugu",
+          "Jayashankar Bhupalpally"
+        ],
+        "why": "Bhadrachalam, on the Godavari, is in Bhadradri Kothagudem district, carved out of Khammam in 2016. The temple is linked with Kancherla Gopanna, known as Bhakta Ramadasu, in the Qutb Shahi period."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Folk arts",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Oggu Katha is a folk storytelling tradition associated with which deities?",
+        "options": [
+          "Sammakka and Saralamma",
+          "Balaji",
+          "Mallanna and Beerappa, honoured by shepherd communities",
+          "Yellamma"
+        ],
+        "why": "Oggu Katha is narrated by the Kuruma and Yadava (shepherd) communities in praise of Mallanna (Khandoba) and Beerappa, using a small drum called the oggu. Chindu Bhagavatam, Burra Katha and Perini Sivatandavam are other Telangana performing arts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Dance",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Perini Sivatandavam, revived by Nataraja Ramakrishna, is a warrior dance from the era of the:",
+        "options": [
+          "Asaf Jahis",
+          "Qutb Shahis",
+          "Kakatiyas",
+          "Vishnukundins"
+        ],
+        "why": "Perini was performed by Kakatiya soldiers before battle in honour of Shiva. Nataraja Ramakrishna revived it from sculptures at the Ramappa temple and the text Nritta Ratnavali by Jayapa Senani, a Kakatiya general."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Government of Telangana portal (telangana.gov.in) pages on the state, districts and symbols; Census of India 2011; Ministry of Culture and GI Registry records."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

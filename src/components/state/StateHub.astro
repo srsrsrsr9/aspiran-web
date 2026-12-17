@@ -1,0 +1,92 @@
+---
+// /tgpsc-group-1/ and /appsc-group-1/: the exam at a glance, free practice sets and revision sheets, and the FAQ.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import JoinGate from '../JoinGate.astro';
+import { type StateExam, stateSets, stateReads } from '../../lib/statePsc';
+interface Props { exam: StateExam }
+const { exam } = Astro.props;
+const all = stateSets(exam.id);
+const mocks = all.filter((s) => s.id.includes('full-mock'));
+const sets = all.filter((s) => !s.id.includes('full-mock'));
+const teCount = all.filter((s) => s.te).length;
+const reads = stateReads(exam.id);
+const qCount = all.reduce((n, s) => n + s.questions.length, 0);
+const freeQ = all.filter((s) => s.free).reduce((n, s) => n + s.questions.length, 0);
+const title = `${exam.name} Prelims: free practice questions with explanations`;
+const base = `/${exam.slug}/`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: exam.name }];
+const ld = [
+  { '@type': 'FAQPage', mainEntity: exam.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'ItemList', name: `${exam.name} practice sets`, itemListElement: [...mocks, ...sets].map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in${base}${s.slug}/`, name: s.title })) },
+];
+---
+<SiteLayout title={`${title} | Aspiran`} description={`${qCount} ${exam.name} Prelims practice questions with worked explanations, ${freeQ} of them open to all, plus revision sheets and the exam pattern for the ${exam.commission}.`}
+  lang="en" alternates={{ en: base }} crumbs={crumbs} jsonLd={ld} current="free" where={`state-${exam.slug}`}>
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">{exam.state} · Group 1 · Prelims</p>
+      <h1>{exam.name} Prelims practice</h1>
+      <p class="lede">{qCount} questions, each with a worked explanation: {mocks.length > 0 && <>{mocks.length === 1 ? 'a full-length timed mock' : `${mocks.length} full-length mock papers`} and </>}{sets.length} topic sets. {freeQ === qCount ? 'All of it is open to everyone, no sign-up.' : `${freeQ} are open to everyone, no sign-up.`}{teCount > 0 && ` ${teCount} sets are also in Telugu.`}</p>
+    </header>
+
+    <section class="narrow">
+      <p class="lede"><a href={`${base}how-to-start/`}>New to {exam.name}? Start with the free twelve-week study plan →</a></p>
+    </section>
+
+    <section class="narrow">
+      <h2>The exam at a glance</h2>
+      <table class="state-facts">{exam.facts.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</table>
+      <p class="small mute">From the commission's own documents. Always check the notification for your cycle.</p>
+      <p><a href={`/guides/${exam.slug}-exam-pattern/`}>Read the full {exam.name} exam guide →</a> Prelims and Mains pattern, the syllabus and a study plan.</p>
+    </section>
+
+    {mocks.length > 0 && (
+      <section>
+        <h2>Full-length mock {mocks.length === 1 ? 'test' : 'papers'}</h2>
+        <p class="small mute">The same number of questions and minutes as the real Prelims {mocks.length === 1 ? 'paper' : 'papers'}. Sit it in one go, then check every answer.</p>
+        <div class="grid">
+          {mocks.map((s) => (
+            <a class="card" href={`${base}${s.slug}/`}>
+              <p class="kick">{s.free ? 'Free · full mock' : '🔒 Free with sign-up'}</p>
+              <h3>{s.title}</h3>
+              <p class="small mute">{s.questions.length} questions · {s.minutes} minutes</p>
+              <span class="more">Start →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <h2>Practice sets by topic</h2>
+      <div class="grid">
+        {sets.map((s) => (
+          <a class="card" href={`${base}${s.slug}/`}>
+            <p class="kick">{s.free ? 'Free · open to all' : '🔒 Free with sign-up'}</p>
+            <h3>{s.title}</h3>
+            <p class="small mute">{s.questions.length} questions · {s.minutes} minutes · {s.section}{s.te && <> · <span lang="te">తెలుగు</span> too</>}</p>
+            <span class="more">{s.free ? 'Start →' : 'See the set →'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>Revision sheets</h2>
+      <ul class="index-list">{reads.map((r) => <li><a href={`${base}${r.slug}/`}>{r.title}</a> <span class="small mute">· {r.minutes} min</span>{!r.free && <span class="lock-badge" style="margin-left:8px">🔒 Join free</span>}</li>)}</ul>
+    </section>
+
+    <section class="narrow">
+      <h2>Questions people ask</h2>
+      {exam.faq.map(([q, a]) => <details class="state-faq"><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+    <div class="narrow"><JoinGate lang="en" where={`state-${exam.slug}`} /></div>
+  </div>
+</SiteLayout>
+<style is:global>
+  .state-facts { width: 100%; border-collapse: collapse; font-size: 17px; margin: 12px 0; }
+  .state-facts th, .state-facts td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .state-facts th { width: 40%; font-weight: 600; }
+  .state-faq { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .state-faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+</style>

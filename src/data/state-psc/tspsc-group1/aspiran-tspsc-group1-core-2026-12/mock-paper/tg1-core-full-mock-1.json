@@ -1,0 +1,2448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-full-mock-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Full-length mock 1: 150 questions in 150 minutes"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "All Prelims areas, in the weight of the TGPSC scheme: history and culture, Telangana, polity and rights, economy, geography, science and environment, events and international relations, mental ability",
+  "minutes": 150,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Great Bath, a large brick tank, was found at which Harappan site?",
+        "options": [
+          "Harappa",
+          "Lothal",
+          "Kalibangan",
+          "Mohenjo-daro"
+        ],
+        "why": "The Great Bath is at Mohenjo-daro, in Sindh. It is the best-known public building of the Harappan civilisation."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "At which Harappan site was a ploughed field found?",
+        "options": [
+          "Banawali",
+          "Kalibangan",
+          "Chanhudaro",
+          "Mohenjo-daro"
+        ],
+        "why": "Kalibangan, in Rajasthan, shows furrows of a ploughed field from the early Harappan phase."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A list of the sixteen Mahajanapadas is found in which Buddhist text?",
+        "options": [
+          "Anguttara Nikaya",
+          "Arthashastra",
+          "Indica",
+          "Rigveda"
+        ],
+        "why": "The Anguttara Nikaya of the Buddhist Pali canon lists the sixteen Mahajanapadas, the great states of the 6th century BCE."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Arthashastra, a treatise on statecraft and economy, is attributed to:",
+        "options": [
+          "Megasthenes",
+          "Banabhatta",
+          "Kautilya",
+          "Kalidasa"
+        ],
+        "why": "The Arthashastra is attributed to Kautilya (Chanakya), adviser to Chandragupta Maurya."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Ajanta caves, known for their Buddhist wall paintings, are in which present-day state?",
+        "options": [
+          "Odisha",
+          "Madhya Pradesh",
+          "Maharashtra",
+          "Karnataka"
+        ],
+        "why": "The Ajanta caves are in Aurangabad district (Chhatrapati Sambhajinagar), Maharashtra, and are a UNESCO World Heritage Site."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Chinese pilgrim visited India during the reign of Chandragupta II?",
+        "options": [
+          "Hiuen Tsang (Xuanzang)",
+          "Fa-Hien (Faxian)",
+          "Song Yun",
+          "I-Tsing (Yijing)"
+        ],
+        "why": "Fa-Hien travelled in India in the early 5th century CE, during the rule of the Gupta king Chandragupta II."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In the battle of Plassey (1757) the East India Company under Robert Clive defeated:",
+        "options": [
+          "Shuja-ud-Daulah",
+          "Mir Qasim",
+          "Tipu Sultan",
+          "Siraj-ud-Daulah"
+        ],
+        "why": "Clive defeated Siraj-ud-Daulah, the Nawab of Bengal, at Plassey in June 1757."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Subsidiary Alliance system was brought in by:",
+        "options": [
+          "Lord Wellesley",
+          "Lord Dalhousie",
+          "Lord Cornwallis",
+          "Warren Hastings"
+        ],
+        "why": "Lord Wellesley (Governor-General 1798 to 1805) used Subsidiary Alliances to bring Indian states under Company control. Hyderabad was the first to sign, in 1798."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Ryotwari system of land revenue, settled directly with the cultivators, is linked mainly with:",
+        "options": [
+          "Holt Mackenzie in the North-Western Provinces",
+          "Thomas Munro in the Madras Presidency",
+          "Lord Curzon in Punjab",
+          "Lord Cornwallis in Bengal"
+        ],
+        "why": "Thomas Munro introduced the Ryotwari settlement in the Madras Presidency, which then included coastal Andhra and Rayalaseema."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Sati was declared illegal in 1829 under which Governor-General?",
+        "options": [
+          "Lord Canning",
+          "Lord Ripon",
+          "Lord Dalhousie",
+          "Lord William Bentinck"
+        ],
+        "why": "Bentinck's regulation of 1829 banned sati, after a long campaign by Raja Ram Mohan Roy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Wood's Despatch of 1854 dealt mainly with:",
+        "options": [
+          "Education",
+          "Land revenue",
+          "Railways",
+          "Famine relief"
+        ],
+        "why": "Charles Wood's Despatch of 1854 laid out a plan for education in India and led to the universities of Calcutta, Bombay and Madras in 1857."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Arya Samaj was founded in 1875 by:",
+        "options": [
+          "Swami Vivekananda",
+          "Keshab Chandra Sen",
+          "Swami Dayananda Saraswati",
+          "Ishwar Chandra Vidyasagar"
+        ],
+        "why": "Dayananda Saraswati founded the Arya Samaj in Bombay in 1875."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kakatiya kingdom ended in 1323 when Prataparudra was defeated by:",
+        "options": [
+          "Alauddin Khalji in person",
+          "Krishnadevaraya",
+          "Ulugh Khan (later Muhammad bin Tughlaq)",
+          "Malik Kafur"
+        ],
+        "why": "After an earlier failed attempt, Ulugh Khan took Warangal in 1323. Malik Kafur had raided it in 1309-10 but did not end the kingdom."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Qutb Shahi dynasty of Golconda was founded in 1518 by:",
+        "options": [
+          "Abul Hasan Tana Shah",
+          "Sultan Quli Qutb-ul-Mulk",
+          "Ibrahim Qutb Shah",
+          "Muhammad Quli Qutb Shah"
+        ],
+        "why": "Sultan Quli, a Bahmani governor, declared independence at Golconda in 1518."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Golconda became famous as a diamond market because of mines such as those at:",
+        "options": [
+          "Panna, in Madhya Pradesh",
+          "Singareni, on the Godavari",
+          "Kolar, in Karnataka",
+          "Kollur, on the Krishna"
+        ],
+        "why": "Diamonds from the Kollur mines on the Krishna were traded at Golconda. The Koh-i-Noor is believed to have come from there."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kancherla Gopanna (Bhakta Ramadas), who built the Bhadrachalam temple, served under which ruler?",
+        "options": [
+          "Abul Hasan Tana Shah",
+          "Krishnadevaraya",
+          "Aurangzeb",
+          "Nizam-ul-Mulk"
+        ],
+        "why": "Gopanna was a revenue official under the last Qutb Shahi ruler, Tana Shah, who imprisoned him for spending revenue on the temple."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Golconda fell to the Mughal emperor Aurangzeb in:",
+        "options": [
+          "1707",
+          "1724",
+          "1656",
+          "1687"
+        ],
+        "why": "Aurangzeb took Golconda after a long siege in 1687, ending Qutb Shahi rule."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Diwan (prime minister) of Hyderabad State is known for revenue, judicial and administrative reforms between 1853 and 1883?",
+        "options": [
+          "Sir Akbar Hydari",
+          "Salar Jung I",
+          "Sir Kishen Pershad",
+          "Mir Laiq Ali"
+        ],
+        "why": "Salar Jung I (Mir Turab Ali Khan) modernised the administration over three decades."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who was the seventh and last Nizam of Hyderabad?",
+        "options": [
+          "Afzal-ud-Daula",
+          "Mir Mahbub Ali Khan",
+          "Mir Osman Ali Khan",
+          "Nasir-ud-Daula"
+        ],
+        "why": "Mir Osman Ali Khan ruled from 1911 until the State joined India in 1948."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Shoebullah Khan, a journalist killed in Hyderabad in August 1948 for opposing the Razakars, edited which newspaper?",
+        "options": [
+          "Imroz",
+          "Golconda Patrika",
+          "Rayyat",
+          "Nizam Gazette"
+        ],
+        "why": "Shoebullah Khan's paper Imroz supported the State's merger with India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Chakali Ailamma (Chityala Ailamma), a symbol of the Telangana armed struggle, is remembered for:",
+        "options": [
+          "Founding the Andhra Mahasabha",
+          "Defending her land against a local landlord",
+          "Writing 'Naa Godava'",
+          "Leading the 1969 agitation"
+        ],
+        "why": "Ailamma of Palakurthi resisted the Visnoor landlord's attempt to seize her crop and land, inspiring the peasants' struggle."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana history",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which leader of the Telangana peasant struggle won the 1952 Lok Sabha election from Nalgonda by one of the largest margins in the country?",
+        "options": [
+          "Ravi Narayana Reddy",
+          "Burgula Ramakrishna Rao",
+          "Marri Chenna Reddy",
+          "Suravaram Pratapa Reddy"
+        ],
+        "why": "Ravi Narayana Reddy of the Andhra Mahasabha and the Communist movement won Nalgonda in 1952 with a very large vote."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Bonalu, celebrated in Hyderabad and Secunderabad in the month of Ashada, is offered to:",
+        "options": [
+          "Lord Rama",
+          "Lord Venkateswara",
+          "Goddess Mahankali and other forms of the mother goddess",
+          "Goddess Saraswati"
+        ],
+        "why": "Women carry pots of rice cooked with milk and jaggery (bonam) as offerings to Mahankali."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Nirmal toys and paintings are made mainly from which wood?",
+        "options": [
+          "Teak",
+          "Sandalwood",
+          "Red sanders",
+          "Ponki (white cedar)"
+        ],
+        "why": "Nirmal craftsmen use light ponki wood. Nirmal toys and craft have a GI tag."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which Telangana town is known for silver filigree work with a GI tag?",
+        "options": [
+          "Pochampally",
+          "Narayanpet",
+          "Gadwal",
+          "Karimnagar"
+        ],
+        "why": "Karimnagar silver filigree has fine wire work and received a GI tag."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Gadwal sarees, with cotton bodies and silk borders, are woven in which district?",
+        "options": [
+          "Siddipet",
+          "Jogulamba Gadwal",
+          "Nalgonda",
+          "Warangal"
+        ],
+        "why": "Gadwal sarees from Jogulamba Gadwal district carry a GI tag."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Teej festival, in which young women grow wheat seedlings, is celebrated mainly by the:",
+        "options": [
+          "Lambadas (Banjaras)",
+          "Kolams",
+          "Koyas",
+          "Chenchus"
+        ],
+        "why": "Teej is a major festival of the Lambada community."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Telangana Language Day, 9 September, marks the birth anniversary of:",
+        "options": [
+          "Dasarathi Krishnamacharyulu",
+          "Suravaram Pratapa Reddy",
+          "Kaloji Narayana Rao",
+          "C. Narayana Reddy"
+        ],
+        "why": "Kaloji Narayana Rao, the people's poet known for 'Naa Godava', was born on 9 September 1914."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Palkuriki Somanatha, from Palakurthi, wrote which Telugu work on the life of Basaveshwara?",
+        "options": [
+          "Amuktamalyada",
+          "Basava Puranam",
+          "Manucharitra",
+          "Andhra Maha Bhagavatamu"
+        ],
+        "why": "Basava Puranam (13th century) is a key Telugu Virashaiva text, written in desi style."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Bammera Pothana, born near Warangal, is known for which work?",
+        "options": [
+          "Kanyasulkam",
+          "Basava Puranam",
+          "Andhra Maha Bhagavatamu",
+          "Vemana Satakam"
+        ],
+        "why": "Pothana rendered the Bhagavata Purana into Telugu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Nagoba Jatara at Keslapur in Adilabad district is held by the:",
+        "options": [
+          "Chenchus of Nallamala",
+          "Lambadas",
+          "Koyas of Medaram",
+          "Mesram clan of the Raj Gonds"
+        ],
+        "why": "The Mesram Gonds worship the serpent god Nagoba each year in the month of Pushyam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana culture",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Chindu Bhagavatham is a form of:",
+        "options": [
+          "Folk theatre performed by the Chindu community",
+          "Temple architecture",
+          "Classical music",
+          "Handloom weaving"
+        ],
+        "why": "Chindu Bhagavatham, linked with Nizamabad district, tells Puranic stories through dance and drama."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "T-Works, set up by the Telangana government in Hyderabad in 2022, is a:",
+        "options": [
+          "Prototyping centre for hardware innovators",
+          "Public bus depot",
+          "Water supply project",
+          "Training school for teachers"
+        ],
+        "why": "T-Works helps startups and makers build hardware prototypes. It complements T-Hub."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "MeeSeva centres provide:",
+        "options": [
+          "Loans to farmers",
+          "Free bus passes to women",
+          "Free meals to students",
+          "Government certificates and citizen services at one window"
+        ],
+        "why": "MeeSeva began in 2011 in the undivided State to deliver many government services through one counter."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "TASK, set up by the Telangana government in 2014, works mainly on:",
+        "options": [
+          "Land records",
+          "Tank restoration",
+          "Skills and job-readiness of graduates",
+          "Tribal health"
+        ],
+        "why": "The Telangana Academy for Skill and Knowledge trains students for industry jobs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Telangana Social Welfare Residential Educational Institutions Society runs:",
+        "options": [
+          "Old-age homes",
+          "Residential schools and colleges mainly for Scheduled Caste students",
+          "Hostels for working women only",
+          "Vocational centres for prisoners"
+        ],
+        "why": "The society runs residential schools and colleges, mainly for SC students, with seats for other groups too."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Hyderabad's Outer Ring Road is about how long?",
+        "options": [
+          "158 km",
+          "358 km",
+          "58 km",
+          "258 km"
+        ],
+        "why": "The ORR is an eight-lane expressway of about 158 km around Hyderabad."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Palamuru-Rangareddy Lift Irrigation Scheme draws water from:",
+        "options": [
+          "The Musi, at Himayat Sagar",
+          "The Krishna, at the Srisailam reservoir",
+          "The Godavari, at Medigadda",
+          "The Manjira, at Singur"
+        ],
+        "why": "It lifts Krishna flood water from the Srisailam foreshore for southern Telangana districts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sitarama Lift Irrigation Project, in Bhadradri Kothagudem district, uses water from:",
+        "options": [
+          "The Manjira",
+          "The Penna",
+          "The Godavari",
+          "The Krishna"
+        ],
+        "why": "Sitarama lifts Godavari water for Bhadradri Kothagudem, Khammam and nearby areas."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana policies",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Double Bedroom Dignity Housing scheme, launched in Telangana in 2015, aimed to give poor families:",
+        "options": [
+          "Low-interest home loans only",
+          "Rent subsidies in cities",
+          "Plots of land without houses",
+          "Free two-bedroom houses"
+        ],
+        "why": "The scheme built two-bedroom houses for poor families at no cost to them."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who was elected the permanent President of the Constituent Assembly?",
+        "options": [
+          "Sachchidananda Sinha",
+          "B. R. Ambedkar",
+          "Jawaharlal Nehru",
+          "Rajendra Prasad"
+        ],
+        "why": "Sachchidananda Sinha was the temporary chairman at the first sitting on 9 December 1946. Rajendra Prasad was elected permanent President on 11 December 1946."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Concurrent List in the Constitution was modelled mainly on the Constitution of:",
+        "options": [
+          "Canada",
+          "Australia",
+          "the USA",
+          "Ireland"
+        ],
+        "why": "The idea of a Concurrent List of subjects on which both the Centre and States can make laws came from the Australian Constitution."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Directive Principles of State Policy were inspired mainly by the Constitution of:",
+        "options": [
+          "Ireland",
+          "Canada",
+          "the United Kingdom",
+          "the USA"
+        ],
+        "why": "The Directive Principles drew on the Irish Constitution of 1937."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The right to property was removed from the Fundamental Rights by which amendment, and where does it now appear?",
+        "options": [
+          "The 44th Amendment, 1978; Article 21A",
+          "The 42nd Amendment, 1976; Article 31A",
+          "The 44th Amendment, 1978; Article 300A",
+          "The 1st Amendment, 1951; Article 300A"
+        ],
+        "why": "The 44th Amendment deleted Articles 19(1)(f) and 31. Property is now a constitutional right under Article 300A, not a Fundamental Right."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which judgment held that a law depriving a person of liberty under Article 21 must be fair, just and reasonable?",
+        "options": [
+          "A. K. Gopalan v. State of Madras (1950)",
+          "Maneka Gandhi v. Union of India (1978)",
+          "Minerva Mills v. Union of India (1980)",
+          "Golaknath v. State of Punjab (1967)"
+        ],
+        "why": "Maneka Gandhi (1978) widened Article 21 and departed from the narrow reading in A. K. Gopalan."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is the minimum age to become a member of the Rajya Sabha?",
+        "options": [
+          "35 years",
+          "21 years",
+          "30 years",
+          "25 years"
+        ],
+        "why": "Article 84 sets 30 years for the Rajya Sabha and 25 years for the Lok Sabha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many members of the Rajya Sabha are nominated by the President?",
+        "options": [
+          "12",
+          "10",
+          "2",
+          "14"
+        ],
+        "why": "Article 80 lets the President nominate 12 members with special knowledge of literature, science, art and social service."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "During a proclamation of National Emergency, the term of the Lok Sabha can be extended by Parliament by law for:",
+        "options": [
+          "Six months at a time",
+          "Any period it decides",
+          "Two years at a time",
+          "One year at a time"
+        ],
+        "why": "Under Article 83(2), the term can be extended one year at a time, and not beyond six months after the Emergency ends."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Financial Emergency is provided for in which Article?",
+        "options": [
+          "Article 352",
+          "Article 360",
+          "Article 356",
+          "Article 365"
+        ],
+        "why": "Article 360 covers Financial Emergency. It has never been declared in India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A Legislative Council in a State can be created or abolished by:",
+        "options": [
+          "The Governor, on the advice of the Chief Minister",
+          "The President, on the advice of the Election Commission",
+          "The State Assembly alone, by a simple majority",
+          "Parliament by law, after the State Assembly passes a resolution by a special majority"
+        ],
+        "why": "Article 169 needs a resolution of the Assembly by a special majority, followed by a law of Parliament."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Members of a State Legislative Assembly elect the State's members of the Rajya Sabha by:",
+        "options": [
+          "Proportional representation by the single transferable vote",
+          "First past the post",
+          "Nomination by the Governor",
+          "A two-round majority system"
+        ],
+        "why": "Article 80(4) provides for proportional representation by means of the single transferable vote."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "New All India Services can be created by Parliament if the Rajya Sabha passes a resolution supported by:",
+        "options": [
+          "Half of the State Legislatures",
+          "Three-fourths of its total membership",
+          "Two-thirds of the members present and voting",
+          "A simple majority of the members present"
+        ],
+        "why": "Article 312 needs a Rajya Sabha resolution with two-thirds of the members present and voting."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act was passed in:",
+        "options": [
+          "1976",
+          "1989",
+          "2006",
+          "1955"
+        ],
+        "why": "The Act of 1989 created special offences and special courts to deal with atrocities against SCs and STs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Under the Right to Information Act, 2005, information that concerns the life or liberty of a person must be given within:",
+        "options": [
+          "30 days",
+          "15 days",
+          "7 days",
+          "48 hours"
+        ],
+        "why": "The usual limit is 30 days, but information about life or liberty must be given within 48 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "How many kinds of disability does the Rights of Persons with Disabilities Act, 2016 recognise?",
+        "options": [
+          "21",
+          "7",
+          "12",
+          "14"
+        ],
+        "why": "The 2016 Act raised the list from 7 disabilities under the 1995 Act to 21."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Untouchability (Offences) Act, 1955 was later renamed as the:",
+        "options": [
+          "Bonded Labour System (Abolition) Act",
+          "National Commission for Safai Karamcharis Act",
+          "Protection of Civil Rights Act",
+          "Prevention of Atrocities Act"
+        ],
+        "why": "It was renamed the Protection of Civil Rights Act in 1976, when its scope was widened."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Forest Rights Act, 2006, which body starts the process of deciding individual and community forest rights?",
+        "options": [
+          "The Tribal Advisory Council",
+          "The District Collector",
+          "The Gram Sabha",
+          "The State Forest Department"
+        ],
+        "why": "The Gram Sabha receives and checks claims and passes them to the sub-divisional committee."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In which case did the Supreme Court recognise transgender persons as a 'third gender' in 2014?",
+        "options": [
+          "National Legal Services Authority (NALSA) v. Union of India",
+          "Vishaka v. State of Rajasthan",
+          "Navtej Singh Johar v. Union of India",
+          "Justice K. S. Puttaswamy v. Union of India"
+        ],
+        "why": "The NALSA judgment of April 2014 recognised the right of transgender persons to self-identify their gender."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 103rd Constitutional Amendment, 2019 provides reservation of up to 10 per cent for:",
+        "options": [
+          "Other Backward Classes in promotions",
+          "Persons with disabilities",
+          "Women in Parliament",
+          "Economically weaker sections not covered by other reservations"
+        ],
+        "why": "The 103rd Amendment added Articles 15(6) and 16(6) for EWS reservation. The Supreme Court upheld it in 2022."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In Indra Sawhney v. Union of India (1992) the Supreme Court held that, save in exceptional cases, reservations should not exceed:",
+        "options": [
+          "33 per cent",
+          "50 per cent",
+          "27 per cent",
+          "60 per cent"
+        ],
+        "why": "The Mandal case upheld 27 per cent OBC reservation, excluded the 'creamy layer' and set a 50 per cent ceiling."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Panchsheel, or five principles of peaceful coexistence, were set out in a 1954 agreement between India and:",
+        "options": [
+          "Nepal",
+          "China",
+          "Myanmar",
+          "Pakistan"
+        ],
+        "why": "Panchsheel was part of the 1954 India-China agreement on trade with Tibet."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The first summit of the Non-Aligned Movement was held in 1961 at:",
+        "options": [
+          "Bandung",
+          "Cairo",
+          "New Delhi",
+          "Belgrade"
+        ],
+        "why": "The first NAM summit met in Belgrade in September 1961. Bandung (1955) was the earlier Asian-African conference."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The secretariat of SAARC is in:",
+        "options": [
+          "New Delhi",
+          "Dhaka",
+          "Kathmandu",
+          "Colombo"
+        ],
+        "why": "SAARC was founded at Dhaka in 1985. Its secretariat is in Kathmandu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which country joined BRIC in 2010, turning it into BRICS?",
+        "options": [
+          "South Africa",
+          "Saudi Arabia",
+          "Egypt",
+          "Indonesia"
+        ],
+        "why": "South Africa was invited in December 2010 and attended its first summit in 2011."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Quad (Quadrilateral Security Dialogue) is made up of India and:",
+        "options": [
+          "France, Germany and the UK",
+          "Russia, China and Brazil",
+          "Indonesia, Singapore and Vietnam",
+          "Australia, Japan and the USA"
+        ],
+        "why": "The Quad brings together Australia, India, Japan and the United States."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Shimla Agreement of 1972 was signed between India and:",
+        "options": [
+          "Bangladesh",
+          "Pakistan",
+          "China",
+          "Sri Lanka"
+        ],
+        "why": "Indira Gandhi and Zulfikar Ali Bhutto signed it after the 1971 war."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Indus Waters Treaty of 1960 between India and Pakistan was brokered by:",
+        "options": [
+          "The World Bank",
+          "The International Court of Justice",
+          "The Commonwealth",
+          "The United Nations"
+        ],
+        "why": "The World Bank brokered the treaty and is also a signatory for some of its provisions."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's Look East Policy of the early 1990s was upgraded in 2014 to the:",
+        "options": [
+          "Neighbourhood First Policy",
+          "Gujral Doctrine",
+          "Act East Policy",
+          "Link West Policy"
+        ],
+        "why": "The Act East Policy was announced in 2014 to deepen ties with South-East and East Asia."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The United Nations was founded in 1945, and its headquarters are in:",
+        "options": [
+          "Paris",
+          "The Hague",
+          "Geneva",
+          "New York"
+        ],
+        "why": "The UN Charter came into force on 24 October 1945. The headquarters are in New York."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The World Trade Organization came into being in 1995 and is based in:",
+        "options": [
+          "Geneva",
+          "New York",
+          "Brussels",
+          "Washington, D.C."
+        ],
+        "why": "The WTO replaced GATT on 1 January 1995 and is headquartered in Geneva."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The IMF and the World Bank were planned at which conference in 1944?",
+        "options": [
+          "Potsdam",
+          "Bretton Woods",
+          "Yalta",
+          "San Francisco"
+        ],
+        "why": "The Bretton Woods conference in New Hampshire set up both institutions."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "At the G20 summit hosted by India in New Delhi in September 2023, which body became a permanent member of the G20?",
+        "options": [
+          "The Arab League",
+          "The European Union",
+          "The African Union",
+          "ASEAN"
+        ],
+        "why": "The African Union was admitted as a permanent member at the New Delhi summit. The EU was already a member."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Kailash Satyarthi shared the 2014 Nobel Peace Prize with:",
+        "options": [
+          "Malala Yousafzai",
+          "Abiy Ahmed",
+          "Aung San Suu Kyi",
+          "Muhammad Yunus"
+        ],
+        "why": "They were honoured for their struggle against the suppression of children and for children's right to education."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sports",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "India's first individual Olympic gold medal was won in 2008 by:",
+        "options": [
+          "Leander Paes, in tennis",
+          "Neeraj Chopra, in javelin",
+          "Sushil Kumar, in wrestling",
+          "Abhinav Bindra, in shooting"
+        ],
+        "why": "Abhinav Bindra won the 10 m air rifle gold at Beijing 2008."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sports",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Neeraj Chopra won India's first Olympic gold in athletics in which event?",
+        "options": [
+          "Long jump",
+          "Shot put",
+          "Javelin throw",
+          "400 m"
+        ],
+        "why": "He won the javelin at the Tokyo Olympics, held in 2021."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these was among the first three people awarded the Bharat Ratna in 1954?",
+        "options": [
+          "Mother Teresa",
+          "C. V. Raman",
+          "Jawaharlal Nehru",
+          "M. Visvesvaraya"
+        ],
+        "why": "The first awards in 1954 went to C. Rajagopalachari, S. Radhakrishnan and C. V. Raman."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Official estimates of India's GDP are released by the:",
+        "options": [
+          "Reserve Bank of India",
+          "NITI Aayog",
+          "National Statistics Office (Ministry of Statistics and Programme Implementation)",
+          "Finance Commission"
+        ],
+        "why": "The National Statistics Office under MoSPI publishes the national accounts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Economic Survey is prepared by the Department of Economic Affairs under the guidance of the:",
+        "options": [
+          "Chief Economic Adviser",
+          "Comptroller and Auditor General",
+          "Chairman of NITI Aayog",
+          "Governor of the RBI"
+        ],
+        "why": "The Economic Survey is prepared under the Chief Economic Adviser and tabled before the Budget."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Constitution calls the Union Budget the:",
+        "options": [
+          "Consolidated Statement (Article 266)",
+          "Annual Financial Statement (Article 112)",
+          "Appropriation Account (Article 114)",
+          "Finance Account (Article 280)"
+        ],
+        "why": "Article 112 requires an 'annual financial statement' to be laid before Parliament each year."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Revenue deficit is:",
+        "options": [
+          "Capital expenditure minus capital receipts",
+          "Fiscal deficit minus interest payments",
+          "Total expenditure minus total receipts",
+          "Revenue expenditure minus revenue receipts"
+        ],
+        "why": "Revenue deficit shows how far the government borrows to meet day-to-day spending."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Primary deficit is:",
+        "options": [
+          "Fiscal deficit plus interest payments",
+          "Fiscal deficit minus interest payments",
+          "Revenue deficit minus grants for capital assets",
+          "Total expenditure minus revenue receipts"
+        ],
+        "why": "Removing interest on past borrowing from the fiscal deficit gives the primary deficit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which ratio requires banks to keep a share of their deposits in cash, gold or approved government securities?",
+        "options": [
+          "Statutory Liquidity Ratio",
+          "Loan-to-Value Ratio",
+          "Capital Adequacy Ratio",
+          "Cash Reserve Ratio"
+        ],
+        "why": "SLR is kept with the bank itself in liquid assets. CRR is kept as cash with the RBI."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Reserve Bank of India was set up in 1935 and nationalised in:",
+        "options": [
+          "1969",
+          "1950",
+          "1947",
+          "1949"
+        ],
+        "why": "The RBI began in April 1935 as a shareholders' bank and was nationalised on 1 January 1949."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A situation of slow growth, high unemployment and high inflation together is called:",
+        "options": [
+          "Deflation",
+          "Disinflation",
+          "Stagflation",
+          "Reflation"
+        ],
+        "why": "Stagflation combines stagnation in output with rising prices."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Laffer curve shows the relation between:",
+        "options": [
+          "Interest rates and investment",
+          "Tax rates and tax revenue",
+          "Income and consumption",
+          "Inflation and unemployment"
+        ],
+        "why": "The Laffer curve suggests that beyond some point, higher tax rates bring in less revenue."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Gini coefficient measures:",
+        "options": [
+          "Inequality of income or wealth",
+          "The rate of inflation",
+          "The fiscal deficit",
+          "The literacy rate"
+        ],
+        "why": "It ranges from 0 (perfect equality) to 1 (one person has everything)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which sector contributes the largest share of Telangana's gross state value added?",
+        "options": [
+          "Mining",
+          "Agriculture",
+          "Services",
+          "Manufacturing"
+        ],
+        "why": "Services, led by IT, trade and real estate, make up well over half of Telangana's GSVA."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana economy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The National Turmeric Board, set up in January 2025, has its headquarters at:",
+        "options": [
+          "Erode",
+          "Warangal",
+          "Sangli",
+          "Nizamabad"
+        ],
+        "why": "The board was inaugurated at Nizamabad, a major turmeric-growing district."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Singareni Collieries Company is owned by:",
+        "options": [
+          "The Telangana government (51 per cent) and the Centre (49 per cent)",
+          "The Telangana government alone",
+          "A private company",
+          "Coal India alone"
+        ],
+        "why": "Singareni is a joint company of the State and the Union governments."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In the name 'HITEC City', the letters stand for:",
+        "options": [
+          "Hyderabad Industrial Trade and Export Centre",
+          "Hyderabad Infrastructure, Transport and Energy Corporation",
+          "High Technology Enterprise City",
+          "Hyderabad Information Technology and Engineering Consultancy"
+        ],
+        "why": "HITEC City in Madhapur is the hub of Hyderabad's IT industry."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the highest peak located in India?",
+        "options": [
+          "Nanda Devi",
+          "Anamudi",
+          "Kangchenjunga",
+          "Kamet"
+        ],
+        "why": "Kangchenjunga (8,586 m), on the Sikkim-Nepal border, is the highest peak in India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the largest state of India by area?",
+        "options": [
+          "Maharashtra",
+          "Rajasthan",
+          "Uttar Pradesh",
+          "Madhya Pradesh"
+        ],
+        "why": "Rajasthan covers about 3.42 lakh sq km, about a tenth of India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Chilika, Asia's largest brackish-water lagoon, is in:",
+        "options": [
+          "Tamil Nadu",
+          "Odisha",
+          "West Bengal",
+          "Andhra Pradesh"
+        ],
+        "why": "Chilika lies on Odisha's coast and is a Ramsar site."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which strait separates India from Sri Lanka?",
+        "options": [
+          "Ten Degree Channel",
+          "Strait of Hormuz",
+          "Palk Strait",
+          "Strait of Malacca"
+        ],
+        "why": "The Palk Strait lies between Tamil Nadu and northern Sri Lanka."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Winter rain in north-west India comes mainly from:",
+        "options": [
+          "Local thunderstorms called mango showers",
+          "The retreating monsoon",
+          "Tropical cyclones",
+          "Western disturbances"
+        ],
+        "why": "Western disturbances from the Mediterranean region bring winter rain and snow, which helps the rabi wheat crop."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Laterite soils form mainly through:",
+        "options": [
+          "Leaching in areas of high temperature and heavy rain",
+          "Wind-blown sand in dry areas",
+          "Deposits of rivers in deltas",
+          "Weathering of volcanic basalt"
+        ],
+        "why": "Heavy rain washes away silica and lime, leaving soils rich in iron and aluminium oxides."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Silent Valley National Park is in:",
+        "options": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala",
+          "Goa"
+        ],
+        "why": "Silent Valley, in Palakkad district of Kerala, protects evergreen rainforest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Majuli, one of the world's largest river islands, is in which river?",
+        "options": [
+          "Godavari",
+          "Brahmaputra",
+          "Indus",
+          "Ganga"
+        ],
+        "why": "Majuli lies in the Brahmaputra in Assam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Doli Gutta is known as:",
+        "options": [
+          "The highest point in Telangana",
+          "A tiger reserve in Mulugu",
+          "A coal mine in Kothagudem",
+          "The largest lake in Telangana"
+        ],
+        "why": "Doli Gutta, about 965 m, on the border with Chhattisgarh, is Telangana's highest point."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Telangana lies on which plateau?",
+        "options": [
+          "The Meghalaya Plateau",
+          "The Malwa Plateau",
+          "The Chota Nagpur Plateau",
+          "The Deccan Plateau"
+        ],
+        "why": "Telangana occupies the eastern part of the Deccan Plateau."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Basar, on the Godavari, is known for its temple to:",
+        "options": [
+          "Goddess Gnana Saraswati",
+          "Lord Rama",
+          "Goddess Jogulamba",
+          "Lord Narasimha"
+        ],
+        "why": "The Gnana Saraswati temple at Basar, in Nirmal district, is a major centre for Aksharabhyasam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Nizam Sagar dam is built across which river?",
+        "options": [
+          "Krishna",
+          "Musi",
+          "Manjira",
+          "Pranahita"
+        ],
+        "why": "Nizam Sagar, built in the 1920s, is on the Manjira, a tributary of the Godavari."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Priyadarshini Jurala project in Jogulamba Gadwal district is on which river?",
+        "options": [
+          "Penna",
+          "Tungabhadra",
+          "Godavari",
+          "Krishna"
+        ],
+        "why": "Jurala is the first project on the Krishna after it enters Telangana."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Telangana gets most of its rainfall from the:",
+        "options": [
+          "North-east monsoon",
+          "South-west monsoon",
+          "Western disturbances",
+          "Cyclones from the Arabian Sea"
+        ],
+        "why": "Most of Telangana's rain falls between June and September."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Pakhal lake, near Warangal, was built in 1213 during the reign of the Kakatiya ruler:",
+        "options": [
+          "Ganapati Deva",
+          "Prataparudra",
+          "Rudrama Devi",
+          "Prola II"
+        ],
+        "why": "Pakhal lake is one of the large irrigation tanks of the Kakatiya period."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telangana geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Kuntala, the highest waterfall in Telangana, is on which river?",
+        "options": [
+          "Dindi",
+          "Manjira",
+          "Kadem",
+          "Musi"
+        ],
+        "why": "Kuntala falls in Adilabad district is on the Kadem, a tributary of the Godavari."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The SI unit of force is the:",
+        "options": [
+          "Joule",
+          "Newton",
+          "Pascal",
+          "Watt"
+        ],
+        "why": "One newton is the force that gives a 1 kg mass an acceleration of 1 m/s²."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The speed of light in a vacuum is about:",
+        "options": [
+          "340 m/s",
+          "3 × 10⁶ m/s",
+          "3 × 10⁵ m/s",
+          "3 × 10⁸ m/s"
+        ],
+        "why": "Light travels at about 3 lakh km a second. 340 m/s is roughly the speed of sound in air."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A rainbow forms mainly because of:",
+        "options": [
+          "Reflection of light by clouds",
+          "Diffraction of light by air molecules",
+          "Scattering of light by dust",
+          "Dispersion of sunlight by water drops"
+        ],
+        "why": "Water drops split white light into its colours by refraction and dispersion, with reflection inside the drop."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If the speed of a moving body doubles, its kinetic energy becomes:",
+        "options": [
+          "Half",
+          "Four times",
+          "Twice",
+          "Eight times"
+        ],
+        "why": "Kinetic energy is ½mv², so doubling v multiplies it by 2² = 4."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "An electric fuse works on the:",
+        "options": [
+          "Heating effect of current",
+          "Magnetic effect of current",
+          "Photoelectric effect",
+          "Chemical effect of current"
+        ],
+        "why": "Too much current heats the fuse wire until it melts and breaks the circuit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Optical fibres carry light signals by:",
+        "options": [
+          "Diffraction",
+          "Polarisation",
+          "Total internal reflection",
+          "Dispersion"
+        ],
+        "why": "Light kept inside the core bounces along by total internal reflection."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Sun's energy comes mainly from:",
+        "options": [
+          "Burning of gases",
+          "Radioactive decay of carbon",
+          "Nuclear fusion of hydrogen into helium",
+          "Nuclear fission of uranium"
+        ],
+        "why": "In the Sun's core, hydrogen nuclei fuse into helium and release energy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The hardest natural substance known is:",
+        "options": [
+          "Quartz",
+          "Diamond",
+          "Iron",
+          "Graphite"
+        ],
+        "why": "Diamond, a form of carbon, is the hardest natural material."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which gas, being light and non-flammable, is used to fill weather balloons?",
+        "options": [
+          "Hydrogen",
+          "Neon",
+          "Nitrogen",
+          "Helium"
+        ],
+        "why": "Hydrogen is lighter but catches fire, so helium is safer."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Baking soda is chemically:",
+        "options": [
+          "Sodium bicarbonate",
+          "Sodium carbonate",
+          "Sodium chloride",
+          "Calcium carbonate"
+        ],
+        "why": "Baking soda is NaHCO₃. Washing soda is sodium carbonate."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Rusting of iron needs:",
+        "options": [
+          "Water only",
+          "Oxygen only",
+          "Carbon dioxide only",
+          "Both oxygen and water"
+        ],
+        "why": "Iron rusts when it is exposed to both oxygen and moisture."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which gas makes up the largest share of the Earth's atmosphere?",
+        "options": [
+          "Nitrogen",
+          "Oxygen",
+          "Argon",
+          "Carbon dioxide"
+        ],
+        "why": "Nitrogen is about 78 per cent and oxygen about 21 per cent of dry air."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Montreal Protocol (1987) aims to:",
+        "options": [
+          "Cut greenhouse gas emissions by set targets",
+          "Phase out substances that deplete the ozone layer",
+          "Protect wetlands",
+          "Control trade in endangered species"
+        ],
+        "why": "The Montreal Protocol phases out CFCs and other ozone-depleting substances."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kyoto Protocol (1997) set binding emission-cut targets for:",
+        "options": [
+          "Only small island states",
+          "Only India and China",
+          "Developed countries",
+          "All countries equally"
+        ],
+        "why": "Kyoto bound developed (Annex I) countries to cut emissions. The Paris Agreement later asked all countries for pledges."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is NOT one of the four biodiversity hotspots that cover parts of India?",
+        "options": [
+          "Thar Desert",
+          "Indo-Burma",
+          "Himalaya",
+          "Western Ghats and Sri Lanka"
+        ],
+        "why": "The four are the Himalaya, Indo-Burma, Western Ghats and Sri Lanka, and Sundaland (Nicobar Islands)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Chipko movement, in which villagers hugged trees to stop felling, began in the 1970s in:",
+        "options": [
+          "The Nilgiris of Tamil Nadu",
+          "The Garhwal Himalaya, now Uttarakhand",
+          "The Aravalli hills of Rajasthan",
+          "The Western Ghats of Karnataka"
+        ],
+        "why": "Chipko began in 1973 in Chamoli district, then in Uttar Pradesh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which gas leaked in the Bhopal disaster of December 1984?",
+        "options": [
+          "Ammonia",
+          "Chlorine",
+          "Methyl isocyanate",
+          "Sulphur dioxide"
+        ],
+        "why": "Methyl isocyanate leaked from the Union Carbide plant. The Environment (Protection) Act, 1986 followed."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Disaster management",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sendai Framework, adopted in 2015, is a global plan for:",
+        "options": [
+          "Cutting carbon emissions by 2050",
+          "Ending hunger by 2030",
+          "Protecting migratory birds",
+          "Disaster risk reduction from 2015 to 2030"
+        ],
+        "why": "The Sendai Framework for Disaster Risk Reduction runs from 2015 to 2030."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Disaster management",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The National Disaster Response Force (NDRF) was set up under the:",
+        "options": [
+          "Armed Forces Act",
+          "Environment (Protection) Act, 1986",
+          "Disaster Management Act, 2005",
+          "Police Act, 1861"
+        ],
+        "why": "The DM Act, 2005 set up the NDMA, the NDRF and the disaster management structure in the states and districts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Eutrophication of a lake is caused mainly by:",
+        "options": [
+          "Low water temperature",
+          "Too many fish",
+          "Too little sunlight",
+          "Excess nutrients such as nitrates and phosphates"
+        ],
+        "why": "Nutrients from fertilisers and sewage cause algal blooms that use up oxygen in the water."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Project Tiger was launched in India in:",
+        "options": [
+          "1985",
+          "1973",
+          "2006",
+          "1972"
+        ],
+        "why": "Project Tiger began on 1 April 1973 at Jim Corbett National Park."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Environment",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these pollutants is included in India's National Air Quality Index?",
+        "options": [
+          "PM2.5",
+          "Nitrous oxide",
+          "Methane",
+          "Radon"
+        ],
+        "why": "The index covers eight pollutants: PM10, PM2.5, NO₂, SO₂, CO, O₃, NH₃ and lead."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 2, 6, 12, 20, 30, ?",
+        "options": [
+          "40",
+          "44",
+          "36",
+          "42"
+        ],
+        "why": "The rule: differences are 4, 6, 8, 10, so the next difference is 12. The next term is 42."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 1, 8, 27, 64, 125, ?",
+        "options": [
+          "225",
+          "216",
+          "196",
+          "343"
+        ],
+        "why": "The rule: the terms are cubes: 1³, 2³, 3³, 4³, 5³, so next is 6³. The next term is 216."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Find the wrong number in the series: 3, 7, 15, 27, 63, 127",
+        "options": [
+          "27",
+          "15",
+          "7",
+          "63"
+        ],
+        "why": "Each term is double the previous one plus 1: 3, 7, 15, 31, 63, 127. So 27 should be 31."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Coding",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If CAT = 24 and DOG = 26 (adding the places of letters in the alphabet), what is LION?",
+        "options": [
+          "46",
+          "48",
+          "50",
+          "52"
+        ],
+        "why": "L = 12, I = 9, O = 15, N = 14. The total is 50."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Clocks",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the angle, in degrees, between the hands of a clock at 2:45?",
+        "options": [
+          "172.5",
+          "177.5",
+          "182.5",
+          "210"
+        ],
+        "why": "Angle = |30 × 2 − 5.5 × 45| = 172.5°."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Calendar",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "1 January 2027 is a Friday. What day of the week is 1 March 2027?",
+        "options": [
+          "Tuesday",
+          "Thursday",
+          "Monday",
+          "Sunday"
+        ],
+        "why": "January has 31 days and February 2027 has 28, so 59 days later. 59 = 8 weeks + 3 days, so 3 days after Friday is Monday."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Profit and loss",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "An article bought for ₹640 is sold for ₹800. What is the profit per cent?",
+        "options": [
+          "16",
+          "20",
+          "24",
+          "25"
+        ],
+        "why": "Profit = ₹160. 160 / 640 × 100 = 25%."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Discount",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "An item marked ₹2,000 is sold after successive discounts of 20% and 10%. What is the selling price?",
+        "options": [
+          "1420",
+          "1440",
+          "1400",
+          "1460"
+        ],
+        "why": "2,000 × 0.8 = 1,600; 1,600 × 0.9 = ₹1440."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ratio and proportion",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The ratio of boys to girls in a class is 4 : 5. There are 36 students. How many are girls?",
+        "options": [
+          "20",
+          "18",
+          "16",
+          "24"
+        ],
+        "why": "Girls = 5/9 × 36 = 20."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ratio and proportion",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?",
+        "options": [
+          "6 : 5",
+          "2 : 5",
+          "4 : 5",
+          "8 : 15"
+        ],
+        "why": "a : b : c = 8 : 12 : 15, so a : c = 8 : 15."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Averages",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The average of five numbers is 24. If one number, 30, is removed, what is the average of the rest?",
+        "options": [
+          "24",
+          "22.5",
+          "23",
+          "21"
+        ],
+        "why": "Total = 120. Without 30 the total is 90, and 90 / 4 = 22.5."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A train runs at 72 km/h. What is its speed in metres per second?",
+        "options": [
+          "72",
+          "25",
+          "20",
+          "18"
+        ],
+        "why": "72 × 5/18 = 20 m/s."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Two trains run towards each other at 50 km/h and 70 km/h. If they start 300 km apart, after how many hours will they meet?",
+        "options": [
+          "2.5",
+          "2",
+          "6",
+          "3"
+        ],
+        "why": "They close the gap at 120 km/h. 300 / 120 = 2.5 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mixtures",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "How many litres of water must be added to 30 litres of a 20% acid solution to make it 15% acid?",
+        "options": [
+          "15",
+          "5",
+          "10",
+          "6"
+        ],
+        "why": "Acid = 6 litres. For 15%, total = 6 / 0.15 = 40 litres, so add 10 litres."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Probability",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A coin is tossed three times. What is the probability of getting exactly two heads?",
+        "options": [
+          "1/8",
+          "1/4",
+          "1/2",
+          "3/8"
+        ],
+        "why": "Of 8 outcomes, three have exactly two heads: HHT, HTH, THH."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Combinations",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In how many ways can a team of 3 be picked from 7 people?",
+        "options": [
+          "42",
+          "35",
+          "21",
+          "210"
+        ],
+        "why": "7C3 = 7 × 6 × 5 / 6 = 35."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Syllogisms",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Statements: All roses are flowers. No flower is a tree. Conclusion I: No rose is a tree. Conclusion II: Some trees are roses. Which follows?",
+        "options": [
+          "Only II follows",
+          "Only I follows",
+          "Neither follows",
+          "Both follow"
+        ],
+        "why": "Roses are inside flowers, and flowers and trees do not overlap, so no rose is a tree. II contradicts this."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ranking",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Among P, Q, R, S and T, Q is taller than P but shorter than R. T is taller than R. S is the shortest. Who is the tallest?",
+        "options": [
+          "P",
+          "Q",
+          "T",
+          "R"
+        ],
+        "why": "Order from tallest: T, R, Q, P, S."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Analogy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Doctor : Hospital :: Teacher : ?",
+        "options": [
+          "School",
+          "Book",
+          "Student",
+          "Classroom chalk"
+        ],
+        "why": "A doctor works in a hospital, as a teacher works in a school."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Using the same sales figures (2021: 250, 2022: 300, 2023: 270, 2024: 360, 2025: 405), in which year did sales fall compared with the year before?",
+        "options": [
+          "2025",
+          "2024",
+          "2022",
+          "2023"
+        ],
+        "why": "Sales fell from 300 in 2022 to 270 in 2023. Every other year they rose."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In a district, 40% of 2,500 farmers grow cotton and 30% of the rest grow chillies. How many farmers grow chillies?",
+        "options": [
+          "300",
+          "750",
+          "450",
+          "600"
+        ],
+        "why": "Cotton = 1,000. The rest = 1,500. 30% of 1,500 = 450."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "A pie chart shows a family's spending: food 35%, rent 25%, education 15%, transport 10%, savings 15%. If the monthly income is ₹48,000, how much more goes to food than to education?",
+        "options": [
+          "9600",
+          "4800",
+          "12,000",
+          "7200"
+        ],
+        "why": "Food − education = 20% of ₹48,000 = ₹9,600."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Constitution of India (current text); NCERT textbooks for history, geography, economy and science; Telangana government department pages and GOs; Andhra Pradesh Reorganisation Act, 2014. Questions avoid fast-changing current affairs, so the paper stays usable. Fresh questions: none repeat the topic sets."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

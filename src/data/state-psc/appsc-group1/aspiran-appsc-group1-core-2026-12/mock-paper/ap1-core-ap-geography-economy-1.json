@@ -1,0 +1,448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-ap-geography-economy-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Andhra Pradesh geography and economy: set 1"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "Geography of Andhra Pradesh; economy of Andhra Pradesh",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Location",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which state borders Andhra Pradesh to the north-east?",
+        "options": [
+          "Karnataka",
+          "Tamil Nadu",
+          "Odisha",
+          "Chhattisgarh"
+        ],
+        "why": "Andhra Pradesh borders Odisha (north-east), Chhattisgarh (north, briefly), Telangana (north-west), Karnataka (west) and Tamil Nadu (south), with the Bay of Bengal to the east."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Regions",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which of these districts is in the Rayalaseema region?",
+        "options": [
+          "Kadapa (YSR)",
+          "Krishna",
+          "Srikakulam",
+          "West Godavari"
+        ],
+        "why": "Rayalaseema is the southern interior region: Kurnool, Nandyal, Kadapa, Anantapur, Sri Sathya Sai, Annamayya, Chittoor and Tirupati, broadly. Krishna and West Godavari are in coastal Andhra and Srikakulam in north coastal Andhra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sir Arthur Cotton barrage (Dowleswaram) is on which river?",
+        "options": [
+          "Vamsadhara",
+          "Godavari",
+          "Krishna",
+          "Penna"
+        ],
+        "why": "Arthur Cotton built the Dowleswaram anicut on the Godavari near Rajamahendravaram in the 1850s; it turned the delta into a rice bowl. The Prakasam barrage at Vijayawada is on the Krishna."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which river flows through Nellore and is dammed at Somasila?",
+        "options": [
+          "Swarnamukhi",
+          "Krishna",
+          "Gundlakamma",
+          "Penna (Pennar)"
+        ],
+        "why": "The Penna rises in Karnataka, flows through Anantapur, Kadapa and Nellore, and meets the Bay of Bengal. Somasila is its largest reservoir; Gandikota gorge is on the Penna in Kadapa district."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Vamsadhara and the Nagavali drain which part of Andhra Pradesh?",
+        "options": [
+          "Nellore",
+          "The Krishna delta",
+          "North coastal Andhra, around Srikakulam and Vizianagaram",
+          "Rayalaseema"
+        ],
+        "why": "Both rivers rise in Odisha's Eastern Ghats and flow through Srikakulam and Vizianagaram districts to the Bay of Bengal."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Irrigation",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Polavaram project is built across which river?",
+        "options": [
+          "Penna",
+          "Sabari",
+          "Krishna",
+          "Godavari"
+        ],
+        "why": "Polavaram is a multipurpose project on the Godavari, declared a national project under the Andhra Pradesh Reorganisation Act, 2014. The Sabari is a Godavari tributary whose basin lies partly in the submergence area."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Lakes and coast",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Sriharikota island lies between the Bay of Bengal and which lagoon?",
+        "options": [
+          "Pulicat",
+          "Chilika",
+          "Vembanad",
+          "Kolleru"
+        ],
+        "why": "Sriharikota separates Pulicat lagoon from the sea. Pulicat straddles the Andhra Pradesh-Tamil Nadu border. Kolleru is a freshwater lake between the Godavari and Krishna deltas; Chilika is in Odisha and Vembanad in Kerala."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Protected areas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Coringa Wildlife Sanctuary near Kakinada is known mainly for:",
+        "options": [
+          "Tigers in the Nallamala hills",
+          "Mangrove forests in the Godavari estuary",
+          "Great Indian bustards",
+          "Blackbuck grasslands"
+        ],
+        "why": "Coringa protects mangroves in the Godavari delta and is home to fishing cats and many waterbirds. Rollapadu in Nandyal district protects the great Indian bustard; Nagarjunasagar-Srisailam protects tigers."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Landforms",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Belum Caves, among the longest natural caves in the Indian subcontinent, are in which part of the state?",
+        "options": [
+          "Nandyal-Kurnool region of Rayalaseema",
+          "Krishna delta",
+          "Araku valley",
+          "Srikakulam coast"
+        ],
+        "why": "Belum Caves are in Kolimigundla mandal, in the Nandyal-Kurnool area, formed in limestone. Borra Caves, also in limestone, are in the Ananthagiri hills near Araku."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Landforms",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which place on the Penna in Kadapa district is often called the 'Grand Canyon of India'?",
+        "options": [
+          "Papikondalu",
+          "Gandikota",
+          "Lambasingi",
+          "Horsley Hills"
+        ],
+        "why": "At Gandikota the Penna cuts a deep gorge through the Erramala hills beside a medieval fort. Horsley Hills is a hill station in Annamayya district; Lambasingi is a cold spot in the Eastern Ghats; Papikondalu is a gorge on the Godavari."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Mangampet in Kadapa district is known for one of the world's largest deposits of:",
+        "options": [
+          "Mica",
+          "Coal",
+          "Barytes",
+          "Bauxite"
+        ],
+        "why": "Mangampet holds a very large barytes deposit, mined by the Andhra Pradesh Mineral Development Corporation. Barytes is used in drilling mud for oil and gas wells."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Tummalapalle in Kadapa district is known for deposits of:",
+        "options": [
+          "Iron ore",
+          "Gold",
+          "Diamonds",
+          "Uranium"
+        ],
+        "why": "Tummalapalle has large uranium reserves, worked by the Uranium Corporation of India. Andhra's historic diamond tracts were along the Krishna near Kollur, the source of famous stones sold at Golconda."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Energy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Natural gas is produced offshore from which basin along the Andhra coast?",
+        "options": [
+          "Cambay basin",
+          "Krishna-Godavari basin",
+          "Mumbai High",
+          "Cauvery basin"
+        ],
+        "why": "The Krishna-Godavari (KG) basin, onshore and offshore, holds oil and gas fields such as KG-D6. The Cauvery basin is off Tamil Nadu; Mumbai High and Cambay are on the west coast."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Guntur is best known for which crop and its large market yard?",
+        "options": [
+          "Jute",
+          "Turmeric",
+          "Coffee",
+          "Chillies"
+        ],
+        "why": "Guntur's chilli market yard is among the largest in Asia. Guntur and Prakasam also grow Virginia tobacco, and the Tobacco Board is headquartered in Guntur."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which region of Andhra Pradesh is known for coconut groves and is often called the 'Kerala of Andhra'?",
+        "options": [
+          "Konaseema, in the Godavari delta",
+          "Rayalaseema",
+          "Palnadu",
+          "Uddanam"
+        ],
+        "why": "Konaseema, between branches of the Godavari, is green with coconut and paddy. Uddanam in Srikakulam is known for cashew and coconut too, but 'Konaseema' is the name linked with this description."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fisheries",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Andhra Pradesh is a leading state in India for:",
+        "options": [
+          "Jute production",
+          "Coffee exports",
+          "Farmed shrimp and aquaculture output",
+          "Tea production"
+        ],
+        "why": "Andhra Pradesh leads the country in aquaculture, especially farmed shrimp around the Godavari and Krishna deltas and Nellore. Seafood is one of its largest exports."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Industry",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Sri City, a large multi-product special economic zone, is in which district?",
+        "options": [
+          "Tirupati",
+          "Guntur",
+          "Anantapur",
+          "Visakhapatnam"
+        ],
+        "why": "Sri City lies near the Tamil Nadu border in Tirupati district, close to Chennai port. It hosts manufacturers from many countries."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Industry",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Visakhapatnam-Chennai Industrial Corridor was planned with support from:",
+        "options": [
+          "Japan's JICA alone",
+          "World Bank alone",
+          "New Development Bank",
+          "Asian Development Bank"
+        ],
+        "why": "VCIC, the first phase of the East Coast Economic Corridor, was developed with Asian Development Bank loans and technical help. JICA supports the Chennai-Bengaluru Industrial Corridor."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ports",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the only major port in Andhra Pradesh under the Major Port Authorities Act?",
+        "options": [
+          "Krishnapatnam",
+          "Gangavaram",
+          "Visakhapatnam",
+          "Kakinada"
+        ],
+        "why": "Visakhapatnam is a major port under the Centre. Kakinada, Krishnapatnam and Gangavaram are non-major ports, under the state's regulation."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Defence",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Visakhapatnam is the headquarters of which naval command?",
+        "options": [
+          "Western Naval Command",
+          "Eastern Naval Command",
+          "Southern Naval Command",
+          "Andaman and Nicobar Command"
+        ],
+        "why": "The Eastern Naval Command is at Visakhapatnam. The Western is at Mumbai, the Southern (training) at Kochi, and the Andaman and Nicobar Command, a tri-service command, at Port Blair (Sri Vijaya Puram)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which district of Andhra Pradesh is among the driest in India, with frequent droughts?",
+        "options": [
+          "Krishna",
+          "East Godavari",
+          "Anantapur",
+          "Srikakulam"
+        ],
+        "why": "Anantapur lies in the rain shadow of the Western Ghats and gets little rain from either monsoon. It has some of the lowest rainfall figures in south India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "State symbols",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the state bird of Andhra Pradesh?",
+        "options": [
+          "Rose-ringed parakeet (Rama chiluka)",
+          "Indian roller",
+          "Indian peafowl",
+          "Great Indian bustard"
+        ],
+        "why": "Andhra Pradesh adopted new symbols in 2018: the rose-ringed parakeet as state bird, jasmine as state flower and neem as state tree. The blackbuck is the state animal. The Indian roller is Telangana's state bird."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these Andhra crafts uses natural dyes and pen-drawn or block-printed designs on cloth?",
+        "options": [
+          "Kondapalli toys",
+          "Etikoppaka toys",
+          "Budithi brassware",
+          "Kalamkari of Srikalahasti and Machilipatnam (Pedana)"
+        ],
+        "why": "Kalamkari ('pen work') has two styles: Srikalahasti's hand-drawn temple themes and Pedana-Machilipatnam's block prints. Etikoppaka makes lacquered wooden toys, Kondapalli carves toys from light 'tella poniki' wood, and Budithi is known for bell-metal ware."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Textiles",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which handloom saree of Andhra Pradesh, woven in East Godavari, is known for jamdani technique?",
+        "options": [
+          "Mangalagiri",
+          "Uppada",
+          "Dharmavaram",
+          "Venkatagiri"
+        ],
+        "why": "Uppada near Kakinada weaves light silk sarees in jamdani style. Dharmavaram is known for heavy silk sarees, Mangalagiri for cotton with a nizam border, and Venkatagiri for fine cotton."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Tourism",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Araku valley is known for which crop grown by tribal farmers?",
+        "options": [
+          "Tea",
+          "Cardamom",
+          "Coffee",
+          "Saffron"
+        ],
+        "why": "Tribal farmers in the Araku and Paderu area grow shade-grown arabica coffee, sold under the Araku name. The valley lies in the Eastern Ghats in Alluri Sitharama Raju district."
+      }
+    }
+  ],
+  "sources": {
+    "en": "APPSC Group I syllabus (notification 07/2026); Andhra Pradesh government portal (ap.gov.in) pages on the state and its symbols; Indian Bureau of Mines yearbook notes; Geographical Indications Registry."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

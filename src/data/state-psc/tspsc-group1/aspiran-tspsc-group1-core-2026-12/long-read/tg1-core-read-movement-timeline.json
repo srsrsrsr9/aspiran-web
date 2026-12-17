@@ -1,0 +1,69 @@
+{
+ "schema": "upsc-pods/long-read@1",
+ "id": "tg1-core-read-movement-timeline",
+ "exam": "tspsc-group1",
+ "tone": "NEUTRAL",
+ "title": {
+  "en": "The road to Telangana, 1948 to 2014: a revision timeline"
+ },
+ "topic": "Telangana movement",
+ "minutes": 5,
+ "free": true,
+ "en": {
+  "dek": "A one-sitting revision of the main dates and turning points from the end of Nizam rule to the formation of Telangana.",
+  "sections": [
+   {
+    "head": "1948 to 1956: Hyderabad State",
+    "body": "Operation Polo ended the Nizam's rule on 17 September 1948, and Hyderabad State joined the Indian Union. A military governor and then a civil administration under M. K. Vellodi ran the state until the 1952 elections, when Burgula Ramakrishna Rao became the first elected Chief Minister.\n\nIn 1952 the 'non-Mulki go back' agitation protested against outsiders taking local jobs. The Mulki rules, which reserved posts for local residents, became a lasting issue."
+   },
+   {
+    "head": "1953 to 1956: the merger",
+    "body": "Andhra State was formed from Madras State on 1 October 1953. The States Reorganisation Commission, chaired by Fazl Ali, reported in 1955 and suggested that Telangana remain a separate state for some years, with a merger possible after the 1961 elections if its legislature agreed by a two-thirds majority.\n\nThe merger happened sooner. In February 1956 leaders of both regions agreed on the Gentlemen's Agreement: a Regional Council for Telangana, the Mulki rules, and safeguards on spending and education. Andhra Pradesh was formed on 1 November 1956 with Hyderabad as capital and Neelam Sanjiva Reddy as Chief Minister."
+   },
+   {
+    "head": "1969 to 1973: the first wave",
+    "body": "In January 1969 students began an agitation, saying the safeguards had not been honoured. The Telangana Praja Samithi, led by M. Chenna Reddy, grew from it. Police firing killed many protesters that year. In the 1971 Lok Sabha elections the TPS won 10 of the 14 Telangana seats, after which it merged with the Congress.\n\nWhen the Supreme Court upheld the Mulki rules in 1972, the Jai Andhra movement in the coastal and Rayalaseema regions demanded a separate Andhra. The Six-Point Formula of 1973 ended both agitations. The 32nd Amendment (1973) added Article 371D, under which the Presidential Order of 1975 set up local cadres and zones for jobs and education."
+   },
+   {
+    "head": "1975 to 2001: grievances build",
+    "body": "Complaints that the Presidential Order was breached led to G.O. 610 in 1985, meant to send non-local employees back to their own zones. In 2001 the Girglani Commission was set up to examine breaches of the order.\n\nOn 27 April 2001 K. Chandrashekar Rao founded the Telangana Rashtra Samithi with statehood as its single aim. Professor K. Jayashankar's writings gave the movement its arguments on water, jobs and funds."
+   },
+   {
+    "head": "2009 to 2014: the final phase",
+    "body": "K. Chandrashekar Rao began a fast in late November 2009. On 9 December 2009 the Union Home Minister, P. Chidambaram, said the process of forming Telangana would begin. A second statement on 23 December 2009 called for wider consultation, and protests intensified.\n\nIn February 2010 the Centre set up the Srikrishna Committee, which reported on 30 December 2010 with six options. The Million March on Hyderabad's Tank Bund (10 March 2011), the Sakala Janula Samme general strike (September to October 2011) and the Sagara Haram (September 2012) kept up the pressure.\n\nOn 30 July 2013 the Congress Working Committee resolved to form Telangana. The Andhra Pradesh Reorganisation Bill passed the Lok Sabha on 18 February 2014 and the Rajya Sabha on 20 February 2014, got the President's assent on 1 March 2014, and Telangana was formed on 2 June 2014."
+   }
+  ],
+  "keyFacts": [
+   "17 September 1948: end of Operation Polo and the Nizam's rule.",
+   "1952: Burgula Ramakrishna Rao, first elected Chief Minister of Hyderabad State.",
+   "1956: Gentlemen's Agreement (February); Andhra Pradesh formed (1 November).",
+   "1969: Telangana Praja Samithi, led by M. Chenna Reddy.",
+   "1973: Six-Point Formula; 32nd Amendment adds Article 371D.",
+   "1975: Presidential Order on local cadres; 1985: G.O. 610.",
+   "27 April 2001: Telangana Rashtra Samithi founded.",
+   "9 December 2009: Centre announces the process to form Telangana.",
+   "30 December 2010: Srikrishna Committee report with six options.",
+   "2 June 2014: Telangana formed under the Andhra Pradesh Reorganisation Act, 2014."
+  ],
+  "examAngle": "Prelims asks for pairs and order: which committee looked at what, which protest came first, which article came from which amendment. Mains Paper VI asks why each phase rose and fell, so learn the cause behind each date, not only the date.",
+  "selfCheck": [
+   "What did the States Reorganisation Commission suggest for Telangana?",
+   "Which amendment added Article 371D, and what followed it in 1975?",
+   "Put in order: Sagara Haram, Million March, Sakala Janula Samme.",
+   "On what dates did the two Houses pass the Reorganisation Bill?"
+  ]
+ },
+ "sources": {
+  "en": "Report of the States Reorganisation Commission (1955); the Constitution (Thirty-second Amendment) Act, 1973; Report of the Committee for Consultations on the Situation in Andhra Pradesh (Srikrishna Committee), December 2010; the Andhra Pradesh Reorganisation Act, 2014 (Act 6 of 2014); Lok Sabha and Rajya Sabha records, February 2014."
+ },
+ "review": {
+  "status": "draft",
+  "checkedBy": null,
+  "checkedOn": null,
+  "note": "Written for Aspiran from the named sources. No Telugu yet."
+ },
+ "provenance": {
+  "createdOn": "2026-12-17",
+  "note": "Written from the named sources, not copied from them."
+ }
+}

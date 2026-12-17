@@ -1,0 +1,66 @@
+{
+ "schema": "upsc-pods/long-read@1",
+ "id": "ap1-core-read-prelims-guide",
+ "exam": "appsc-group1",
+ "tone": "NEUTRAL",
+ "title": {
+  "en": "APPSC Group 1 Prelims: both papers, the marking and a 60-day plan"
+ },
+ "topic": "Exam guide",
+ "minutes": 5,
+ "free": true,
+ "en": {
+  "dek": "By the end you will know what each Prelims paper covers, how the negative marking works, and how to plan 60 days.",
+  "sections": [
+   {
+    "head": "The two papers",
+    "body": "APPSC Group 1 Prelims has two objective papers on the same day, as set out in notification 07/2026.\n\nPaper I, General Studies: 120 questions, 120 marks, 120 minutes.\n\nPaper II, General Aptitude: 120 questions, 120 marks, 120 minutes.\n\nPrelims is a screening test for the written Mains. Your aim is a safe score above the cut-off."
+   },
+   {
+    "head": "The negative marking",
+    "body": "The notification says each wrong answer is penalised with one third of the marks for that question. With one mark a question, a wrong answer costs a third of a mark.\n\nWork out what that means. If you can rule out two of four options, a guess between the last two gains a mark half the time and loses a third half the time, so on average it pays. A blind guess among four does not: it gains a mark a quarter of the time and loses a third three quarters of the time, which comes to zero on average.\n\nSo guess when you can eliminate at least one option with confidence, and leave it blank when you cannot."
+   },
+   {
+    "head": "Paper I: General Studies",
+    "body": "Paper I has four parts of 30 marks each.\n\nPart A, History and Culture: from the Indus Valley civilisation to the freedom movement, with south Indian dynasties, Vijayanagara, the Mughals, the European companies, 1857 and the national movement.\n\nPart B, Constitution, Polity, Social Justice and International Relations.\n\nPart C, Indian and Andhra Pradesh Economy and Planning, including Andhra Pradesh's economy after 2014.\n\nPart D, Geography: world, India and Andhra Pradesh.\n\nEach part carries equal weight, so a weak part costs a quarter of the paper. Balance matters more than depth here."
+   },
+   {
+    "head": "Paper II: General Aptitude",
+    "body": "Paper II has Part A, mental and psychological abilities, for 60 marks: reasoning, number series, coding, arithmetic, mensuration, data interpretation, and emotional and social intelligence.\n\nPart B(i), Science and Technology, carries 30 marks, and Part B(ii), current events of regional, national and international importance, another 30.\n\nPart A is the most trainable part of all of Prelims. Twenty minutes of timed practice a day for eight weeks makes a visible difference."
+   },
+   {
+    "head": "A 60-day plan",
+    "body": "Days 1 to 15: one Paper I part every four days (polity, history, economy, geography), with a 25-question set at the end of each.\n\nDays 16 to 30: Andhra Pradesh-specific history, the Andhra movement, the 1953 and 1956 states and bifurcation; Andhra geography and the economy after 2014.\n\nDays 31 to 45: science and technology, then current events from the last 12 months.\n\nEvery day: 20 to 30 minutes of Paper II Part A.\n\nDays 46 to 60: full timed pairs of papers every other day, and the day between on mistakes, with the negative marking applied when you score yourself."
+   }
+  ],
+  "keyFacts": [
+   "Paper I, General Studies: 120 questions, 120 marks, 120 minutes.",
+   "Paper II, General Aptitude: 120 questions, 120 marks, 120 minutes.",
+   "Each wrong answer loses one third of the marks for that question.",
+   "Paper I has four parts of 30 marks: history and culture; polity; economy and planning; geography.",
+   "Paper II Part A, mental and psychological abilities, carries 60 marks.",
+   "Paper II Part B splits into science and technology (30) and current events (30).",
+   "Source: APPSC notification 07/2026."
+  ],
+  "examAngle": "Andhra Pradesh appears inside every Paper I part, not as a separate part: the state's history in Part A, its economy after 2014 in Part C and its geography in Part D. With negative marking, accuracy beats attempts.",
+  "selfCheck": [
+   "How much does one wrong answer cost in APPSC Group 1 Prelims?",
+   "When is a guess worth taking under this marking?",
+   "Name the four parts of Paper I and their marks.",
+   "Which part of Paper II carries 60 marks, and what does it include?"
+  ]
+ },
+ "sources": {
+  "en": "APPSC Group I Services notification 07/2026 (scheme and syllabus of the Preliminary examination). Check the commission's website for any corrigendum."
+ },
+ "review": {
+  "status": "draft",
+  "checkedBy": null,
+  "checkedOn": null,
+  "note": "Written for Aspiran from the named sources. No Telugu yet."
+ },
+ "provenance": {
+  "createdOn": "2026-12-17",
+  "note": "Written from the named sources, not copied from them."
+ }
+}

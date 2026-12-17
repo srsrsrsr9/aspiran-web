@@ -12,7 +12,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href
 const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: g.lang === 'hi' ? 'hi-IN' : 'en-IN', dateModified: g.made, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' },
   isAccessibleForFree: g.free, ...(g.free ? {} : { hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.locked-body' } }) };
 ---
-<SiteLayout title={`${g.title} | UPSC study guide | Aspiran`} description={`${g.title}. A free UPSC study guide for ${g.paper || g.group}.`} lang="en" alternates={{ en: guideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`guide-${g.slug}`}>
+<SiteLayout title={g.title.includes(g.exam ?? "UPSC") ? `${g.title} | Aspiran` : `${g.title} | ${g.exam} study guide | Aspiran`} description={g.description || `${g.title}. A free ${g.exam} study guide for ${g.paper || g.group}.`} lang="en" alternates={{ en: guideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`guide-${g.slug}`}>
   <article class="wrap narrow article">
     <header class="article-head">
       <p class="kick">Study guide · {g.group}</p>

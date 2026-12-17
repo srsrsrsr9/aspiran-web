@@ -1,0 +1,454 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-indian-history-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Indian history subject test: ancient to independence"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "History: ancient, medieval and modern India",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Harappan",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Dholavira, a Harappan city made a UNESCO World Heritage Site in 2021, is in which state?",
+        "options": [
+          "Punjab",
+          "Haryana",
+          "Gujarat",
+          "Rajasthan"
+        ],
+        "why": "Dholavira is on Khadir island in the Rann of Kachchh, Gujarat, and is known for its water reservoirs. Rakhigarhi is in Haryana and Kalibangan in Rajasthan."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vedic",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The Gayatri mantra, addressed to Savitr, is found in which Mandala of the Rigveda?",
+        "options": [
+          "The Tenth Mandala",
+          "The Third Mandala",
+          "The First Mandala",
+          "The Ninth Mandala"
+        ],
+        "why": "The Gayatri mantra (Rigveda 3.62.10) is in the Third Mandala, linked with the sage Vishvamitra. The Ninth Mandala is wholly devoted to Soma; the Tenth contains the Purusha Sukta."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Buddhism",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Pali text 'Milindapanha' is a dialogue between the monk Nagasena and which ruler?",
+        "options": [
+          "The Shaka ruler Rudradaman",
+          "The Maurya king Bindusara",
+          "The Kushana king Kanishka",
+          "The Indo-Greek king Menander"
+        ],
+        "why": "'Milindapanha' (Questions of Milinda) records Nagasena answering the questions of Menander (Milinda), the Indo-Greek king who ruled from Sakala (Sialkot) in the 2nd century BCE."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Jainism",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who is regarded as the first Tirthankara of Jainism?",
+        "options": [
+          "Rishabhanatha",
+          "Neminatha",
+          "Mahavira",
+          "Parshvanatha"
+        ],
+        "why": "Jain tradition names Rishabhanatha (Adinatha) as the first of 24 Tirthankaras. Parshvanatha was the 23rd and Mahavira the 24th."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mauryas",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Megasthenes, author of 'Indica', was the Greek envoy at the court of:",
+        "options": [
+          "Bindusara",
+          "Samudragupta",
+          "Ashoka",
+          "Chandragupta Maurya"
+        ],
+        "why": "Seleucus Nicator sent Megasthenes to Chandragupta Maurya's court at Pataliputra. 'Indica' survives only in quotations by later Greek and Roman writers."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mauryas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ashoka's remorse after the Kalinga war is recorded in which edict?",
+        "options": [
+          "Major Rock Edict I",
+          "Major Rock Edict XIII",
+          "Pillar Edict VII",
+          "Major Rock Edict XII"
+        ],
+        "why": "Rock Edict XIII says that 150,000 people were deported and 100,000 killed in Kalinga, and records Ashoka's regret. Rock Edict XII is about respect for all sects."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Guptas",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The iron pillar at Mehrauli in Delhi, famous for not rusting, carries an inscription of a king called Chandra, usually identified as:",
+        "options": [
+          "Chandragupta Maurya",
+          "Kumaragupta I",
+          "Chandragupta II",
+          "Skandagupta"
+        ],
+        "why": "Most historians identify the 'Chandra' of the Mehrauli iron pillar inscription with the Gupta ruler Chandragupta II (about 375 to 415 CE). The pillar is a well-known example of ancient Indian metal-working."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Early medieval",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Chinese pilgrim visited India during the reign of Harshavardhana?",
+        "options": [
+          "Xuanzang (Hiuen Tsang)",
+          "Song Yun",
+          "Yijing (I-Tsing)",
+          "Faxian (Fa-Hien)"
+        ],
+        "why": "Xuanzang travelled in India from about 630 to 645 CE, studied at Nalanda and attended Harsha's assembly at Kannauj. Faxian came in the time of Chandragupta II; Yijing came later in the 7th century."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Cholas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Cholas:",
+        "statements": [
+          "Rajendra I took the title Gangaikonda and founded a new capital.",
+          "The Brihadisvara temple at Thanjavur was built by Rajaraja I.",
+          "The Uttaramerur inscriptions describe village assemblies under the Pallavas, not the Cholas."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1, 2 and 3",
+          "1 and 2 only",
+          "1 only",
+          "2 and 3 only"
+        ],
+        "why": "1. Correct: after his northern campaign Rajendra I took the title Gangaikonda and built Gangaikondacholapuram.\n2. Correct: Rajaraja I built the Brihadisvara temple at Thanjavur, completed around 1010 CE.\n3. Wrong: the Uttaramerur inscriptions of Parantaka I, a Chola king, describe how village assemblies (sabhas) were chosen."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Delhi Sultanate",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Sultan of Delhi is known for fixing market prices and setting up market controllers (shahna-i-mandi)?",
+        "options": [
+          "Alauddin Khalji",
+          "Balban",
+          "Iltutmish",
+          "Muhammad bin Tughluq"
+        ],
+        "why": "Alauddin Khalji controlled prices of grain, cloth and horses to pay a large army cheaply. Muhammad bin Tughluq tried token currency; Iltutmish introduced the silver tanka and copper jital; Balban insisted on sijda and paibos at court."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Bhakti and Sufi",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Guru Nanak was born at Talwandi, now known as:",
+        "options": [
+          "Kartarpur",
+          "Anandpur Sahib",
+          "Amritsar",
+          "Nankana Sahib"
+        ],
+        "why": "Talwandi, now Nankana Sahib in Pakistan, is Guru Nanak's birthplace (1469). He spent his last years at Kartarpur on the Ravi. Amritsar was founded under the fourth Guru, Ram Das."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mughals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Akbar's Ibadat Khana, where scholars of many faiths debated, was built at:",
+        "options": [
+          "Lahore",
+          "Delhi",
+          "Fatehpur Sikri",
+          "Agra Fort"
+        ],
+        "why": "Akbar built the Ibadat Khana (House of Worship) at Fatehpur Sikri in 1575. The debates there shaped his idea of sulh-i-kul, peace with all."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mughals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In the Mughal mansabdari system, the 'sawar' rank showed:",
+        "options": [
+          "The mansabdar's personal salary grade only",
+          "His seniority in years of service",
+          "The number of cavalrymen a mansabdar had to maintain",
+          "The province he governed"
+        ],
+        "why": "Every mansabdar had two ranks: zat, his personal rank and pay, and sawar, the number of horsemen he had to keep. The system took shape under Akbar."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Marathas",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In Shivaji's council of eight ministers (Ashtapradhan), the Peshwa was the:",
+        "options": [
+          "Chief religious officer",
+          "Commander-in-chief",
+          "Foreign minister",
+          "Prime minister"
+        ],
+        "why": "The Peshwa (Mukhya Pradhan) headed the administration. The Senapati commanded the army, the Sumant handled foreign affairs and the Panditrao religious matters."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "British expansion",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under which treaty did the East India Company get the diwani (revenue rights) of Bengal, Bihar and Orissa?",
+        "options": [
+          "Treaty of Allahabad, 1765",
+          "Treaty after Plassey, 1757",
+          "Treaty of Seringapatam, 1792",
+          "Treaty of Salbai, 1782"
+        ],
+        "why": "After the battle of Buxar (1764), the Mughal emperor Shah Alam II granted the diwani to the Company by the Treaty of Allahabad in 1765. Salbai ended the first Anglo-Maratha war; Seringapatam followed the third Anglo-Mysore war."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Company rule",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Act ended the East India Company's monopoly of trade with India, except in tea and trade with China?",
+        "options": [
+          "Charter Act of 1833",
+          "Charter Act of 1813",
+          "Regulating Act of 1773",
+          "Charter Act of 1853"
+        ],
+        "why": "The 1813 Act opened Indian trade to all British merchants and set aside ₹1 lakh a year for education. The 1833 Act ended the Company's trading role altogether and made the Governor-General of Bengal the Governor-General of India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Education",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which document is often called the 'Magna Carta of English education in India'?",
+        "options": [
+          "Wood's Despatch, 1854",
+          "Macaulay's Minute, 1835",
+          "Sadler Commission report, 1919",
+          "Hunter Commission report, 1882"
+        ],
+        "why": "Charles Wood's Despatch of 1854 proposed a graded system from primary schools to universities, and the universities of Calcutta, Bombay and Madras followed in 1857."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Viceroys",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Ilbert Bill controversy of 1883, over Indian judges trying Europeans, took place under which Viceroy?",
+        "options": [
+          "Lord Curzon",
+          "Lord Dufferin",
+          "Lord Lytton",
+          "Lord Ripon"
+        ],
+        "why": "Ripon's government backed the Ilbert Bill, which drew strong protest from Europeans in India and was watered down. Lytton is remembered for the Vernacular Press Act (1878); Dufferin was Viceroy when the Congress was founded (1885)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Rabindranath Tagore gave up his knighthood in protest against:",
+        "options": [
+          "The partition of Bengal",
+          "The Jallianwala Bagh massacre",
+          "The arrest of Gandhi in 1922",
+          "The Rowlatt Act's passage alone"
+        ],
+        "why": "Tagore renounced his knighthood in a letter to the Viceroy on 30 May 1919, after the firing at Jallianwala Bagh, Amritsar, on 13 April 1919."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Poona Pact of 1932 between Gandhi and B. R. Ambedkar replaced separate electorates for the depressed classes with:",
+        "options": [
+          "A separate legislature for the depressed classes",
+          "Nominated members chosen by the Viceroy",
+          "Reserved seats within joint electorates",
+          "No reservation at all"
+        ],
+        "why": "After Gandhi's fast against the Communal Award, the Poona Pact (September 1932) gave the depressed classes reserved seats, more than the Award had given, but elected by joint electorates."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Nehru Report of 1928, drafted by a committee under Motilal Nehru, asked for:",
+        "options": [
+          "Complete independence",
+          "Dominion status for India",
+          "Separate electorates for every community",
+          "Abolition of all princely states"
+        ],
+        "why": "The Nehru Report proposed dominion status, a list of fundamental rights and joint electorates. Younger leaders wanted complete independence, which the Congress adopted at Lahore in 1929."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Towards freedom",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The naval revolt of February 1946 began among ratings of HMIS Talwar at:",
+        "options": [
+          "Calcutta",
+          "Madras",
+          "Bombay",
+          "Karachi"
+        ],
+        "why": "The Royal Indian Navy revolt started on HMIS Talwar in Bombay on 18 February 1946 and spread to other ports, including Karachi, before it was called off."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Partition",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who chaired the boundary commissions that drew the new borders of India and Pakistan in 1947?",
+        "options": [
+          "Sir Cyril Radcliffe",
+          "Sir Stafford Cripps",
+          "Lord Pethick-Lawrence",
+          "Lord Wavell"
+        ],
+        "why": "Cyril Radcliffe chaired both the Punjab and Bengal boundary commissions. The 'Radcliffe Line' was made public on 17 August 1947, two days after independence."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Integration",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who, as secretary of the States Department, worked with Sardar Patel to bring the princely states into India?",
+        "options": [
+          "H. V. Kamath",
+          "B. N. Rau",
+          "K. M. Panikkar",
+          "V. P. Menon"
+        ],
+        "why": "V. P. Menon drafted the Instrument of Accession and negotiated with the rulers. B. N. Rau was Constitutional Adviser to the Constituent Assembly; K. M. Panikkar later served on the States Reorganisation Commission."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Delhi Sultanate",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which ruler founded the city of Jahanpanah and also tried to move the capital to Daulatabad?",
+        "options": [
+          "Muhammad bin Tughluq",
+          "Sikandar Lodi",
+          "Firoz Shah Tughluq",
+          "Alauddin Khalji"
+        ],
+        "why": "Muhammad bin Tughluq built Jahanpanah in Delhi and in 1327 moved the capital to Daulatabad (Devagiri), later returning. Firoz Shah built Firozabad; Sikandar Lodi founded Agra (1504)."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 6 to 8 'Our Pasts', Class 12 'Themes in Indian History' I to III; Bipan Chandra, 'India's Struggle for Independence'."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

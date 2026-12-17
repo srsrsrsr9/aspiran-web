@@ -1,0 +1,448 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-ancient-medieval-india-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Ancient and medieval India: set 1"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "History: ancient and medieval India",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Harappan civilisation",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A dockyard of the Harappan civilisation has been found at:",
+        "options": [
+          "Harappa",
+          "Kalibangan",
+          "Banawali",
+          "Lothal"
+        ],
+        "why": "Lothal in Gujarat has a large brick basin usually read as a dockyard. Kalibangan in Rajasthan has an early ploughed field; Mohenjo-daro has the Great Bath."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Harappan civilisation",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Harappan city, known for its water reservoirs, was inscribed as a UNESCO World Heritage Site in 2021?",
+        "options": [
+          "Ropar",
+          "Dholavira",
+          "Rakhigarhi",
+          "Lothal"
+        ],
+        "why": "Dholavira, on Khadir island in the Rann of Kutch, has elaborate reservoirs and a large signboard in the Harappan script. It became a World Heritage Site in July 2021, the same year as the Ramappa temple."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vedic age",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Gayatri mantra is found in which Veda?",
+        "options": [
+          "Atharvaveda",
+          "Samaveda",
+          "Rigveda",
+          "Yajurveda"
+        ],
+        "why": "The Gayatri mantra, addressed to Savitri, is in the third mandala of the Rigveda, attributed to the sage Vishvamitra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Religions",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Where did the Buddha give his first sermon?",
+        "options": [
+          "Sarnath",
+          "Bodh Gaya",
+          "Lumbini",
+          "Kushinagar"
+        ],
+        "why": "The Buddha was born at Lumbini, attained enlightenment at Bodh Gaya, gave his first sermon at the deer park in Sarnath (dharmachakra pravartana), and died at Kushinagar."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Religions",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who was the 24th and last Tirthankara of Jainism?",
+        "options": [
+          "Parshvanatha",
+          "Rishabhanatha",
+          "Vardhamana Mahavira",
+          "Neminatha"
+        ],
+        "why": "Mahavira was the 24th Tirthankara; Parshvanatha was the 23rd and Rishabhanatha the first."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mauryas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ashoka turned to dhamma after which war?",
+        "options": [
+          "The battle of the Hydaspes",
+          "The Kalinga war",
+          "The war against Seleucus",
+          "The war against the Satavahanas"
+        ],
+        "why": "Ashoka's Rock Edict XIII describes the suffering of the Kalinga war (about 261 BCE) and his remorse. Chandragupta Maurya fought Seleucus; Alexander fought Porus on the Hydaspes."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mauryas",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who first deciphered Ashoka's Brahmi inscriptions in 1837?",
+        "options": [
+          "John Marshall",
+          "William Jones",
+          "Alexander Cunningham",
+          "James Prinsep"
+        ],
+        "why": "James Prinsep, an official of the East India Company's mint, read the Brahmi script in 1837. Cunningham founded the Archaeological Survey; William Jones founded the Asiatic Society (1784); John Marshall led the excavation of Harappan sites."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mauryas",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Greek ambassador who wrote 'Indica' about Mauryan India was:",
+        "options": [
+          "Megasthenes",
+          "Deimachus",
+          "Fa-Hien",
+          "Ptolemy"
+        ],
+        "why": "Megasthenes was sent by Seleucus to Chandragupta Maurya's court at Pataliputra. Fa-Hien was a Chinese pilgrim under the Guptas. Deimachus was a later envoy to Bindusara."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Post-Mauryan",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The fourth Buddhist council, where Mahayana Buddhism gained ground, was held under:",
+        "options": [
+          "Ashoka",
+          "Harsha",
+          "Kanishka",
+          "Ajatashatru"
+        ],
+        "why": "Kanishka of the Kushanas convened the fourth council in Kashmir, presided over by Vasumitra. Ajatashatru sponsored the first council at Rajagriha; Ashoka the third at Pataliputra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Guptas",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Allahabad pillar inscription praising Samudragupta's conquests was composed by:",
+        "options": [
+          "Kalidasa",
+          "Ravikirti",
+          "Banabhatta",
+          "Harisena"
+        ],
+        "why": "Harisena, Samudragupta's court poet, composed the Prayaga prashasti. Banabhatta wrote Harshacharita; Ravikirti composed the Aihole inscription of Pulakeshin II."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Guptas",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which scholar of the Gupta period wrote the 'Aryabhatiya'?",
+        "options": [
+          "Aryabhata",
+          "Bhaskara II",
+          "Varahamihira",
+          "Brahmagupta"
+        ],
+        "why": "Aryabhata wrote the Aryabhatiya in 499 CE, proposing that the Earth rotates on its axis. Varahamihira wrote Brihat Samhita; Brahmagupta wrote Brahmasphutasiddhanta (628 CE)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Early medieval",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Harsha was stopped on the Narmada by which Chalukya king?",
+        "options": [
+          "Vikramaditya VI",
+          "Pulakeshin II",
+          "Kubja Vishnuvardhana",
+          "Kirtivarman I"
+        ],
+        "why": "Pulakeshin II of Badami defeated Harsha around 618-619 CE, as the Aihole inscription records. His brother Kubja Vishnuvardhana founded the Eastern Chalukya line at Vengi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Early medieval",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The rathas (monolithic shrines) at Mamallapuram were built mainly under which Pallava ruler?",
+        "options": [
+          "Simhavishnu",
+          "Narasimhavarman I",
+          "Nandivarman II",
+          "Mahendravarman I"
+        ],
+        "why": "Narasimhavarman I, called Mamalla, gave the port its name and is credited with the five rathas. The Shore Temple came later, under Narasimhavarman II (Rajasimha)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Cholas",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Brihadeeswara temple at Thanjavur was built by:",
+        "options": [
+          "Kulottunga I",
+          "Karikala",
+          "Rajaraja I",
+          "Rajendra I"
+        ],
+        "why": "Rajaraja I completed the temple around 1010 CE. His son Rajendra I built Gangaikonda Cholapuram after his northern campaign and led a naval expedition to Southeast Asia."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Delhi Sultanate",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The iqta system and the silver tanka and copper jital coins are linked with:",
+        "options": [
+          "Alauddin Khalji",
+          "Balban",
+          "Firoz Shah Tughlaq",
+          "Iltutmish"
+        ],
+        "why": "Iltutmish organised the iqta system of revenue assignments and introduced the silver tanka and copper jital. Balban stressed the king's majesty (sijda and paibos); Alauddin is known for price control and the army reforms."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Delhi Sultanate",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Sultan introduced market regulations fixing the prices of grain and other goods in Delhi?",
+        "options": [
+          "Alauddin Khalji",
+          "Muhammad bin Tughlaq",
+          "Razia Sultan",
+          "Ibrahim Lodi"
+        ],
+        "why": "Alauddin Khalji set up separate markets with fixed prices and officials (shahna-i-mandi) to keep his large army supplied cheaply."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Delhi Sultanate",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Muhammad bin Tughlaq is known for which experiment?",
+        "options": [
+          "Building the Qutb Minar",
+          "Token currency in bronze or copper",
+          "Banning the iqta system",
+          "A national postal service using horses and runners for the first time"
+        ],
+        "why": "He issued token coins of bronze or copper with the value of silver, which led to forgery and was withdrawn. He also shifted the capital to Daulatabad. Qutb-ud-din Aibak began the Qutb Minar and Iltutmish completed it."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mughals",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The first battle of Panipat in 1526 was fought between Babur and:",
+        "options": [
+          "Hemu",
+          "Rana Sanga",
+          "Sher Shah Suri",
+          "Ibrahim Lodi"
+        ],
+        "why": "Babur defeated Ibrahim Lodi in 1526 and founded Mughal rule. He beat Rana Sanga at Khanwa in 1527. The second battle of Panipat (1556) was between Akbar's forces and Hemu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mughals",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The mansabdari system of ranks is associated with:",
+        "options": [
+          "Akbar",
+          "Babur",
+          "Bahadur Shah I",
+          "Humayun"
+        ],
+        "why": "Akbar organised nobles and officers by mansab ranks, with zat (personal) and sawar (cavalry) numbers. Raja Todar Mal's revenue system (zabt) also belongs to his reign."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mughals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which ruler, before Akbar, issued the silver rupiya and measured land to fix revenue?",
+        "options": [
+          "Ibrahim Lodi",
+          "Bahlul Lodi",
+          "Sher Shah Suri",
+          "Humayun"
+        ],
+        "why": "Sher Shah Suri (1540-45) improved the long road from Sonargaon to the Indus, built sarais, issued the silver rupiya and measured land for revenue. Akbar built on his methods."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Bhakti",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which saint founded the Lingayat (Virashaiva) movement in Karnataka in the 12th century?",
+        "options": [
+          "Namdev",
+          "Madhvacharya",
+          "Ramanuja",
+          "Basavanna"
+        ],
+        "why": "Basavanna, a minister of the Kalachuri king Bijjala, led the Virashaiva movement and its vachana poetry and opposed caste. Ramanuja taught Vishishtadvaita and Madhva Dvaita; Namdev was a Marathi Bhakti saint."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Bhakti",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Annamacharya, who composed thousands of songs to Lord Venkateswara, wrote mainly in:",
+        "options": [
+          "Telugu",
+          "Marathi",
+          "Tamil",
+          "Kannada"
+        ],
+        "why": "Tallapaka Annamacharya (15th century) of Tirupati wrote sankirtanas in Telugu and Sanskrit, preserved on copper plates. He is called the Pada-kavita Pitamaha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Europeans",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Vasco da Gama reached Calicut in:",
+        "options": [
+          "1492",
+          "1526",
+          "1498",
+          "1510"
+        ],
+        "why": "He reached Calicut in May 1498, opening a sea route from Europe to India. Albuquerque took Goa in 1510; 1492 is Columbus's voyage; 1526 is Panipat."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Europeans",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The first English factory on India's east coast was set up in 1611 at:",
+        "options": [
+          "Surat",
+          "Masulipatnam (Machilipatnam)",
+          "Madras",
+          "Hooghly"
+        ],
+        "why": "The English East India Company opened a factory at Masulipatnam in 1611. Surat followed on the west coast in 1613, and Fort St George at Madras in 1639-40."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Company conquest",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The battle of Buxar (1764) was fought between the East India Company and the combined forces of:",
+        "options": [
+          "Mir Qasim, Shuja-ud-Daula and Shah Alam II",
+          "The Marathas and Hyder Ali",
+          "Siraj-ud-Daula and the French",
+          "Tipu Sultan and the Nizam"
+        ],
+        "why": "The Company, under Hector Munro, defeated Mir Qasim of Bengal, Shuja-ud-Daula of Awadh and the Mughal emperor Shah Alam II. The Treaty of Allahabad (1765) gave the Company the diwani of Bengal, Bihar and Orissa. Plassey (1757) was against Siraj-ud-Daula."
+      }
+    }
+  ],
+  "sources": {
+    "en": "APPSC Group I syllabus (notification 07/2026); NCERT 'Themes in Indian History' I and II; Archaeological Survey of India site notes."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

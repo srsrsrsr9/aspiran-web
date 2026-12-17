@@ -1,0 +1,11 @@
+---
+import StateItem from '../../components/state/StateItem.astro';
+import { STATE_EXAMS, stateSets, stateReads } from '../../lib/statePsc';
+export function getStaticPaths() {
+  const exam = STATE_EXAMS[1];
+  return [...stateSets(exam.id).map((set) => ({ params: { slug: set.slug }, props: { exam, set } })),
+    ...stateReads(exam.id).map((read) => ({ params: { slug: read.slug }, props: { exam, read } }))];
+}
+const { exam, set, read } = Astro.props;
+---
+<StateItem exam={exam} set={set} read={read} />

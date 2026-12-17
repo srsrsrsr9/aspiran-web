@@ -1,0 +1,67 @@
+{
+ "schema": "upsc-pods/long-read@1",
+ "id": "ap1-core-read-constitution-glance",
+ "exam": "appsc-group1",
+ "tone": "NEUTRAL",
+ "title": {
+  "en": "The Constitution at a glance: the articles state PSC papers ask about most"
+ },
+ "topic": "Indian Constitution and polity",
+ "minutes": 5,
+ "free": false,
+ "en": {
+  "dek": "A revision sheet of the Parts, Articles and Schedules that come up again and again in state Group 1 papers.",
+  "sections": [
+   {
+    "head": "The frame",
+    "body": "The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950. The Drafting Committee was chaired by B. R. Ambedkar, and Rajendra Prasad presided over the Constituent Assembly.\n\nIt now has 25 Parts and 12 Schedules. Articles are still numbered up to 395, with many inserted since, such as 21A, 51A and 243A. The Preamble describes India as a sovereign, socialist, secular, democratic republic; 'socialist', 'secular' and 'integrity' came with the 42nd Amendment (1976)."
+   },
+   {
+    "head": "Rights, principles and duties",
+    "body": "Part III, Fundamental Rights, runs from Article 12 to 35. Learn these first: Article 14 (equality before law), 15 and 16 (no discrimination; equal opportunity in public jobs), 17 (untouchability abolished), 19 (six freedoms), 21 (life and personal liberty), 21A (education, 6 to 14 years), 23 and 24 (no forced labour; no child labour in hazardous work), 25 to 28 (religion), 29 and 30 (minorities) and 32 (constitutional remedies).\n\nPart IV, Directive Principles, runs from Article 36 to 51. They are not enforceable in court (Article 37). Article 40 deals with village panchayats, 44 a uniform civil code, 45 early childhood care, 48A the environment and 50 separation of the judiciary from the executive.\n\nPart IVA, Article 51A, lists eleven Fundamental Duties."
+   },
+   {
+    "head": "The Union and the States",
+    "body": "The President: Articles 52 to 62 (election in Article 54, impeachment in 61); ordinances in Article 123. The Vice-President: Article 63. Council of Ministers: Articles 74 and 75. Attorney General: Article 76.\n\nParliament: Article 79. Money Bill: Article 110; joint sitting: Article 108; annual financial statement: Article 112.\n\nSupreme Court: Article 124; original jurisdiction 131; special leave 136; advisory 143. High Courts: Article 214; writs 226.\n\nGovernor: Articles 153 to 162; ordinances by the Governor: Article 213. State Legislature: Article 168."
+   },
+   {
+    "head": "Bodies, emergencies and amendment",
+    "body": "Finance Commission: Article 280. GST Council: 279A. Union and State Public Service Commissions: Article 315. Election Commission: Article 324. CAG: Article 148. Attorney General: 76; Advocate General of a State: 165.\n\nEmergencies: national (352), President's Rule in a State (356) and financial (360).\n\nAmendment: Article 368. Special provisions for Andhra Pradesh and Telangana: Article 371D (equal opportunities in jobs and education) and 371E (a central university).\n\nPanchayats: Part IX (243 to 243O), with the Eleventh Schedule. Municipalities: Part IXA (243P to 243ZG), with the Twelfth Schedule."
+   },
+   {
+    "head": "Schedules worth knowing",
+    "body": "First: States and Union territories. Third: forms of oaths. Fourth: Rajya Sabha seats. Fifth: Scheduled Areas outside the north-east. Sixth: tribal areas in Assam, Meghalaya, Tripura and Mizoram. Seventh: Union, State and Concurrent Lists. Eighth: 22 languages. Ninth: laws shielded from challenge (subject to the basic structure, after I. R. Coelho, 2007). Tenth: anti-defection."
+   }
+  ],
+  "keyFacts": [
+   "Fundamental Rights: Part III, Articles 12 to 35.",
+   "Directive Principles: Part IV, Articles 36 to 51; not enforceable in court (Article 37).",
+   "Fundamental Duties: Part IVA, Article 51A, eleven duties.",
+   "Money Bill: Article 110; joint sitting: Article 108.",
+   "Public Service Commissions: Article 315; Election Commission: Article 324.",
+   "Emergencies: Articles 352, 356 and 360.",
+   "Article 371D: equal opportunities in public jobs and education for parts of Andhra Pradesh and Telangana.",
+   "Seventh Schedule holds the three Lists; Tenth Schedule is anti-defection."
+  ],
+  "examAngle": "State papers love article-to-subject matching and statement questions that swap one number. Learn the clusters (rights 12 to 35, principles 36 to 51, President 52 to 62) so a wrong number stands out at once.",
+  "selfCheck": [
+   "Which Article sets up the Public Service Commissions?",
+   "Name the three emergency Articles.",
+   "Which Schedule lists the official languages, and how many?",
+   "Which Article gives special provisions on jobs and education for Andhra Pradesh and Telangana?"
+  ]
+ },
+ "sources": {
+  "en": "Constitution of India, current text published by the Legislative Department, Ministry of Law and Justice; Supreme Court of India, I. R. Coelho v. State of Tamil Nadu (2007)."
+ },
+ "review": {
+  "status": "draft",
+  "checkedBy": null,
+  "checkedOn": null,
+  "note": "Written for Aspiran from the named sources. No Telugu yet."
+ },
+ "provenance": {
+  "createdOn": "2026-12-17",
+  "note": "Written from the named sources, not copied from them."
+ }
+}
