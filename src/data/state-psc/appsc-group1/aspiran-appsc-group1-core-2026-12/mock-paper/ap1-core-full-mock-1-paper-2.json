@@ -1,0 +1,1968 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-full-mock-1-paper-2",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Full-length mock 1, Paper II (General Aptitude): 120 questions in 120 minutes"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre2",
+  "section": "Part A mental ability (60), Part B(i) science and technology (30), Part B(ii) national and international events (30, chosen to stay valid over time)",
+  "minutes": 120,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre2"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 2, 6, 12, 20, 30, ?",
+        "options": [
+          "40",
+          "36",
+          "42",
+          "44"
+        ],
+        "why": "The rule: differences are 4, 6, 8, 10, so the next difference is 12. The next term is 42."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 5, 11, 23, 47, 95, ?",
+        "options": [
+          "189",
+          "191",
+          "190",
+          "143"
+        ],
+        "why": "The rule: each term is double the previous one plus 1. The next term is 191."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 1, 8, 27, 64, 125, ?",
+        "options": [
+          "225",
+          "196",
+          "343",
+          "216"
+        ],
+        "why": "The rule: the terms are cubes: 1³, 2³, 3³, 4³, 5³, so next is 6³. The next term is 216."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 4, 9, 19, 39, 79, ?",
+        "options": [
+          "159",
+          "158",
+          "119",
+          "160"
+        ],
+        "why": "The rule: each term is double the previous one plus 1. The next term is 159."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 3, 5, 9, 17, 33, ?",
+        "options": [
+          "64",
+          "66",
+          "49",
+          "65"
+        ],
+        "why": "The rule: differences double: 2, 4, 8, 16, so next difference is 32. The next term is 65."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What comes next: 120, 60, 20, 5, 1, ?",
+        "options": [
+          "0.2",
+          "0",
+          "0.166667",
+          "0.5"
+        ],
+        "why": "The rule: divide by 2, 3, 4, 5 and then 6. The next term is 0.166667."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Find the wrong number in the series: 3, 7, 15, 27, 63, 127",
+        "options": [
+          "15",
+          "27",
+          "63",
+          "7"
+        ],
+        "why": "Each term is double the previous one plus 1: 3, 7, 15, 31, 63, 127. So 27 should be 31."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Number series",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Find the wrong number in the series: 2, 5, 10, 17, 28, 37",
+        "options": [
+          "28",
+          "17",
+          "10",
+          "37"
+        ],
+        "why": "The terms are n² + 1: 2, 5, 10, 17, 26, 37. So 28 should be 26."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Coding",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "If GREEN is written as JUHHQ, how is BLACK written in that code?",
+        "options": [
+          "EODFN",
+          "YIXZH",
+          "NFDOE",
+          "FPEGO"
+        ],
+        "why": "Each letter moves 3 places forward. So BLACK becomes EODFN."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Coding",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "If MANGO is written as LZMFN, how is GRAPE written in that code?",
+        "options": [
+          "HSBQF",
+          "DOZQF",
+          "EPYNC",
+          "FQZOD"
+        ],
+        "why": "Each letter moves 1 place back. So GRAPE becomes FQZOD."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Coding",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If FOREST is written as TSEROF, how is TEMPLE written?",
+        "options": [
+          "ELMPET",
+          "TELPME",
+          "ELPMET",
+          "ELPMTE"
+        ],
+        "why": "The word is written backwards, so TEMPLE becomes ELPMET."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Coding",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If CAT = 24 and DOG = 26 (adding the places of letters in the alphabet), what is LION?",
+        "options": [
+          "46",
+          "50",
+          "52",
+          "48"
+        ],
+        "why": "L = 12, I = 9, O = 15, N = 14. The total is 50."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Blood relations",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A is B's brother. C is A's mother. D is C's father. How is D related to B?",
+        "options": [
+          "Grandfather",
+          "Uncle",
+          "Brother",
+          "Father"
+        ],
+        "why": "C is the mother of both A and B. D is C's father, so D is B's grandfather."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Blood relations",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Introducing a woman, Suresh says, 'She is the wife of my mother's only son.' How is the woman related to Suresh?",
+        "options": [
+          "Sister",
+          "Wife",
+          "Mother",
+          "Sister-in-law"
+        ],
+        "why": "Suresh's mother's only son is Suresh himself, so the woman is his wife."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Blood relations",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "P is the sister of Q. Q is the son of R. S is R's father. How is P related to S?",
+        "options": [
+          "Sister",
+          "Niece",
+          "Granddaughter",
+          "Daughter"
+        ],
+        "why": "P and Q are children of R. S is R's father, so P is S's granddaughter."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Directions",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Lakshmi walks 5 km north, then 12 km east. How far is she from where she started?",
+        "options": [
+          "17",
+          "16",
+          "14",
+          "13"
+        ],
+        "why": "She ends 12 km east and 5 km north. Distance = √(144 + 25) = 13 km."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Directions",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Lakshmi walks 9 km east, then 3 km north, then 5 km west, then 6 km south. How far is she from where she started?",
+        "options": [
+          "6",
+          "8",
+          "5",
+          "7"
+        ],
+        "why": "She ends 4 km east and 3 km south. Distance = √(16 + 9) = 5 km."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Directions",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Lakshmi walks 8 km south, then 6 km west. How far is she from where she started?",
+        "options": [
+          "10",
+          "11",
+          "13",
+          "14"
+        ],
+        "why": "She ends 6 km west and 8 km south. Distance = √(36 + 64) = 10 km."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Clocks",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the angle, in degrees, between the hands of a clock at 2:45?",
+        "options": [
+          "210",
+          "182.5",
+          "177.5",
+          "172.5"
+        ],
+        "why": "Angle = |30 × 2 − 5.5 × 45| = 172.5°."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Clocks",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the angle, in degrees, between the hands of a clock at 7:20?",
+        "options": [
+          "102.5",
+          "100",
+          "90",
+          "110"
+        ],
+        "why": "Angle = |30 × 7 − 5.5 × 20| = 100°."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Clocks",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the angle, in degrees, between the hands of a clock at 10:10?",
+        "options": [
+          "115",
+          "117.5",
+          "125",
+          "240"
+        ],
+        "why": "Angle = |30 × 10 − 5.5 × 10| = 115°."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Calendar",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "1 January 2027 is a Friday. What day of the week is 1 March 2027?",
+        "options": [
+          "Thursday",
+          "Tuesday",
+          "Sunday",
+          "Monday"
+        ],
+        "why": "January has 31 days and February 2027 has 28, so 59 days later. 59 = 8 weeks + 3 days, so 3 days after Friday is Monday."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Calendar",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many days are there in a leap year?",
+        "options": [
+          "367",
+          "366",
+          "365",
+          "364"
+        ],
+        "why": "A leap year adds 29 February, giving 366 days."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Simple interest",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is the simple interest on ₹12,000 at 9% a year for 4 years?",
+        "options": [
+          "3240",
+          "4200",
+          "4320",
+          "4800"
+        ],
+        "why": "SI = 12,000 × 9 × 4 / 100 = ₹4320."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Compound interest",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the compound interest, compounded yearly, on ₹8,000 at 5% for 2 years?",
+        "options": [
+          "840",
+          "820",
+          "810",
+          "800"
+        ],
+        "why": "Amount = 8,000 × 1.05 × 1.05 = 8,820, so CI = ₹820."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Profit and loss",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "An article bought for ₹640 is sold for ₹800. What is the profit per cent?",
+        "options": [
+          "16",
+          "24",
+          "20",
+          "25"
+        ],
+        "why": "Profit = ₹160. 160 / 640 × 100 = 25%."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Discount",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "An item marked ₹2,000 is sold after successive discounts of 20% and 10%. What is the selling price?",
+        "options": [
+          "1460",
+          "1420",
+          "1440",
+          "1400"
+        ],
+        "why": "2,000 × 0.8 = 1,600; 1,600 × 0.9 = ₹1440."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Percentages",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If A's salary is 25% more than B's, by what per cent is B's salary less than A's?",
+        "options": [
+          "20",
+          "25",
+          "22",
+          "15"
+        ],
+        "why": "Take B = 100, so A = 125. B is 25 less than 125, which is 25/125 = 20% less."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Percentages",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is 15% of 240?",
+        "options": [
+          "40",
+          "24",
+          "36",
+          "32"
+        ],
+        "why": "15% of 240 = 0.15 × 240 = 36."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ratio and proportion",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The ratio of boys to girls in a class is 4 : 5. There are 36 students. How many are girls?",
+        "options": [
+          "20",
+          "16",
+          "24",
+          "18"
+        ],
+        "why": "Girls = 5/9 × 36 = 20."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ratio and proportion",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?",
+        "options": [
+          "2 : 5",
+          "6 : 5",
+          "4 : 5",
+          "8 : 15"
+        ],
+        "why": "a : b : c = 8 : 12 : 15, so a : c = 8 : 15."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Averages",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The average of five numbers is 24. If one number, 30, is removed, what is the average of the rest?",
+        "options": [
+          "21",
+          "22.5",
+          "24",
+          "23"
+        ],
+        "why": "Total = 120. Without 30 the total is 90, and 90 / 4 = 22.5."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Averages",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The average age of 10 students is 15 years. When the teacher's age is added, the average becomes 17. How old is the teacher?",
+        "options": [
+          "39",
+          "32",
+          "35",
+          "37"
+        ],
+        "why": "Total with teacher = 17 × 11 = 187. Students' total = 150. Teacher = 37."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Time and work",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A can do a job in 15 days and B in 10 days. In how many days can they finish it together?",
+        "options": [
+          "6",
+          "5",
+          "12.5",
+          "8"
+        ],
+        "why": "Together they do 1/15 + 1/10 = 1/6 of the job a day, so they need 6 days."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Time and work",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "10 workers can build a wall in 12 days. How many days will 15 workers take, working at the same rate?",
+        "options": [
+          "10",
+          "6",
+          "8",
+          "18"
+        ],
+        "why": "Work = 10 × 12 = 120 worker-days. 120 / 15 = 8 days."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Pipes and cisterns",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Pipe A fills a tank in 6 hours and pipe B in 3 hours. How long will they take together?",
+        "options": [
+          "1.5",
+          "2",
+          "3",
+          "4.5"
+        ],
+        "why": "Together they fill 1/6 + 1/3 = 1/2 of the tank an hour, so 2 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A train runs at 72 km/h. What is its speed in metres per second?",
+        "options": [
+          "20",
+          "25",
+          "18",
+          "72"
+        ],
+        "why": "72 × 5/18 = 20 m/s."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A train 240 m long passes a pole in 12 seconds. How long will it take to pass a platform 360 m long?",
+        "options": [
+          "18",
+          "36",
+          "30",
+          "24"
+        ],
+        "why": "Speed = 240/12 = 20 m/s. Distance to cover = 240 + 360 = 600 m. Time = 30 s."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Speed and distance",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Two trains run towards each other at 50 km/h and 70 km/h. If they start 300 km apart, after how many hours will they meet?",
+        "options": [
+          "3",
+          "6",
+          "2",
+          "2.5"
+        ],
+        "why": "They close the gap at 120 km/h. 300 / 120 = 2.5 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ages",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The sum of the ages of a mother and daughter is 50. Five years ago, the mother was seven times as old as the daughter. How old is the mother now?",
+        "options": [
+          "35",
+          "40",
+          "42",
+          "45"
+        ],
+        "why": "Let the daughter be d. Then (50 − d − 5) = 7(d − 5), so 45 − d = 7d − 35, giving d = 10 and the mother 40."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "LCM and HCF",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is the HCF of 84 and 126?",
+        "options": [
+          "42",
+          "14",
+          "21",
+          "63"
+        ],
+        "why": "84 = 2² × 3 × 7 and 126 = 2 × 3² × 7. HCF = 2 × 3 × 7 = 42."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "LCM and HCF",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What is the smallest number that leaves a remainder of 3 when divided by 4, 6 and 9?",
+        "options": [
+          "36",
+          "39",
+          "75",
+          "33"
+        ],
+        "why": "LCM of 4, 6 and 9 is 36. 36 + 3 = 39."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Mixtures",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "How many litres of water must be added to 30 litres of a 20% acid solution to make it 15% acid?",
+        "options": [
+          "6",
+          "5",
+          "10",
+          "15"
+        ],
+        "why": "Acid = 6 litres. For 15%, total = 6 / 0.15 = 40 litres, so add 10 litres."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Probability",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A bag has 4 red and 6 blue balls. One ball is drawn at random. What is the probability that it is red?",
+        "options": [
+          "1/4",
+          "2/3",
+          "3/5",
+          "2/5"
+        ],
+        "why": "4 of the 10 balls are red, so 4/10 = 2/5."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Probability",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A coin is tossed three times. What is the probability of getting exactly two heads?",
+        "options": [
+          "1/4",
+          "1/8",
+          "1/2",
+          "3/8"
+        ],
+        "why": "Of 8 outcomes, three have exactly two heads: HHT, HTH, THH."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Permutations",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In how many ways can a President and a Secretary be chosen from 8 members?",
+        "options": [
+          "64",
+          "56",
+          "16",
+          "28"
+        ],
+        "why": "8 choices for President, then 7 for Secretary: 8 × 7 = 56."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Combinations",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In how many ways can a team of 3 be picked from 7 people?",
+        "options": [
+          "210",
+          "21",
+          "35",
+          "42"
+        ],
+        "why": "7C3 = 7 × 6 × 5 / 6 = 35."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Syllogisms",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Statements: All roses are flowers. No flower is a tree. Conclusion I: No rose is a tree. Conclusion II: Some trees are roses. Which follows?",
+        "options": [
+          "Only I follows",
+          "Neither follows",
+          "Only II follows",
+          "Both follow"
+        ],
+        "why": "Roses are inside flowers, and flowers and trees do not overlap, so no rose is a tree. II contradicts this."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Syllogisms",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Statements: Some pens are books. All books are papers. Conclusion I: Some pens are papers. Conclusion II: All papers are pens. Which follows?",
+        "options": [
+          "Both follow",
+          "Only II follows",
+          "Neither follows",
+          "Only I follows"
+        ],
+        "why": "The pens that are books are also papers, so I follows. Nothing says all papers are pens."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ranking",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In a queue Ramya is 14th from the front and 9th from the back. How many people are in the queue?",
+        "options": [
+          "24",
+          "21",
+          "22",
+          "23"
+        ],
+        "why": "Total = 14 + 9 − 1 = 22."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ranking",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Among P, Q, R, S and T, Q is taller than P but shorter than R. T is taller than R. S is the shortest. Who is the tallest?",
+        "options": [
+          "Q",
+          "T",
+          "P",
+          "R"
+        ],
+        "why": "Order from tallest: T, R, Q, P, S."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Seating arrangement",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Six people sit in a circle facing the centre. A sits opposite D. B sits to the immediate right of A. C sits opposite B. E sits next to D but not next to C. Who sits opposite E?",
+        "options": [
+          "F",
+          "C",
+          "A",
+          "B"
+        ],
+        "why": "Number the seats 1 to 6 round the circle with A at 1, so D is at 4. Put B next to A at 6, so C, opposite B, is at 3. E must sit next to D but not next to C, so E is at 5. F takes seat 2, which is opposite E. Placing B on A's other side gives the same answer."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Analogy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Doctor : Hospital :: Teacher : ?",
+        "options": [
+          "Classroom chalk",
+          "Student",
+          "Book",
+          "School"
+        ],
+        "why": "A doctor works in a hospital, as a teacher works in a school."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Analogy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "7 : 49 :: 11 : ?",
+        "options": [
+          "77",
+          "121",
+          "111",
+          "131"
+        ],
+        "why": "The second number is the square of the first: 11² = 121."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Odd one out",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the odd one out: 17, 23, 29, 33, 31?",
+        "options": [
+          "33",
+          "17",
+          "29",
+          "31"
+        ],
+        "why": "All except 33 are prime numbers. 33 = 3 × 11."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Odd one out",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which word is the odd one out: Krishna, Godavari, Kaveri, Chilika?",
+        "options": [
+          "Krishna",
+          "Godavari",
+          "Chilika",
+          "Kaveri"
+        ],
+        "why": "Chilika is a lagoon. The others are rivers."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Statement and assumption",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Statement: 'Use the new toothpaste for stronger teeth,' says an advertisement. Which assumption is implicit?",
+        "options": [
+          "The advertisement will be banned",
+          "People want stronger teeth",
+          "All other toothpastes are harmful",
+          "People use toothpaste once a day"
+        ],
+        "why": "The advertiser assumes readers care about strong teeth. The other options are not needed for the statement to make sense."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A dairy's milk sales (thousand litres) were 2021: 250, 2022: 300, 2023: 270, 2024: 360, 2025: 405. What was the average yearly sale?",
+        "options": [
+          "330",
+          "300",
+          "310",
+          "317"
+        ],
+        "why": "Total = 1585. Average = 1585 / 5 = 317."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Using the same sales figures (2021: 250, 2022: 300, 2023: 270, 2024: 360, 2025: 405), in which year did sales fall compared with the year before?",
+        "options": [
+          "2025",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "why": "Sales fell from 300 in 2022 to 270 in 2023. Every other year they rose."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Data interpretation",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Using the same figures (2021: 250, 2022: 300, 2023: 270, 2024: 360, 2025: 405), what was the per cent increase from 2023 to 2024?",
+        "options": [
+          "33⅓%",
+          "25%",
+          "90%",
+          "30%"
+        ],
+        "why": "Increase = 360 − 270 = 90. 90 / 270 × 100 = 33⅓%."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The SI unit of force is the:",
+        "options": [
+          "Watt",
+          "Newton",
+          "Joule",
+          "Pascal"
+        ],
+        "why": "One newton is the force that gives a 1 kg mass an acceleration of 1 m/s²."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The speed of light in a vacuum is about:",
+        "options": [
+          "340 m/s",
+          "3 × 10⁶ m/s",
+          "3 × 10⁸ m/s",
+          "3 × 10⁵ m/s"
+        ],
+        "why": "Light travels at about 3 lakh km a second. 340 m/s is roughly the speed of sound in air."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A rainbow forms mainly because of:",
+        "options": [
+          "Diffraction of light by air molecules",
+          "Scattering of light by dust",
+          "Reflection of light by clouds",
+          "Dispersion of sunlight by water drops"
+        ],
+        "why": "Water drops split white light into its colours by refraction and dispersion, with reflection inside the drop."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "If the speed of a moving body doubles, its kinetic energy becomes:",
+        "options": [
+          "Four times",
+          "Half",
+          "Twice",
+          "Eight times"
+        ],
+        "why": "Kinetic energy is ½mv², so doubling v multiplies it by 2² = 4."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "An electric fuse works on the:",
+        "options": [
+          "Chemical effect of current",
+          "Photoelectric effect",
+          "Magnetic effect of current",
+          "Heating effect of current"
+        ],
+        "why": "Too much current heats the fuse wire until it melts and breaks the circuit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Optical fibres carry light signals by:",
+        "options": [
+          "Total internal reflection",
+          "Polarisation",
+          "Diffraction",
+          "Dispersion"
+        ],
+        "why": "Light kept inside the core bounces along by total internal reflection."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Sun's energy comes mainly from:",
+        "options": [
+          "Burning of gases",
+          "Nuclear fusion of hydrogen into helium",
+          "Nuclear fission of uranium",
+          "Radioactive decay of carbon"
+        ],
+        "why": "In the Sun's core, hydrogen nuclei fuse into helium and release energy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The hardest natural substance known is:",
+        "options": [
+          "Graphite",
+          "Quartz",
+          "Diamond",
+          "Iron"
+        ],
+        "why": "Diamond, a form of carbon, is the hardest natural material."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which gas, being light and non-flammable, is used to fill weather balloons?",
+        "options": [
+          "Neon",
+          "Nitrogen",
+          "Hydrogen",
+          "Helium"
+        ],
+        "why": "Hydrogen is lighter but catches fire, so helium is safer."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Baking soda is chemically:",
+        "options": [
+          "Calcium carbonate",
+          "Sodium carbonate",
+          "Sodium bicarbonate",
+          "Sodium chloride"
+        ],
+        "why": "Baking soda is NaHCO₃. Washing soda is sodium carbonate."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Rusting of iron needs:",
+        "options": [
+          "Both oxygen and water",
+          "Water only",
+          "Oxygen only",
+          "Carbon dioxide only"
+        ],
+        "why": "Iron rusts when it is exposed to both oxygen and moisture."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Chemistry",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which gas makes up the largest share of the Earth's atmosphere?",
+        "options": [
+          "Oxygen",
+          "Nitrogen",
+          "Carbon dioxide",
+          "Argon"
+        ],
+        "why": "Nitrogen is about 78 per cent and oxygen about 21 per cent of dry air."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Bile is produced by the:",
+        "options": [
+          "Stomach",
+          "Gall bladder",
+          "Pancreas",
+          "Liver"
+        ],
+        "why": "The liver makes bile. The gall bladder only stores it."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Photosynthesis takes place in which part of a plant cell?",
+        "options": [
+          "Ribosome",
+          "Nucleus",
+          "Chloroplast",
+          "Mitochondrion"
+        ],
+        "why": "Chloroplasts contain chlorophyll, which captures light energy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A lack of iodine in the diet can cause:",
+        "options": [
+          "Goitre",
+          "Scurvy",
+          "Night blindness",
+          "Rickets"
+        ],
+        "why": "Iodine is needed for thyroid hormones. Too little causes the thyroid to swell."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Scurvy is caused by a lack of:",
+        "options": [
+          "Vitamin A",
+          "Vitamin C",
+          "Vitamin D",
+          "Vitamin K"
+        ],
+        "why": "Vitamin C is needed for collagen, and its lack causes bleeding gums."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Malaria is caused by a:",
+        "options": [
+          "Virus spread by the Aedes mosquito",
+          "Fungus spread through the air",
+          "Bacterium spread by contaminated water",
+          "Protozoan (Plasmodium) spread by the female Anopheles mosquito"
+        ],
+        "why": "Plasmodium parasites are carried by female Anopheles mosquitoes."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The BCG vaccine protects against:",
+        "options": [
+          "Measles",
+          "Tuberculosis",
+          "Tetanus",
+          "Polio"
+        ],
+        "why": "BCG (Bacillus Calmette-Guérin) is given at birth in India against TB."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In adults, red blood cells are made mainly in the:",
+        "options": [
+          "Bone marrow",
+          "Spleen",
+          "Liver",
+          "Kidneys"
+        ],
+        "why": "Red bone marrow makes red blood cells."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Biology",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A normal human body cell has how many chromosomes?",
+        "options": [
+          "48",
+          "23",
+          "46",
+          "44"
+        ],
+        "why": "Humans have 23 pairs, or 46 chromosomes, in each body cell."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's Mars Orbiter Mission (Mangalyaan) reached orbit around Mars in:",
+        "options": [
+          "November 2013",
+          "January 2016",
+          "September 2014",
+          "August 2012"
+        ],
+        "why": "It was launched in November 2013 and entered Mars orbit on 24 September 2014, at India's first attempt."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Aditya-L1, India's first solar observatory in space, studies the Sun from an orbit around:",
+        "options": [
+          "The first Lagrange point (L1) of the Sun-Earth system",
+          "Mars",
+          "The Sun's surface",
+          "The Moon"
+        ],
+        "why": "Aditya-L1 was placed in a halo orbit around L1, about 1.5 million km from Earth, in January 2024."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Gaganyaan is India's programme for:",
+        "options": [
+          "Landing a rover on Mars",
+          "Studying the Sun",
+          "Building a navigation satellite system",
+          "Sending astronauts into space"
+        ],
+        "why": "Gaganyaan aims to send Indian crew to low Earth orbit on an Indian rocket."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Technology",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which Indian law deals with cyber crime and electronic records?",
+        "options": [
+          "The Indian Evidence Act, 1872 only",
+          "The Information Technology Act, 2000",
+          "The Copyright Act, 1957",
+          "The Telegraph Act, 1885"
+        ],
+        "why": "The IT Act, 2000 gives legal status to electronic records and defines cyber offences."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Technology",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A computer stores data in binary form, using:",
+        "options": [
+          "0 to 9",
+          "A to F",
+          "0 to 7",
+          "0 and 1"
+        ],
+        "why": "Binary uses only two digits, 0 and 1."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Technology",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which kind of memory keeps its data when the power is switched off?",
+        "options": [
+          "RAM",
+          "ROM",
+          "Cache",
+          "Registers"
+        ],
+        "why": "ROM is non-volatile. RAM loses its contents without power."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Technology",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "An Aadhaar number has how many digits?",
+        "options": [
+          "10",
+          "16",
+          "12",
+          "11"
+        ],
+        "why": "Aadhaar, issued by UIDAI, is a 12-digit number."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Defence",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's first nuclear test, at Pokhran in 1974, was code-named:",
+        "options": [
+          "Smiling Buddha",
+          "Agni",
+          "Operation Shakti",
+          "Operation Vijay"
+        ],
+        "why": "Smiling Buddha was on 18 May 1974. The 1998 tests were Operation Shakti."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Defence",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "BrahMos is:",
+        "options": [
+          "A supersonic cruise missile developed with Russia",
+          "A surface-to-air missile system bought from Israel",
+          "An intercontinental ballistic missile",
+          "An anti-tank missile developed with France"
+        ],
+        "why": "BrahMos, named after the Brahmaputra and the Moskva, is an India-Russia joint venture."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Physics",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Bats find their way in the dark mainly by using:",
+        "options": [
+          "Infrared light",
+          "Ultrasound and its echoes",
+          "Radio waves",
+          "The Earth's magnetic field"
+        ],
+        "why": "Bats send out high-pitched ultrasound and listen to the echoes (echolocation)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The United Nations was founded in 1945, and its headquarters are in:",
+        "options": [
+          "Paris",
+          "The Hague",
+          "New York",
+          "Geneva"
+        ],
+        "why": "The UN Charter came into force on 24 October 1945. The headquarters are in New York."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The World Trade Organization came into being in 1995 and is based in:",
+        "options": [
+          "Washington, D.C.",
+          "Brussels",
+          "New York",
+          "Geneva"
+        ],
+        "why": "The WTO replaced GATT on 1 January 1995 and is headquartered in Geneva."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The IMF and the World Bank were planned at which conference in 1944?",
+        "options": [
+          "Bretton Woods",
+          "Potsdam",
+          "Yalta",
+          "San Francisco"
+        ],
+        "why": "The Bretton Woods conference in New Hampshire set up both institutions."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "At the G20 summit hosted by India in New Delhi in September 2023, which body became a permanent member of the G20?",
+        "options": [
+          "ASEAN",
+          "The Arab League",
+          "The African Union",
+          "The European Union"
+        ],
+        "why": "The African Union was admitted as a permanent member at the New Delhi summit. The EU was already a member."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Kailash Satyarthi shared the 2014 Nobel Peace Prize with:",
+        "options": [
+          "Aung San Suu Kyi",
+          "Muhammad Yunus",
+          "Abiy Ahmed",
+          "Malala Yousafzai"
+        ],
+        "why": "They were honoured for their struggle against the suppression of children and for children's right to education."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sports",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "India's first individual Olympic gold medal was won in 2008 by:",
+        "options": [
+          "Sushil Kumar, in wrestling",
+          "Abhinav Bindra, in shooting",
+          "Neeraj Chopra, in javelin",
+          "Leander Paes, in tennis"
+        ],
+        "why": "Abhinav Bindra won the 10 m air rifle gold at Beijing 2008."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sports",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Neeraj Chopra won India's first Olympic gold in athletics in which event?",
+        "options": [
+          "400 m",
+          "Shot put",
+          "Javelin throw",
+          "Long jump"
+        ],
+        "why": "He won the javelin at the Tokyo Olympics, held in 2021."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these was among the first three people awarded the Bharat Ratna in 1954?",
+        "options": [
+          "Jawaharlal Nehru",
+          "C. V. Raman",
+          "M. Visvesvaraya",
+          "Mother Teresa"
+        ],
+        "why": "The first awards in 1954 went to C. Rajagopalachari, S. Radhakrishnan and C. V. Raman."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Dadasaheb Phalke Award is given for outstanding contribution to:",
+        "options": [
+          "Indian cinema",
+          "Classical music",
+          "Literature",
+          "Sports"
+        ],
+        "why": "It is India's highest award in cinema, named after the maker of 'Raja Harishchandra' (1913)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Awards",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Jnanpith Award is given for:",
+        "options": [
+          "Cinema",
+          "Social service",
+          "Science",
+          "Literature"
+        ],
+        "why": "The Jnanpith is a leading literary award for Indian languages."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Days",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "National Sports Day in India, observed on 29 August, marks the birthday of:",
+        "options": [
+          "P. T. Usha",
+          "Sachin Tendulkar",
+          "Milkha Singh",
+          "Major Dhyan Chand"
+        ],
+        "why": "Hockey player Dhyan Chand was born on 29 August 1905."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Days",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Constitution Day (Samvidhan Divas) is observed on:",
+        "options": [
+          "15 August",
+          "26 November",
+          "2 October",
+          "26 January"
+        ],
+        "why": "The Constituent Assembly adopted the Constitution on 26 November 1949."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Days",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "National Voters' Day is observed on 25 January because that is the day the:",
+        "options": [
+          "Constitution came into force",
+          "Voting age was lowered to 18",
+          "Election Commission of India was set up in 1950",
+          "First general election began in 1951"
+        ],
+        "why": "The Election Commission was set up on 25 January 1950. The day has been observed since 2011."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Days",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "International Day of Yoga is observed every year on:",
+        "options": [
+          "21 June",
+          "1 May",
+          "21 March",
+          "5 June"
+        ],
+        "why": "The UN declared 21 June as International Day of Yoga in 2014, following India's proposal."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Indian Space Research Organisation (ISRO) was set up in:",
+        "options": [
+          "1969",
+          "1980",
+          "1975",
+          "1962"
+        ],
+        "why": "ISRO was formed on 15 August 1969, growing out of INCOSPAR (1962)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Schemes",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Swachh Bharat Mission was launched on:",
+        "options": [
+          "15 August 2014",
+          "2 October 2019",
+          "26 January 2015",
+          "2 October 2014"
+        ],
+        "why": "It was launched on Gandhi Jayanti, 2 October 2014."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Schemes",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ayushman Bharat PM-JAY gives eligible families health cover of up to:",
+        "options": [
+          "₹2 lakh a year",
+          "₹1 lakh a year",
+          "₹5 lakh a year",
+          "₹10 lakh a year"
+        ],
+        "why": "PM-JAY, launched in September 2018, covers secondary and tertiary hospital care up to ₹5 lakh per family per year."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Space",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "India's first mission to the Moon, launched in October 2008, was:",
+        "options": [
+          "Chandrayaan-2",
+          "Chandrayaan-1",
+          "Mangalyaan",
+          "Aryabhata"
+        ],
+        "why": "Chandrayaan-1 was launched from Sriharikota on 22 October 2008."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Sports",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "India won the ICC men's Cricket World Cup (50 overs) in 1983 and again in:",
+        "options": [
+          "2003",
+          "2007",
+          "2015",
+          "2011"
+        ],
+        "why": "India won in 2011, beating Sri Lanka in the final in Mumbai."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "ASEAN was founded in 1967 and its secretariat is in:",
+        "options": [
+          "Kuala Lumpur",
+          "Bangkok",
+          "Jakarta",
+          "Singapore"
+        ],
+        "why": "ASEAN was founded by the Bangkok Declaration. Its secretariat is in Jakarta."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "NATO, a military alliance of North American and European countries, was founded in:",
+        "options": [
+          "1945",
+          "1949",
+          "1955",
+          "1991"
+        ],
+        "why": "The North Atlantic Treaty was signed in Washington on 4 April 1949."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The United Kingdom formally left the European Union on:",
+        "options": [
+          "31 January 2020",
+          "1 January 2021",
+          "23 June 2016",
+          "29 March 2019"
+        ],
+        "why": "The 2016 referendum voted to leave. The UK left on 31 January 2020, and the transition period ended on 31 December 2020."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The World Health Organization declared COVID-19 a pandemic on:",
+        "options": [
+          "11 March 2020",
+          "31 December 2019",
+          "24 March 2020",
+          "30 January 2020"
+        ],
+        "why": "WHO declared a public health emergency on 30 January 2020 and a pandemic on 11 March 2020."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many Sustainable Development Goals did the UN adopt in 2015?",
+        "options": [
+          "8",
+          "12",
+          "21",
+          "17"
+        ],
+        "why": "The 17 SDGs replaced the 8 Millennium Development Goals and run to 2030."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The International Solar Alliance was launched in 2015 by India and:",
+        "options": [
+          "Germany",
+          "France",
+          "Japan",
+          "the USA"
+        ],
+        "why": "India and France launched it at the Paris climate conference (COP21). Its headquarters are in Gurugram."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The new Parliament building in New Delhi was inaugurated in:",
+        "options": [
+          "January 2024",
+          "November 2021",
+          "May 2023",
+          "August 2022"
+        ],
+        "why": "It was inaugurated on 28 May 2023."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Events",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Statue of Unity, the world's tallest statue, honours:",
+        "options": [
+          "Mahatma Gandhi",
+          "B. R. Ambedkar",
+          "Subhas Chandra Bose",
+          "Sardar Vallabhbhai Patel"
+        ],
+        "why": "The 182 m statue near the Sardar Sarovar dam in Gujarat was unveiled in 2018."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Constitution (106th Amendment) Act, 2023, the Nari Shakti Vandan Adhiniyam, provides for:",
+        "options": [
+          "Reservation for women in the Rajya Sabha",
+          "Equal pay for women in public service",
+          "One-third of seats in the Lok Sabha and State Assemblies to be reserved for women",
+          "Free education for girls up to the age of 18"
+        ],
+        "why": "It reserves a third of the seats, to take effect after the delimitation that follows the next census."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's first Chief of Defence Staff, appointed in January 2020, was:",
+        "options": [
+          "Admiral Karambir Singh",
+          "General Bipin Rawat",
+          "General Manoj Mukund Naravane",
+          "General Anil Chauhan"
+        ],
+        "why": "General Bipin Rawat took charge as CDS on 1 January 2020."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Schemes",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Digital India programme was launched in:",
+        "options": [
+          "July 2015",
+          "August 2016",
+          "October 2014",
+          "January 2017"
+        ],
+        "why": "Digital India was launched on 1 July 2015."
+      }
+    }
+  ],
+  "sources": {
+    "en": "APPSC Group 1 notification 07/2026 (scheme of the paper); NCERT science textbooks; ISRO mission pages; official pages of the UN, WTO and other bodies named. Part B(ii) leaves out news that dates quickly: add a fresh current-affairs block before each exam."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

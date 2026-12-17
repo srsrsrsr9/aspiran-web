@@ -92,4 +92,4 @@ Pattern from APPSC's Group 1 notification 07/2026, as read on 17 December 2026; 
 Rules can change with corrigenda, so check psc.ap.gov.in before you rely on any date or number here.
 
 > Aspiran is independent and not connected with the Andhra Pradesh Public Service Commission. Practice questions in
-> the app are written by our editors, never copied from past papers.
+> the app are written for Aspiran, never copied from past papers.

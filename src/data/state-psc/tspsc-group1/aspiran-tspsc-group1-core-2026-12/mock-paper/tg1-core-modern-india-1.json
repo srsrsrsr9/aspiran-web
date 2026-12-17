@@ -4,8 +4,13 @@
   "exam": "tspsc-group1",
   "tone": "NEUTRAL",
   "title": {
-    "en": "Modern India and the national movement: set 1"
+    "en": "Modern India and the national movement: set 1",
+    "te": "ఆధునిక భారతదేశం, జాతీయోద్యమం: సెట్ 1"
   },
+  "languages": [
+    "en",
+    "te"
+  ],
   "paper": "tspsc-group1-pre",
   "section": "History: modern India and the freedom struggle",
   "minutes": 25,
@@ -15,7 +20,8 @@
     "blank": 0
   },
   "note": {
-    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification.",
+    "te": "ఇది Aspiran అభ్యాస సెట్. ఇది TGPSC అధికారిక ప్రశ్నపత్రం కాదు. TGPSC పథకంలో నెగటివ్ మార్కులు లేవని పేర్కొంది; తాజా నోటిఫికేషన్ చూడండి."
   },
   "free": true,
   "timer": {
@@ -46,6 +52,16 @@
           "4 June 1857"
         ],
         "why": "Sepoys at Meerut rose on 10 May 1857 and marched to Delhi, reaching it on 11 May and proclaiming Bahadur Shah Zafar their leader. On 29 March 1857 Mangal Pandey had attacked officers at Barrackpore, but that was a single act, not the start of the general revolt."
+      },
+      "te": {
+        "stem": "1857 తిరుగుబాటు మొదట మీరట్‌లో ఏ తేదీన ప్రారంభమైంది?",
+        "options": [
+          "10 మే 1857",
+          "11 మే 1857",
+          "29 మార్చి 1857",
+          "4 జూన్ 1857"
+        ],
+        "why": "మీరట్ సిపాయిలు 1857 మే 10న తిరగబడి ఢిల్లీకి బయలుదేరారు; మే 11న చేరి బహదూర్ షా జఫర్‌ను నాయకుడిగా ప్రకటించారు. 1857 మార్చి 29న బారక్‌పూర్‌లో మంగళ్ పాండే అధికారులపై దాడి చేశాడు, కానీ అది ఒక్క వ్యక్తి చర్య, సాధారణ తిరుగుబాటు ప్రారంభం కాదు."
       }
     },
     {
@@ -62,6 +78,16 @@
           "Kunwar Singh: Jagdishpur (Arrah)"
         ],
         "why": "Kunwar Singh led the revolt from Jagdishpur near Arrah in Bihar. Begum Hazrat Mahal led at Lucknow, Nana Saheb at Kanpur, Rani Lakshmibai at Jhansi, and Khan Bahadur Khan at Bareilly."
+      },
+      "te": {
+        "stem": "1857 తిరుగుబాటు నాయకుడు, కేంద్రం జతలను పరిశీలించండి. సరిగా జతపరిచినది ఏది?",
+        "options": [
+          "రాణి లక్ష్మీబాయి: బరేలీ",
+          "బేగం హజ్రత్ మహల్: కాన్పూర్",
+          "నానా సాహెబ్: లక్నో",
+          "కున్వర్ సింగ్: జగదీశ్‌పూర్ (ఆరా)"
+        ],
+        "why": "కున్వర్ సింగ్ బిహార్‌లో ఆరా సమీపంలోని జగదీశ్‌పూర్ నుంచి తిరుగుబాటు నడిపాడు. బేగం హజ్రత్ మహల్ లక్నోలో, నానా సాహెబ్ కాన్పూర్‌లో, రాణి లక్ష్మీబాయి ఝాన్సీలో, ఖాన్ బహదూర్ ఖాన్ బరేలీలో నాయకత్వం వహించారు."
       }
     },
     {
@@ -78,6 +104,16 @@
           "Lord Wellesley"
         ],
         "why": "Dalhousie (1848 to 1856) annexed states such as Satara, Jhansi and Nagpur when a ruler died without a natural heir. Wellesley is linked with the Subsidiary Alliance, Cornwallis with the Permanent Settlement, and Bentinck with the abolition of sati (1829)."
+      },
+      "te": {
+        "stem": "రాజ్య సంక్రమణ సిద్ధాంతం (డాక్ట్రిన్ ఆఫ్ లాప్స్) ఏ గవర్నర్ జనరల్‌తో ముడిపడి ఉంది?",
+        "options": [
+          "లార్డ్ విలియం బెంటింక్",
+          "లార్డ్ కారన్‌వాలిస్",
+          "లార్డ్ డల్హౌసీ",
+          "లార్డ్ వెల్లస్లీ"
+        ],
+        "why": "డల్హౌసీ (1848-1856) సహజ వారసుడు లేకుండా పాలకుడు మరణించిన సతారా, ఝాన్సీ, నాగ్‌పూర్ వంటి రాజ్యాలను కలుపుకున్నాడు. వెల్లస్లీ సైన్య సహకార పద్ధతితో, కారన్‌వాలిస్ శాశ్వత శిస్తు పద్ధతితో, బెంటింక్ సతీ రద్దు (1829)తో ముడిపడి ఉన్నారు."
       }
     },
     {
@@ -94,6 +130,16 @@
           "Village communities"
         ],
         "why": "Cornwallis's Permanent Settlement in Bengal, Bihar and Orissa made zamindars owners of the land, with revenue fixed for ever. The Ryotwari system, introduced in Madras and Bombay by Thomas Munro and others, dealt directly with cultivators. The Mahalwari system dealt with village communities."
+      },
+      "te": {
+        "stem": "1793 శాశ్వత శిస్తు పద్ధతి భూమి శిస్తును శాశ్వతంగా ఎవరితో నిర్ణయించింది?",
+        "options": [
+          "వడ్డీ వ్యాపారులు",
+          "జమీందారులు",
+          "వ్యక్తిగత సాగుదారులు (రైతులు)",
+          "గ్రామ సమాజాలు"
+        ],
+        "why": "బెంగాల్, బిహార్, ఒడిశాలో కారన్‌వాలిస్ శాశ్వత శిస్తు పద్ధతి జమీందారులను భూమికి యజమానులను చేసి శిస్తును శాశ్వతంగా నిర్ణయించింది. మద్రాసు, బొంబాయిలో థామస్ మన్రో తదితరులు ప్రవేశపెట్టిన రైత్వారీ పద్ధతి నేరుగా రైతులతో వ్యవహరించింది. మహల్వారీ పద్ధతి గ్రామ సమాజాలతో వ్యవహరించింది."
       }
     },
     {
@@ -110,6 +156,16 @@
           "Swami Dayananda Saraswati"
         ],
         "why": "Ram Mohan Roy founded the Brahmo Sabha in 1828, later called the Brahmo Samaj. Dayananda Saraswati founded the Arya Samaj in 1875. Keshab Chandra Sen led the Brahmo Samaj of India after a split, and Vidyasagar campaigned for the Hindu Widows' Remarriage Act, 1856."
+      },
+      "te": {
+        "stem": "బ్రహ్మ సమాజాన్ని స్థాపించింది ఎవరు?",
+        "options": [
+          "రాజా రామ్మోహన్ రాయ్",
+          "ఈశ్వర చంద్ర విద్యాసాగర్",
+          "కేశవ్ చంద్ర సేన్",
+          "స్వామి దయానంద సరస్వతి"
+        ],
+        "why": "రామ్మోహన్ రాయ్ 1828లో బ్రహ్మ సభను స్థాపించారు; తర్వాత అది బ్రహ్మ సమాజం అయింది. దయానంద సరస్వతి 1875లో ఆర్య సమాజాన్ని స్థాపించారు. చీలిక తర్వాత కేశవ్ చంద్ర సేన్ భారత బ్రహ్మ సమాజానికి నాయకత్వం వహించారు; విద్యాసాగర్ హిందూ వితంతు పునర్వివాహ చట్టం, 1856 కోసం పోరాడారు."
       }
     },
     {
@@ -126,6 +182,16 @@
           "Jyotirao Phule"
         ],
         "why": "Jyotirao Phule founded the Satyashodhak Samaj in Pune in 1873 to fight caste discrimination; his book Gulamgiri appeared the same year. Sree Narayana Guru led the reform movement in Kerala through the SNDP Yogam (1903)."
+      },
+      "te": {
+        "stem": "1873లో సత్యశోధక్ సమాజ్‌ను స్థాపించింది ఎవరు?",
+        "options": [
+          "నారాయణ గురు",
+          "గోపాల్ గణేశ్ అగార్కర్",
+          "మహదేవ్ గోవింద్ రానడే",
+          "జ్యోతిరావు ఫూలే"
+        ],
+        "why": "కుల వివక్షకు వ్యతిరేకంగా జ్యోతిరావు ఫూలే 1873లో పుణెలో సత్యశోధక్ సమాజ్ స్థాపించారు; అదే ఏడాది ఆయన గ్రంథం గులాంగిరి వచ్చింది. శ్రీ నారాయణ గురు కేరళలో ఎస్ఎన్‌డీపీ యోగం (1903) ద్వారా సంస్కరణ ఉద్యమం నడిపారు."
       }
     },
     {
@@ -142,6 +208,16 @@
           "Surendranath Banerjee"
         ],
         "why": "The first session met in Bombay in December 1885 with W. C. Bonnerjee presiding and 72 delegates. A. O. Hume, a retired civil servant, helped found it. Dadabhai Naoroji presided in 1886, 1893 and 1906."
+      },
+      "te": {
+        "stem": "1885లో భారత జాతీయ కాంగ్రెస్ తొలి సమావేశానికి అధ్యక్షత వహించింది ఎవరు?",
+        "options": [
+          "దాదాభాయ్ నౌరోజీ",
+          "డబ్ల్యూ. సి. బెనర్జీ",
+          "ఎ. ఓ. హ్యూమ్",
+          "సురేంద్రనాథ్ బెనర్జీ"
+        ],
+        "why": "తొలి సమావేశం 1885 డిసెంబర్‌లో బొంబాయిలో 72 మంది ప్రతినిధులతో డబ్ల్యూ. సి. బెనర్జీ అధ్యక్షతన జరిగింది. విశ్రాంత అధికారి ఎ. ఓ. హ్యూమ్ స్థాపనకు సహకరించారు. దాదాభాయ్ నౌరోజీ 1886, 1893, 1906లో అధ్యక్షత వహించారు."
       }
     },
     {
@@ -158,6 +234,16 @@
           "M. G. Ranade in 'Hind Swaraj'"
         ],
         "why": "Naoroji developed the drain theory, collected in 'Poverty and Un-British Rule in India' (1901). R. C. Dutt also wrote on it in 'The Economic History of India'. 'Gitanjali' is Tagore's, 'Hind Swaraj' Gandhi's, and 'The Discovery of India' Nehru's."
+      },
+      "te": {
+        "stem": "బ్రిటిష్ పాలన భారత సంపదను బ్రిటన్‌కు తరలించిందని వాదించిన 'సంపద తరలింపు' సిద్ధాంతాన్ని వివరించింది:",
+        "options": [
+          "'డిస్కవరీ ఆఫ్ ఇండియా'లో జి. కె. గోఖలే",
+          "'గీతాంజలి'లో ఆర్. సి. దత్",
+          "'పావర్టీ అండ్ అన్-బ్రిటిష్ రూల్ ఇన్ ఇండియా'లో దాదాభాయ్ నౌరోజీ",
+          "'హింద్ స్వరాజ్'లో ఎం. జి. రానడే"
+        ],
+        "why": "నౌరోజీ సంపద తరలింపు సిద్ధాంతాన్ని రూపొందించారు; అది 'పావర్టీ అండ్ అన్-బ్రిటిష్ రూల్ ఇన్ ఇండియా' (1901)లో సంకలనమైంది. ఆర్. సి. దత్ 'ది ఎకనామిక్ హిస్టరీ ఆఫ్ ఇండియా'లో దీనిపై రాశారు. 'గీతాంజలి' ఠాగూర్‌ది, 'హింద్ స్వరాజ్' గాంధీజీది, 'డిస్కవరీ ఆఫ్ ఇండియా' నెహ్రూది."
       }
     },
     {
@@ -180,6 +266,22 @@
           "1 only"
         ],
         "why": "1. Correct: the partition was announced under Lord Curzon and took effect on 16 October 1905.\n2. Correct: it sparked the Swadeshi and boycott movement.\n3. Wrong: it was annulled in 1911, announced at the Delhi Durbar of George V, when the capital was also moved from Calcutta to Delhi."
+      },
+      "te": {
+        "stem": "బెంగాల్ విభజన గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "ఇది లార్డ్ కర్జన్ వైస్రాయ్‌గా ఉన్నప్పుడు 1905లో అమలులోకి వచ్చింది.",
+          "ఇది స్వదేశీ, బహిష్కరణ ఉద్యమానికి దారితీసింది.",
+          "భారత ప్రభుత్వ చట్టం, 1919 దీన్ని రద్దు చేసింది."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 2 మాత్రమే",
+          "2, 3 మాత్రమే",
+          "1, 2, 3",
+          "1 మాత్రమే"
+        ],
+        "why": "1. సరైనది: విభజనను కర్జన్ కాలంలో ప్రకటించగా 1905 అక్టోబర్ 16న అమలైంది.\n2. సరైనది: అది స్వదేశీ, బహిష్కరణ ఉద్యమాన్ని రగిల్చింది.\n3. తప్పు: 1911లో ఐదవ జార్జ్ ఢిల్లీ దర్బార్‌లో రద్దును ప్రకటించారు; అప్పుడే రాజధానిని కలకత్తా నుంచి ఢిల్లీకి మార్చారు."
       }
     },
     {
@@ -196,6 +298,16 @@
           "Lucknow, 1916"
         ],
         "why": "The Congress split at Surat in 1907. The two groups reunited at Lucknow in 1916, the same session that saw the Lucknow Pact with the Muslim League. Lahore in 1929 adopted Purna Swaraj."
+      },
+      "te": {
+        "stem": "కాంగ్రెస్ మితవాదులు, అతివాదులుగా చీలిపోయింది ఏ సమావేశంలో?",
+        "options": [
+          "కలకత్తా, 1906",
+          "సూరత్, 1907",
+          "లాహోర్, 1929",
+          "లక్నో, 1916"
+        ],
+        "why": "1907లో సూరత్‌లో కాంగ్రెస్ చీలింది. 1916 లక్నో సమావేశంలో రెండు వర్గాలు మళ్లీ కలిశాయి; అదే సమావేశంలో ముస్లిం లీగ్‌తో లక్నో ఒప్పందం కుదిరింది. 1929 లాహోర్ సమావేశం పూర్ణ స్వరాజ్‌ను ఆమోదించింది."
       }
     },
     {
@@ -212,6 +324,16 @@
           "Bal Gangadhar Tilak and Annie Besant"
         ],
         "why": "Tilak started his League in April 1916 (working in Maharashtra, Karnataka, the Central Provinces and Berar) and Annie Besant hers in September 1916 (the rest of India). Motilal Nehru and C. R. Das later formed the Swaraj Party (1923)."
+      },
+      "te": {
+        "stem": "1916 హోంరూల్ లీగ్‌లను ప్రారంభించింది:",
+        "options": [
+          "గోపాలకృష్ణ గోఖలే, ఫిరోజ్‌షా మెహతా",
+          "లాలా లజపతిరాయ్, బిపిన్ చంద్రపాల్",
+          "మోతీలాల్ నెహ్రూ, సి. ఆర్. దాస్",
+          "బాల గంగాధర తిలక్, అనీబిసెంట్"
+        ],
+        "why": "తిలక్ 1916 ఏప్రిల్‌లో (మహారాష్ట్ర, కర్ణాటక, మధ్య ప్రాంతాలు, బేరార్‌లో), అనీబిసెంట్ 1916 సెప్టెంబర్‌లో (మిగిలిన భారతదేశంలో) లీగ్‌లు ప్రారంభించారు. మోతీలాల్ నెహ్రూ, సి. ఆర్. దాస్ తర్వాత స్వరాజ్ పార్టీ (1923) స్థాపించారు."
       }
     },
     {
@@ -228,6 +350,16 @@
           "Ahmedabad mill strike, 1918"
         ],
         "why": "Champaran in Bihar (1917) was taken up for indigo cultivators under the tinkathia system. Then came the Ahmedabad mill strike and the Kheda satyagraha (both 1918), and the all-India protest against the Rowlatt Act in 1919."
+      },
+      "te": {
+        "stem": "భారతదేశంలో గాంధీజీ తొలి సత్యాగ్రహం ఏది?",
+        "options": [
+          "రౌలత్ సత్యాగ్రహం, 1919",
+          "ఖేడా, 1918",
+          "చంపారన్, 1917",
+          "అహ్మదాబాద్ మిల్లు సమ్మె, 1918"
+        ],
+        "why": "బిహార్‌లోని చంపారన్ (1917) తీన్‌కథియా పద్ధతి కింద నీలిమందు రైతుల కోసం చేపట్టారు. తర్వాత అహ్మదాబాద్ మిల్లు సమ్మె, ఖేడా సత్యాగ్రహం (రెండూ 1918), 1919లో రౌలత్ చట్టానికి వ్యతిరేకంగా దేశవ్యాప్త నిరసన వచ్చాయి."
       }
     },
     {
@@ -244,6 +376,16 @@
           "The arrest of Gandhi"
         ],
         "why": "At Chauri Chaura (Gorakhpur district) on 5 February 1922, a crowd set fire to a police station and 22 policemen died. Gandhi withdrew the movement. Jallianwala Bagh (13 April 1919) came before the movement began."
+      },
+      "te": {
+        "stem": "1922 ఫిబ్రవరిలో సహాయ నిరాకరణ ఉద్యమాన్ని ఏ సంఘటన తర్వాత నిలిపివేశారు?",
+        "options": [
+          "మోప్లా తిరుగుబాటు",
+          "జలియన్‌వాలా బాగ్ ఊచకోత",
+          "చౌరీచౌరా హింస",
+          "గాంధీజీ అరెస్టు"
+        ],
+        "why": "1922 ఫిబ్రవరి 5న చౌరీచౌరా (గోరఖ్‌పూర్ జిల్లా)లో గుంపు పోలీస్ స్టేషన్‌కు నిప్పు పెట్టగా 22 మంది పోలీసులు మరణించారు. గాంధీజీ ఉద్యమాన్ని ఉపసంహరించారు. జలియన్‌వాలా బాగ్ (1919 ఏప్రిల్ 13) ఉద్యమం మొదలవక ముందే జరిగింది."
       }
     },
     {
@@ -260,6 +402,16 @@
           "Karachi, 1931, Vallabhbhai Patel"
         ],
         "why": "Nehru presided at Lahore in December 1929, where the Purna Swaraj resolution was passed. 26 January 1930 was observed as Independence Day, which is why the Constitution came into force on 26 January. Karachi (1931) passed the resolution on Fundamental Rights and economic policy."
+      },
+      "te": {
+        "stem": "పూర్ణ స్వరాజ్ (సంపూర్ణ స్వాతంత్ర్యం)ను కాంగ్రెస్ లక్ష్యంగా ఏ సమావేశంలో ఆమోదించారు, అధ్యక్షుడు ఎవరు?",
+        "options": [
+          "లాహోర్, 1929, జవహర్‌లాల్ నెహ్రూ",
+          "కలకత్తా, 1928, మోతీలాల్ నెహ్రూ",
+          "హరిపుర, 1938, సుభాష్ చంద్రబోస్",
+          "కరాచీ, 1931, వల్లభాయ్ పటేల్"
+        ],
+        "why": "1929 డిసెంబర్ లాహోర్ సమావేశానికి నెహ్రూ అధ్యక్షత వహించగా పూర్ణ స్వరాజ్ తీర్మానం ఆమోదమైంది. 1930 జనవరి 26ను స్వాతంత్ర్య దినంగా పాటించారు; అందుకే రాజ్యాంగం జనవరి 26న అమలులోకి వచ్చింది. కరాచీ (1931) ప్రాథమిక హక్కులు, ఆర్థిక విధానంపై తీర్మానం చేసింది."
       }
     },
     {
@@ -276,6 +428,16 @@
           "6 April 1930"
         ],
         "why": "He walked about 240 miles (385 km) to Dandi and made salt on 6 April 1930, starting the Civil Disobedience Movement. 5 March 1931 is the date of the Gandhi-Irwin Pact."
+      },
+      "te": {
+        "stem": "గాంధీజీ 1930 మార్చి 12న సబర్మతి ఆశ్రమం నుంచి దండి యాత్ర ప్రారంభించి దండిలో ఉప్పు చట్టాన్ని ఉల్లంఘించిన తేదీ:",
+        "options": [
+          "5 మార్చి 1931",
+          "8 ఆగస్టు 1930",
+          "26 జనవరి 1930",
+          "6 ఏప్రిల్ 1930"
+        ],
+        "why": "సుమారు 240 మైళ్లు (385 కి.మీ.) నడిచి 1930 ఏప్రిల్ 6న దండిలో ఉప్పు తయారు చేసి శాసనోల్లంఘన ఉద్యమాన్ని ప్రారంభించారు. 1931 మార్చి 5 గాంధీ-ఇర్విన్ ఒప్పందం తేదీ."
       }
     },
     {
@@ -298,6 +460,22 @@
           "1 and 2 only"
         ],
         "why": "1. Correct: the Congress stayed away from the First Conference (1930-31).\n2. Wrong: Gandhi attended only the Second Conference (1931), as the Congress's sole representative, after the Gandhi-Irwin Pact.\n3. Correct: B. R. Ambedkar attended all three."
+      },
+      "te": {
+        "stem": "రౌండ్ టేబుల్ సమావేశాల గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "మొదటి రౌండ్ టేబుల్ సమావేశంలో భారత జాతీయ కాంగ్రెస్ పాల్గొనలేదు.",
+          "గాంధీజీ మొదటి, రెండవ రౌండ్ టేబుల్ సమావేశాలకు హాజరయ్యారు.",
+          "బి. ఆర్. అంబేద్కర్ మూడు రౌండ్ టేబుల్ సమావేశాలకూ హాజరయ్యారు."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 2, 3",
+          "1, 3 మాత్రమే",
+          "2, 3 మాత్రమే",
+          "1, 2 మాత్రమే"
+        ],
+        "why": "1. సరైనది: మొదటి సమావేశానికి (1930-31) కాంగ్రెస్ దూరంగా ఉంది.\n2. తప్పు: గాంధీ-ఇర్విన్ ఒప్పందం తర్వాత కాంగ్రెస్ ఏకైక ప్రతినిధిగా గాంధీజీ రెండవ సమావేశానికి (1931) మాత్రమే హాజరయ్యారు.\n3. సరైనది: అంబేద్కర్ మూడింటికీ హాజరయ్యారు."
       }
     },
     {
@@ -314,6 +492,16 @@
           "Jinnah and Nehru"
         ],
         "why": "After the Communal Award (August 1932) gave separate electorates to the Depressed Classes, Gandhi fasted in Yerawada jail. The Poona Pact replaced separate electorates with reserved seats in joint electorates, and raised the number of reserved seats."
+      },
+      "te": {
+        "stem": "1932 పూనా ఒప్పందం ఎవరి మధ్య కుదిరింది?",
+        "options": [
+          "గాంధీజీ, లార్డ్ ఇర్విన్",
+          "కాంగ్రెస్, ముస్లిం లీగ్",
+          "గాంధీజీ, బి. ఆర్. అంబేద్కర్",
+          "జిన్నా, నెహ్రూ"
+        ],
+        "why": "కమ్యూనల్ అవార్డు (1932 ఆగస్టు) అణగారిన వర్గాలకు ప్రత్యేక నియోజకవర్గాలు ఇవ్వగా గాంధీజీ ఎరవాడ జైలులో దీక్ష చేశారు. పూనా ఒప్పందం ప్రత్యేక నియోజకవర్గాల స్థానంలో ఉమ్మడి నియోజకవర్గాల్లో రిజర్వ్డ్ స్థానాలు ఇచ్చి, వాటి సంఖ్యను పెంచింది."
       }
     },
     {
@@ -330,6 +518,16 @@
           "The Government of India Act, 1935"
         ],
         "why": "The 1935 Act ended dyarchy in the provinces, brought provincial autonomy and proposed an All-India Federation (which never came into being). Dyarchy in the provinces came with the 1919 Act (Montagu-Chelmsford reforms). The 1909 Act (Morley-Minto) introduced separate electorates for Muslims."
+      },
+      "te": {
+        "stem": "రాష్ట్రాల స్వయంప్రతిపత్తి, బ్రిటిష్ రాష్ట్రాలు, సంస్థానాలతో సమాఖ్యను ఏ చట్టం ప్రతిపాదించింది?",
+        "options": [
+          "భారత స్వాతంత్ర్య చట్టం, 1947",
+          "భారత ప్రభుత్వ చట్టం, 1919",
+          "భారత కౌన్సిళ్ల చట్టం, 1909",
+          "భారత ప్రభుత్వ చట్టం, 1935"
+        ],
+        "why": "1935 చట్టం రాష్ట్రాల్లో ద్వంద్వ పాలనను రద్దు చేసి స్వయంప్రతిపత్తి ఇచ్చింది, అఖిల భారత సమాఖ్యను ప్రతిపాదించింది (అది ఏర్పడలేదు). రాష్ట్రాల్లో ద్వంద్వ పాలన 1919 చట్టం (మాంటేగు-చెమ్స్‌ఫర్డ్)తో వచ్చింది. 1909 చట్టం (మింటో-మార్లే) ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు ప్రవేశపెట్టింది."
       }
     },
     {
@@ -346,6 +544,16 @@
           "26 January 1942"
         ],
         "why": "The AICC passed the resolution at Gowalia Tank Maidan on 8 August 1942; Gandhi gave the call 'Do or Die'. Leaders were arrested early on 9 August, now marked as August Kranti Day."
+      },
+      "te": {
+        "stem": "క్విట్ ఇండియా తీర్మానాన్ని అఖిల భారత కాంగ్రెస్ కమిటీ బొంబాయిలో ఆమోదించిన తేదీ:",
+        "options": [
+          "9 ఆగస్టు 1942",
+          "8 ఆగస్టు 1942",
+          "15 ఆగస్టు 1942",
+          "26 జనవరి 1942"
+        ],
+        "why": "1942 ఆగస్టు 8న గోవాలియా ట్యాంక్ మైదానంలో ఏఐసీసీ తీర్మానాన్ని ఆమోదించింది; గాంధీజీ 'చేయండి లేదా చావండి' పిలుపునిచ్చారు. ఆగస్టు 9 తెల్లవారుజామున నాయకులను అరెస్టు చేశారు; ఆ రోజును ఆగస్టు క్రాంతి దినంగా పాటిస్తారు."
       }
     },
     {
@@ -362,6 +570,16 @@
           "Berlin"
         ],
         "why": "Bose proclaimed the Provisional Government in Singapore on 21 October 1943. Rangoon later became the INA's headquarters. The INA trials at the Red Fort (1945-46) stirred strong public feeling."
+      },
+      "te": {
+        "stem": "సుభాష్ చంద్రబోస్ 1943లో స్వతంత్ర భారత తాత్కాలిక ప్రభుత్వాన్ని (ఆజాద్ హింద్) ఎక్కడ ప్రకటించారు?",
+        "options": [
+          "సింగపూర్",
+          "టోక్యో",
+          "రంగూన్",
+          "బెర్లిన్"
+        ],
+        "why": "బోస్ 1943 అక్టోబర్ 21న సింగపూర్‌లో తాత్కాలిక ప్రభుత్వాన్ని ప్రకటించారు. తర్వాత రంగూన్ ఐఎన్ఏ ప్రధాన కేంద్రమైంది. ఎర్రకోటలో ఐఎన్ఏ విచారణలు (1945-46) ప్రజల్లో బలమైన భావోద్వేగం రగిల్చాయి."
       }
     },
     {
@@ -378,6 +596,16 @@
           "A. V. Alexander"
         ],
         "why": "Pethick-Lawrence, the Secretary of State for India, led the Mission; Cripps and A. V. Alexander were its other members. Cripps had led the separate Cripps Mission in 1942. The Cabinet Mission proposed a Constituent Assembly elected by the provincial assemblies."
+      },
+      "te": {
+        "stem": "1946 కేబినెట్ మిషన్‌కు నాయకత్వం వహించింది:",
+        "options": [
+          "లార్డ్ పెథిక్-లారెన్స్",
+          "లార్డ్ మౌంట్‌బాటన్",
+          "సర్ స్టాఫర్డ్ క్రిప్స్",
+          "ఎ. వి. అలెగ్జాండర్"
+        ],
+        "why": "భారత వ్యవహారాల మంత్రి పెథిక్-లారెన్స్ మిషన్‌కు నాయకుడు; క్రిప్స్, ఎ. వి. అలెగ్జాండర్ ఇతర సభ్యులు. 1942లో క్రిప్స్ వేరే క్రిప్స్ మిషన్‌కు నాయకత్వం వహించారు. రాష్ట్ర శాసనసభలు ఎన్నుకునే రాజ్యాంగ పరిషత్‌ను కేబినెట్ మిషన్ ప్రతిపాదించింది."
       }
     },
     {
@@ -394,6 +622,16 @@
           "Lord Wavell"
         ],
         "why": "Mountbatten became Viceroy in March 1947 and stayed on as Governor-General of the Dominion of India until June 1948. C. Rajagopalachari succeeded him as the first and only Indian Governor-General."
+      },
+      "te": {
+        "stem": "బ్రిటిష్ ఇండియా చివరి వైస్రాయ్, స్వతంత్ర భారత తొలి గవర్నర్ జనరల్ ఎవరు?",
+        "options": [
+          "లార్డ్ లిన్‌లిత్‌గో",
+          "లార్డ్ మౌంట్‌బాటన్",
+          "సి. రాజగోపాలాచారి",
+          "లార్డ్ వేవెల్"
+        ],
+        "why": "మౌంట్‌బాటన్ 1947 మార్చిలో వైస్రాయ్ అయి 1948 జూన్ వరకు భారత డొమినియన్ గవర్నర్ జనరల్‌గా కొనసాగారు. ఆయన తర్వాత సి. రాజగోపాలాచారి తొలి, ఏకైక భారతీయ గవర్నర్ జనరల్ అయ్యారు."
       }
     },
     {
@@ -410,6 +648,16 @@
           "Alluri Sitarama Raju"
         ],
         "why": "Alluri Sitarama Raju led the tribal uprising in the Rampa area (now in Andhra Pradesh) against forest laws and colonial rule; he was killed in 1924. Komaram Bheem led the Gond struggle against the Nizam's rule with the slogan 'Jal, Jangal, Zameen'. Birsa Munda led the Ulgulan in Chotanagpur (1899-1900)."
+      },
+      "te": {
+        "stem": "గోదావరి కొండ ప్రాంతాల్లో 1922 నుంచి 1924 వరకు జరిగిన రంప తిరుగుబాటుకు నాయకత్వం వహించింది:",
+        "options": [
+          "బిర్సా ముండా",
+          "తాంతియా తోపే",
+          "కొమురం భీమ్",
+          "అల్లూరి సీతారామరాజు"
+        ],
+        "why": "అల్లూరి సీతారామరాజు అటవీ చట్టాలు, వలస పాలనకు వ్యతిరేకంగా రంప ప్రాంతంలో (ఇప్పుడు ఆంధ్రప్రదేశ్) గిరిజన తిరుగుబాటు నడిపారు; 1924లో మరణించారు. కొమురం భీమ్ 'జల్, జంగల్, జమీన్' నినాదంతో నిజాం పాలనపై గోండుల పోరాటం నడిపారు. బిర్సా ముండా ఛోటానాగ్‌పూర్‌లో ఉల్గులాన్ (1899-1900) నడిపారు."
       }
     },
     {
@@ -426,6 +674,16 @@
           "Young India: Jawaharlal Nehru"
         ],
         "why": "Tilak ran Kesari (Marathi) and Mahratta (English). Gandhi edited Young India, Maulana Abul Kalam Azad started Al-Hilal (1912), and James Augustus Hicky started the Bengal Gazette (1780), India's first newspaper."
+      },
+      "te": {
+        "stem": "కింది పత్రిక, వ్యవస్థాపకుడు జతలలో సరిగా జతపరిచినది ఏది?",
+        "options": [
+          "అల్-హిలాల్: మహమ్మద్ అలీ జిన్నా",
+          "బెంగాల్ గెజిట్: రాజా రామ్మోహన్ రాయ్",
+          "కేసరి: బాల గంగాధర తిలక్",
+          "యంగ్ ఇండియా: జవహర్‌లాల్ నెహ్రూ"
+        ],
+        "why": "తిలక్ కేసరి (మరాఠీ), మహరట్టా (ఇంగ్లీష్) నడిపారు. యంగ్ ఇండియా సంపాదకుడు గాంధీజీ; అల్-హిలాల్ (1912) మౌలానా అబుల్ కలాం ఆజాద్ ప్రారంభించారు; భారత తొలి పత్రిక బెంగాల్ గెజిట్ (1780)ను జేమ్స్ అగస్టస్ హికీ ప్రారంభించాడు."
       }
     },
     {
@@ -442,6 +700,16 @@
           "Operation Polo, September 1948"
         ],
         "why": "Operation Polo ran from 13 to 17 September 1948; the Nizam's forces surrendered on 17 September. Operation Vijay (1961) ended Portuguese rule in Goa, Daman and Diu."
+      },
+      "te": {
+        "stem": "హైదరాబాద్ సంస్థానం ఏ పోలీసు చర్య తర్వాత భారత యూనియన్‌లో విలీనమైంది?",
+        "options": [
+          "ఆపరేషన్ బ్లూస్టార్, 1984",
+          "ఆపరేషన్ విజయ్, డిసెంబర్ 1961",
+          "ఆపరేషన్ జిబ్రాల్టర్, 1965",
+          "ఆపరేషన్ పోలో, సెప్టెంబర్ 1948"
+        ],
+        "why": "ఆపరేషన్ పోలో 1948 సెప్టెంబర్ 13 నుంచి 17 వరకు జరిగింది; సెప్టెంబర్ 17న నిజాం సేనలు లొంగిపోయాయి. ఆపరేషన్ విజయ్ (1961) గోవా, డామన్, డయ్యూలో పోర్చుగీసు పాలనను అంతం చేసింది."
       }
     }
   ],

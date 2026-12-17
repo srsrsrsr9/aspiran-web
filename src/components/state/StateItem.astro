@@ -35,17 +35,32 @@ const desc = set
     {set && (
       <div class="prose">
         <p>Try each question before you open the answer. Time yourself: {set.minutes} minutes for the set.</p>
+        {set.te && (
+          <div class="lang-switch" data-lang-switch>
+            <span class="small">Read in:</span>
+            <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-set-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+            <p class="small mute te-only" lang="te">తెలుగు అనువాదం ముసాయిదా మాత్రమే. ఏదైనా సందేహం ఉంటే ఇంగ్లీష్ ప్రశ్నను అనుసరించండి.</p>
+            <p class="small mute te-only">The Telugu translation is a draft that a Telugu-speaking editor hasn't checked yet. If the two differ, go by the English.</p>
+          </div>
+        )}
+        {set.te && set.titleTe && <p class="te-only te-title" lang="te"><b>{set.titleTe}</b></p>}
         <ol class="state-qs">
           {shown.map((q) => (
             <li>
-              {questionLines(q).map((l) => <p>{l}</p>)}
-              <ol class="state-opts" type="A">{q.en.options.map((o: string) => <li>{o}</li>)}</ol>
-              <details><summary>Show the answer</summary><p><b>Answer: {LETTERS[q.answer]}. {q.en.options[q.answer]}</b></p>{String(q.en.why).split('\n').map((l: string) => <p>{l}</p>)}</details>
+              {(set.te ? (['en', 'te'] as const) : (['en'] as const)).map((lg) => (
+                <div class={`${lg}-only`} lang={lg}>
+                  {questionLines(q, lg).map((l) => <p>{l}</p>)}
+                  <ol class="state-opts" type="A">{q[lg].options.map((o: string) => <li>{o}</li>)}</ol>
+                  <details><summary>{lg === 'te' ? 'జవాబు చూపించు' : 'Show the answer'}</summary><p><b>{lg === 'te' ? 'జవాబు' : 'Answer'}: {LETTERS[q.answer]}. {q[lg].options[q.answer]}</b></p>{String(q[lg].why).split('\n').map((l: string) => <p>{l}</p>)}</details>
+                </div>
+              ))}
             </li>
           ))}
         </ol>
         {!free && <p>The other {set.questions.length - shown.length} questions open with a free sign-up.</p>}
-        <p class="small mute">{set.note.en ?? set.note}</p>
+        <p class="small mute en-only">{set.note}</p>
+        {set.te && set.noteTe && <p class="small mute te-only" lang="te">{set.noteTe}</p>}
         <p class="small mute">Sources: {set.sources}</p>
       </div>
     )}
@@ -75,7 +90,29 @@ const desc = set
     <p class="small mute">Spotted a mistake? Write to <a href="mailto:hello@aspiran.in">hello@aspiran.in</a> and we'll fix it.</p>
   </article>
 </SiteLayout>
+<script is:inline>
+  (() => {
+    const box = document.querySelector('[data-lang-switch]');
+    if (!box) return;
+    const art = box.closest('article');
+    const pick = (lg) => {
+      art.dataset.setLang = lg;
+      box.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lg)));
+      try { localStorage.setItem('state-set-lang', lg); } catch (e) {}
+    };
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-set-lang]'); if (b) pick(b.dataset.setLang); });
+    let saved = 'en';
+    try { saved = localStorage.getItem('state-set-lang') || 'en'; } catch (e) {}
+    pick(saved === 'te' ? 'te' : 'en');
+  })();
+</script>
 <style is:global>
+  article:not([data-set-lang="te"]) .te-only { display: none; }
+  article[data-set-lang="te"] .en-only { display: none; }
+  .lang-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+  .lang-switch p { flex-basis: 100%; margin: 0; }
+  .lang-switch button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; cursor: pointer; font: inherit; }
+  .lang-switch button[aria-pressed="true"] { background: var(--ink, #111); color: var(--bg, #fff); }
   .state-qs > li { margin: 0 0 32px; }
   .state-qs p { margin: 0 0 8px; }
   .state-opts { margin: 8px 0 12px; }

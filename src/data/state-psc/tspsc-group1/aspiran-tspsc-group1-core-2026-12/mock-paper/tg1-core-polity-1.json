@@ -4,8 +4,13 @@
   "exam": "tspsc-group1",
   "tone": "NEUTRAL",
   "title": {
-    "en": "Indian Constitution and polity: set 1"
+    "en": "Indian Constitution and polity: set 1",
+    "te": "భారత రాజ్యాంగం, రాజనీతి: సెట్ 1"
   },
+  "languages": [
+    "en",
+    "te"
+  ],
   "paper": "tspsc-group1-pre",
   "section": "Indian Constitution, political system and governance",
   "minutes": 25,
@@ -15,7 +20,8 @@
     "blank": 0
   },
   "note": {
-    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification.",
+    "te": "ఇది Aspiran అభ్యాస సెట్. ఇది TGPSC అధికారిక ప్రశ్నపత్రం కాదు. TGPSC పథకంలో నెగటివ్ మార్కులు లేవని పేర్కొంది; తాజా నోటిఫికేషన్ చూడండి."
   },
   "free": true,
   "timer": {
@@ -46,6 +52,16 @@
           "B. N. Rau"
         ],
         "why": "B. R. Ambedkar chaired the Drafting Committee, set up on 29 August 1947. Rajendra Prasad was President of the Constituent Assembly, and B. N. Rau was its Constitutional Adviser, who prepared the first draft."
+      },
+      "te": {
+        "stem": "రాజ్యాంగ పరిషత్ ముసాయిదా కమిటీ అధ్యక్షుడు ఎవరు?",
+        "options": [
+          "బి. ఆర్. అంబేద్కర్",
+          "జవహర్‌లాల్ నెహ్రూ",
+          "రాజేంద్ర ప్రసాద్",
+          "బి. ఎన్. రావు"
+        ],
+        "why": "1947 ఆగస్టు 29న ఏర్పడిన ముసాయిదా కమిటీకి అంబేద్కర్ అధ్యక్షత వహించారు. రాజేంద్ర ప్రసాద్ రాజ్యాంగ పరిషత్ అధ్యక్షుడు; తొలి ముసాయిదా సిద్ధం చేసిన బి. ఎన్. రావు రాజ్యాంగ సలహాదారు."
       }
     },
     {
@@ -62,6 +78,16 @@
           "15 August 1947"
         ],
         "why": "The Assembly adopted the Constitution on 26 November 1949 (now Constitution Day), and it came into force on 26 January 1950. A few provisions, such as citizenship and elections, came into force on 26 November 1949. 24 January 1950 is when members signed it and Rajendra Prasad was elected President."
+      },
+      "te": {
+        "stem": "భారత రాజ్యాంగం పూర్తిగా అమలులోకి వచ్చిన తేదీ:",
+        "options": [
+          "24 జనవరి 1950",
+          "26 నవంబర్ 1949",
+          "26 జనవరి 1950",
+          "15 ఆగస్టు 1947"
+        ],
+        "why": "పరిషత్ 1949 నవంబర్ 26న రాజ్యాంగాన్ని ఆమోదించింది (ఇప్పుడు రాజ్యాంగ దినోత్సవం); 1950 జనవరి 26న అమలులోకి వచ్చింది. పౌరసత్వం, ఎన్నికల వంటి కొన్ని నిబంధనలు 1949 నవంబర్ 26 నుంచే అమలయ్యాయి. 1950 జనవరి 24న సభ్యులు సంతకాలు చేశారు, రాజేంద్ర ప్రసాద్ రాష్ట్రపతిగా ఎన్నికయ్యారు."
       }
     },
     {
@@ -84,6 +110,22 @@
           "1 and 2 only"
         ],
         "why": "1. Correct: the 42nd Amendment (1976) added 'socialist', 'secular' and 'integrity'.\n2. Correct: in Kesavananda Bharati (1973) the Supreme Court held the Preamble is part of the Constitution, overruling the Berubari view (1960).\n3. Wrong: the Preamble is not a source of power or a limit on power, and courts cannot enforce it on its own; it helps interpret the text."
+      },
+      "te": {
+        "stem": "ప్రవేశిక గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "'సామ్యవాద', 'లౌకిక' పదాలను 42వ రాజ్యాంగ సవరణ చేర్చింది.",
+          "ప్రవేశిక రాజ్యాంగంలో భాగమని సుప్రీంకోర్టు తీర్పు ఇచ్చింది.",
+          "ప్రవేశిక కోర్టులు అమలు చేయగల స్వతంత్ర శాసనాధికార వనరు."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 2, 3",
+          "1, 3 మాత్రమే",
+          "2, 3 మాత్రమే",
+          "1, 2 మాత్రమే"
+        ],
+        "why": "1. సరైనది: 42వ సవరణ (1976) 'సామ్యవాద', 'లౌకిక', 'సమగ్రత' పదాలను చేర్చింది.\n2. సరైనది: కేశవానంద భారతి (1973) కేసులో ప్రవేశిక రాజ్యాంగంలో భాగమని కోర్టు చెప్పి బెరుబారి (1960) అభిప్రాయాన్ని తోసిపుచ్చింది.\n3. తప్పు: ప్రవేశిక అధికారానికి వనరు కాదు, పరిమితి కాదు; కోర్టులు దాన్ని విడిగా అమలు చేయలేవు; అది వ్యాఖ్యానానికి సహాయపడుతుంది."
       }
     },
     {
@@ -100,6 +142,16 @@
           "Article 23"
         ],
         "why": "Article 17 abolishes untouchability and forbids its practice in any form. Article 15 bars discrimination on grounds such as religion, race, caste, sex or place of birth; Article 23 bans trafficking and forced labour; Article 46 is a Directive Principle on the interests of the weaker sections."
+      },
+      "te": {
+        "stem": "అంటరానితనాన్ని రద్దు చేసే రాజ్యాంగ అధికరణ ఏది?",
+        "options": [
+          "అధికరణ 15",
+          "అధికరణ 17",
+          "అధికరణ 46",
+          "అధికరణ 23"
+        ],
+        "why": "అధికరణ 17 అంటరానితనాన్ని రద్దు చేసి ఏ రూపంలోనూ ఆచరించరాదని నిషేధిస్తుంది. అధికరణ 15 మతం, జాతి, కులం, లింగం, జన్మస్థలం ఆధారంగా వివక్షను నిషేధిస్తుంది; 23 మానవ అక్రమ రవాణా, వెట్టిచాకిరీని నిషేధిస్తుంది; 46 బలహీన వర్గాల ప్రయోజనాలపై ఆదేశిక సూత్రం."
       }
     },
     {
@@ -116,6 +168,16 @@
           "Freedom of speech and expression (Article 19)"
         ],
         "why": "Ambedkar said this of Article 32, the right to move the Supreme Court to enforce Fundamental Rights through writs such as habeas corpus, mandamus, prohibition, certiorari and quo warranto."
+      },
+      "te": {
+        "stem": "ఒక అధికరణను అంబేద్కర్ 'రాజ్యాంగానికి ఆత్మ, హృదయం' అన్నారు. ఆ అధికరణ ఇచ్చే హక్కు ఏది?",
+        "options": [
+          "రాజ్యాంగ పరిహారాల హక్కు (అధికరణ 32)",
+          "జీవించే హక్కు, వ్యక్తిగత స్వేచ్ఛ రక్షణ (అధికరణ 21)",
+          "సమానత్వ హక్కు (అధికరణ 14)",
+          "వాక్ స్వాతంత్ర్యం, భావ ప్రకటన స్వేచ్ఛ (అధికరణ 19)"
+        ],
+        "why": "అధికరణ 32 గురించి అంబేద్కర్ ఇలా అన్నారు. ప్రాథమిక హక్కుల అమలు కోసం హెబియస్ కార్పస్, మాండమస్, ప్రొహిబిషన్, సెర్షియోరరి, కో వారంటో వంటి రిట్ల ద్వారా సుప్రీంకోర్టును ఆశ్రయించే హక్కు ఇది."
       }
     },
     {
@@ -132,6 +194,16 @@
           "Habeas corpus"
         ],
         "why": "Habeas corpus ('you may have the body') orders the authority holding a person to produce them before the court, which frees them if the detention is unlawful. Mandamus orders a public authority to do its duty; certiorari quashes a lower court's order; quo warranto asks by what right a person holds a public office."
+      },
+      "te": {
+        "stem": "చట్టవిరుద్ధంగా నిర్బంధించిన వ్యక్తిని విడిపించడానికి జారీ చేసే రిట్ ఏది?",
+        "options": [
+          "మాండమస్",
+          "కో వారంటో",
+          "సెర్షియోరరి",
+          "హెబియస్ కార్పస్"
+        ],
+        "why": "హెబియస్ కార్పస్ నిర్బంధించిన వ్యక్తిని కోర్టు ముందు హాజరుపరచమని ఆదేశిస్తుంది; నిర్బంధం చట్టవిరుద్ధమైతే కోర్టు విడుదల చేస్తుంది. మాండమస్ ప్రభుత్వ అధికారిని విధి నిర్వర్తించమని ఆదేశిస్తుంది; సెర్షియోరరి దిగువ కోర్టు ఉత్తర్వును రద్దు చేస్తుంది; కో వారంటో ఏ హక్కుతో పదవిలో ఉన్నారని ప్రశ్నిస్తుంది."
       }
     },
     {
@@ -148,6 +220,16 @@
           "The 73rd Amendment, 1992 (Article 243G)"
         ],
         "why": "The 86th Amendment (2002) inserted Article 21A, changed Article 45 to cover early childhood care up to age six, and added a duty on parents in Article 51A(k). The Right of Children to Free and Compulsory Education Act, 2009 gives it effect."
+      },
+      "te": {
+        "stem": "6 నుంచి 14 ఏళ్ల పిల్లలకు విద్యా హక్కును ప్రాథమిక హక్కుగా చేసిన సవరణ ఏది?",
+        "options": [
+          "93వ సవరణ, 2005 (అధికరణ 15(5))",
+          "42వ సవరణ, 1976 (అధికరణ 45)",
+          "86వ సవరణ, 2002 (అధికరణ 21A)",
+          "73వ సవరణ, 1992 (అధికరణ 243G)"
+        ],
+        "why": "86వ సవరణ (2002) అధికరణ 21Aని చేర్చింది, అధికరణ 45ను ఆరేళ్ల లోపు పిల్లల సంరక్షణకు మార్చింది, అధికరణ 51A(k)లో తల్లిదండ్రుల విధిని చేర్చింది. ఉచిత, నిర్బంధ విద్యా హక్కు చట్టం, 2009 దీన్ని అమలు చేస్తుంది."
       }
     },
     {
@@ -170,6 +252,22 @@
           "1 and 2 only"
         ],
         "why": "1. Correct: Article 37 says they are not enforceable by any court but are fundamental in governance.\n2. Wrong: the idea was borrowed from the Constitution of Ireland, not the USA.\n3. Correct: Article 40 directs the State to organise village panchayats."
+      },
+      "te": {
+        "stem": "ఆదేశిక సూత్రాల గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "వాటిని ఏ కోర్టూ అమలు చేయించలేదు.",
+          "ఆదేశిక సూత్రాల భావనను అమెరికా రాజ్యాంగం నుంచి గ్రహించారు.",
+          "గ్రామ పంచాయతీల ఏర్పాటు ఒక ఆదేశిక సూత్రం."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "2, 3 మాత్రమే",
+          "1, 3 మాత్రమే",
+          "1, 2, 3",
+          "1, 2 మాత్రమే"
+        ],
+        "why": "1. సరైనది: అధికరణ 37 ప్రకారం వీటిని కోర్టులు అమలు చేయించలేవు, కానీ పాలనలో మౌలికమైనవి.\n2. తప్పు: ఈ భావన ఐర్లాండ్ రాజ్యాంగం నుంచి వచ్చింది, అమెరికా నుంచి కాదు.\n3. సరైనది: గ్రామ పంచాయతీలను ఏర్పాటు చేయాలని అధికరణ 40 చెబుతుంది."
       }
     },
     {
@@ -186,6 +284,16 @@
           "Sarkaria Commission"
         ],
         "why": "The Swaran Singh Committee (1976) recommended them, and the 42nd Amendment added Part IVA (Article 51A) with ten duties. The 86th Amendment (2002) added the eleventh. Sarkaria dealt with Centre-State relations; Balwant Rai Mehta and Ashok Mehta with panchayati raj."
+      },
+      "te": {
+        "stem": "ఏ కమిటీ సిఫార్సుతో ప్రాథమిక విధులను రాజ్యాంగంలో చేర్చారు?",
+        "options": [
+          "బల్వంత్ రాయ్ మెహతా కమిటీ",
+          "అశోక్ మెహతా కమిటీ",
+          "స్వరణ్ సింగ్ కమిటీ",
+          "సర్కారియా కమిషన్"
+        ],
+        "why": "స్వరణ్ సింగ్ కమిటీ (1976) సిఫార్సుతో 42వ సవరణ పది విధులతో భాగం IVA (అధికరణ 51A) చేర్చింది. 86వ సవరణ (2002) పదకొండో విధిని చేర్చింది. సర్కారియా కేంద్ర-రాష్ట్ర సంబంధాలపై; బల్వంత్ రాయ్ మెహతా, అశోక్ మెహతా పంచాయతీరాజ్‌పై."
       }
     },
     {
@@ -202,6 +310,16 @@
           "All members of both Houses of Parliament"
         ],
         "why": "Article 54: the electoral college is the elected members of both Houses of Parliament and of the Legislative Assemblies of the States, including (since the 70th Amendment) Delhi and Puducherry. Nominated members and members of Legislative Councils do not vote."
+      },
+      "te": {
+        "stem": "భారత రాష్ట్రపతిని ఎవరు ఎన్నుకుంటారు?",
+        "options": [
+          "పార్లమెంటు ఉభయసభల, రాష్ట్ర శాసనమండళ్ల ఎన్నికైన సభ్యులు",
+          "పార్లమెంటు ఉభయసభల, రాష్ట్రాలు, ఢిల్లీ, పుదుచ్చేరి కేంద్రపాలిత ప్రాంతాల శాసనసభల ఎన్నికైన సభ్యులు",
+          "లోక్‌సభ, రాష్ట్ర శాసనసభల ఎన్నికైన సభ్యులు మాత్రమే",
+          "పార్లమెంటు ఉభయసభల సభ్యులందరూ"
+        ],
+        "why": "అధికరణ 54: ఎలక్టోరల్ కాలేజీలో పార్లమెంటు ఉభయసభల, రాష్ట్ర శాసనసభల ఎన్నికైన సభ్యులు ఉంటారు; 70వ సవరణ నుంచి ఢిల్లీ, పుదుచ్చేరి కూడా. నామినేటెడ్ సభ్యులు, శాసనమండలి సభ్యులు ఓటు వేయరు."
       }
     },
     {
@@ -218,6 +336,16 @@
           "The Rajya Sabha has rejected a Money Bill"
         ],
         "why": "An ordinance can be made only when both Houses, or either House, is not in session. It must be laid before Parliament when it reassembles and lapses six weeks after that unless approved earlier. The Rajya Sabha cannot reject a Money Bill; it can only delay it by 14 days."
+      },
+      "te": {
+        "stem": "అధికరణ 123 ప్రకారం రాష్ట్రపతి ఆర్డినెన్స్ ఎప్పుడు జారీ చేయవచ్చు?",
+        "options": [
+          "పార్లమెంటులో ఏదో ఒక సభ సమావేశంలో లేనప్పుడు, తక్షణ చర్య అవసరమని రాష్ట్రపతి సంతృప్తి చెందినప్పుడు",
+          "పార్లమెంటు సమావేశంలో ఉండి లోక్‌సభ ఆ రోజుకు వాయిదా పడినప్పుడు",
+          "అధికరణ 143 కింద సుప్రీంకోర్టు సలహా ఇచ్చినప్పుడు",
+          "రాజ్యసభ ద్రవ్య బిల్లును తిరస్కరించినప్పుడు"
+        ],
+        "why": "ఉభయసభలు లేదా ఏదో ఒక సభ సమావేశంలో లేనప్పుడే ఆర్డినెన్స్ జారీ చేయవచ్చు. పార్లమెంటు తిరిగి సమావేశమైనప్పుడు దాన్ని సభ ముందు ఉంచాలి; ఆమోదం పొందకపోతే ఆరు వారాల తర్వాత రద్దవుతుంది. రాజ్యసభ ద్రవ్య బిల్లును తిరస్కరించలేదు; 14 రోజులు మాత్రమే ఆపగలదు."
       }
     },
     {
@@ -240,6 +368,22 @@
           "1 and 2 only"
         ],
         "why": "1. Correct: Article 109 says a Money Bill can be introduced only in the Lok Sabha.\n2. Correct: Article 110(3) makes the Speaker's decision final.\n3. Wrong: the Rajya Sabha can only make recommendations within 14 days; the Lok Sabha may accept or reject them. There is no joint sitting on a Money Bill."
+      },
+      "te": {
+        "stem": "ద్రవ్య బిల్లు గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "దాన్ని లోక్‌సభలో మాత్రమే ప్రవేశపెట్టాలి.",
+          "ఒక బిల్లు ద్రవ్య బిల్లా కాదా అనే ప్రశ్నపై లోక్‌సభ స్పీకర్ నిర్ణయమే అంతిమం.",
+          "ద్రవ్య బిల్లుపై ఉభయసభలు విభేదిస్తే రాష్ట్రపతి ఉమ్మడి సమావేశం పిలుస్తారు."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "2, 3 మాత్రమే",
+          "1, 2, 3",
+          "1, 3 మాత్రమే",
+          "1, 2 మాత్రమే"
+        ],
+        "why": "1. సరైనది: అధికరణ 109 ప్రకారం ద్రవ్య బిల్లు లోక్‌సభలోనే ప్రవేశపెట్టాలి.\n2. సరైనది: అధికరణ 110(3) స్పీకర్ నిర్ణయాన్ని అంతిమం చేస్తుంది.\n3. తప్పు: రాజ్యసభ 14 రోజుల్లో సిఫార్సులు మాత్రమే చేయగలదు; లోక్‌సభ వాటిని ఆమోదించవచ్చు లేదా తిరస్కరించవచ్చు. ద్రవ్య బిల్లుపై ఉమ్మడి సమావేశం ఉండదు."
       }
     },
     {
@@ -256,6 +400,16 @@
           "The President of India"
         ],
         "why": "Under Article 118(4) the Speaker presides over a joint sitting called under Article 108. In the Speaker's absence the Deputy Speaker presides, then the Deputy Chairman of the Rajya Sabha."
+      },
+      "te": {
+        "stem": "పార్లమెంటు ఉభయసభల ఉమ్మడి సమావేశానికి అధ్యక్షత వహించేది ఎవరు?",
+        "options": [
+          "భారత ఉపరాష్ట్రపతి",
+          "రాజ్యసభ డిప్యూటీ చైర్మన్",
+          "లోక్‌సభ స్పీకర్",
+          "భారత రాష్ట్రపతి"
+        ],
+        "why": "అధికరణ 108 కింద పిలిచే ఉమ్మడి సమావేశానికి అధికరణ 118(4) ప్రకారం స్పీకర్ అధ్యక్షత వహిస్తారు. స్పీకర్ లేనప్పుడు డిప్యూటీ స్పీకర్, తర్వాత రాజ్యసభ డిప్యూటీ చైర్మన్."
       }
     },
     {
@@ -272,6 +426,16 @@
           "Golaknath v. State of Punjab (1967)"
         ],
         "why": "A 13-judge bench in Kesavananda Bharati held that Parliament can amend any part of the Constitution but cannot destroy its basic structure. Golaknath had said Parliament could not amend Fundamental Rights; Minerva Mills applied the doctrine to parts of the 42nd Amendment; Maneka Gandhi widened Article 21."
+      },
+      "te": {
+        "stem": "'మౌలిక స్వరూపం' సిద్ధాంతాన్ని సుప్రీంకోర్టు ఏ కేసులో ప్రతిపాదించింది?",
+        "options": [
+          "కేశవానంద భారతి వర్సెస్ కేరళ రాష్ట్రం (1973)",
+          "మినర్వా మిల్స్ వర్సెస్ భారత ప్రభుత్వం (1980)",
+          "మేనకా గాంధీ వర్సెస్ భారత ప్రభుత్వం (1978)",
+          "గోలక్‌నాథ్ వర్సెస్ పంజాబ్ రాష్ట్రం (1967)"
+        ],
+        "why": "కేశవానంద భారతి కేసులో 13 మంది న్యాయమూర్తుల ధర్మాసనం పార్లమెంటు రాజ్యాంగంలో ఏ భాగాన్నైనా సవరించవచ్చు కానీ మౌలిక స్వరూపాన్ని నాశనం చేయలేదని చెప్పింది. గోలక్‌నాథ్ ప్రాథమిక హక్కులను సవరించలేరని చెప్పింది; మినర్వా మిల్స్ 42వ సవరణలోని భాగాలకు సిద్ధాంతాన్ని వర్తింపజేసింది; మేనకా గాంధీ అధికరణ 21ని విస్తరించింది."
       }
     },
     {
@@ -288,6 +452,16 @@
           "Article 143"
         ],
         "why": "Article 143 lets the President seek the Court's opinion. Article 131 is original jurisdiction in disputes between the Centre and States; Article 136 is special leave to appeal; Article 137 is the Court's power to review its own judgments."
+      },
+      "te": {
+        "stem": "రాష్ట్రపతి న్యాయపరమైన ప్రశ్నను సుప్రీంకోర్టుకు నివేదించే సలహా అధికార పరిధి ఏ అధికరణలో ఉంది?",
+        "options": [
+          "అధికరణ 136",
+          "అధికరణ 131",
+          "అధికరణ 137",
+          "అధికరణ 143"
+        ],
+        "why": "అధికరణ 143 రాష్ట్రపతి కోర్టు అభిప్రాయం కోరేందుకు వీలిస్తుంది. 131 కేంద్ర-రాష్ట్ర వివాదాల్లో ప్రాథమిక అధికార పరిధి; 136 ప్రత్యేక అనుమతి అప్పీలు; 137 కోర్టు తన తీర్పులను సమీక్షించే అధికారం."
       }
     },
     {
@@ -304,6 +478,16 @@
           "The President by order"
         ],
         "why": "Article 248 and Entry 97 of the Union List give residuary powers to Parliament. This follows the Government of India Act, 1935 pattern and differs from the USA, where residuary powers lie with the states."
+      },
+      "te": {
+        "stem": "మూడు జాబితాల్లో దేనిలోనూ లేని అంశాలపై అవశిష్ట శాసనాధికారాలు ఎవరికి ఉంటాయి?",
+        "options": [
+          "పార్లమెంటు, రాష్ట్ర శాసనసభలు రెండింటికీ ఉమ్మడిగా",
+          "పార్లమెంటు",
+          "రాష్ట్ర శాసనసభలు",
+          "ఉత్తర్వు ద్వారా రాష్ట్రపతికి"
+        ],
+        "why": "అధికరణ 248, కేంద్ర జాబితాలోని 97వ అంశం అవశిష్ట అధికారాలను పార్లమెంటుకు ఇస్తాయి. ఇది భారత ప్రభుత్వ చట్టం, 1935 విధానం; అమెరికాలో ఈ అధికారాలు రాష్ట్రాలకు ఉంటాయి."
       }
     },
     {
@@ -326,6 +510,22 @@
           "1 and 2 only"
         ],
         "why": "1. Correct: Article 279A was added by the 101st Amendment (2016).\n2. Correct: the Union Finance Minister chairs it, and each State's finance minister or another nominated minister is a member.\n3. Wrong: decisions need three-fourths of the weighted votes present and voting; the Centre's vote counts for one-third and the States' together for two-thirds, so neither side can carry a decision alone."
+      },
+      "te": {
+        "stem": "వస్తు, సేవల పన్ను (జీఎస్టీ) మండలి గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "దీన్ని 101వ రాజ్యాంగ సవరణ ఏర్పాటు చేసింది.",
+          "దీనికి కేంద్ర ఆర్థిక మంత్రి అధ్యక్షత వహిస్తారు.",
+          "కేంద్ర ప్రభుత్వ ఓటు ఒక్కటే నిర్ణయాన్ని ఆమోదింపజేయగలదు."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "2, 3 మాత్రమే",
+          "1, 2, 3",
+          "1 మాత్రమే",
+          "1, 2 మాత్రమే"
+        ],
+        "why": "1. సరైనది: అధికరణ 279Aని 101వ సవరణ (2016) చేర్చింది.\n2. సరైనది: కేంద్ర ఆర్థిక మంత్రి అధ్యక్షులు; ప్రతి రాష్ట్ర ఆర్థిక మంత్రి లేదా నామినేట్ చేసిన మంత్రి సభ్యులు.\n3. తప్పు: నిర్ణయాలకు హాజరై ఓటు వేసిన వారి వెయిటెడ్ ఓట్లలో మూడింట మూడు వంతులు కావాలి; కేంద్రం ఓటు మూడింట ఒక వంతు, రాష్ట్రాలవి కలిపి మూడింట రెండు వంతులు; ఏ పక్షమూ ఒంటరిగా నిర్ణయం ఆమోదింపజేయలేదు."
       }
     },
     {
@@ -342,6 +542,16 @@
           "The State Legislative Assembly by election"
         ],
         "why": "Article 155. The Governor holds office during the pleasure of the President (Article 156), usually for five years."
+      },
+      "te": {
+        "stem": "రాజ్యాంగం ప్రకారం రాష్ట్ర గవర్నర్‌ను నియమించేది:",
+        "options": [
+          "రాష్ట్రపతి, తన సంతకం, ముద్రతో కూడిన వారంట్ ద్వారా",
+          "రాష్ట్ర ముఖ్యమంత్రి",
+          "హైకోర్టు ప్రధాన న్యాయమూర్తి",
+          "రాష్ట్ర శాసనసభ ఎన్నిక ద్వారా"
+        ],
+        "why": "అధికరణ 155. గవర్నర్ రాష్ట్రపతి ఇష్టం ఉన్నంతవరకు పదవిలో ఉంటారు (అధికరణ 156); సాధారణంగా ఐదేళ్లు."
       }
     },
     {
@@ -358,6 +568,16 @@
           "Part IXA and the Eleventh Schedule"
         ],
         "why": "The 73rd Amendment added Part IX (Panchayats) and the Eleventh Schedule with 29 subjects. The 74th Amendment added Part IXA (Municipalities) and the Twelfth Schedule with 18 subjects. Both came into force in 1993."
+      },
+      "te": {
+        "stem": "73వ రాజ్యాంగ సవరణ చట్టం, 1992 రాజ్యాంగంలో ఏ భాగాన్ని, షెడ్యూల్‌ను చేర్చింది?",
+        "options": [
+          "భాగం IX, పన్నెండవ షెడ్యూల్",
+          "భాగం IX, పదకొండవ షెడ్యూల్",
+          "భాగం IXA, పన్నెండవ షెడ్యూల్",
+          "భాగం IXA, పదకొండవ షెడ్యూల్"
+        ],
+        "why": "73వ సవరణ భాగం IX (పంచాయతీలు), 29 అంశాలతో పదకొండవ షెడ్యూల్ చేర్చింది. 74వ సవరణ భాగం IXA (మున్సిపాలిటీలు), 18 అంశాలతో పన్నెండవ షెడ్యూల్ చేర్చింది. రెండూ 1993లో అమలులోకి వచ్చాయి."
       }
     },
     {
@@ -374,6 +594,16 @@
           "One-half of all seats"
         ],
         "why": "The Constitution requires at least one-third of seats, counting the one-third of SC and ST seats that go to women, and one-third of chairpersons' posts. Many States, including Telangana and Andhra Pradesh, have raised women's reservation in panchayats to 50% by their own laws."
+      },
+      "te": {
+        "stem": "అధికరణ 243D ప్రకారం పంచాయతీల్లో మహిళలకు కనీసం ఎంత వాటా స్థానాలు రిజర్వ్ చేయాలి?",
+        "options": [
+          "నాలుగింట ఒక వంతు, ఎస్సీ, ఎస్టీ స్థానాలు మినహా",
+          "ఎస్సీ, ఎస్టీలకు రిజర్వ్ కాని స్థానాల్లో మాత్రమే మూడింట ఒక వంతు",
+          "మూడింట ఒక వంతు, ఎస్సీ, ఎస్టీ మహిళల స్థానాలతో కలిపి",
+          "మొత్తం స్థానాల్లో సగం"
+        ],
+        "why": "మహిళలకు వెళ్లే ఎస్సీ, ఎస్టీ స్థానాల్లోని మూడింట ఒక వంతుతో కలిపి కనీసం మూడింట ఒక వంతు స్థానాలు, అధ్యక్ష పదవుల్లో మూడింట ఒక వంతు రాజ్యాంగం కోరుతుంది. తెలంగాణ, ఆంధ్రప్రదేశ్ సహా పలు రాష్ట్రాలు తమ చట్టాలతో దీన్ని 50%కు పెంచాయి."
       }
     },
     {
@@ -390,6 +620,16 @@
           "Finance Commission"
         ],
         "why": "NITI Aayog was set up by a Union Cabinet resolution on 1 January 2015, replacing the Planning Commission, which was also non-constitutional. The Election Commission (Article 324), Finance Commission (Article 280) and CAG (Article 148) are created by the Constitution."
+      },
+      "te": {
+        "stem": "కిందివాటిలో రాజ్యాంగబద్ధ సంస్థ కానిది ఏది?",
+        "options": [
+          "కాగ్ (కంప్ట్రోలర్ అండ్ ఆడిటర్ జనరల్)",
+          "భారత ఎన్నికల సంఘం",
+          "నీతి ఆయోగ్",
+          "ఆర్థిక సంఘం"
+        ],
+        "why": "నీతి ఆయోగ్‌ను 2015 జనవరి 1న కేంద్ర మంత్రివర్గ తీర్మానంతో ప్రణాళికా సంఘం స్థానంలో ఏర్పాటు చేశారు; ప్రణాళికా సంఘం కూడా రాజ్యాంగేతర సంస్థే. ఎన్నికల సంఘం (అధికరణ 324), ఆర్థిక సంఘం (280), కాగ్ (148) రాజ్యాంగం ఏర్పాటు చేసినవి."
       }
     },
     {
@@ -406,6 +646,16 @@
           "Three years, on the advice of the RBI"
         ],
         "why": "Article 280 requires a Finance Commission every five years or earlier. It recommends how the net proceeds of shareable taxes are split between the Centre and the States, and how they are shared among the States."
+      },
+      "te": {
+        "stem": "అధికరణ 280 ప్రకారం ఆర్థిక సంఘాన్ని ఎంత కాలానికి ఒకసారి ఏర్పాటు చేస్తారు?",
+        "options": [
+          "ఐదేళ్లకు ఒకసారి, లేదా రాష్ట్రపతి అవసరమని భావిస్తే అంతకంటే ముందు",
+          "ప్రతి ఏటా, కేంద్ర బడ్జెట్‌కు ముందు",
+          "పదేళ్లకు ఒకసారి, ప్రతి జనగణన తర్వాత",
+          "మూడేళ్లకు ఒకసారి, ఆర్బీఐ సలహాతో"
+        ],
+        "why": "అధికరణ 280 ప్రకారం ఐదేళ్లకు లేదా ముందుగా ఆర్థిక సంఘం ఏర్పడాలి. పంచుకోదగిన పన్నుల నికర ఆదాయాన్ని కేంద్రం, రాష్ట్రాల మధ్య, రాష్ట్రాల మధ్య ఎలా పంచాలో అది సిఫార్సు చేస్తుంది."
       }
     },
     {
@@ -422,6 +672,16 @@
           "An amendment changing the manner of election of the President"
         ],
         "why": "Article 368(2) lists matters such as the election of the President (Articles 54 and 55), the extent of Union and State executive power, the Supreme Court and High Courts, the Seventh Schedule, representation of States in Parliament and Article 368 itself. Creating a State is done by an ordinary law under Articles 2 to 4, which is not treated as an amendment under Article 368."
+      },
+      "te": {
+        "stem": "పార్లమెంటులో ప్రత్యేక మెజారిటీతో పాటు కనీసం సగం రాష్ట్రాల శాసనసభల ఆమోదం కావాల్సిన సవరణ ఏది?",
+        "options": [
+          "కొత్త రాష్ట్రాన్ని ఏర్పాటు చేసే సవరణ",
+          "ప్రాథమిక హక్కును మార్చే సవరణ",
+          "పౌరసత్వ అర్హతలను మార్చే సవరణ",
+          "రాష్ట్రపతి ఎన్నిక విధానాన్ని మార్చే సవరణ"
+        ],
+        "why": "అధికరణ 368(2) రాష్ట్రపతి ఎన్నిక (54, 55), కేంద్ర-రాష్ట్ర కార్యనిర్వాహక అధికార పరిధి, సుప్రీంకోర్టు, హైకోర్టులు, ఏడవ షెడ్యూల్, పార్లమెంటులో రాష్ట్రాల ప్రాతినిధ్యం, 368 అధికరణ వంటి అంశాలను పేర్కొంటుంది. కొత్త రాష్ట్ర ఏర్పాటు అధికరణలు 2 నుంచి 4 కింద సాధారణ చట్టంతో జరుగుతుంది; అది 368 కింద సవరణగా పరిగణించబడదు."
       }
     },
     {
@@ -438,6 +698,16 @@
           "War or financial instability"
         ],
         "why": "The 44th Amendment (1978) replaced 'internal disturbance' with 'armed rebellion' and required the Cabinet's written advice. Failure of constitutional machinery in a State is President's Rule under Article 356; a financial emergency falls under Article 360."
+      },
+      "te": {
+        "stem": "44వ సవరణ తర్వాత అధికరణ 352 కింద జాతీయ అత్యవసర పరిస్థితిని ఏ కారణాలపై ప్రకటించవచ్చు?",
+        "options": [
+          "సాయుధ తిరుగుబాటు లేదా రాష్ట్రంలో రాజ్యాంగ యంత్రాంగం వైఫల్యం",
+          "యుద్ధం, బాహ్య దురాక్రమణ లేదా సాయుధ తిరుగుబాటు",
+          "యుద్ధం, బాహ్య దురాక్రమణ లేదా అంతర్గత అలజడి",
+          "యుద్ధం లేదా ఆర్థిక అస్థిరత"
+        ],
+        "why": "44వ సవరణ (1978) 'అంతర్గత అలజడి' స్థానంలో 'సాయుధ తిరుగుబాటు' చేర్చి, మంత్రివర్గ లిఖితపూర్వక సలహా తప్పనిసరి చేసింది. రాష్ట్రంలో రాజ్యాంగ యంత్రాంగ వైఫల్యం అధికరణ 356 (రాష్ట్రపతి పాలన); ఆర్థిక అత్యవసర పరిస్థితి అధికరణ 360."
       }
     },
     {
@@ -454,6 +724,16 @@
           "It is in the Ninth Schedule, added by the First Amendment in 1951"
         ],
         "why": "The Tenth Schedule came with the 52nd Amendment (1985). The Speaker or Chairman decides disqualification, and their decision is open to judicial review (Kihoto Hollohan, 1992). A party may condone a vote against its whip within 15 days, not six months. The Ninth Schedule shields certain land laws."
+      },
+      "te": {
+        "stem": "ఫిరాయింపుల నిరోధక చట్టం గురించి కింది వాటిలో సరైన ప్రకటన ఏది?",
+        "options": [
+          "ఫిరాయింపు అనర్హత ప్రశ్నలను ఎన్నికల సంఘం నిర్ణయిస్తుంది",
+          "ఇది 1985లో 52వ సవరణ చేర్చిన పదవ షెడ్యూల్‌లో ఉంది",
+          "పార్టీ విప్‌కు వ్యతిరేకంగా ఓటు వేసిన సభ్యుడిని పార్టీ ఆరు నెలల్లో క్షమిస్తే రక్షణ ఉంటుంది",
+          "ఇది 1951లో మొదటి సవరణ చేర్చిన తొమ్మిదవ షెడ్యూల్‌లో ఉంది"
+        ],
+        "why": "పదవ షెడ్యూల్ 52వ సవరణ (1985)తో వచ్చింది. అనర్హతను స్పీకర్ లేదా చైర్మన్ నిర్ణయిస్తారు; ఆ నిర్ణయం న్యాయ సమీక్షకు లోబడి ఉంటుంది (కిహోటో హోలోహాన్, 1992). విప్‌కు వ్యతిరేక ఓటును పార్టీ 15 రోజుల్లో క్షమించవచ్చు, ఆరు నెలల్లో కాదు. తొమ్మిదవ షెడ్యూల్ కొన్ని భూచట్టాలకు రక్షణ ఇస్తుంది."
       }
     }
   ],

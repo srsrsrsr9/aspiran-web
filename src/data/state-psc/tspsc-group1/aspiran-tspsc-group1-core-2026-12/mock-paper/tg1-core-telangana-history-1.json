@@ -4,8 +4,13 @@
   "exam": "tspsc-group1",
   "tone": "NEUTRAL",
   "title": {
-    "en": "Telangana history and the statehood movement: set 1"
+    "en": "Telangana history and the statehood movement: set 1",
+    "te": "తెలంగాణ చరిత్ర, రాష్ట్ర సాధన ఉద్యమం: సెట్ 1"
   },
+  "languages": [
+    "en",
+    "te"
+  ],
   "paper": "tspsc-group1-pre",
   "section": "History and cultural heritage; the Telangana movement (also the core of Mains Paper VI)",
   "minutes": 25,
@@ -15,7 +20,8 @@
     "blank": 0
   },
   "note": {
-    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification.",
+    "te": "ఇది Aspiran అభ్యాస సెట్. ఇది TGPSC అధికారిక ప్రశ్నపత్రం కాదు. TGPSC పథకంలో నెగటివ్ మార్కులు లేవని పేర్కొంది; తాజా నోటిఫికేషన్ చూడండి."
   },
   "free": true,
   "timer": {
@@ -46,6 +52,16 @@
           "Vemulavada"
         ],
         "why": "The Kakatiyas ruled from Orugallu, now Warangal, from the 12th to the early 14th century. Golconda was later the seat of the Qutb Shahis; Vemulavada was a centre of the Vemulavada Chalukyas."
+      },
+      "te": {
+        "stem": "కాకతీయ రాజ్య రాజధాని ఏది?",
+        "options": [
+          "కొండపల్లి",
+          "ఓరుగల్లు (వరంగల్)",
+          "గోల్కొండ",
+          "వేములవాడ"
+        ],
+        "why": "12వ శతాబ్దం నుంచి 14వ శతాబ్దం ప్రారంభం వరకు కాకతీయులు ఓరుగల్లు (నేటి వరంగల్) నుంచి పాలించారు. గోల్కొండ తర్వాత కుతుబ్‌షాహీల కేంద్రం; వేములవాడ వేములవాడ చాళుక్యుల కేంద్రం."
       }
     },
     {
@@ -62,6 +78,16 @@
           "Rudrama Devi"
         ],
         "why": "The temple was built in 1213 CE by Recharla Rudra under the Kakatiya king Ganapati Deva. It is named after its chief sculptor, Ramappa, and is known for its floating bricks and sculpted brackets."
+      },
+      "te": {
+        "stem": "2021 నుంచి యునెస్కో ప్రపంచ వారసత్వ ప్రదేశమైన పాలంపేటలోని రామప్ప (రుద్రేశ్వర) ఆలయాన్ని నిర్మించింది:",
+        "options": [
+          "ప్రతాపరుద్రుడు",
+          "శ్రీకృష్ణదేవరాయలు",
+          "గణపతిదేవుని సేనాని రేచర్ల రుద్రుడు",
+          "రుద్రమదేవి"
+        ],
+        "why": "కాకతీయ రాజు గణపతిదేవుని కాలంలో 1213లో రేచర్ల రుద్రుడు ఈ ఆలయాన్ని నిర్మించాడు. ప్రధాన శిల్పి రామప్ప పేరు దీనికి వచ్చింది. నీటిలో తేలే ఇటుకలు, శిల్పాలతో కూడిన బ్రాకెట్లకు ఇది ప్రసిద్ధి."
       }
     },
     {
@@ -78,6 +104,16 @@
           "Rudrama Devi"
         ],
         "why": "Rudrama Devi, daughter of Ganapati Deva, ruled from about 1262 to 1289. The Venetian traveller Marco Polo, who visited the Motupalli port, wrote about her rule. Rani Durgavati ruled Gondwana in central India in the 16th century."
+      },
+      "te": {
+        "stem": "13వ శతాబ్దంలో స్వయంగా రాజ్యాన్ని పాలించిన కాకతీయ మహిళా పాలకురాలు ఎవరు?",
+        "options": [
+          "మల్లమ్మ",
+          "రాణి దుర్గావతి",
+          "నాయకురాలు నాగమ్మ",
+          "రుద్రమదేవి"
+        ],
+        "why": "గణపతిదేవుని కుమార్తె రుద్రమదేవి సుమారు 1262 నుంచి 1289 వరకు పాలించింది. మోటుపల్లి రేవును సందర్శించిన వెనిస్ యాత్రికుడు మార్కో పోలో ఆమె పాలన గురించి రాశాడు. రాణి దుర్గావతి 16వ శతాబ్దంలో గోండ్వానాను పాలించింది."
       }
     },
     {
@@ -94,6 +130,16 @@
           "Beta I"
         ],
         "why": "Rudra Deva (Rudra I) built the Thousand Pillar Temple around 1163, dedicated to Shiva, Vishnu and Surya. Prataparudra was the last Kakatiya king, defeated by the Delhi Sultanate's forces in 1323."
+      },
+      "te": {
+        "stem": "హనుమకొండలోని వేయి స్తంభాల గుడిని ఎవరి కాలంలో నిర్మించారు?",
+        "options": [
+          "రుద్రదేవుడు",
+          "గణపతిదేవుడు",
+          "ప్రతాపరుద్రుడు",
+          "మొదటి బేతరాజు"
+        ],
+        "why": "రుద్రదేవుడు (మొదటి రుద్రుడు) సుమారు 1163లో శివుడు, విష్ణువు, సూర్యునికి అంకితంగా వేయి స్తంభాల గుడిని నిర్మించాడు. ప్రతాపరుద్రుడు చివరి కాకతీయ రాజు; 1323లో ఢిల్లీ సుల్తానుల సేనల చేతిలో ఓడిపోయాడు."
       }
     },
     {
@@ -110,6 +156,16 @@
           "Quli Qutb-ul-Mulk"
         ],
         "why": "Muhammad Quli Qutb Shah, the fifth Qutb Shahi Sultan, founded Hyderabad on the Musi and built the Charminar in 1591. He was also a Dakhni and Telugu poet. Quli Qutb-ul-Mulk founded the dynasty at Golconda in 1518."
+      },
+      "te": {
+        "stem": "1591లో హైదరాబాద్ నగరాన్ని స్థాపించింది:",
+        "options": [
+          "మహమ్మద్ కులీ కుతుబ్‌షా",
+          "ఇబ్రహీం కుతుబ్‌షా",
+          "అబ్దుల్లా కుతుబ్‌షా",
+          "కులీ కుతుబ్-ఉల్-ముల్క్"
+        ],
+        "why": "ఐదవ కుతుబ్‌షాహీ సుల్తాన్ మహమ్మద్ కులీ కుతుబ్‌షా మూసీ తీరాన హైదరాబాద్‌ను స్థాపించి 1591లో చార్మినార్ కట్టించాడు. ఆయన దక్కనీ, తెలుగు కవి కూడా. కులీ కుతుబ్-ఉల్-ముల్క్ 1518లో గోల్కొండలో వంశాన్ని స్థాపించాడు."
       }
     },
     {
@@ -126,6 +182,16 @@
           "Mir Osman Ali Khan"
         ],
         "why": "Hussain Sagar was built in 1562, in Ibrahim Qutb Shah's time, and is named after Hussain Shah Wali, who oversaw the work. It was built on a tributary of the Musi to supply water to the city."
+      },
+      "te": {
+        "stem": "హైదరాబాద్‌లోని హుస్సేన్ సాగర్‌ను ఎవరి పాలనాకాలంలో నిర్మించారు?",
+        "options": [
+          "మహమ్మద్ కులీ కుతుబ్‌షా",
+          "ఇబ్రహీం కుతుబ్‌షా",
+          "నిజాం-ఉల్-ముల్క్ మొదటి అసఫ్ జా",
+          "మీర్ ఉస్మాన్ అలీ ఖాన్"
+        ],
+        "why": "హుస్సేన్ సాగర్‌ను 1562లో ఇబ్రహీం కుతుబ్‌షా కాలంలో నిర్మించారు. పనిని పర్యవేక్షించిన హుస్సేన్ షా వలీ పేరు దీనికి వచ్చింది. నగరానికి నీటి కోసం మూసీ ఉపనదిపై కట్టారు."
       }
     },
     {
@@ -142,6 +208,16 @@
           "Mir Qamaruddin Khan, Nizam-ul-Mulk"
         ],
         "why": "Mir Qamaruddin Khan, a Mughal governor of the Deccan, became independent in effect after the battle of Shakar Kheda (1724) and took the title Asaf Jah. Mir Osman Ali Khan was the seventh and last Nizam. Salar Jung I was a Prime Minister who modernised the administration in the 19th century."
+      },
+      "te": {
+        "stem": "1724లో హైదరాబాద్ అసఫ్‌జాహీ వంశాన్ని స్థాపించింది:",
+        "options": [
+          "మీర్ ఉస్మాన్ అలీ ఖాన్",
+          "నాసిర్ జంగ్",
+          "మొదటి సాలార్ జంగ్",
+          "మీర్ కమరుద్దీన్ ఖాన్, నిజాం-ఉల్-ముల్క్"
+        ],
+        "why": "దక్కన్ మొఘల్ సుబేదార్ మీర్ కమరుద్దీన్ ఖాన్ షకర్ ఖేడా యుద్ధం (1724) తర్వాత స్వతంత్రుడై అసఫ్ జా బిరుదు పొందాడు. మీర్ ఉస్మాన్ అలీ ఖాన్ ఏడవ, చివరి నిజాం. మొదటి సాలార్ జంగ్ 19వ శతాబ్దంలో పాలనను ఆధునికీకరించిన ప్రధానమంత్రి."
       }
     },
     {
@@ -158,6 +234,16 @@
           "1926"
         ],
         "why": "Mir Osman Ali Khan founded Osmania University in 1918. It was among the first Indian universities to teach in an Indian language, Urdu. Andhra University at Waltair was founded in 1926."
+      },
+      "te": {
+        "stem": "హైదరాబాద్‌లో ఉస్మానియా విశ్వవిద్యాలయం ఏ సంవత్సరంలో ఏర్పాటైంది?",
+        "options": [
+          "1948",
+          "1857",
+          "1918",
+          "1926"
+        ],
+        "why": "మీర్ ఉస్మాన్ అలీ ఖాన్ 1918లో ఉస్మానియా విశ్వవిద్యాలయాన్ని స్థాపించాడు. భారతీయ భాష (ఉర్దూ)లో బోధించిన తొలి భారతీయ విశ్వవిద్యాలయాల్లో ఇది ఒకటి. వాల్తేరులో ఆంధ్ర విశ్వవిద్యాలయం 1926లో ఏర్పడింది."
       }
     },
     {
@@ -174,6 +260,16 @@
           "K. L. Rao"
         ],
         "why": "The Nizam's government invited M. Visvesvaraya, who proposed reservoirs upstream on the Musi and its tributary the Esi. Osman Sagar (Gandipet) and Himayat Sagar were completed in the 1920s. Arthur Cotton built the Godavari anicut at Dowleswaram."
+      },
+      "te": {
+        "stem": "1908 మూసీ మహా వరదల తర్వాత హైదరాబాద్ వరద నియంత్రణపై సలహా ఇచ్చి, ఉస్మాన్ సాగర్, హిమాయత్ సాగర్ నిర్మాణానికి దారితీసిన ఇంజనీర్ ఎవరు?",
+        "options": [
+          "ఎ. సి. మిత్ర",
+          "ఆర్థర్ కాటన్",
+          "ఎం. విశ్వేశ్వరయ్య",
+          "కె. ఎల్. రావు"
+        ],
+        "why": "నిజాం ప్రభుత్వం ఆహ్వానం మేరకు విశ్వేశ్వరయ్య మూసీ, దాని ఉపనది ఈసీపై ఎగువన జలాశయాలను ప్రతిపాదించారు. ఉస్మాన్ సాగర్ (గండిపేట), హిమాయత్ సాగర్ 1920లలో పూర్తయ్యాయి. ఆర్థర్ కాటన్ ధవళేశ్వరం వద్ద గోదావరి ఆనకట్ట కట్టించాడు."
       }
     },
     {
@@ -190,6 +286,16 @@
           "Ramji Gond"
         ],
         "why": "Turrebaz Khan, a Rohilla jamedar, led about 500 men against the Residency, backed by Maulvi Allauddin. The attack failed; he was later caught and shot. Ramji Gond led a Gond and Rohilla revolt around Nirmal in 1857-60."
+      },
+      "te": {
+        "stem": "1857 జూలై 17న హైదరాబాద్‌లోని బ్రిటిష్ రెసిడెన్సీపై దాడికి నాయకత్వం వహించింది ఎవరు?",
+        "options": [
+          "షోయబుల్లా ఖాన్",
+          "తుర్రేబాజ్ ఖాన్",
+          "కొమురం భీమ్",
+          "రాంజీ గోండు"
+        ],
+        "why": "రోహిల్లా జమేదార్ తుర్రేబాజ్ ఖాన్ మౌల్వీ అల్లాఉద్దీన్ మద్దతుతో సుమారు 500 మందితో రెసిడెన్సీపై దాడి చేశాడు. దాడి విఫలమైంది; తర్వాత అతన్ని పట్టుకుని కాల్చి చంపారు. రాంజీ గోండు 1857-60లో నిర్మల్ ప్రాంతంలో తిరుగుబాటు నడిపాడు."
       }
     },
     {
@@ -206,6 +312,16 @@
           "Land to the tiller"
         ],
         "why": "Komaram Bheem led the Gonds of the Asifabad region against forest officials and landlords, claiming 'Jal, Jangal, Zameen' (water, forest, land). He was killed in 1940 at Jodeghat."
+      },
+      "te": {
+        "stem": "జోడేఘాట్ ప్రాంతంలో నిజాం ప్రభుత్వంపై పోరాడిన కొమురం భీమ్‌తో ముడిపడిన నినాదం:",
+        "options": [
+          "జల్, జంగల్, జమీన్",
+          "చేయండి లేదా చావండి",
+          "జై జవాన్, జై కిసాన్",
+          "దున్నేవాడికే భూమి"
+        ],
+        "why": "కొమురం భీమ్ ఆసిఫాబాద్ ప్రాంత గోండులను అటవీ అధికారులు, భూస్వాములకు వ్యతిరేకంగా నడిపి 'జల్, జంగల్, జమీన్' (నీరు, అడవి, భూమి) హక్కు కోరాడు. 1940లో జోడేఘాట్ వద్ద ఆయన మరణించాడు."
       }
     },
     {
@@ -222,6 +338,16 @@
           "Andhra Mahasabha (Andhra Jana Sangham)"
         ],
         "why": "The Andhra Jana Sangham (1921) grew into the Andhra Mahasabha (first conference at Jogipet, 1930). It ran libraries and schools and campaigned against vetti (forced labour). Telangana Praja Samithi came much later, in 1969."
+      },
+      "te": {
+        "stem": "1920, 1930లలో నిజాం రాష్ట్రంలో ఏర్పడి తెలుగు భాష, గ్రంథాలయాలు, తర్వాత రాజకీయ హక్కుల కోసం పనిచేసిన సంస్థ ఏది?",
+        "options": [
+          "మజ్లిస్-ఎ-ఇత్తెహాదుల్ ముస్లిమీన్",
+          "తెలంగాణ ప్రజా సమితి",
+          "హైదరాబాద్ హేతువాద సంఘం",
+          "ఆంధ్ర మహాసభ (ఆంధ్ర జన సంఘం)"
+        ],
+        "why": "ఆంధ్ర జన సంఘం (1921) ఆంధ్ర మహాసభగా ఎదిగింది (తొలి సభ జోగిపేట, 1930). అది గ్రంథాలయాలు, పాఠశాలలు నడిపి వెట్టిచాకిరీకి వ్యతిరేకంగా ఉద్యమించింది. తెలంగాణ ప్రజా సమితి చాలా తర్వాత, 1969లో ఏర్పడింది."
       }
     },
     {
@@ -238,6 +364,16 @@
           "Ravi Narayan Reddy"
         ],
         "why": "Doddi Komaraiah was shot by the men of the landlord Visnur Ramachandra Reddy at Kadavendi in Jangaon on 4 July 1946. Chakali Ilamma's resistance to the same landlord over her land is another famous episode of the movement."
+      },
+      "te": {
+        "stem": "1946 జూలైలో కడవెండిలో ఎవరి హత్య తెలంగాణ సాయుధ పోరాటానికి నాంది అని తరచు భావిస్తారు?",
+        "options": [
+          "చాకలి ఐలమ్మ",
+          "దొడ్డి కొమురయ్య",
+          "బందగీ",
+          "రావి నారాయణరెడ్డి"
+        ],
+        "why": "1946 జూలై 4న జనగామ జిల్లా కడవెండిలో భూస్వామి విసునూరు రామచంద్రారెడ్డి మనుషులు దొడ్డి కొమురయ్యను కాల్చి చంపారు. అదే భూస్వామిపై భూమి కోసం చాకలి ఐలమ్మ చేసిన ప్రతిఘటన ఉద్యమంలో మరో ప్రసిద్ధ ఘట్టం."
       }
     },
     {
@@ -254,6 +390,16 @@
           "1 November 1956"
         ],
         "why": "Operation Polo began on 13 September 1948; the Nizam's forces surrendered on 17 September. The Razakars, a militia led by Qasim Razvi, were disbanded."
+      },
+      "te": {
+        "stem": "ఆపరేషన్ పోలో ముగిసిన తర్వాత హైదరాబాద్ రాష్ట్రం భారత యూనియన్‌లో విలీనమైన తేదీ:",
+        "options": [
+          "17 సెప్టెంబర్ 1948",
+          "15 ఆగస్టు 1947",
+          "26 జనవరి 1950",
+          "1 నవంబర్ 1956"
+        ],
+        "why": "ఆపరేషన్ పోలో 1948 సెప్టెంబర్ 13న మొదలైంది; సెప్టెంబర్ 17న నిజాం సేనలు లొంగిపోయాయి. ఖాసిం రజ్వీ నాయకత్వంలోని రజాకార్ దళాన్ని రద్దు చేశారు."
       }
     },
     {
@@ -270,6 +416,16 @@
           "Burgula Ramakrishna Rao"
         ],
         "why": "After the 1952 elections Burgula Ramakrishna Rao formed the first popular government. M. K. Vellodi had headed the civil administration before that. Neelam Sanjiva Reddy was the first Chief Minister of Andhra Pradesh (1956)."
+      },
+      "te": {
+        "stem": "1952లో హైదరాబాద్ రాష్ట్ర తొలి ఎన్నికైన ముఖ్యమంత్రి ఎవరు?",
+        "options": [
+          "మర్రి చెన్నారెడ్డి",
+          "ఎం. కె. వెల్లోడి",
+          "నీలం సంజీవరెడ్డి",
+          "బూర్గుల రామకృష్ణారావు"
+        ],
+        "why": "1952 ఎన్నికల తర్వాత బూర్గుల రామకృష్ణారావు తొలి ప్రజా ప్రభుత్వాన్ని ఏర్పాటు చేశారు. అంతకుముందు ఎం. కె. వెల్లోడి పౌర పాలనకు నాయకత్వం వహించారు. నీలం సంజీవరెడ్డి ఆంధ్రప్రదేశ్ తొలి ముఖ్యమంత్రి (1956)."
       }
     },
     {
@@ -286,6 +442,16 @@
           "Chilkur"
         ],
         "why": "At Pochampally, in today's Yadadri Bhuvanagiri district, landowner V. Ramachandra Reddy offered 100 acres. The village is now also known as Bhoodan Pochampally and is famous for its ikat weaving."
+      },
+      "te": {
+        "stem": "1951 ఏప్రిల్ 18న వినోబా భావేకు భూదాన ఉద్యమంలో తొలి భూదానం ఎక్కడ లభించింది?",
+        "options": [
+          "భువనగిరి",
+          "కడవెండి",
+          "పోచంపల్లి",
+          "చిలుకూరు"
+        ],
+        "why": "నేటి యాదాద్రి భువనగిరి జిల్లాలోని పోచంపల్లిలో భూస్వామి వి. రామచంద్రారెడ్డి 100 ఎకరాలు దానం చేశారు. ఈ గ్రామాన్ని భూదాన్ పోచంపల్లి అని కూడా అంటారు; ఇక్కత్ నేతకు ప్రసిద్ధి."
       }
     },
     {
@@ -308,6 +474,22 @@
           "1, 2 and 3"
         ],
         "why": "1. Correct: it was chaired by Fazl Ali, with K. M. Panikkar and H. N. Kunzru as members.\n2. Correct: it suggested that Telangana remain a separate state (as Hyderabad State) for the time being, with a merger possible after the 1961 elections if its assembly agreed by a two-thirds majority.\n3. Wrong: Andhra State had been formed earlier, on 1 October 1953, after Potti Sriramulu's death, not on the Commission's advice."
+      },
+      "te": {
+        "stem": "రాష్ట్రాల పునర్వ్యవస్థీకరణ కమిషన్ (1953-55) గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "దీనికి ఫజల్ అలీ అధ్యక్షత వహించారు.",
+          "తెలంగాణ ప్రాంతం కొన్నేళ్లపాటు ప్రత్యేక రాష్ట్రంగా ఉండాలని అది సిఫార్సు చేసింది.",
+          "దాని సిఫార్సు మేరకు 1953లో ఆంధ్ర రాష్ట్రం ఏర్పడింది."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 2 మాత్రమే",
+          "1 మాత్రమే",
+          "2, 3 మాత్రమే",
+          "1, 2, 3"
+        ],
+        "why": "1. సరైనది: ఫజల్ అలీ అధ్యక్షుడు; కె. ఎం. పణిక్కర్, హెచ్. ఎన్. కుంజ్రు సభ్యులు.\n2. సరైనది: తెలంగాణ ప్రస్తుతానికి (హైదరాబాద్ రాష్ట్రంగా) విడిగా ఉండాలని, 1961 ఎన్నికల తర్వాత శాసనసభ మూడింట రెండు వంతుల మెజారిటీతో అంగీకరిస్తే విలీనం కావచ్చని సూచించింది.\n3. తప్పు: పొట్టి శ్రీరాములు మరణం తర్వాత 1953 అక్టోబర్ 1నే ఆంధ్ర రాష్ట్రం ఏర్పడింది; కమిషన్ సలహాతో కాదు."
       }
     },
     {
@@ -324,6 +506,16 @@
           "Protect the interests of the Telangana region within the new state of Andhra Pradesh"
         ],
         "why": "Leaders of Andhra and Telangana agreed on safeguards such as a Regional Council, the Mulki rules for jobs and a share of spending for Telangana. Complaints that these were not honoured fed later movements."
+      },
+      "te": {
+        "stem": "1956 పెద్దమనుషుల ఒప్పందం ఉద్దేశం:",
+        "options": [
+          "తెలంగాణ, మహారాష్ట్ర సరిహద్దు నిర్ణయం",
+          "ఆంధ్ర, కర్ణాటక మధ్య నదీజలాల పంపిణీ",
+          "మద్రాసు రాష్ట్ర పాలనా భాషను నిర్ణయించడం",
+          "కొత్త ఆంధ్రప్రదేశ్ రాష్ట్రంలో తెలంగాణ ప్రాంత ప్రయోజనాలను కాపాడటం"
+        ],
+        "why": "ప్రాంతీయ మండలి, ఉద్యోగాల్లో ముల్కీ నిబంధనలు, తెలంగాణకు ఖర్చులో వాటా వంటి రక్షణలకు ఆంధ్ర, తెలంగాణ నాయకులు అంగీకరించారు. ఇవి అమలు కాలేదన్న అసంతృప్తి తర్వాతి ఉద్యమాలకు దారితీసింది."
       }
     },
     {
@@ -340,6 +532,16 @@
           "Konda Laxman Bapuji"
         ],
         "why": "M. Chenna Reddy led the Telangana Praja Samithi, which won 10 of the 14 Telangana Lok Sabha seats in 1971. Konda Laxman Bapuji resigned as a minister in 1969 in support of the movement."
+      },
+      "te": {
+        "stem": "1969లో తెలంగాణ ప్రజా సమితికి నాయకత్వం వహించింది:",
+        "options": [
+          "కె. చంద్రశేఖర్ రావు",
+          "పి. వి. నరసింహారావు",
+          "మర్రి చెన్నారెడ్డి",
+          "కొండా లక్ష్మణ్ బాపూజీ"
+        ],
+        "why": "ఎం. చెన్నారెడ్డి నాయకత్వంలోని తెలంగాణ ప్రజా సమితి 1971లో తెలంగాణలోని 14 లోక్‌సభ స్థానాల్లో 10 గెలిచింది. ఉద్యమానికి మద్దతుగా కొండా లక్ష్మణ్ బాపూజీ 1969లో మంత్రి పదవికి రాజీనామా చేశారు."
       }
     },
     {
@@ -356,6 +558,16 @@
           "The 42nd Amendment, 1976"
         ],
         "why": "After the 1969 and 1972 agitations, the Six-Point Formula (1973) led to the 32nd Amendment, which added Articles 371D and 371E. 371E allowed a central university in the state (the University of Hyderabad, 1974)."
+      },
+      "te": {
+        "stem": "రాష్ట్రంలోని వివిధ ప్రాంతాలకు ప్రభుత్వ ఉద్యోగాలు, విద్యలో సమాన అవకాశాలు కల్పించే ఆర్టికల్ 371Dని చేర్చింది:",
+        "options": [
+          "73వ సవరణ, 1992",
+          "ఆరు సూత్రాల పథకం తర్వాత 32వ సవరణ, 1973",
+          "7వ సవరణ, 1956",
+          "42వ సవరణ, 1976"
+        ],
+        "why": "1969, 1972 ఆందోళనల తర్వాత ఆరు సూత్రాల పథకం (1973) 32వ సవరణకు దారితీసింది; అది ఆర్టికల్స్ 371D, 371E చేర్చింది. 371E ద్వారా రాష్ట్రంలో కేంద్రీయ విశ్వవిద్యాలయం (హైదరాబాద్ విశ్వవిద్యాలయం, 1974) ఏర్పడింది."
       }
     },
     {
@@ -372,6 +584,16 @@
           "Bhargava Committee"
         ],
         "why": "The Committee led by Justice B. N. Srikrishna submitted its report in December 2010 with six options. The Girglani Commission (2001) looked into breaches of the Presidential Order on jobs."
+      },
+      "te": {
+        "stem": "తెలంగాణ డిమాండ్‌పై సంప్రదింపుల కోసం 2010లో విశ్రాంత సుప్రీంకోర్టు న్యాయమూర్తి నాయకత్వంలో ఏర్పాటైన కమిటీ ఏది?",
+        "options": [
+          "వాంఛూ కమిటీ",
+          "శ్రీకృష్ణ కమిటీ",
+          "గిర్‌గ్లానీ కమిషన్",
+          "భార్గవ కమిటీ"
+        ],
+        "why": "జస్టిస్ బి. ఎన్. శ్రీకృష్ణ కమిటీ 2010 డిసెంబర్‌లో ఆరు ప్రత్యామ్నాయాలతో నివేదిక ఇచ్చింది. ఉద్యోగాల్లో రాష్ట్రపతి ఉత్తర్వు ఉల్లంఘనలపై గిర్‌గ్లానీ కమిషన్ (2001) విచారించింది."
       }
     },
     {
@@ -388,6 +610,16 @@
           "Sakala Janula Samme"
         ],
         "why": "The Sakala Janula Samme ('strike by all people', September to October 2011) shut offices, schools, transport and Singareni mines. The Million March was held on Tank Bund on 10 March 2011; Sagara Haram on Necklace Road in September 2012; Vanta Varpu was the cooking-on-the-road protest."
+      },
+      "te": {
+        "stem": "2011లో ఉద్యోగులు, ప్రజలు చేపట్టి తెలంగాణ అంతటా సుమారు ఆరు వారాలు పనులు స్తంభింపజేసిన నిరసన రూపం ఏది?",
+        "options": [
+          "మిలియన్ మార్చ్",
+          "వంటావార్పు",
+          "సాగర హారం",
+          "సకల జనుల సమ్మె"
+        ],
+        "why": "సకల జనుల సమ్మె (2011 సెప్టెంబర్-అక్టోబర్) కార్యాలయాలు, పాఠశాలలు, రవాణా, సింగరేణి గనులను మూసివేయించింది. మిలియన్ మార్చ్ 2011 మార్చి 10న ట్యాంక్ బండ్‌పై; సాగర హారం 2012 సెప్టెంబర్‌లో నెక్లెస్ రోడ్‌పై జరిగాయి; వంటావార్పు రోడ్లపై వంట చేసే నిరసన."
       }
     },
     {
@@ -404,6 +636,16 @@
           "Kaloji Narayana Rao"
         ],
         "why": "Professor Kothapalli Jayashankar argued the case for Telangana for decades. The state agricultural university and Jayashankar Bhupalpally district are named after him. Kaloji was the people's poet; 9 September, his birthday, is Telangana Language Day."
+      },
+      "te": {
+        "stem": "తెలంగాణ ఉద్యమ సిద్ధాంతకర్తగా తరచు ఎవరిని పేర్కొంటారు?",
+        "options": [
+          "సురవరం ప్రతాపరెడ్డి",
+          "గద్దర్",
+          "ప్రొఫెసర్ కె. జయశంకర్",
+          "కాళోజీ నారాయణరావు"
+        ],
+        "why": "ప్రొఫెసర్ కొత్తపల్లి జయశంకర్ దశాబ్దాల పాటు తెలంగాణ వాదాన్ని వినిపించారు. రాష్ట్ర వ్యవసాయ విశ్వవిద్యాలయం, జయశంకర్ భూపాలపల్లి జిల్లాకు ఆయన పేరు పెట్టారు. కాళోజీ ప్రజాకవి; ఆయన జయంతి సెప్టెంబర్ 9 తెలంగాణ భాషా దినోత్సవం."
       }
     },
     {
@@ -420,6 +662,16 @@
           "9 December 2009"
         ],
         "why": "The Andhra Pradesh Reorganisation Act, 2014 created Telangana with effect from 2 June 2014, now Telangana Formation Day. On 9 December 2009 the Union Home Minister had announced that the process of forming Telangana would begin."
+      },
+      "te": {
+        "stem": "తెలంగాణ ప్రత్యేక రాష్ట్రంగా ఏర్పడిన తేదీ:",
+        "options": [
+          "2 జూన్ 2014",
+          "1 నవంబర్ 2014",
+          "17 సెప్టెంబర్ 2014",
+          "9 డిసెంబర్ 2009"
+        ],
+        "why": "ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014 తెలంగాణను 2014 జూన్ 2 నుంచి ఏర్పాటు చేసింది; ఆ రోజు తెలంగాణ ఆవిర్భావ దినోత్సవం. 2009 డిసెంబర్ 9న తెలంగాణ ఏర్పాటు ప్రక్రియ మొదలవుతుందని కేంద్ర హోంమంత్రి ప్రకటించారు."
       }
     },
     {
@@ -436,6 +688,16 @@
           "Fifteen years"
         ],
         "why": "Section 5 of the Act made Hyderabad the common capital for up to ten years, a period that ended on 2 June 2024. After that Hyderabad is the capital of Telangana alone."
+      },
+      "te": {
+        "stem": "ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014 ప్రకారం హైదరాబాద్ తెలంగాణ, ఆంధ్రప్రదేశ్‌లకు ఉమ్మడి రాజధానిగా ఉండాల్సిన గరిష్ఠ కాలం:",
+        "options": [
+          "ఐదేళ్లు",
+          "మూడేళ్లు",
+          "పదేళ్లు",
+          "పదిహేనేళ్లు"
+        ],
+        "why": "చట్టంలోని సెక్షన్ 5 హైదరాబాద్‌ను గరిష్ఠంగా పదేళ్లు ఉమ్మడి రాజధానిగా చేసింది; ఆ కాలం 2024 జూన్ 2తో ముగిసింది. ఆ తర్వాత హైదరాబాద్ ఒక్క తెలంగాణకే రాజధాని."
       }
     }
   ],

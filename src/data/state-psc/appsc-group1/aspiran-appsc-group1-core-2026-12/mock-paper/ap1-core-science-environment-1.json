@@ -4,8 +4,13 @@
   "exam": "appsc-group1",
   "tone": "NEUTRAL",
   "title": {
-    "en": "General science, technology and environment: set 1"
+    "en": "General science, technology and environment: set 1",
+    "te": "సాధారణ శాస్త్రం, సాంకేతికత, పర్యావరణం: సెట్ 1"
   },
+  "languages": [
+    "en",
+    "te"
+  ],
   "paper": "appsc-group1-pre2",
   "section": "General science, science and technology, environment",
   "minutes": 25,
@@ -15,7 +20,8 @@
     "blank": 0
   },
   "note": {
-    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer.",
+    "te": "ఇది Aspiran అభ్యాస సెట్. ఇది APPSC అధికారిక ప్రశ్నపత్రం కాదు. APPSC నోటిఫికేషన్ 07/2026 ప్రకారం ప్రతి తప్పు సమాధానానికి మూడో వంతు మార్కు తగ్గుతుంది."
   },
   "free": true,
   "timer": {
@@ -46,6 +52,16 @@
           "Volt"
         ],
         "why": "Current is measured in amperes. The volt is the unit of potential difference, the ohm of resistance, and the coulomb of electric charge (one ampere for one second)."
+      },
+      "te": {
+        "stem": "విద్యుత్ ప్రవాహానికి ఎస్ఐ ప్రమాణం:",
+        "options": [
+          "కూలుంబ్",
+          "ఆంపియర్",
+          "ఓమ్",
+          "వోల్ట్"
+        ],
+        "why": "విద్యుత్ ప్రవాహాన్ని ఆంపియర్లలో కొలుస్తారు. వోల్ట్ పొటెన్షియల్ భేదానికి, ఓమ్ నిరోధానికి, కూలుంబ్ విద్యుదావేశానికి (ఒక సెకనుకు ఒక ఆంపియర్) ప్రమాణాలు."
       }
     },
     {
@@ -62,6 +78,16 @@
           "Refraction of light"
         ],
         "why": "Light from the bottom bends away from the normal as it passes from water into air, so the bottom appears raised. Dispersion splits white light into colours, as in a rainbow."
+      },
+      "te": {
+        "stem": "ఈత కొలను అసలు లోతు కంటే తక్కువ లోతుగా కనిపించడానికి కారణం:",
+        "options": [
+          "కాంతి వివర్తనం",
+          "కాంతి విక్షేపణం",
+          "కాంతి పరావర్తనం",
+          "కాంతి వక్రీభవనం"
+        ],
+        "why": "అడుగు నుంచి వచ్చే కాంతి నీటి నుంచి గాలిలోకి వెళ్లేటప్పుడు లంబం నుంచి దూరంగా వంగుతుంది; అందుకే అడుగు పైకి ఉన్నట్లు కనిపిస్తుంది. విక్షేపణం తెల్లని కాంతిని రంగులుగా విడదీస్తుంది, ఇంద్రధనుస్సులా."
       }
     },
     {
@@ -78,6 +104,16 @@
           "Water"
         ],
         "why": "Sound is a mechanical wave and needs a medium. It travels fastest in solids, slower in liquids and slowest in gases among these, and not at all in a vacuum."
+      },
+      "te": {
+        "stem": "ధ్వని దేని గుండా ప్రయాణించలేదు?",
+        "options": [
+          "గాలి",
+          "ఉక్కు",
+          "శూన్యం",
+          "నీరు"
+        ],
+        "why": "ధ్వని యాంత్రిక తరంగం; దానికి యానకం కావాలి. ఇవాటిలో ఘనపదార్థాల్లో వేగంగా, ద్రవాల్లో తక్కువగా, వాయువుల్లో ఇంకా తక్కువగా ప్రయాణిస్తుంది; శూన్యంలో అసలు ప్రయాణించదు."
       }
     },
     {
@@ -94,6 +130,16 @@
           "Na2CO3"
         ],
         "why": "Common salt is sodium chloride. Na2CO3 is washing soda (as decahydrate), NaHCO3 is baking soda, and NaOH is caustic soda."
+      },
+      "te": {
+        "stem": "సాధారణ ఉప్పు రసాయన ఫార్ములా:",
+        "options": [
+          "NaCl",
+          "NaHCO3",
+          "NaOH",
+          "Na2CO3"
+        ],
+        "why": "సాధారణ ఉప్పు సోడియం క్లోరైడ్. Na2CO3 (డెకాహైడ్రేట్‌గా) వాషింగ్ సోడా, NaHCO3 వంట సోడా, NaOH కాస్టిక్ సోడా."
       }
     },
     {
@@ -110,6 +156,16 @@
           "5.6"
         ],
         "why": "Pure water is neutral, with pH 7 at 25°C. Rainwater in equilibrium with carbon dioxide has a pH of about 5.6; rain below that is called acid rain."
+      },
+      "te": {
+        "stem": "25°C వద్ద శుద్ధ జలం pH:",
+        "options": [
+          "7",
+          "0",
+          "14",
+          "5.6"
+        ],
+        "why": "శుద్ధ జలం తటస్థం; 25°C వద్ద pH 7. కార్బన్ డయాక్సైడ్‌తో సమతుల్యంలో ఉన్న వర్షపు నీటి pH సుమారు 5.6; అంతకంటే తక్కువ ఉంటే ఆమ్ల వర్షం అంటారు."
       }
     },
     {
@@ -126,6 +182,16 @@
           "Carbon dioxide"
         ],
         "why": "CFCs release chlorine in the stratosphere, which breaks down ozone. The Montreal Protocol (1987) phases them out. Carbon dioxide and methane are greenhouse gases, not the main ozone-depleting ones."
+      },
+      "te": {
+        "stem": "ఓజోన్ పొర క్షీణతకు ప్రధాన కారణమైన వాయువు ఏది?",
+        "options": [
+          "మీథేన్",
+          "క్లోరోఫ్లోరోకార్బన్లు",
+          "నైట్రోజన్",
+          "కార్బన్ డయాక్సైడ్"
+        ],
+        "why": "సీఎఫ్‌సీలు స్ట్రాటోస్ఫియర్‌లో క్లోరిన్‌ను విడుదల చేస్తాయి; అది ఓజోన్‌ను విచ్ఛిన్నం చేస్తుంది. మాంట్రియల్ ప్రోటోకాల్ (1987) వీటిని దశలవారీగా తొలగిస్తుంది. కార్బన్ డయాక్సైడ్, మీథేన్ హరితగృహ వాయువులు, ప్రధాన ఓజోన్ క్షీణకాలు కాదు."
       }
     },
     {
@@ -142,6 +208,16 @@
           "Vitamin A"
         ],
         "why": "Ultraviolet B light turns a cholesterol derivative in the skin into vitamin D. Its lack causes rickets in children. Vitamin C deficiency causes scurvy; vitamin A deficiency causes night blindness."
+      },
+      "te": {
+        "stem": "సూర్యరశ్మిలో మానవ చర్మంలో తయారయ్యే విటమిన్ ఏది?",
+        "options": [
+          "విటమిన్ K",
+          "విటమిన్ C",
+          "విటమిన్ D",
+          "విటమిన్ A"
+        ],
+        "why": "అతినీలలోహిత B కాంతి చర్మంలోని కొలెస్ట్రాల్ ఉత్పన్నాన్ని విటమిన్ Dగా మారుస్తుంది. దాని లోపం పిల్లల్లో రికెట్స్‌కు కారణం. విటమిన్ C లోపం స్కర్వీ, విటమిన్ A లోపం రేచీకటి కలిగిస్తాయి."
       }
     },
     {
@@ -158,6 +234,16 @@
           "O negative"
         ],
         "why": "O negative red cells carry neither A, B nor Rh antigens, so they can be given in emergencies to most people. AB positive people are universal recipients."
+      },
+      "te": {
+        "stem": "ఎర్ర రక్తకణాలకు సార్వత్రిక దాతగా పిలిచే రక్త వర్గం ఏది?",
+        "options": [
+          "A నెగెటివ్",
+          "B పాజిటివ్",
+          "AB పాజిటివ్",
+          "O నెగెటివ్"
+        ],
+        "why": "O నెగెటివ్ ఎర్ర రక్తకణాలపై A, B, Rh యాంటిజెన్‌లు ఉండవు; అందుకే అత్యవసర పరిస్థితుల్లో చాలా మందికి ఇవ్వవచ్చు. AB పాజిటివ్ వారు సార్వత్రిక గ్రహీతలు."
       }
     },
     {
@@ -174,6 +260,16 @@
           "Beta cells of the islets of Langerhans in the pancreas"
         ],
         "why": "Beta cells release insulin, which lowers blood glucose. Alpha cells release glucagon, which raises it. Lack of insulin, or the body's poor response to it, leads to diabetes mellitus."
+      },
+      "te": {
+        "stem": "ఇన్సులిన్‌ను శరీరంలోని ఏ భాగం స్రవిస్తుంది?",
+        "options": [
+          "అధివృక్క వల్కలం",
+          "క్లోమంలోని ఆల్ఫా కణాలు",
+          "థైరాయిడ్ గ్రంథి",
+          "క్లోమంలోని లాంగర్‌హాన్స్ పుటికల బీటా కణాలు"
+        ],
+        "why": "బీటా కణాలు రక్తంలో గ్లూకోజ్‌ను తగ్గించే ఇన్సులిన్‌ను విడుదల చేస్తాయి. ఆల్ఫా కణాలు గ్లూకోజ్‌ను పెంచే గ్లూకగాన్‌ను విడుదల చేస్తాయి. ఇన్సులిన్ లోపం లేదా దానికి శరీరం సరిగా స్పందించకపోవడం మధుమేహానికి దారితీస్తుంది."
       }
     },
     {
@@ -190,6 +286,16 @@
           "Tuberculosis"
         ],
         "why": "Measles is viral. Tuberculosis and cholera are caused by bacteria, and malaria by the Plasmodium parasite, a protozoan spread by female Anopheles mosquitoes."
+      },
+      "te": {
+        "stem": "కింది వాటిలో వైరస్ వల్ల వచ్చే వ్యాధి ఏది?",
+        "options": [
+          "మలేరియా",
+          "కలరా",
+          "తట్టు (మీజిల్స్)",
+          "క్షయ"
+        ],
+        "why": "తట్టు వైరస్ వ్యాధి. క్షయ, కలరా బ్యాక్టీరియా వల్ల వస్తాయి; మలేరియా ఆడ అనాఫిలిస్ దోమలు వ్యాపింపజేసే ప్లాస్మోడియం అనే ప్రోటోజోవా పరాన్నజీవి వల్ల వస్తుంది."
       }
     },
     {
@@ -212,6 +318,22 @@
           "1, 2 and 3"
         ],
         "why": "1. Correct: DNA is a double helix of two strands, as described by Watson and Crick in 1953.\n2. Wrong: uracil is found in RNA; DNA has thymine, which pairs with adenine.\n3. Correct: in eukaryotes most DNA is in the nucleus, with small amounts in mitochondria and, in plants, chloroplasts."
+      },
+      "te": {
+        "stem": "డీఎన్ఏ గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "ఇది ద్వికుండలిగా మెలితిరిగిన రెండు పోగులతో ఉంటుంది.",
+          "డీఎన్ఏలో అడినిన్ యురాసిల్‌తో జతకడుతుంది.",
+          "మైటోకాండ్రియాలో వాటి సొంత డీఎన్ఏ కొంత ఉంటుంది."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 3 మాత్రమే",
+          "2, 3 మాత్రమే",
+          "1, 2 మాత్రమే",
+          "1, 2, 3"
+        ],
+        "why": "1. సరైనది: 1953లో వాట్సన్, క్రిక్ వివరించినట్లు డీఎన్ఏ రెండు పోగుల ద్వికుండలి.\n2. తప్పు: యురాసిల్ ఆర్ఎన్ఏలో ఉంటుంది; డీఎన్ఏలో అడినిన్ థైమిన్‌తో జతకడుతుంది.\n3. సరైనది: యూకేరియోట్లలో ఎక్కువ డీఎన్ఏ కేంద్రకంలో ఉంటుంది; కొంత మైటోకాండ్రియాలో, మొక్కల్లో హరితరేణువుల్లో ఉంటుంది."
       }
     },
     {
@@ -228,6 +350,16 @@
           "2 September 2023"
         ],
         "why": "Chandrayaan-3 launched on 14 July 2023 from Sriharikota and its Vikram lander landed on 23 August 2023, making India the first country to land near the lunar south pole. 23 August is now National Space Day. Aditya-L1, India's solar mission, launched on 2 September 2023."
+      },
+      "te": {
+        "stem": "చంద్రయాన్-3 ల్యాండర్ చంద్రుని దక్షిణ ధ్రువం సమీపంలో దిగిన తేదీ:",
+        "options": [
+          "14 జూలై 2023",
+          "23 ఆగస్టు 2023",
+          "22 జూలై 2019",
+          "2 సెప్టెంబర్ 2023"
+        ],
+        "why": "చంద్రయాన్-3 2023 జూలై 14న శ్రీహరికోట నుంచి ప్రయోగించగా విక్రమ్ ల్యాండర్ 2023 ఆగస్టు 23న దిగింది; చంద్రుని దక్షిణ ధ్రువం సమీపంలో దిగిన తొలి దేశం భారత్. ఆగస్టు 23 ఇప్పుడు జాతీయ అంతరిక్ష దినోత్సవం. సౌర మిషన్ ఆదిత్య-L1 2023 సెప్టెంబర్ 2న ప్రయోగించారు."
       }
     },
     {
@@ -244,6 +376,16 @@
           "Mahendragiri, Tamil Nadu"
         ],
         "why": "SDSC SHAR is on Sriharikota island in Tirupati district, Andhra Pradesh. Thumba hosts the Vikram Sarabhai Space Centre; Mahendragiri tests liquid engines; Abdul Kalam Island off Balasore is used for missile tests."
+      },
+      "te": {
+        "stem": "భారతదేశ ప్రధాన ఉపగ్రహ ప్రయోగ కేంద్రం సతీష్ ధవన్ అంతరిక్ష కేంద్రం ఎక్కడ ఉంది?",
+        "options": [
+          "శ్రీహరికోట, ఆంధ్రప్రదేశ్",
+          "తుంబా, కేరళ",
+          "బాలాసోర్, ఒడిశా",
+          "మహేంద్రగిరి, తమిళనాడు"
+        ],
+        "why": "ఎస్‌డీఎస్‌సీ షార్ ఆంధ్రప్రదేశ్ తిరుపతి జిల్లాలోని శ్రీహరికోట దీవిపై ఉంది. తుంబాలో విక్రమ్ సారాభాయ్ అంతరిక్ష కేంద్రం ఉంది; మహేంద్రగిరిలో ద్రవ ఇంజన్ల పరీక్షలు జరుగుతాయి; బాలాసోర్ వద్ద అబ్దుల్ కలాం దీవిని క్షిపణి పరీక్షలకు ఉపయోగిస్తారు."
       }
     },
     {
@@ -260,6 +402,16 @@
           "GSLV Mk III"
         ],
         "why": "GSLV Mk III was renamed LVM3 (Launch Vehicle Mark-3). It launched Chandrayaan-2 and Chandrayaan-3 and is planned for Gaganyaan. PSLV is the workhorse for polar orbits; SSLV is for small satellites."
+      },
+      "te": {
+        "stem": "భారతదేశ అత్యంత బరువైన ఉపగ్రహాల కోసం ఉపయోగించే, ఇప్పుడు LVM3 అని పిలిచే ప్రయోగ వాహనం ఏది?",
+        "options": [
+          "పీఎస్ఎల్వీ",
+          "ఏఎస్ఎల్వీ",
+          "ఎస్ఎస్ఎల్వీ",
+          "జీఎస్ఎల్వీ ఎంకే III"
+        ],
+        "why": "జీఎస్ఎల్వీ ఎంకే IIIని LVM3 (లాంచ్ వెహికల్ మార్క్-3)గా పేరు మార్చారు. ఇది చంద్రయాన్-2, చంద్రయాన్-3లను ప్రయోగించింది; గగన్‌యాన్‌కూ దీన్నే ఉపయోగించనున్నారు. ధ్రువ కక్ష్యలకు పీఎస్ఎల్వీ ప్రధాన వాహనం; ఎస్ఎస్ఎల్వీ చిన్న ఉపగ్రహాల కోసం."
       }
     },
     {
@@ -276,6 +428,16 @@
           "Speeding up a slow network"
         ],
         "why": "Phishing uses fake emails, messages or websites that look genuine to steal sign-in or payment details. India's CERT-In handles cybersecurity incidents."
+      },
+      "te": {
+        "stem": "కంప్యూటింగ్‌లో 'ఫిషింగ్' అంటే:",
+        "options": [
+          "బ్యాకప్ కోసం ఫైళ్లను ఎన్‌క్రిప్ట్ చేయడం",
+          "నకిలీ సందేశాలు లేదా సైట్ల ద్వారా మోసగించి పాస్‌వర్డ్‌లు, ఆర్థిక వివరాలు రాబట్టడం",
+          "సాఫ్ట్‌వేర్‌లో లోపాలను పరీక్షించడం",
+          "నెమ్మదైన నెట్‌వర్క్‌ను వేగవంతం చేయడం"
+        ],
+        "why": "ఫిషింగ్ నిజమైనవిలా కనిపించే నకిలీ ఈమెయిళ్లు, సందేశాలు, వెబ్‌సైట్ల ద్వారా సైన్-ఇన్ లేదా చెల్లింపు వివరాలను దొంగిలిస్తుంది. సైబర్ భద్రతా సంఘటనలను భారత్‌లో సెర్ట్-ఇన్ చూస్తుంది."
       }
     },
     {
@@ -292,6 +454,16 @@
           "SEBI"
         ],
         "why": "NPCI, an umbrella body promoted by the RBI and the Indian Banks' Association, launched UPI in 2016. NPCI also runs RuPay, IMPS and FASTag (through NETC)."
+      },
+      "te": {
+        "stem": "భారత రియల్-టైమ్ చెల్లింపు వ్యవస్థ యూపీఐని అభివృద్ధి చేసింది:",
+        "options": [
+          "నేరుగా రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా",
+          "స్టేట్ బ్యాంక్ ఆఫ్ ఇండియా",
+          "నేషనల్ పేమెంట్స్ కార్పొరేషన్ ఆఫ్ ఇండియా",
+          "సెబీ"
+        ],
+        "why": "ఆర్బీఐ, భారత బ్యాంకుల సంఘం ప్రోత్సహించిన ఎన్‌పీసీఐ 2016లో యూపీఐని ప్రారంభించింది. రూపే, ఐఎంపీఎస్, (ఎన్ఈటీసీ ద్వారా) ఫాస్టాగ్‌ను కూడా ఎన్‌పీసీఐ నడుపుతుంది."
       }
     },
     {
@@ -308,6 +480,16 @@
           "22 April"
         ],
         "why": "5 June is World Environment Day (UN, since 1974). 22 April is Earth Day, 21 March the International Day of Forests, and 16 September the International Day for the Preservation of the Ozone Layer."
+      },
+      "te": {
+        "stem": "ప్రపంచ పర్యావరణ దినోత్సవాన్ని ఎప్పుడు జరుపుకుంటారు?",
+        "options": [
+          "సెప్టెంబర్ 16",
+          "జూన్ 5",
+          "మార్చి 21",
+          "ఏప్రిల్ 22"
+        ],
+        "why": "జూన్ 5 ప్రపంచ పర్యావరణ దినోత్సవం (ఐరాస, 1974 నుంచి). ఏప్రిల్ 22 ధరిత్రి దినోత్సవం, మార్చి 21 అంతర్జాతీయ అటవీ దినోత్సవం, సెప్టెంబర్ 16 అంతర్జాతీయ ఓజోన్ పొర పరిరక్షణ దినోత్సవం."
       }
     },
     {
@@ -324,6 +506,16 @@
           "Wetlands"
         ],
         "why": "The Ramsar Convention (1971, Ramsar, Iran) covers wetlands of international importance. Migratory species fall under the Bonn Convention (CMS), trade in endangered species under CITES, and biodiversity under the CBD (1992)."
+      },
+      "te": {
+        "stem": "రామ్‌సర్ ఒప్పందం దేని పరిరక్షణకు సంబంధించినది?",
+        "options": [
+          "సాధారణ జీవవైవిధ్యం",
+          "వలస జాతులు",
+          "అంతరించిపోతున్న జాతుల వ్యాపారం",
+          "చిత్తడి నేలలు"
+        ],
+        "why": "రామ్‌సర్ ఒప్పందం (1971, రామ్‌సర్, ఇరాన్) అంతర్జాతీయ ప్రాముఖ్యం గల చిత్తడి నేలలకు సంబంధించినది. వలస జాతులు బాన్ ఒప్పందం (సీఎంఎస్), అంతరించిపోతున్న జాతుల వ్యాపారం సైటెస్, జీవవైవిధ్యం సీబీడీ (1992) పరిధిలోకి వస్తాయి."
       }
     },
     {
@@ -340,6 +532,16 @@
           "Forest (Conservation) Act, 1980"
         ],
         "why": "The Wildlife (Protection) Act, 1972 provides for sanctuaries, national parks and conservation and community reserves, and lists protected species in its Schedules. The 1980 Act restricts diverting forest land; the 1986 Act is an umbrella law passed after the Bhopal gas tragedy."
+      },
+      "te": {
+        "stem": "భారతదేశంలో జాతీయ ఉద్యానవనాలు, వన్యప్రాణి అభయారణ్యాల వంటి రక్షిత ప్రాంతాలను ఏ చట్టం కల్పిస్తుంది?",
+        "options": [
+          "వన్యప్రాణి (సంరక్షణ) చట్టం, 1972",
+          "పర్యావరణ (పరిరక్షణ) చట్టం, 1986",
+          "జీవవైవిధ్య చట్టం, 2002",
+          "అటవీ (పరిరక్షణ) చట్టం, 1980"
+        ],
+        "why": "వన్యప్రాణి (సంరక్షణ) చట్టం, 1972 అభయారణ్యాలు, జాతీయ ఉద్యానవనాలు, పరిరక్షణ, సామాజిక రిజర్వులను కల్పించి, రక్షిత జాతులను షెడ్యూళ్లలో పేర్కొంటుంది. 1980 చట్టం అటవీ భూమి మళ్లింపును నియంత్రిస్తుంది; 1986 చట్టం భోపాల్ దుర్ఘటన తర్వాత వచ్చిన సమగ్ర చట్టం."
       }
     },
     {
@@ -356,6 +558,16 @@
           "Water vapour"
         ],
         "why": "Carbon dioxide from burning fossil fuels and land-use change causes the largest share of human-caused warming. Methane is far more potent per molecule but is emitted in smaller amounts. Water vapour is a feedback, not mainly a direct human emission."
+      },
+      "te": {
+        "stem": "మానవ కార్యకలాపాల వల్ల విడుదలై భూతాపానికి అత్యధికంగా దోహదపడే హరితగృహ వాయువు ఏది?",
+        "options": [
+          "మీథేన్",
+          "నైట్రస్ ఆక్సైడ్",
+          "కార్బన్ డయాక్సైడ్",
+          "నీటి ఆవిరి"
+        ],
+        "why": "శిలాజ ఇంధనాల దహనం, భూ వినియోగ మార్పుల వల్ల వచ్చే కార్బన్ డయాక్సైడ్ మానవ కారణ భూతాపంలో అత్యధిక వాటాకు కారణం. మీథేన్ అణువుకు అణువు చాలా శక్తిమంతమైనది కానీ తక్కువ పరిమాణంలో విడుదలవుతుంది. నీటి ఆవిరి ఫీడ్‌బ్యాక్; ప్రధానంగా ప్రత్యక్ష మానవ ఉద్గారం కాదు."
       }
     },
     {
@@ -378,6 +590,22 @@
           "2 and 3 only"
         ],
         "why": "1. Correct: it aims to hold warming well below 2°C above pre-industrial levels and to pursue efforts to limit it to 1.5°C.\n2. Correct: each country sets its own Nationally Determined Contribution.\n3. Wrong: it was adopted at COP21 in Paris in 2015; the Kyoto Protocol (1997) was the treaty that set binding targets for developed countries."
+      },
+      "te": {
+        "stem": "పారిస్ ఒప్పందం గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "భూతాపాన్ని 2°C కంటే బాగా తక్కువకు పరిమితం చేయడం దాని లక్ష్యంలో భాగం.",
+          "దేశాలు జాతీయంగా నిర్ణయించిన సహకారాల (ఎన్‌డీసీ) ద్వారా తమ లక్ష్యాలను నిర్ణయించుకుంటాయి.",
+          "దీన్ని 1997లో కాప్-3లో ఆమోదించారు."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 2, 3",
+          "1 మాత్రమే",
+          "1, 2 మాత్రమే",
+          "2, 3 మాత్రమే"
+        ],
+        "why": "1. సరైనది: పారిశ్రామిక పూర్వ స్థాయి కంటే భూతాపాన్ని 2°C కంటే బాగా తక్కువకు పరిమితం చేసి, 1.5°Cకు పరిమితం చేసే ప్రయత్నం దీని లక్ష్యం.\n2. సరైనది: ప్రతి దేశం తన ఎన్‌డీసీని నిర్ణయించుకుంటుంది.\n3. తప్పు: దీన్ని 2015లో పారిస్‌లో కాప్-21లో ఆమోదించారు; అభివృద్ధి చెందిన దేశాలకు నిర్బంధ లక్ష్యాలు విధించిన ఒప్పందం క్యోటో ప్రోటోకాల్ (1997)."
       }
     },
     {
@@ -394,6 +622,16 @@
           "The Prime Minister"
         ],
         "why": "Under the Disaster Management Act, 2005, the Prime Minister chairs the NDMA. Chief Ministers chair the State Disaster Management Authorities and District Collectors the district authorities."
+      },
+      "te": {
+        "stem": "భారత జాతీయ విపత్తు నిర్వహణ సంస్థ (ఎన్‌డీఎంఏ)కు అధ్యక్షత వహించేది:",
+        "options": [
+          "కేబినెట్ కార్యదర్శి",
+          "రాష్ట్రపతి",
+          "కేంద్ర హోంమంత్రి",
+          "ప్రధానమంత్రి"
+        ],
+        "why": "విపత్తు నిర్వహణ చట్టం, 2005 ప్రకారం ఎన్‌డీఎంఏకు ప్రధానమంత్రి అధ్యక్షులు. రాష్ట్ర సంస్థలకు ముఖ్యమంత్రులు, జిల్లా సంస్థలకు కలెక్టర్లు అధ్యక్షత వహిస్తారు."
       }
     },
     {
@@ -410,6 +648,16 @@
           "Indian National Centre for Ocean Information Services"
         ],
         "why": "IMD issues cyclone warnings and also serves as a Regional Specialised Meteorological Centre for the north Indian Ocean. INCOIS, in Hyderabad, runs the tsunami early warning centre and ocean forecasts."
+      },
+      "te": {
+        "stem": "భారతదేశానికి తుపాను హెచ్చరికలు జారీ చేసే సంస్థ ఏది?",
+        "options": [
+          "భారత వాతావరణ శాఖ (ఐఎండీ)",
+          "భారత భూగర్భ సర్వేక్షణ సంస్థ",
+          "జాతీయ రిమోట్ సెన్సింగ్ కేంద్రం",
+          "భారత జాతీయ సముద్ర సమాచార సేవల కేంద్రం (ఇన్‌కాయిస్)"
+        ],
+        "why": "ఐఎండీ తుపాను హెచ్చరికలు జారీ చేస్తుంది; ఉత్తర హిందూ మహాసముద్రానికి ప్రాంతీయ ప్రత్యేక వాతావరణ కేంద్రంగా కూడా పనిచేస్తుంది. హైదరాబాద్‌లోని ఇన్‌కాయిస్ సునామీ ముందస్తు హెచ్చరిక కేంద్రాన్ని, సముద్ర అంచనాలను నడుపుతుంది."
       }
     },
     {
@@ -426,6 +674,16 @@
           "Filariasis"
         ],
         "why": "Aedes aegypti spreads dengue, chikungunya and Zika. Malaria is spread by Anopheles, filariasis mainly by Culex, and typhoid by contaminated food and water."
+      },
+      "te": {
+        "stem": "కింది వాటిలో ఏడిస్ దోమ వ్యాపింపజేసే వాహక జనిత వ్యాధి ఏది?",
+        "options": [
+          "టైఫాయిడ్",
+          "డెంగీ",
+          "మలేరియా",
+          "బోదకాలు (ఫైలేరియా)"
+        ],
+        "why": "ఏడిస్ ఈజిప్టై డెంగీ, చికున్‌గున్యా, జికాను వ్యాపింపజేస్తుంది. మలేరియా అనాఫిలిస్ ద్వారా, బోదకాలు ప్రధానంగా క్యూలెక్స్ ద్వారా, టైఫాయిడ్ కలుషిత ఆహారం, నీటి ద్వారా వ్యాపిస్తాయి."
       }
     },
     {
@@ -442,6 +700,16 @@
           "Shield workers from gamma rays"
         ],
         "why": "Moderators such as heavy water or graphite slow fast neutrons so they can cause further fission in uranium-235. Control rods (boron or cadmium) absorb neutrons to control the reaction; India's pressurised heavy water reactors use heavy water as both moderator and coolant."
+      },
+      "te": {
+        "stem": "అణు రియాక్టర్‌లో మితకారి (మోడరేటర్)ని దేనికి ఉపయోగిస్తారు?",
+        "options": [
+          "టర్బైన్‌ను చల్లబరచడానికి",
+          "అన్ని న్యూట్రాన్లను శోషించడానికి",
+          "న్యూట్రాన్ల వేగాన్ని తగ్గించడానికి",
+          "గామా కిరణాల నుంచి కార్మికులను రక్షించడానికి"
+        ],
+        "why": "భారజలం, గ్రాఫైట్ వంటి మితకారులు వేగవంతమైన న్యూట్రాన్లను నెమ్మదింపజేసి యురేనియం-235లో మరింత విచ్ఛిత్తి జరిగేలా చేస్తాయి. నియంత్రణ కడ్డీలు (బోరాన్ లేదా కాడ్మియం) న్యూట్రాన్లను శోషించి చర్యను నియంత్రిస్తాయి; భారత పీహెచ్‌డబ్ల్యూఆర్‌లలో భారజలమే మితకారి, శీతలకారి."
       }
     }
   ],

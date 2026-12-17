@@ -6,6 +6,9 @@
   "title": {
     "en": "Reasoning and aptitude 2: series, arithmetic, puzzles"
   },
+  "languages": [
+    "en"
+  ],
   "paper": "tspsc-group1-pre",
   "section": "Logical reasoning, analytical ability and data interpretation",
   "minutes": 25,

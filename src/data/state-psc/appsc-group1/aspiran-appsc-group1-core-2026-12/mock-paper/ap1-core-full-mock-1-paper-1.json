@@ -1,0 +1,1974 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-full-mock-1-paper-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Full-length mock 1, Paper I (General Studies): 120 questions in 120 minutes"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "Part A history and culture (30), Part B polity, social justice and international relations (30), Part C Indian and Andhra Pradesh economy (30), Part D geography of the world, India and Andhra Pradesh (30)",
+  "minutes": 120,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Great Bath, a large brick tank, was found at which Harappan site?",
+        "options": [
+          "Mohenjo-daro",
+          "Lothal",
+          "Kalibangan",
+          "Harappa"
+        ],
+        "why": "The Great Bath is at Mohenjo-daro, in Sindh. It is the best-known public building of the Harappan civilisation."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "At which Harappan site was a ploughed field found?",
+        "options": [
+          "Chanhudaro",
+          "Mohenjo-daro",
+          "Banawali",
+          "Kalibangan"
+        ],
+        "why": "Kalibangan, in Rajasthan, shows furrows of a ploughed field from the early Harappan phase."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A list of the sixteen Mahajanapadas is found in which Buddhist text?",
+        "options": [
+          "Indica",
+          "Anguttara Nikaya",
+          "Arthashastra",
+          "Rigveda"
+        ],
+        "why": "The Anguttara Nikaya of the Buddhist Pali canon lists the sixteen Mahajanapadas, the great states of the 6th century BCE."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Arthashastra, a treatise on statecraft and economy, is attributed to:",
+        "options": [
+          "Kalidasa",
+          "Banabhatta",
+          "Kautilya",
+          "Megasthenes"
+        ],
+        "why": "The Arthashastra is attributed to Kautilya (Chanakya), adviser to Chandragupta Maurya."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Ajanta caves, known for their Buddhist wall paintings, are in which present-day state?",
+        "options": [
+          "Karnataka",
+          "Maharashtra",
+          "Madhya Pradesh",
+          "Odisha"
+        ],
+        "why": "The Ajanta caves are in Aurangabad district (Chhatrapati Sambhajinagar), Maharashtra, and are a UNESCO World Heritage Site."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Chinese pilgrim visited India during the reign of Chandragupta II?",
+        "options": [
+          "Fa-Hien (Faxian)",
+          "Song Yun",
+          "Hiuen Tsang (Xuanzang)",
+          "I-Tsing (Yijing)"
+        ],
+        "why": "Fa-Hien travelled in India in the early 5th century CE, during the rule of the Gupta king Chandragupta II."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Chinese pilgrim studied at Nalanda during the reign of Harsha?",
+        "options": [
+          "Fa-Hien (Faxian)",
+          "I-Tsing (Yijing)",
+          "Hiuen Tsang (Xuanzang)",
+          "Kumarajiva"
+        ],
+        "why": "Hiuen Tsang came to India in the 7th century, studied at Nalanda and wrote about Harsha's court."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ancient India",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Tolkappiyam, an early work on grammar, belongs to which language?",
+        "options": [
+          "Prakrit",
+          "Telugu",
+          "Kannada",
+          "Tamil"
+        ],
+        "why": "Tolkappiyam is the oldest surviving Tamil grammar, linked with the Sangam period."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval India",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The temples of Khajuraho were built mainly under which dynasty?",
+        "options": [
+          "Pratiharas",
+          "Paramaras",
+          "Palas",
+          "Chandelas"
+        ],
+        "why": "The Chandela rulers built the Khajuraho temples between about 950 and 1050 CE."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval India",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sun temple at Konark was built by:",
+        "options": [
+          "Narasimhadeva I of the Eastern Ganga dynasty",
+          "Rajaraja I of the Cholas",
+          "Krishnadevaraya of Vijayanagara",
+          "Kanishka of the Kushanas"
+        ],
+        "why": "Narasimhadeva I of the Eastern Ganga dynasty built the Konark Sun temple in the 13th century."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Construction of the Qutb Minar in Delhi was begun by:",
+        "options": [
+          "Firoz Shah Tughlaq",
+          "Sikandar Lodi",
+          "Qutb-ud-din Aibak",
+          "Alauddin Khalji"
+        ],
+        "why": "Qutb-ud-din Aibak began the Qutb Minar around 1199, and Iltutmish completed the upper storeys."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval India",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In the battle of Haldighati (1576) Akbar's army fought against:",
+        "options": [
+          "Rana Sanga",
+          "Maharana Pratap",
+          "Hemu",
+          "Chand Bibi"
+        ],
+        "why": "At Haldighati, Mughal forces under Man Singh fought Maharana Pratap of Mewar."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In the battle of Plassey (1757) the East India Company under Robert Clive defeated:",
+        "options": [
+          "Tipu Sultan",
+          "Shuja-ud-Daulah",
+          "Siraj-ud-Daulah",
+          "Mir Qasim"
+        ],
+        "why": "Clive defeated Siraj-ud-Daulah, the Nawab of Bengal, at Plassey in June 1757."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Subsidiary Alliance system was brought in by:",
+        "options": [
+          "Lord Wellesley",
+          "Lord Cornwallis",
+          "Warren Hastings",
+          "Lord Dalhousie"
+        ],
+        "why": "Lord Wellesley (Governor-General 1798 to 1805) used Subsidiary Alliances to bring Indian states under Company control. Hyderabad was the first to sign, in 1798."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Ryotwari system of land revenue, settled directly with the cultivators, is linked mainly with:",
+        "options": [
+          "Lord Curzon in Punjab",
+          "Thomas Munro in the Madras Presidency",
+          "Holt Mackenzie in the North-Western Provinces",
+          "Lord Cornwallis in Bengal"
+        ],
+        "why": "Thomas Munro introduced the Ryotwari settlement in the Madras Presidency, which then included coastal Andhra and Rayalaseema."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Sati was declared illegal in 1829 under which Governor-General?",
+        "options": [
+          "Lord Canning",
+          "Lord Ripon",
+          "Lord Dalhousie",
+          "Lord William Bentinck"
+        ],
+        "why": "Bentinck's regulation of 1829 banned sati, after a long campaign by Raja Ram Mohan Roy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Wood's Despatch of 1854 dealt mainly with:",
+        "options": [
+          "Land revenue",
+          "Education",
+          "Railways",
+          "Famine relief"
+        ],
+        "why": "Charles Wood's Despatch of 1854 laid out a plan for education in India and led to the universities of Calcutta, Bombay and Madras in 1857."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Arya Samaj was founded in 1875 by:",
+        "options": [
+          "Swami Dayananda Saraswati",
+          "Swami Vivekananda",
+          "Ishwar Chandra Vidyasagar",
+          "Keshab Chandra Sen"
+        ],
+        "why": "Dayananda Saraswati founded the Arya Samaj in Bombay in 1875."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Jallianwala Bagh massacre at Amritsar took place on:",
+        "options": [
+          "13 April 1920",
+          "30 January 1919",
+          "13 April 1919",
+          "6 April 1919"
+        ],
+        "why": "General Dyer ordered troops to fire on an unarmed crowd at Jallianwala Bagh on 13 April 1919, the day of Baisakhi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern India",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Khilafat movement in India was led by:",
+        "options": [
+          "Syed Ahmad Khan and his son",
+          "Muhammad Ali Jinnah and Liaquat Ali Khan",
+          "Abul Kalam Azad and Hakim Ajmal Khan only",
+          "Mohammad Ali and Shaukat Ali"
+        ],
+        "why": "The Ali brothers, Mohammad Ali and Shaukat Ali, led the Khilafat movement, which Gandhi joined with Non-Cooperation in 1920."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Thotlakonda, Bavikonda and Pavurallakonda, sites with early Buddhist monastic remains, are near:",
+        "options": [
+          "Kurnool",
+          "Tirupati",
+          "Visakhapatnam",
+          "Nellore"
+        ],
+        "why": "These hilltop monasteries near Visakhapatnam date from around the 3rd century BCE onwards."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Bhattiprolu is known for:",
+        "options": [
+          "A Kakatiya fort",
+          "Buddhist relic caskets with early Brahmi inscriptions",
+          "The first English factory",
+          "A Vijayanagara victory pillar"
+        ],
+        "why": "Caskets found in the Bhattiprolu stupa carry an early southern variety of Brahmi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which three poets, together called the Kavitrayam, rendered the Mahabharata into Telugu?",
+        "options": [
+          "Nannaya, Tikkana and Errana",
+          "Gurajada, Veeresalingam and Sri Sri",
+          "Vemana, Annamacharya and Kshetrayya",
+          "Pothana, Peddana and Tenali Ramakrishna"
+        ],
+        "why": "Nannaya began the work, Tikkana wrote fifteen parvas and Errana completed it."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Allasani Peddana, called 'Andhra Kavita Pitamaha', wrote which work?",
+        "options": [
+          "Amuktamalyada",
+          "Basava Puranam",
+          "Kanyasulkam",
+          "Manucharitra"
+        ],
+        "why": "Peddana, a leading poet of Krishnadevaraya's court (the Ashtadiggajas), wrote Manucharitra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In the battle of Bobbili (1757), the fort of Bobbili was attacked by the French under Bussy together with the ruler of:",
+        "options": [
+          "Mysore",
+          "Arcot",
+          "Vizianagaram",
+          "Golconda"
+        ],
+        "why": "The war of Bobbili grew from a rivalry with Vizianagaram, whose ruler sought French help."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The districts called the 'Ceded Districts', which the Nizam gave to the British in 1800, came to be called:",
+        "options": [
+          "Uttarandhra",
+          "Rayalaseema",
+          "Telangana",
+          "The Northern Circars"
+        ],
+        "why": "The name Rayalaseema was adopted at a conference at Nandyal in 1928."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Bipin Chandra Pal's speeches at Rajahmundry and other Andhra towns in 1907 are linked with:",
+        "options": [
+          "The Vande Mataram (Swadeshi) movement in Andhra",
+          "The Non-Cooperation Movement",
+          "The Home Rule League",
+          "The Quit India Movement"
+        ],
+        "why": "His 1907 tour spread the Swadeshi and Vande Mataram movement in coastal Andhra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The no-tax campaign of 1922 during the Non-Cooperation Movement took place at:",
+        "options": [
+          "Machilipatnam",
+          "Kurnool",
+          "Chirala",
+          "Pedanandipadu, in Guntur district"
+        ],
+        "why": "Villagers of Pedanandipadu refused to pay land revenue under the leadership of Parvataneni Veeraiah Chowdary."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Raghupati Venkataratnam Naidu is known for:",
+        "options": [
+          "Designing the national flag",
+          "Leading the Brahmo Samaj in Andhra",
+          "Founding Andhra Bank",
+          "Leading the Rampa rebellion"
+        ],
+        "why": "He spread Brahmo ideas and campaigned against social evils."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra history",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which former Chief Minister of Andhra Pradesh became President of India in 1977?",
+        "options": [
+          "Damodaram Sanjivayya",
+          "P. V. Narasimha Rao",
+          "Kasu Brahmananda Reddy",
+          "Neelam Sanjiva Reddy"
+        ],
+        "why": "Neelam Sanjiva Reddy was elected unopposed as President in July 1977."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who was elected the permanent President of the Constituent Assembly?",
+        "options": [
+          "Sachchidananda Sinha",
+          "B. R. Ambedkar",
+          "Rajendra Prasad",
+          "Jawaharlal Nehru"
+        ],
+        "why": "Sachchidananda Sinha was the temporary chairman at the first sitting on 9 December 1946. Rajendra Prasad was elected permanent President on 11 December 1946."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Concurrent List in the Constitution was modelled mainly on the Constitution of:",
+        "options": [
+          "Australia",
+          "Canada",
+          "Ireland",
+          "the USA"
+        ],
+        "why": "The idea of a Concurrent List of subjects on which both the Centre and States can make laws came from the Australian Constitution."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Directive Principles of State Policy were inspired mainly by the Constitution of:",
+        "options": [
+          "the United Kingdom",
+          "Canada",
+          "Ireland",
+          "the USA"
+        ],
+        "why": "The Directive Principles drew on the Irish Constitution of 1937."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The right to property was removed from the Fundamental Rights by which amendment, and where does it now appear?",
+        "options": [
+          "The 1st Amendment, 1951; Article 300A",
+          "The 42nd Amendment, 1976; Article 31A",
+          "The 44th Amendment, 1978; Article 21A",
+          "The 44th Amendment, 1978; Article 300A"
+        ],
+        "why": "The 44th Amendment deleted Articles 19(1)(f) and 31. Property is now a constitutional right under Article 300A, not a Fundamental Right."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which judgment held that a law depriving a person of liberty under Article 21 must be fair, just and reasonable?",
+        "options": [
+          "Maneka Gandhi v. Union of India (1978)",
+          "Minerva Mills v. Union of India (1980)",
+          "Golaknath v. State of Punjab (1967)",
+          "A. K. Gopalan v. State of Madras (1950)"
+        ],
+        "why": "Maneka Gandhi (1978) widened Article 21 and departed from the narrow reading in A. K. Gopalan."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What is the minimum age to become a member of the Rajya Sabha?",
+        "options": [
+          "35 years",
+          "30 years",
+          "21 years",
+          "25 years"
+        ],
+        "why": "Article 84 sets 30 years for the Rajya Sabha and 25 years for the Lok Sabha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many members of the Rajya Sabha are nominated by the President?",
+        "options": [
+          "12",
+          "14",
+          "2",
+          "10"
+        ],
+        "why": "Article 80 lets the President nominate 12 members with special knowledge of literature, science, art and social service."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "During a proclamation of National Emergency, the term of the Lok Sabha can be extended by Parliament by law for:",
+        "options": [
+          "Six months at a time",
+          "One year at a time",
+          "Any period it decides",
+          "Two years at a time"
+        ],
+        "why": "Under Article 83(2), the term can be extended one year at a time, and not beyond six months after the Emergency ends."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Financial Emergency is provided for in which Article?",
+        "options": [
+          "Article 365",
+          "Article 356",
+          "Article 352",
+          "Article 360"
+        ],
+        "why": "Article 360 covers Financial Emergency. It has never been declared in India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A Legislative Council in a State can be created or abolished by:",
+        "options": [
+          "The State Assembly alone, by a simple majority",
+          "The Governor, on the advice of the Chief Minister",
+          "Parliament by law, after the State Assembly passes a resolution by a special majority",
+          "The President, on the advice of the Election Commission"
+        ],
+        "why": "Article 169 needs a resolution of the Assembly by a special majority, followed by a law of Parliament."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Members of a State Legislative Assembly elect the State's members of the Rajya Sabha by:",
+        "options": [
+          "First past the post",
+          "Nomination by the Governor",
+          "Proportional representation by the single transferable vote",
+          "A two-round majority system"
+        ],
+        "why": "Article 80(4) provides for proportional representation by means of the single transferable vote."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "New All India Services can be created by Parliament if the Rajya Sabha passes a resolution supported by:",
+        "options": [
+          "A simple majority of the members present",
+          "Two-thirds of the members present and voting",
+          "Half of the State Legislatures",
+          "Three-fourths of its total membership"
+        ],
+        "why": "Article 312 needs a Rajya Sabha resolution with two-thirds of the members present and voting."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The National Commission for Scheduled Castes is a constitutional body under:",
+        "options": [
+          "Article 339",
+          "Article 350B",
+          "Article 340",
+          "Article 338"
+        ],
+        "why": "Article 338 sets up the National Commission for Scheduled Castes. Article 338A covers the Scheduled Tribes commission."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "How many languages are now listed in the Eighth Schedule of the Constitution?",
+        "options": [
+          "22",
+          "14",
+          "18",
+          "24"
+        ],
+        "why": "The Eighth Schedule lists 22 languages, after the 92nd Amendment of 2003 added Bodo, Dogri, Maithili and Santhali."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Article 343 of the Constitution provides that the official language of the Union shall be:",
+        "options": [
+          "English until Parliament decides",
+          "Hindi and English equally",
+          "Hindi in the Devanagari script",
+          "Any language in the Eighth Schedule"
+        ],
+        "why": "Article 343 names Hindi in Devanagari as the official language of the Union. English continues by the Official Languages Act, 1963."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Speaker of the Lok Sabha, when resigning, writes to:",
+        "options": [
+          "The Prime Minister",
+          "The Chairman of the Rajya Sabha",
+          "The President",
+          "The Deputy Speaker"
+        ],
+        "why": "Under Article 94, the Speaker resigns by writing to the Deputy Speaker, and the Deputy Speaker to the Speaker."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Parliament's power to amend the Constitution is in:",
+        "options": [
+          "Article 370",
+          "Article 368",
+          "Article 352",
+          "Article 356"
+        ],
+        "why": "Article 368 sets out the power and procedure of amendment."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Chief Minister of a State is appointed by:",
+        "options": [
+          "The Governor",
+          "The Speaker of the Assembly",
+          "The President",
+          "The Chief Justice of the High Court"
+        ],
+        "why": "Article 164 says the Chief Minister is appointed by the Governor, and the other ministers on the Chief Minister's advice."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Polity",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The chairman and members of the Union Public Service Commission hold office for six years or until they reach the age of:",
+        "options": [
+          "62 years",
+          "65 years",
+          "60 years",
+          "70 years"
+        ],
+        "why": "Article 316: six years or age 65 for UPSC members, whichever is earlier. For a State commission, the age limit is 62."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Polity",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Attorney General and Parliament:",
+        "statements": [
+          "The Attorney General has the right to speak in either House of Parliament.",
+          "The Attorney General cannot vote in Parliament.",
+          "The Attorney General is a member of the Union Council of Ministers."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 2 only",
+          "1 only",
+          "2 and 3 only",
+          "1, 2 and 3"
+        ],
+        "why": "Under Article 88 the Attorney General may speak in either House and its committees but cannot vote. The Attorney General is not a member of the Council of Ministers."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act was passed in:",
+        "options": [
+          "2006",
+          "1976",
+          "1955",
+          "1989"
+        ],
+        "why": "The Act of 1989 created special offences and special courts to deal with atrocities against SCs and STs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Under the Right to Information Act, 2005, information that concerns the life or liberty of a person must be given within:",
+        "options": [
+          "7 days",
+          "15 days",
+          "48 hours",
+          "30 days"
+        ],
+        "why": "The usual limit is 30 days, but information about life or liberty must be given within 48 hours."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "How many kinds of disability does the Rights of Persons with Disabilities Act, 2016 recognise?",
+        "options": [
+          "21",
+          "7",
+          "14",
+          "12"
+        ],
+        "why": "The 2016 Act raised the list from 7 disabilities under the 1995 Act to 21."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Untouchability (Offences) Act, 1955 was later renamed as the:",
+        "options": [
+          "Bonded Labour System (Abolition) Act",
+          "National Commission for Safai Karamcharis Act",
+          "Prevention of Atrocities Act",
+          "Protection of Civil Rights Act"
+        ],
+        "why": "It was renamed the Protection of Civil Rights Act in 1976, when its scope was widened."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social justice",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Forest Rights Act, 2006, which body starts the process of deciding individual and community forest rights?",
+        "options": [
+          "The State Forest Department",
+          "The Gram Sabha",
+          "The Tribal Advisory Council",
+          "The District Collector"
+        ],
+        "why": "The Gram Sabha receives and checks claims and passes them to the sub-divisional committee."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Panchsheel, or five principles of peaceful coexistence, were set out in a 1954 agreement between India and:",
+        "options": [
+          "Myanmar",
+          "Pakistan",
+          "China",
+          "Nepal"
+        ],
+        "why": "Panchsheel was part of the 1954 India-China agreement on trade with Tibet."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The first summit of the Non-Aligned Movement was held in 1961 at:",
+        "options": [
+          "Cairo",
+          "New Delhi",
+          "Belgrade",
+          "Bandung"
+        ],
+        "why": "The first NAM summit met in Belgrade in September 1961. Bandung (1955) was the earlier Asian-African conference."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The secretariat of SAARC is in:",
+        "options": [
+          "Dhaka",
+          "New Delhi",
+          "Colombo",
+          "Kathmandu"
+        ],
+        "why": "SAARC was founded at Dhaka in 1985. Its secretariat is in Kathmandu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which country joined BRIC in 2010, turning it into BRICS?",
+        "options": [
+          "Egypt",
+          "South Africa",
+          "Indonesia",
+          "Saudi Arabia"
+        ],
+        "why": "South Africa was invited in December 2010 and attended its first summit in 2011."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "International relations",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Quad (Quadrilateral Security Dialogue) is made up of India and:",
+        "options": [
+          "Australia, Japan and the USA",
+          "Russia, China and Brazil",
+          "France, Germany and the UK",
+          "Indonesia, Singapore and Vietnam"
+        ],
+        "why": "The Quad brings together Australia, India, Japan and the United States."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Official estimates of India's GDP are released by the:",
+        "options": [
+          "NITI Aayog",
+          "Finance Commission",
+          "Reserve Bank of India",
+          "National Statistics Office (Ministry of Statistics and Programme Implementation)"
+        ],
+        "why": "The National Statistics Office under MoSPI publishes the national accounts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Economic Survey is prepared by the Department of Economic Affairs under the guidance of the:",
+        "options": [
+          "Comptroller and Auditor General",
+          "Chairman of NITI Aayog",
+          "Chief Economic Adviser",
+          "Governor of the RBI"
+        ],
+        "why": "The Economic Survey is prepared under the Chief Economic Adviser and tabled before the Budget."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Constitution calls the Union Budget the:",
+        "options": [
+          "Consolidated Statement (Article 266)",
+          "Annual Financial Statement (Article 112)",
+          "Finance Account (Article 280)",
+          "Appropriation Account (Article 114)"
+        ],
+        "why": "Article 112 requires an 'annual financial statement' to be laid before Parliament each year."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Revenue deficit is:",
+        "options": [
+          "Revenue expenditure minus revenue receipts",
+          "Total expenditure minus total receipts",
+          "Fiscal deficit minus interest payments",
+          "Capital expenditure minus capital receipts"
+        ],
+        "why": "Revenue deficit shows how far the government borrows to meet day-to-day spending."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Primary deficit is:",
+        "options": [
+          "Fiscal deficit minus interest payments",
+          "Total expenditure minus revenue receipts",
+          "Fiscal deficit plus interest payments",
+          "Revenue deficit minus grants for capital assets"
+        ],
+        "why": "Removing interest on past borrowing from the fiscal deficit gives the primary deficit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which ratio requires banks to keep a share of their deposits in cash, gold or approved government securities?",
+        "options": [
+          "Loan-to-Value Ratio",
+          "Statutory Liquidity Ratio",
+          "Cash Reserve Ratio",
+          "Capital Adequacy Ratio"
+        ],
+        "why": "SLR is kept with the bank itself in liquid assets. CRR is kept as cash with the RBI."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Reserve Bank of India was set up in 1935 and nationalised in:",
+        "options": [
+          "1950",
+          "1969",
+          "1949",
+          "1947"
+        ],
+        "why": "The RBI began in April 1935 as a shareholders' bank and was nationalised on 1 January 1949."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "A situation of slow growth, high unemployment and high inflation together is called:",
+        "options": [
+          "Reflation",
+          "Disinflation",
+          "Deflation",
+          "Stagflation"
+        ],
+        "why": "Stagflation combines stagnation in output with rising prices."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Laffer curve shows the relation between:",
+        "options": [
+          "Tax rates and tax revenue",
+          "Interest rates and investment",
+          "Income and consumption",
+          "Inflation and unemployment"
+        ],
+        "why": "The Laffer curve suggests that beyond some point, higher tax rates bring in less revenue."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Gini coefficient measures:",
+        "options": [
+          "The rate of inflation",
+          "Inequality of income or wealth",
+          "The fiscal deficit",
+          "The literacy rate"
+        ],
+        "why": "It ranges from 0 (perfect equality) to 1 (one person has everything)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "For domestic scheduled commercial banks, the overall priority sector lending target is:",
+        "options": [
+          "25 per cent of total assets",
+          "18 per cent of total deposits",
+          "10 per cent of adjusted net bank credit",
+          "40 per cent of adjusted net bank credit"
+        ],
+        "why": "The RBI sets 40 per cent of adjusted net bank credit (or credit-equivalent of off-balance-sheet exposure) as the overall target. Within it, agriculture has a target of 18 per cent."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The apex body for rural credit, NABARD, was set up in:",
+        "options": [
+          "1975",
+          "1991",
+          "1982",
+          "1969"
+        ],
+        "why": "NABARD was set up on 12 July 1982 on the recommendation of the Shivaraman Committee."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Kisan Credit Card scheme, which gives farmers short-term credit, was started in:",
+        "options": [
+          "2004",
+          "1991",
+          "1998",
+          "2014"
+        ],
+        "why": "The KCC scheme began in 1998, following the R. V. Gupta committee's recommendations."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Fiscal Responsibility and Budget Management (FRBM) Act was passed in:",
+        "options": [
+          "2011",
+          "1997",
+          "1991",
+          "2003"
+        ],
+        "why": "The FRBM Act, 2003 set targets to reduce the Centre's deficits and debt."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Engel's law states that as a family's income rises:",
+        "options": [
+          "The share of savings falls",
+          "The share spent on food falls",
+          "The share spent on food rises",
+          "The amount spent on food falls"
+        ],
+        "why": "The amount spent on food may rise, but its share of total spending falls."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The balance of trade is the difference between:",
+        "options": [
+          "The values of goods exported and imported",
+          "Foreign investment coming in and going out",
+          "Exports of services and remittances",
+          "Total receipts and payments in the current account"
+        ],
+        "why": "Balance of trade covers merchandise only. The current account adds services, income and transfers."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's 'demographic dividend' refers to:",
+        "options": [
+          "Income earned by Indians working abroad",
+          "Faster growth possible when the share of working-age people is high",
+          "The fall in birth rate after 1991",
+          "Revenue from a census tax"
+        ],
+        "why": "A large working-age share can raise saving, labour supply and growth if jobs are created."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Standing Deposit Facility, introduced by the RBI in April 2022, allows it to:",
+        "options": [
+          "Absorb surplus liquidity from banks without giving collateral",
+          "Refinance loans to small industries",
+          "Buy foreign exchange from exporters",
+          "Lend to banks overnight against government securities"
+        ],
+        "why": "SDF lets the RBI absorb liquidity without having to give government securities as collateral, as it must under reverse repo."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Indian rupee is fully convertible on the:",
+        "options": [
+          "Neither account",
+          "Capital account",
+          "Current account",
+          "Both current and capital accounts"
+        ],
+        "why": "India moved to current account convertibility in 1994. The capital account remains only partly convertible."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Economy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Payments banks in India are NOT allowed to:",
+        "options": [
+          "Issue debit cards",
+          "Accept savings deposits",
+          "Offer internet banking",
+          "Give loans"
+        ],
+        "why": "Payments banks can accept small deposits and offer payment services, but cannot lend or issue credit cards."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Visakhapatnam Steel Plant is run by:",
+        "options": [
+          "Steel Authority of India Limited",
+          "Tata Steel",
+          "JSW Steel",
+          "Rashtriya Ispat Nigam Limited (RINL)"
+        ],
+        "why": "RINL runs the plant, India's first shore-based integrated steel plant."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The 'rice bowl' of Andhra Pradesh is made up of:",
+        "options": [
+          "The Araku hills",
+          "The Rayalaseema plateau",
+          "The Godavari and Krishna deltas",
+          "The Nallamala forests"
+        ],
+        "why": "Canal irrigation in the two deltas supports intensive paddy farming."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which famous temple food from Andhra Pradesh has a GI tag?",
+        "options": [
+          "Pootharekulu",
+          "Tirupati laddu",
+          "Hyderabadi haleem",
+          "Bandar laddu"
+        ],
+        "why": "The Tirupati laddu received a GI tag in 2009."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Krishnapatnam port is in which district?",
+        "options": [
+          "Nellore",
+          "Krishna",
+          "Prakasam",
+          "East Godavari"
+        ],
+        "why": "Krishnapatnam, a private deep-water port, is on the coast of Nellore district."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kia's car plant in Andhra Pradesh is at:",
+        "options": [
+          "Sri City",
+          "Penukonda, in the Anantapur region",
+          "Kakinada",
+          "Visakhapatnam"
+        ],
+        "why": "The plant at Penukonda (now Sri Sathya Sai district) started production in 2019."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kurnool Ultra Mega Solar Park is:",
+        "options": [
+          "A nuclear plant",
+          "A wind farm on the coast",
+          "A large solar power park at Panyam",
+          "A hydroelectric dam on the Tungabhadra"
+        ],
+        "why": "The 1,000 MW solar park at Panyam in Kurnool district was among the world's largest when completed."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Hindustan Shipyard Limited is located at:",
+        "options": [
+          "Visakhapatnam",
+          "Machilipatnam",
+          "Kakinada",
+          "Nellore"
+        ],
+        "why": "Hindustan Shipyard, founded in 1941, builds and repairs ships at Visakhapatnam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which mango variety from the Kurnool region has a GI tag?",
+        "options": [
+          "Langra",
+          "Dasheri",
+          "Alphonso",
+          "Banganapalle"
+        ],
+        "why": "Banganapalle mangoes received a GI tag in 2017."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Tobacco Board of India is headquartered at:",
+        "options": [
+          "Rajahmundry",
+          "Ongole",
+          "Bengaluru",
+          "Guntur"
+        ],
+        "why": "Guntur and Prakasam are major centres of Virginia tobacco."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra economy",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Etikoppaka in Anakapalli district is known for:",
+        "options": [
+          "Brass idols",
+          "Leather puppets",
+          "Lacquered wooden toys",
+          "Silk sarees"
+        ],
+        "why": "Etikoppaka toys use natural dyes and lacquer, and have a GI tag."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the largest ocean?",
+        "options": [
+          "Southern Ocean",
+          "Pacific Ocean",
+          "Atlantic Ocean",
+          "Indian Ocean"
+        ],
+        "why": "The Pacific covers about a third of the Earth's surface."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In which layer of the atmosphere does most weather occur?",
+        "options": [
+          "Troposphere",
+          "Thermosphere",
+          "Mesosphere",
+          "Stratosphere"
+        ],
+        "why": "The troposphere, the lowest layer, holds most water vapour and weather."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Most of the Earth's ozone is found in the:",
+        "options": [
+          "Troposphere",
+          "Mesosphere",
+          "Exosphere",
+          "Stratosphere"
+        ],
+        "why": "About 90 per cent of ozone lies in the stratosphere, roughly 15 to 35 km up."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the world's largest hot desert?",
+        "options": [
+          "Thar",
+          "Sahara",
+          "Arabian",
+          "Kalahari"
+        ],
+        "why": "The Sahara in North Africa covers about 9 million sq km."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 'Roaring Forties' are:",
+        "options": [
+          "Polar easterlies near 40° north",
+          "Monsoon winds over South Asia",
+          "Strong westerly winds between about 40° and 50° south",
+          "Trade winds near the equator"
+        ],
+        "why": "Over the open Southern Ocean, the westerlies blow strongly between latitudes 40° and 50° south."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "El Niño refers to:",
+        "options": [
+          "Unusual warming of the central and eastern equatorial Pacific",
+          "Unusual cooling of the Indian Ocean",
+          "A cold current off Japan",
+          "Winter storms in the Mediterranean"
+        ],
+        "why": "El Niño warms the eastern Pacific and is often linked with weaker Indian monsoons."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Strait of Malacca separates:",
+        "options": [
+          "Singapore and Borneo",
+          "Sri Lanka and India",
+          "The Malay Peninsula and Sumatra",
+          "Java and Borneo"
+        ],
+        "why": "The Strait of Malacca, between the Malay Peninsula and Sumatra, is one of the busiest shipping lanes."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Prime Meridian (0° longitude) passes through:",
+        "options": [
+          "Washington, D.C.",
+          "Greenwich, London",
+          "Paris",
+          "Ujjain"
+        ],
+        "why": "The Prime Meridian was fixed at Greenwich in 1884."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The deepest known point in the oceans, the Challenger Deep, is in the:",
+        "options": [
+          "Mariana Trench",
+          "Puerto Rico Trench",
+          "Tonga Trench",
+          "Java Trench"
+        ],
+        "why": "The Challenger Deep in the western Pacific's Mariana Trench is nearly 11 km deep."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A climate with dry summers and rainy winters is called:",
+        "options": [
+          "Monsoon",
+          "Equatorial",
+          "Tundra",
+          "Mediterranean"
+        ],
+        "why": "Mediterranean climates get most rain in winter, from westerly storms."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the highest peak located in India?",
+        "options": [
+          "Nanda Devi",
+          "Kamet",
+          "Anamudi",
+          "Kangchenjunga"
+        ],
+        "why": "Kangchenjunga (8,586 m), on the Sikkim-Nepal border, is the highest peak in India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which is the largest state of India by area?",
+        "options": [
+          "Rajasthan",
+          "Madhya Pradesh",
+          "Maharashtra",
+          "Uttar Pradesh"
+        ],
+        "why": "Rajasthan covers about 3.42 lakh sq km, about a tenth of India."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Chilika, Asia's largest brackish-water lagoon, is in:",
+        "options": [
+          "Tamil Nadu",
+          "Andhra Pradesh",
+          "Odisha",
+          "West Bengal"
+        ],
+        "why": "Chilika lies on Odisha's coast and is a Ramsar site."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which strait separates India from Sri Lanka?",
+        "options": [
+          "Strait of Hormuz",
+          "Palk Strait",
+          "Strait of Malacca",
+          "Ten Degree Channel"
+        ],
+        "why": "The Palk Strait lies between Tamil Nadu and northern Sri Lanka."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Winter rain in north-west India comes mainly from:",
+        "options": [
+          "Tropical cyclones",
+          "The retreating monsoon",
+          "Local thunderstorms called mango showers",
+          "Western disturbances"
+        ],
+        "why": "Western disturbances from the Mediterranean region bring winter rain and snow, which helps the rabi wheat crop."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Laterite soils form mainly through:",
+        "options": [
+          "Leaching in areas of high temperature and heavy rain",
+          "Weathering of volcanic basalt",
+          "Deposits of rivers in deltas",
+          "Wind-blown sand in dry areas"
+        ],
+        "why": "Heavy rain washes away silica and lime, leaving soils rich in iron and aluminium oxides."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Silent Valley National Park is in:",
+        "options": [
+          "Goa",
+          "Kerala",
+          "Tamil Nadu",
+          "Karnataka"
+        ],
+        "why": "Silent Valley, in Palakkad district of Kerala, protects evergreen rainforest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Majuli, one of the world's largest river islands, is in which river?",
+        "options": [
+          "Godavari",
+          "Indus",
+          "Brahmaputra",
+          "Ganga"
+        ],
+        "why": "Majuli lies in the Brahmaputra in Assam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Hirakud dam is built across which river?",
+        "options": [
+          "Godavari",
+          "Mahanadi",
+          "Tapi",
+          "Damodar"
+        ],
+        "why": "Hirakud, near Sambalpur in Odisha, is across the Mahanadi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Loktak lake, known for its floating 'phumdis', is in:",
+        "options": [
+          "Mizoram",
+          "Meghalaya",
+          "Assam",
+          "Manipur"
+        ],
+        "why": "Loktak in Manipur has the floating Keibul Lamjao National Park."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which channel separates the Andaman Islands from the Nicobar Islands?",
+        "options": [
+          "Duncan Passage",
+          "Eight Degree Channel",
+          "Ten Degree Channel",
+          "Nine Degree Channel"
+        ],
+        "why": "The Ten Degree Channel lies between Little Andaman and Car Nicobar."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian geography",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's southernmost point, Indira Point, is on:",
+        "options": [
+          "Great Nicobar Island",
+          "Minicoy Island",
+          "Rameswaram Island",
+          "Kanyakumari"
+        ],
+        "why": "Indira Point is the southern tip of Great Nicobar. Kanyakumari is the southern tip of the mainland."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Andhra Pradesh has India's second-longest coastline, after:",
+        "options": [
+          "Tamil Nadu",
+          "Odisha",
+          "Gujarat",
+          "Maharashtra"
+        ],
+        "why": "Andhra Pradesh's coastline is about 974 km. Gujarat's is the longest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The highest peak in Andhra Pradesh, Arma Konda, is in the:",
+        "options": [
+          "Horsley hills",
+          "Nallamala hills",
+          "Seshachalam hills",
+          "Eastern Ghats"
+        ],
+        "why": "Arma Konda (about 1,680 m) rises in the Eastern Ghats of the Alluri Sitharama Raju district."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Papikondalu is a hill range through which which river flows in a gorge?",
+        "options": [
+          "Krishna",
+          "Godavari",
+          "Penna",
+          "Vamsadhara"
+        ],
+        "why": "The Godavari cuts through the Papikondalu hills, a popular boat route."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Horsley Hills is a:",
+        "options": [
+          "Hill station in Annamayya district",
+          "Cave system in Kurnool",
+          "Mangrove forest near Kakinada",
+          "Beach in Visakhapatnam"
+        ],
+        "why": "Horsley Hills, at about 1,265 m, is a summer resort near Madanapalle."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Srisailam reservoir lies in which hill range?",
+        "options": [
+          "Nallamala",
+          "Seshachalam",
+          "Velikonda",
+          "Papikondalu"
+        ],
+        "why": "The Krishna cuts through the Nallamala hills at Srisailam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Penna (Pennar) river rises in:",
+        "options": [
+          "The Western Ghats of Maharashtra",
+          "The Eastern Ghats of Odisha",
+          "The Nandi Hills of Karnataka",
+          "The Nallamala hills"
+        ],
+        "why": "The Penna rises near Nandi Hills in Karnataka and enters the sea in Nellore district."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Talakona, the highest waterfall in Andhra Pradesh, is in:",
+        "options": [
+          "Coringa Sanctuary",
+          "Sri Venkateswara National Park",
+          "Papikondalu National Park",
+          "Rollapadu Sanctuary"
+        ],
+        "why": "Talakona, in the Seshachalam hills of Tirupati district, falls about 82 m."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra geography",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Near the sea, the Godavari splits into two main branches called:",
+        "options": [
+          "Vamsadhara and Nagavali",
+          "Manjira and Pranahita",
+          "Tungabhadra and Bhima",
+          "Gautami and Vasishta"
+        ],
+        "why": "The Gautami and Vasishta branches form the Godavari delta."
+      }
+    }
+  ],
+  "sources": {
+    "en": "APPSC Group 1 notification 07/2026 (scheme of the paper); Constitution of India (current text); NCERT textbooks; Andhra Pradesh government department pages. Fresh questions: none repeat the topic sets."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

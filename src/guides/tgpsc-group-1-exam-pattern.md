@@ -94,4 +94,4 @@ public guides on 17 December 2026. Where they disagreed (negative marking, the i
 than guess. Check tspsc.gov.in before you rely on any number here.
 
 > Aspiran is independent and not connected with the Telangana State Public Service Commission. Practice questions in
-> the app are written by our editors, never copied from past papers.
+> the app are written for Aspiran, never copied from past papers.

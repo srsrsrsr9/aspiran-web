@@ -4,8 +4,13 @@
   "exam": "appsc-group1",
   "tone": "NEUTRAL",
   "title": {
-    "en": "Andhra history, culture and the making of the state: set 1"
+    "en": "Andhra history, culture and the making of the state: set 1",
+    "te": "ఆంధ్ర చరిత్ర, సంస్కృతి, రాష్ట్ర ఆవిర్భావం: సెట్ 1"
   },
+  "languages": [
+    "en",
+    "te"
+  ],
   "paper": "appsc-group1-pre1",
   "section": "History and culture of Andhra; the Andhra movement and state formation",
   "minutes": 25,
@@ -15,7 +20,8 @@
     "blank": 0
   },
   "note": {
-    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer.",
+    "te": "ఇది Aspiran అభ్యాస సెట్. ఇది APPSC అధికారిక ప్రశ్నపత్రం కాదు. APPSC నోటిఫికేషన్ 07/2026 ప్రకారం ప్రతి తప్పు సమాధానానికి మూడో వంతు మార్కు తగ్గుతుంది."
   },
   "free": true,
   "timer": {
@@ -46,6 +52,16 @@
           "Hala"
         ],
         "why": "The Nasik prasasti issued by Gautami Balashri describes Gautamiputra Satakarni's victories over the Sakas, Yavanas and Pahlavas. Simuka founded the dynasty; Hala compiled the Prakrit anthology Gathasaptasati."
+      },
+      "te": {
+        "stem": "తల్లి గౌతమీ బాలశ్రీ వేయించిన నాసిక్ శాసనం ఏ శాతవాహన రాజును కీర్తిస్తుంది?",
+        "options": [
+          "శ్రీముఖుడు (సిముకుడు)",
+          "యజ్ఞశ్రీ శాతకర్ణి",
+          "గౌతమీపుత్ర శాతకర్ణి",
+          "హాలుడు"
+        ],
+        "why": "గౌతమీ బాలశ్రీ నాసిక్ ప్రశస్తి శకులు, యవనులు, పహ్లవులపై గౌతమీపుత్ర శాతకర్ణి విజయాలను వర్ణిస్తుంది. సిముకుడు వంశ స్థాపకుడు; హాలుడు ప్రాకృత సంకలనం గాథాసప్తశతి కూర్చాడు."
       }
     },
     {
@@ -62,6 +78,16 @@
           "Vasishthiputra Pulumavi"
         ],
         "why": "Hala, a Satavahana king, is credited with compiling the Gathasaptasati (Gaha Sattasai), 700 Prakrit verses on love and everyday life."
+      },
+      "te": {
+        "stem": "ప్రాకృత పద్యాల సంకలనం గాథాసప్తశతి ఏ శాతవాహన రాజుకు చెందినదిగా చెబుతారు?",
+        "options": [
+          "హాలుడు",
+          "శ్రీముఖుడు (సిముకుడు)",
+          "గౌతమీపుత్ర శాతకర్ణి",
+          "వాసిష్ఠీపుత్ర పులుమావి"
+        ],
+        "why": "శాతవాహన రాజు హాలుడు ప్రేమ, నిత్యజీవితంపై 700 ప్రాకృత పద్యాల గాథాసప్తశతి (గాహా సత్తసఈ)ని సంకలనం చేశాడు."
       }
     },
     {
@@ -78,6 +104,16 @@
           "Pratishthana"
         ],
         "why": "Amaravati stupa was near Dhanyakataka (modern Dharanikota) on the Krishna. Vijayapuri at Nagarjunakonda was the Ikshvaku capital, Vengi the Eastern Chalukya capital, and Pratishthana (Paithan) an early Satavahana capital in Maharashtra."
+      },
+      "te": {
+        "stem": "అమరావతి మహాస్తూపం శాతవాహనుల కేంద్రమైన ఏ ప్రాచీన నగరం సమీపంలో ఉండేది?",
+        "options": [
+          "వేంగి",
+          "ధాన్యకటకం",
+          "విజయపురి",
+          "ప్రతిష్ఠానం"
+        ],
+        "why": "అమరావతి స్తూపం కృష్ణా తీరాన ధాన్యకటకం (నేటి ధరణికోట) సమీపంలో ఉంది. నాగార్జునకొండ వద్ద విజయపురి ఇక్ష్వాకుల రాజధాని, వేంగి తూర్పు చాళుక్యుల రాజధాని, ప్రతిష్ఠానం (పైఠాన్) మహారాష్ట్రలో తొలి శాతవాహన రాజధాని."
       }
     },
     {
@@ -94,6 +130,16 @@
           "Ikshvakus of Andhra"
         ],
         "why": "The Ikshvakus ruled from Vijayapuri in the Nagarjunakonda valley in the 3rd and 4th centuries CE. Before the valley was flooded, several monuments were moved to the hilltop, now an island museum."
+      },
+      "te": {
+        "stem": "నాగార్జునసాగర్ ఆనకట్ట నిర్మాణ సమయంలో బౌద్ధ అవశేషాలను తరలించిన నాగార్జునకొండ ఎవరి రాజధాని?",
+        "options": [
+          "కాకతీయులు",
+          "తూర్పు చాళుక్యులు",
+          "విష్ణుకుండినులు",
+          "ఆంధ్ర ఇక్ష్వాకులు"
+        ],
+        "why": "క్రీ.శ. 3, 4 శతాబ్దాల్లో ఇక్ష్వాకులు నాగార్జునకొండ లోయలోని విజయపురి నుంచి పాలించారు. లోయ మునిగిపోక ముందు కొన్ని కట్టడాలను కొండపైకి తరలించారు; అది ఇప్పుడు ద్వీప మ్యూజియం."
       }
     },
     {
@@ -110,6 +156,16 @@
           "Kubja Vishnuvardhana"
         ],
         "why": "Kubja Vishnuvardhana, brother of Pulakeshin II of Badami, was made viceroy of Vengi around 624 CE and founded the Eastern Chalukya line. Rajaraja Narendra ruled in the 11th century from Rajahmundry."
+      },
+      "te": {
+        "stem": "7వ శతాబ్దంలో వేంగి తూర్పు చాళుక్య రాజ్యాన్ని స్థాపించింది:",
+        "options": [
+          "రెండవ పులకేశి",
+          "మూడవ విజయాదిత్యుడు",
+          "రాజరాజ నరేంద్రుడు",
+          "కుబ్జ విష్ణువర్ధనుడు"
+        ],
+        "why": "బాదామి రెండవ పులకేశి సోదరుడు కుబ్జ విష్ణువర్ధనుడు సుమారు క్రీ.శ. 624లో వేంగి రాజప్రతినిధి అయి తూర్పు చాళుక్య వంశాన్ని స్థాపించాడు. రాజరాజ నరేంద్రుడు 11వ శతాబ్దంలో రాజమహేంద్రవరం నుంచి పాలించాడు."
       }
     },
     {
@@ -126,6 +182,16 @@
           "Krishnadevaraya"
         ],
         "why": "Nannaya, called Adikavi (the first poet), wrote the first two and a half parvas in the court of Rajaraja Narendra at Rajahmundry. Tikkana and Errana completed it; the three are called the Kavitrayam."
+      },
+      "te": {
+        "stem": "నన్నయ మహాభారత తెలుగు అనువాదాన్ని ఎవరి ఆదరణలో ప్రారంభించాడు?",
+        "options": [
+          "గణపతిదేవుడు",
+          "రాజరాజ నరేంద్రుడు",
+          "ప్రోలయ వేమారెడ్డి",
+          "శ్రీకృష్ణదేవరాయలు"
+        ],
+        "why": "ఆదికవి నన్నయ రాజమహేంద్రవరంలో రాజరాజ నరేంద్రుని ఆస్థానంలో మొదటి రెండున్నర పర్వాలు రచించాడు. తిక్కన, ఎర్రన దాన్ని పూర్తి చేశారు; ముగ్గురినీ కవిత్రయం అంటారు."
       }
     },
     {
@@ -142,6 +208,16 @@
           "Rajahmundry"
         ],
         "why": "Prolaya Vema Reddy founded the kingdom around 1325 with Addanki as capital, later moving to Kondaveedu; a branch ruled from Rajahmundry. Srinatha, the poet, was in the Reddy court. Penukonda and Chandragiri were later Vijayanagara capitals."
+      },
+      "te": {
+        "stem": "14, 15 శతాబ్దాల రెడ్డి రాజ్యానికి అద్దంకి తర్వాత రాజధాని:",
+        "options": [
+          "కొండవీడు",
+          "పెనుకొండ",
+          "చంద్రగిరి",
+          "రాజమహేంద్రవరం"
+        ],
+        "why": "ప్రోలయ వేమారెడ్డి సుమారు 1325లో అద్దంకి రాజధానిగా రాజ్యాన్ని స్థాపించాడు; తర్వాత రాజధాని కొండవీడుకు మారింది. ఒక శాఖ రాజమహేంద్రవరం నుంచి పాలించింది. కవి శ్రీనాథుడు రెడ్డి ఆస్థానంలో ఉన్నాడు. పెనుకొండ, చంద్రగిరి తర్వాతి విజయనగర రాజధానులు."
       }
     },
     {
@@ -158,6 +234,16 @@
           "Krishnadevaraya"
         ],
         "why": "The brothers Harihara I and Bukka I of the Sangama dynasty founded Vijayanagara on the Tungabhadra in 1336, guided by the sage Vidyaranya according to tradition."
+      },
+      "te": {
+        "stem": "1336లో విజయనగర సామ్రాజ్యాన్ని స్థాపించింది:",
+        "options": [
+          "సాళువ నరసింహుడు",
+          "రెండవ దేవరాయలు",
+          "హరిహర, బుక్క",
+          "శ్రీకృష్ణదేవరాయలు"
+        ],
+        "why": "సంగమ వంశానికి చెందిన సోదరులు మొదటి హరిహర, మొదటి బుక్క 1336లో తుంగభద్ర తీరాన విజయనగరాన్ని స్థాపించారు; సంప్రదాయం ప్రకారం విద్యారణ్యుల మార్గదర్శనంలో."
       }
     },
     {
@@ -174,6 +260,16 @@
           "Panduranga Mahatmyam"
         ],
         "why": "Amuktamalyada, about the saint Andal, is Krishnadevaraya's. Manucharitra is by Allasani Peddana, Panduranga Mahatmyam by Tenali Ramakrishna, and Vasu Charitra by Ramaraja Bhushana, all poets of his court known as the Ashtadiggajas."
+      },
+      "te": {
+        "stem": "శ్రీకృష్ణదేవరాయలు రచించిన తెలుగు గ్రంథం ఏది?",
+        "options": [
+          "వసుచరిత్ర",
+          "ఆముక్తమాల్యద",
+          "మనుచరిత్ర",
+          "పాండురంగ మాహాత్మ్యం"
+        ],
+        "why": "ఆండాళ్ గురించిన ఆముక్తమాల్యద శ్రీకృష్ణదేవరాయల రచన. మనుచరిత్ర అల్లసాని పెద్దన, పాండురంగ మాహాత్మ్యం తెనాలి రామకృష్ణ, వసుచరిత్ర రామరాజభూషణుడు రచించారు; వీరు అష్టదిగ్గజ కవులు."
       }
     },
     {
@@ -190,6 +286,16 @@
           "Raichur"
         ],
         "why": "A league of Deccan Sultanates defeated Vijayanagara's forces under Aliya Rama Raya in January 1565, and the capital, Hampi, was sacked. Krishnadevaraya had won the battle of Raichur in 1520."
+      },
+      "te": {
+        "stem": "విజయనగర శక్తిని దెబ్బతీసిన 1565 యుద్ధాన్ని ఏమంటారు?",
+        "options": [
+          "గోల్కొండ",
+          "పానిపట్టు",
+          "తళ్లికోట (రాక్షస-తంగడి)",
+          "రాయచూరు"
+        ],
+        "why": "1565 జనవరిలో దక్కన్ సుల్తానుల కూటమి అళియ రామరాయల సేనలను ఓడించి రాజధాని హంపిని దోచుకుంది. శ్రీకృష్ణదేవరాయలు 1520లో రాయచూరు యుద్ధం గెలిచాడు."
       }
     },
     {
@@ -206,6 +312,16 @@
           "Kanaka Durga temple"
         ],
         "why": "The Veerabhadra temple at Lepakshi in Sri Sathya Sai district was built in the 16th century by the brothers Virupanna and Viranna, Vijayanagara officials. It is known for its ceiling murals in the Vijayanagara style."
+      },
+      "te": {
+        "stem": "'వేలాడే స్తంభం', భారీ ఏకశిలా నంది ఉన్న లేపాక్షి ఏ ఆలయానికి ప్రసిద్ధి?",
+        "options": [
+          "వీరభద్ర ఆలయం",
+          "మల్లికార్జున ఆలయం",
+          "సింహాచలం ఆలయం",
+          "కనకదుర్గ ఆలయం"
+        ],
+        "why": "శ్రీ సత్యసాయి జిల్లా లేపాక్షిలోని వీరభద్ర ఆలయాన్ని 16వ శతాబ్దంలో విజయనగర అధికారులైన విరూపణ్ణ, వీరణ్ణ సోదరులు నిర్మించారు. విజయనగర శైలి పైకప్పు చిత్రాలకు ఇది ప్రసిద్ధి."
       }
     },
     {
@@ -222,6 +338,16 @@
           "Krishna"
         ],
         "why": "Kuchipudi village is in the Krishna region. Siddhendra Yogi is credited with shaping the form; his Bhama Kalapam is a classic of its repertoire."
+      },
+      "te": {
+        "stem": "కూచిపూడి నృత్యానికి ఆంధ్రప్రదేశ్‌లోని ఏ జిల్లాలోని గ్రామం పేరు వచ్చింది?",
+        "options": [
+          "తూర్పు గోదావరి",
+          "ప్రకాశం",
+          "గుంటూరు",
+          "కృష్ణా"
+        ],
+        "why": "కూచిపూడి గ్రామం కృష్ణా ప్రాంతంలో ఉంది. ఈ నృత్యరూపాన్ని సిద్ధేంద్ర యోగి తీర్చిదిద్దాడని చెబుతారు; ఆయన భామాకలాపం దీని ప్రధాన రచన."
       }
     },
     {
@@ -238,6 +364,16 @@
           "Founding the Andhra Mahasabha in 1913"
         ],
         "why": "Veeresalingam, from Rajahmundry, arranged the first widow remarriage in the region in 1881 and wrote Rajasekhara Charitramu. Pingali Venkayya designed the flag, and Alluri Sitarama Raju led the Rampa rebellion."
+      },
+      "te": {
+        "stem": "కందుకూరి వీరేశలింగం దేనికి ప్రసిద్ధి?",
+        "options": [
+          "జాతీయ పతాక రూపకల్పన",
+          "రంప తిరుగుబాటుకు నాయకత్వం",
+          "వితంతు పునర్వివాహాలను ప్రోత్సహించడం, తొలి తెలుగు నవల రాజశేఖర చరిత్రము రచించడం",
+          "1913లో ఆంధ్ర మహాసభ స్థాపన"
+        ],
+        "why": "రాజమహేంద్రవరానికి చెందిన వీరేశలింగం 1881లో ఈ ప్రాంతంలో తొలి వితంతు పునర్వివాహం జరిపించి రాజశేఖర చరిత్రము రచించారు. పింగళి వెంకయ్య పతాకాన్ని రూపొందించారు; అల్లూరి సీతారామరాజు రంప తిరుగుబాటు నడిపారు."
       }
     },
     {
@@ -254,6 +390,16 @@
           "Paying a bride price for young girls married to old men"
         ],
         "why": "Kanyasulkam (1892) satirises the custom of 'bride price', in which families sold young girls in marriage to old men. Gurajada pioneered the use of spoken Telugu in literature."
+      },
+      "te": {
+        "stem": "గురజాడ అప్పారావు నాటకం 'కన్యాశుల్కం' ఏ సామాజిక ఆచారాన్ని ఎండగడుతుంది?",
+        "options": [
+          "సతి",
+          "దేవదాసి వ్యవస్థ",
+          "అంటరానితనం",
+          "చిన్న పిల్లలను వృద్ధులకు ఇచ్చి కన్యాశుల్కం తీసుకోవడం"
+        ],
+        "why": "కన్యాశుల్కం (1892) చిన్న బాలికలను డబ్బుకు వృద్ధులకు అమ్మే ఆచారాన్ని వ్యంగ్యంగా విమర్శిస్తుంది. సాహిత్యంలో వ్యావహారిక తెలుగుకు గురజాడ మార్గదర్శి."
       }
     },
     {
@@ -270,6 +416,16 @@
           "Tanguturi Prakasam"
         ],
         "why": "Duggirala Gopalakrishnayya, called Andhra Ratna, led the people of Chirala and Perala to move out and set up a new settlement, Ramnagar, rather than pay the heavy municipal tax. The Pedanandipadu no-tax campaign and the Palnadu forest satyagraha belong to the same period."
+      },
+      "te": {
+        "stem": "కొత్త మున్సిపాలిటీకి నిరసనగా ప్రజలు పట్టణం విడిచి వెళ్లిన 1919-21 చీరాల-పేరాల ఉద్యమానికి నాయకత్వం వహించింది:",
+        "options": [
+          "అయ్యదేవర కాళేశ్వరరావు",
+          "దుగ్గిరాల గోపాలకృష్ణయ్య",
+          "కొండా వెంకటప్పయ్య",
+          "టంగుటూరి ప్రకాశం"
+        ],
+        "why": "ఆంధ్రరత్న దుగ్గిరాల గోపాలకృష్ణయ్య నాయకత్వంలో చీరాల, పేరాల ప్రజలు భారీ మున్సిపల్ పన్ను కట్టకుండా ఊరు విడిచి రామ్‌నగర్ అనే కొత్త నివాసం ఏర్పాటు చేశారు. పెదనందిపాడు పన్నుల నిరాకరణ, పల్నాడు అటవీ సత్యాగ్రహం అదే కాలానివి."
       }
     },
     {
@@ -286,6 +442,16 @@
           "N. G. Ranga"
         ],
         "why": "Tanguturi Prakasam earned the title after baring his chest before police guns in Madras in 1928 during the Simon Commission protest. He became the first Chief Minister of Andhra State in 1953."
+      },
+      "te": {
+        "stem": "'ఆంధ్రకేసరి' అని ఎవరిని పిలిచారు?",
+        "options": [
+          "టంగుటూరి ప్రకాశం",
+          "పొట్టి శ్రీరాములు",
+          "భోగరాజు పట్టాభి సీతారామయ్య",
+          "ఎన్. జి. రంగా"
+        ],
+        "why": "1928లో మద్రాసులో సైమన్ కమిషన్ నిరసనలో పోలీసు తుపాకులకు ఛాతీ చూపి టంగుటూరి ప్రకాశం ఈ బిరుదు పొందారు. 1953లో ఆంధ్ర రాష్ట్ర తొలి ముఖ్యమంత్రి అయ్యారు."
       }
     },
     {
@@ -302,6 +468,16 @@
           "Tirupati"
         ],
         "why": "Pingali Venkayya, from near Machilipatnam in the Krishna region, presented a flag design to Gandhi in 1921 at the Congress session at Vijayawada (Bezawada)."
+      },
+      "te": {
+        "stem": "భారత జాతీయ పతాకానికి ఆధారమైన పతాకాన్ని రూపొందించిన పింగళి వెంకయ్య ఏ ప్రాంతానికి చెందినవారు?",
+        "options": [
+          "విశాఖపట్నం",
+          "అనంతపురం",
+          "మచిలీపట్నం ప్రాంతం",
+          "తిరుపతి"
+        ],
+        "why": "కృష్ణా ప్రాంతంలో మచిలీపట్నం సమీపానికి చెందిన పింగళి వెంకయ్య 1921లో విజయవాడ (బెజవాడ) కాంగ్రెస్ సమావేశంలో గాంధీజీకి పతాక నమూనా సమర్పించారు."
       }
     },
     {
@@ -318,6 +494,16 @@
           "Visakhapatnam"
         ],
         "why": "The first Andhra Mahasabha met at Bapatla in 1913, demanding a separate Andhra province. The 1928 conference at Nandyal is where the name Rayalaseema was adopted for the Ceded Districts."
+      },
+      "te": {
+        "stem": "1913లో తొలి ఆంధ్ర మహాసభ ఎక్కడ జరిగింది?",
+        "options": [
+          "బాపట్ల",
+          "కాకినాడ",
+          "నంద్యాల",
+          "విశాఖపట్నం"
+        ],
+        "why": "తొలి ఆంధ్ర మహాసభ 1913లో బాపట్లలో జరిగి ప్రత్యేక ఆంధ్ర ప్రాంతాన్ని కోరింది. 1928 నంద్యాల సభలో దత్త మండలాలకు రాయలసీమ అనే పేరు స్వీకరించారు."
       }
     },
     {
@@ -334,6 +520,16 @@
           "Andhra and Tamil regions"
         ],
         "why": "Signed at Sri Bagh, the Madras home of Kasinathuni Nageswara Rao, it promised Rayalaseema safeguards such as a university, a High Court seat or capital, and priority for irrigation, to win its support for a separate Andhra province."
+      },
+      "te": {
+        "stem": "1937 శ్రీబాగ్ ఒడంబడిక ఎవరి నాయకుల మధ్య జరిగింది?",
+        "options": [
+          "కాంగ్రెస్, జస్టిస్ పార్టీ",
+          "కోస్తా ఆంధ్ర, రాయలసీమ",
+          "తెలంగాణ, కోస్తా ఆంధ్ర",
+          "ఆంధ్ర, తమిళ ప్రాంతాలు"
+        ],
+        "why": "మద్రాసులో కాశీనాథుని నాగేశ్వరరావు నివాసం శ్రీబాగ్‌లో కుదిరిన ఈ ఒప్పందం ప్రత్యేక ఆంధ్రకు రాయలసీమ మద్దతు కోసం విశ్వవిద్యాలయం, హైకోర్టు లేదా రాజధాని, సాగునీటిలో ప్రాధాన్యం వంటి హామీలు ఇచ్చింది."
       }
     },
     {
@@ -350,6 +546,16 @@
           "15 December 1952"
         ],
         "why": "Potti Sriramulu began his fast on 19 October 1952 and died on 15 December 1952 after 58 days. Nehru then announced that Andhra State would be formed; it came into being on 1 October 1953."
+      },
+      "te": {
+        "stem": "ప్రత్యేక ఆంధ్ర రాష్ట్రం కోసం నిరాహార దీక్ష చేసి పొట్టి శ్రీరాములు మరణించిన తేదీ:",
+        "options": [
+          "1 అక్టోబర్ 1953",
+          "1 నవంబర్ 1956",
+          "26 జనవరి 1950",
+          "15 డిసెంబర్ 1952"
+        ],
+        "why": "పొట్టి శ్రీరాములు 1952 అక్టోబర్ 19న దీక్ష ప్రారంభించి 58 రోజుల తర్వాత డిసెంబర్ 15న మరణించారు. తర్వాత ఆంధ్ర రాష్ట్ర ఏర్పాటును నెహ్రూ ప్రకటించారు; అది 1953 అక్టోబర్ 1న ఏర్పడింది."
       }
     },
     {
@@ -366,6 +572,16 @@
           "Vijayawada"
         ],
         "why": "Kurnool was the capital of Andhra State from 1953 to 1956, in line with the Sri Bagh Pact. The High Court sat at Guntur. In 1956 Andhra Pradesh was formed with Hyderabad as capital."
+      },
+      "te": {
+        "stem": "1953లో ఏర్పడినప్పుడు ఆంధ్ర రాష్ట్ర రాజధాని ఏది?",
+        "options": [
+          "కర్నూలు",
+          "హైదరాబాద్",
+          "గుంటూరు",
+          "విజయవాడ"
+        ],
+        "why": "శ్రీబాగ్ ఒడంబడికకు అనుగుణంగా 1953 నుంచి 1956 వరకు కర్నూలు ఆంధ్ర రాష్ట్ర రాజధాని. హైకోర్టు గుంటూరులో ఉండేది. 1956లో హైదరాబాద్ రాజధానిగా ఆంధ్రప్రదేశ్ ఏర్పడింది."
       }
     },
     {
@@ -382,6 +598,16 @@
           "Neelam Sanjiva Reddy"
         ],
         "why": "Neelam Sanjiva Reddy became the first Chief Minister of the merged state. He later became President of India (1977-82). Bezawada Gopala Reddy had been Chief Minister of Andhra State in 1955-56."
+      },
+      "te": {
+        "stem": "1956 నవంబర్ 1న ఏర్పడిన ఆంధ్రప్రదేశ్ తొలి ముఖ్యమంత్రి ఎవరు?",
+        "options": [
+          "టంగుటూరి ప్రకాశం",
+          "బెజవాడ గోపాలరెడ్డి",
+          "కాసు బ్రహ్మానందరెడ్డి",
+          "నీలం సంజీవరెడ్డి"
+        ],
+        "why": "నీలం సంజీవరెడ్డి విలీన రాష్ట్ర తొలి ముఖ్యమంత్రి; తర్వాత భారత రాష్ట్రపతి (1977-82) అయ్యారు. బెజవాడ గోపాలరెడ్డి 1955-56లో ఆంధ్ర రాష్ట్ర ముఖ్యమంత్రి."
       }
     },
     {
@@ -398,6 +624,16 @@
           "A port at Kakinada"
         ],
         "why": "The 1966 agitation demanded a public-sector steel plant at Visakhapatnam ('Visakha steel is the right of the Andhra people'). The plant, Rashtriya Ispat Nigam Limited, started production in 1990-92."
+      },
+      "te": {
+        "stem": "1960లలో 'విశాఖ ఉక్కు, ఆంధ్రుల హక్కు' నినాదం దేనికి మద్దతుగా వచ్చింది?",
+        "options": [
+          "తిరుపతిలో విశ్వవిద్యాలయం",
+          "విశాఖపట్నంలో ఉక్కు కర్మాగారం",
+          "విశాఖపట్నంలో రైల్వే జోన్",
+          "కాకినాడలో ఓడరేవు"
+        ],
+        "why": "1966 ఉద్యమం విశాఖపట్నంలో ప్రభుత్వ రంగ ఉక్కు కర్మాగారాన్ని కోరింది. రాష్ట్రీయ ఇస్పాత్ నిగమ్ లిమిటెడ్ కర్మాగారం 1990-92లో ఉత్పత్తి ప్రారంభించింది."
       }
     },
     {
@@ -420,6 +656,22 @@
           "1, 2 and 3"
         ],
         "why": "1. Correct: Section 90 declares the Polavaram Irrigation Project a national project, with the Centre to execute it.\n2. Correct: the appointed day for the division of the state was 2 June 2014.\n3. Wrong: Hyderabad was made the common capital for a period not exceeding ten years, which ended in June 2024; it was never a Union territory."
+      },
+      "te": {
+        "stem": "ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం, 2014 గురించి కింది ప్రకటనలను పరిశీలించండి:",
+        "statements": [
+          "ఇది పోలవరం సాగునీటి ప్రాజెక్టును జాతీయ ప్రాజెక్టుగా ప్రకటిస్తుంది.",
+          "రాష్ట్ర విభజన 2014 జూన్ 2 నుంచి అమలులోకి వచ్చింది.",
+          "ఇది హైదరాబాద్‌ను పదేళ్లపాటు కేంద్రపాలిత ప్రాంతంగా చేసింది."
+        ],
+        "ask": "పై ప్రకటనలలో ఏవి సరైనవి?",
+        "options": [
+          "1, 3 మాత్రమే",
+          "2 మాత్రమే",
+          "1, 2 మాత్రమే",
+          "1, 2, 3"
+        ],
+        "why": "1. సరైనది: సెక్షన్ 90 పోలవరాన్ని జాతీయ ప్రాజెక్టుగా ప్రకటించి, కేంద్రం అమలు చేస్తుందని చెబుతుంది.\n2. సరైనది: విభజనకు నిర్ణయించిన తేదీ 2014 జూన్ 2.\n3. తప్పు: హైదరాబాద్ పదేళ్లకు మించని కాలానికి ఉమ్మడి రాజధాని మాత్రమే (2024 జూన్‌తో ముగిసింది); ఎప్పుడూ కేంద్రపాలిత ప్రాంతం కాదు."
       }
     },
     {
@@ -436,6 +688,16 @@
           "Kasinathuni Nageswara Rao"
         ],
         "why": "Pattabhi Sitaramayya, freedom fighter and later Congress president (1948), founded Andhra Bank at Machilipatnam. It merged into Union Bank of India in 2020. Kasinathuni Nageswara Rao founded the newspaper Andhra Patrika."
+      },
+      "te": {
+        "stem": "1923లో మచిలీపట్నంలో ఆంధ్రా బ్యాంకును స్థాపించింది:",
+        "options": [
+          "టంగుటూరి ప్రకాశం",
+          "భోగరాజు పట్టాభి సీతారామయ్య",
+          "కొండా వెంకటప్పయ్య",
+          "కాశీనాథుని నాగేశ్వరరావు"
+        ],
+        "why": "స్వాతంత్ర్య సమరయోధుడు, తర్వాత కాంగ్రెస్ అధ్యక్షుడు (1948) పట్టాభి సీతారామయ్య మచిలీపట్నంలో ఆంధ్రా బ్యాంకు స్థాపించారు. 2020లో అది యూనియన్ బ్యాంక్ ఆఫ్ ఇండియాలో విలీనమైంది. కాశీనాథుని నాగేశ్వరరావు ఆంధ్ర పత్రిక స్థాపించారు."
       }
     }
   ],

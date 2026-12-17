@@ -5,16 +5,19 @@ import JoinGate from '../JoinGate.astro';
 import { type StateExam, stateSets, stateReads } from '../../lib/statePsc';
 interface Props { exam: StateExam }
 const { exam } = Astro.props;
-const sets = stateSets(exam.id);
+const all = stateSets(exam.id);
+const mocks = all.filter((s) => s.id.includes('full-mock'));
+const sets = all.filter((s) => !s.id.includes('full-mock'));
+const teCount = all.filter((s) => s.te).length;
 const reads = stateReads(exam.id);
-const qCount = sets.reduce((n, s) => n + s.questions.length, 0);
-const freeQ = sets.filter((s) => s.free).reduce((n, s) => n + s.questions.length, 0);
+const qCount = all.reduce((n, s) => n + s.questions.length, 0);
+const freeQ = all.filter((s) => s.free).reduce((n, s) => n + s.questions.length, 0);
 const title = `${exam.name} Prelims: free practice questions with explanations`;
 const base = `/${exam.slug}/`;
 const crumbs = [{ name: 'Home', href: '/' }, { name: exam.name }];
 const ld = [
   { '@type': 'FAQPage', mainEntity: exam.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-  { '@type': 'ItemList', name: `${exam.name} practice sets`, itemListElement: sets.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in${base}${s.slug}/`, name: s.title })) },
+  { '@type': 'ItemList', name: `${exam.name} practice sets`, itemListElement: [...mocks, ...sets].map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in${base}${s.slug}/`, name: s.title })) },
 ];
 ---
 <SiteLayout title={`${title} | Aspiran`} description={`${qCount} ${exam.name} Prelims practice questions with worked explanations, ${freeQ} of them open to all, plus revision sheets and the exam pattern for the ${exam.commission}.`}
@@ -23,7 +26,7 @@ const ld = [
     <header class="sec-head" style="margin-top:8px">
       <p class="kick">{exam.state} · Group 1 · Prelims</p>
       <h1>{exam.name} Prelims practice</h1>
-      <p class="lede">{qCount} questions in sets of 25, each with a worked explanation. {freeQ} are open to everyone, no sign-up.</p>
+      <p class="lede">{qCount} questions, each with a worked explanation: {mocks.length > 0 && <>{mocks.length === 1 ? 'a full-length timed mock' : `${mocks.length} full-length mock papers`} and </>}{sets.length} topic sets. {freeQ === qCount ? 'All of it is open to everyone, no sign-up.' : `${freeQ} are open to everyone, no sign-up.`}{teCount > 0 && ` ${teCount} sets are also in Telugu.`}</p>
     </header>
 
     <section class="narrow">
@@ -33,14 +36,31 @@ const ld = [
       <p><a href={`/guides/${exam.slug}-exam-pattern/`}>Read the full {exam.name} exam guide →</a> Prelims and Mains pattern, the syllabus and a study plan.</p>
     </section>
 
+    {mocks.length > 0 && (
+      <section>
+        <h2>Full-length mock {mocks.length === 1 ? 'test' : 'papers'}</h2>
+        <p class="small mute">The same number of questions and minutes as the real Prelims {mocks.length === 1 ? 'paper' : 'papers'}. Sit it in one go, then check every answer.</p>
+        <div class="grid">
+          {mocks.map((s) => (
+            <a class="card" href={`${base}${s.slug}/`}>
+              <p class="kick">{s.free ? 'Free · full mock' : '🔒 Free with sign-up'}</p>
+              <h3>{s.title}</h3>
+              <p class="small mute">{s.questions.length} questions · {s.minutes} minutes</p>
+              <span class="more">Start →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
     <section>
-      <h2>Practice sets</h2>
+      <h2>Practice sets by topic</h2>
       <div class="grid">
         {sets.map((s) => (
           <a class="card" href={`${base}${s.slug}/`}>
             <p class="kick">{s.free ? 'Free · open to all' : '🔒 Free with sign-up'}</p>
             <h3>{s.title}</h3>
-            <p class="small mute">{s.questions.length} questions · {s.minutes} minutes · {s.section}</p>
+            <p class="small mute">{s.questions.length} questions · {s.minutes} minutes · {s.section}{s.te && <> · <span lang="te">తెలుగు</span> too</>}</p>
             <span class="more">{s.free ? 'Start →' : 'See the set →'}</span>
           </a>
         ))}
