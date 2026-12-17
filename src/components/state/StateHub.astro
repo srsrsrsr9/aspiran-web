@@ -30,6 +30,10 @@ const ld = [
     </header>
 
     <section class="narrow">
+      <p class="lede"><a href={`${base}how-to-start/`}>New to {exam.name}? Start with the free twelve-week study plan →</a></p>
+    </section>
+
+    <section class="narrow">
       <h2>The exam at a glance</h2>
       <table class="state-facts">{exam.facts.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</table>
       <p class="small mute">From the commission's own documents. Always check the notification for your cycle.</p>

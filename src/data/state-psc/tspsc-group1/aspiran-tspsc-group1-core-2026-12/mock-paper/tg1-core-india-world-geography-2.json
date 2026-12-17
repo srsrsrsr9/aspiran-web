@@ -1,0 +1,454 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-india-world-geography-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Geography subject test: India and the world"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "Geography: physical, Indian and world",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Earth",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which layer of the Earth lies directly between the crust and the outer core?",
+        "options": [
+          "The lithosphere only",
+          "The troposphere",
+          "The inner core",
+          "The mantle"
+        ],
+        "why": "From the surface inward the layers are crust, mantle, outer core (liquid) and inner core (solid). The lithosphere is the crust plus the rigid top of the mantle; the troposphere is part of the atmosphere."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Earth",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The boundary between the crust and the mantle is called the:",
+        "options": [
+          "Conrad discontinuity",
+          "Mohorovicic discontinuity",
+          "Gutenberg discontinuity",
+          "Lehmann discontinuity"
+        ],
+        "why": "The Moho, named after Andrija Mohorovicic, separates crust and mantle. The Gutenberg discontinuity separates mantle and outer core; the Lehmann discontinuity lies between outer and inner core."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Atmosphere",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The ozone layer that absorbs most of the Sun's ultraviolet radiation lies mainly in the:",
+        "options": [
+          "Stratosphere",
+          "Troposphere",
+          "Thermosphere",
+          "Mesosphere"
+        ],
+        "why": "Most atmospheric ozone sits between about 15 and 35 km, in the stratosphere. Weather happens in the troposphere below it."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Winds that blow from the subtropical high-pressure belts towards the equator are called the:",
+        "options": [
+          "Westerlies",
+          "Polar easterlies",
+          "Trade winds",
+          "Jet streams"
+        ],
+        "why": "The trade winds blow from about 30° latitude towards the equatorial low, turned westward by the Coriolis force. The westerlies blow from the same highs towards the poles."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Oceans",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The meeting of the warm Gulf Stream and the cold Labrador Current makes which area one of the world's richest fishing grounds?",
+        "options": [
+          "The Grand Banks off Newfoundland",
+          "The Dogger Bank in the North Sea",
+          "The Peru coast",
+          "The Gulf of Guinea"
+        ],
+        "why": "Where the Gulf Stream meets the Labrador Current off Newfoundland, mixing waters carry plankton, and the Grand Banks became a major cod fishery. Peru's fishery depends on cold upwelling in the Humboldt Current."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Strait of Malacca separates the Malay Peninsula from which island?",
+        "options": [
+          "Java",
+          "Sumatra",
+          "Borneo",
+          "Sri Lanka"
+        ],
+        "why": "The Strait of Malacca runs between peninsular Malaysia and Sumatra (Indonesia), linking the Indian Ocean with the South China Sea. It is one of the busiest shipping lanes in the world."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which lake is the largest freshwater lake in Africa by area?",
+        "options": [
+          "Lake Malawi",
+          "Lake Chad",
+          "Lake Victoria",
+          "Lake Tanganyika"
+        ],
+        "why": "Lake Victoria, shared by Uganda, Kenya and Tanzania, is Africa's largest lake by area and a main source of the White Nile. Lake Tanganyika is deeper and longer but smaller in area."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "World",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Atacama, one of the driest deserts on Earth, is in:",
+        "options": [
+          "Namibia",
+          "Mexico",
+          "Australia",
+          "Chile"
+        ],
+        "why": "The Atacama lies along the Pacific coast of northern Chile, kept dry by the cold Humboldt Current and the rain shadow of the Andes. Namibia has the Namib desert."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian relief",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Western Ghats and Eastern Ghats meet in which hill range?",
+        "options": [
+          "The Mahadeo hills",
+          "The Aravallis",
+          "The Satpuras",
+          "The Nilgiris"
+        ],
+        "why": "The two Ghats converge in the Nilgiri hills, where Doddabetta (about 2,637 m) is the highest point. Ooty lies in the Nilgiris."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Indian relief",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Palk Strait separates India from Sri Lanka. Which Indian state faces it?",
+        "options": [
+          "Odisha",
+          "Andhra Pradesh",
+          "Tamil Nadu",
+          "Kerala"
+        ],
+        "why": "The Palk Strait lies between the Ramanathapuram coast of Tamil Nadu and the Jaffna peninsula of Sri Lanka. Adam's Bridge (Rama Setu) is a chain of shoals to its south."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a west-flowing river of the peninsula that forms an estuary rather than a delta?",
+        "options": [
+          "Tapti",
+          "Mahanadi",
+          "Krishna",
+          "Godavari"
+        ],
+        "why": "The Tapti flows west through Maharashtra and Gujarat to the Gulf of Khambhat, and like the Narmada it ends in an estuary. The Mahanadi, Godavari and Krishna flow east and build deltas on the Bay of Bengal."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Rivers",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which tributary joins the Ganga at Allahabad (Prayagraj)?",
+        "options": [
+          "Gomti",
+          "Yamuna",
+          "Gandak",
+          "Ghaghara"
+        ],
+        "why": "The Yamuna meets the Ganga at the Sangam in Prayagraj. The Gomti, Ghaghara and Gandak join the Ganga further downstream."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Rivers",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following rivers of peninsular India:",
+        "statements": [
+          "The Godavari rises near Nashik in Maharashtra.",
+          "The Krishna rises at Amarkantak.",
+          "The Kaveri rises in the Brahmagiri hills of Kodagu."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 3 only",
+          "1 only",
+          "1, 2 and 3",
+          "2 and 3 only"
+        ],
+        "why": "1. Correct: the Godavari, the largest peninsular river, rises at Trimbakeshwar near Nashik.\n2. Wrong: the Krishna rises near Mahabaleshwar; Amarkantak is the source of the Narmada and Son.\n3. Correct: the Kaveri rises at Talakaveri in Kodagu (Coorg), Karnataka."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate of India",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 'mango showers' that help ripen mangoes just before the monsoon are typical of:",
+        "options": [
+          "Rajasthan and Gujarat",
+          "Kerala and coastal Karnataka",
+          "West Bengal and Assam",
+          "Punjab and Haryana"
+        ],
+        "why": "Pre-monsoon thunderstorms in April and May along the Kerala and Karnataka coasts are called mango showers. In Bengal and Assam the similar storms are called Kalbaisakhi (nor'westers)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Climate of India",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which area receives rain mainly from the retreating (north-east) monsoon in October to December?",
+        "options": [
+          "The Thar desert",
+          "The Konkan coast",
+          "The Coromandel coast of Tamil Nadu",
+          "The Punjab plains"
+        ],
+        "why": "As the monsoon retreats, winds blowing from the north-east pick up moisture over the Bay of Bengal and bring most of Tamil Nadu's annual rain. South coastal Andhra Pradesh also gets a share."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Soils",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Black soil (regur), good for cotton, has formed mainly from:",
+        "options": [
+          "River alluvium of the Ganga",
+          "Leached laterite rocks",
+          "Wind-blown desert sand",
+          "Weathered basalt of the Deccan traps"
+        ],
+        "why": "Regur developed on Deccan trap basalt and holds moisture well, which suits cotton. It is common in Maharashtra, Gujarat, western Madhya Pradesh and parts of Telangana."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Natural vegetation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Tropical deciduous forests, the most widespread forest type in India, are also called:",
+        "options": [
+          "Alpine forests",
+          "Evergreen rainforests",
+          "Monsoon forests",
+          "Thorn forests"
+        ],
+        "why": "Tropical deciduous forests shed their leaves in the dry season and depend on monsoon rain, so they are called monsoon forests. Teak and sal are typical trees. Most of the forests of Telangana and Andhra Pradesh are of this kind."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "A crop sown in October–November and harvested in March–April is a:",
+        "options": [
+          "Kharif crop",
+          "Plantation crop",
+          "Zaid crop",
+          "Rabi crop"
+        ],
+        "why": "Rabi crops such as wheat, gram and mustard grow in the cooler, drier season. Kharif crops such as rice and cotton are sown with the monsoon; zaid crops grow in the short summer between the two."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Minerals",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "India's largest share of coal reserves is found in rocks of which age?",
+        "options": [
+          "Dharwar",
+          "Gondwana",
+          "Tertiary",
+          "Vindhyan"
+        ],
+        "why": "About 98 percent of India's coal is in Gondwana rocks, mainly in the Damodar, Mahanadi, Son and Godavari valleys. The Singareni coalfields of Telangana are in the Godavari valley. Tertiary coal is found in the north-east."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Industry",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which place in Andhra Pradesh is home to India's main satellite launch centre?",
+        "options": [
+          "Sriharikota",
+          "Machilipatnam",
+          "Nellore city",
+          "Kakinada"
+        ],
+        "why": "The Satish Dhawan Space Centre is on Sriharikota island in Tirupati district, between the Bay of Bengal and Pulicat Lake. Its east-coast site helps rockets launch eastward with the Earth's spin."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Transport",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Konkan Railway links Roha in Maharashtra with which place in Karnataka?",
+        "options": [
+          "Hubballi",
+          "Thokur near Mangaluru",
+          "Mysuru",
+          "Belagavi"
+        ],
+        "why": "The Konkan Railway runs about 740 km along the west coast from Roha to Thokur near Mangaluru, through Maharashtra, Goa and Karnataka. It opened fully in 1998."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Population",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "According to the 2011 Census, which state had the highest population density?",
+        "options": [
+          "Uttar Pradesh",
+          "West Bengal",
+          "Bihar",
+          "Kerala"
+        ],
+        "why": "Bihar had the highest density, about 1,106 people per sq km, followed by West Bengal (about 1,028). Among all states and union territories, Delhi had the highest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Map",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which latitude line passes through roughly the middle of India?",
+        "options": [
+          "The Tropic of Capricorn",
+          "The Equator",
+          "The Arctic Circle",
+          "The Tropic of Cancer"
+        ],
+        "why": "The Tropic of Cancer (23.5° N) crosses eight states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Map",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Indian Standard Time is based on the 82.5° E meridian, which passes near:",
+        "options": [
+          "Mirzapur in Uttar Pradesh",
+          "Bhopal in Madhya Pradesh",
+          "Nagpur in Maharashtra",
+          "Hyderabad in Telangana"
+        ],
+        "why": "IST is set by 82.5° E, which runs close to Mirzapur (near Prayagraj). It makes IST 5 hours 30 minutes ahead of UTC."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Disasters",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Indian Ocean tsunami of 26 December 2004 was set off by an undersea earthquake near:",
+        "options": [
+          "Sumatra, Indonesia",
+          "The Andaman Sea coast of Myanmar",
+          "Sri Lanka's east coast",
+          "The Maldives"
+        ],
+        "why": "A magnitude 9.1 earthquake off the west coast of northern Sumatra caused the tsunami. It struck coasts across the Indian Ocean, including Tamil Nadu, Andhra Pradesh and the Andaman and Nicobar Islands."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 11 'Fundamentals of Physical Geography' and 'India: Physical Environment'; Class 12 'India: People and Economy'; Survey of India and IMD public material."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

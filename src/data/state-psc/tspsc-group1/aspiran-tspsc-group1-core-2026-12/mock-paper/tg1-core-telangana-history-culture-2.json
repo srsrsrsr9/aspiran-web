@@ -1,0 +1,454 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-telangana-history-culture-2",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Telangana history and culture subject test"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "tspsc-group1-pre",
+  "section": "Telangana: history, movement and culture",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "statement-code",
+      "topic": "Early history",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about early sites in Telangana:",
+        "statements": [
+          "The Navabrahma temples at Alampur were built by the Badami Chalukyas.",
+          "Kotilingala was the capital of the Kakatiyas.",
+          "Kolanupaka is an old centre of Jainism."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1, 2 and 3",
+          "1 only",
+          "1 and 3 only",
+          "2 and 3 only"
+        ],
+        "why": "1. Correct: the Navabrahma temples at Alampur, in Jogulamba Gadwal district, were built by the Chalukyas of Badami in the 7th and 8th centuries.\n2. Wrong: Kotilingala in Jagtial district is an early Satavahana site where coins of Simuka were found; the Kakatiya capital was Orugallu (Warangal).\n3. Correct: Kolanupaka in Yadadri Bhuvanagiri district has an ancient Jain temple that still draws pilgrims."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Early history",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Phanigiri in Suryapet district is known for the remains of:",
+        "options": [
+          "A Qutb Shahi fort",
+          "A Kakatiya tank",
+          "A Jain cave complex of the Rashtrakutas",
+          "A Buddhist stupa and monastery"
+        ],
+        "why": "Excavations at Phanigiri found a Buddhist stupa, chaityas, monastery remains and fine sculpted panels, mainly of the Satavahana and Ikshvaku periods."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vemulavada Chalukyas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Kannada poet Pampa, who wrote 'Vikramarjuna Vijaya', was patronised by which dynasty ruling from Vemulavada?",
+        "options": [
+          "The Satavahanas",
+          "The Vemulavada Chalukyas",
+          "The Eastern Chalukyas",
+          "The Kakatiyas"
+        ],
+        "why": "Pampa, often called the first great poet of Kannada, was the court poet of Arikesari II of the Vemulavada Chalukyas, who were feudatories of the Rashtrakutas in the 10th century."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Telugu language",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The Kurikyala inscription near Karimnagar, written by Jinavallabha, is valued because it has:",
+        "options": [
+          "Some of the earliest Telugu verses in the kanda metre",
+          "The first copper-plate grant of the Kakatiyas",
+          "A Persian record of the Bahmani conquest",
+          "The oldest Prakrit record of the Satavahanas"
+        ],
+        "why": "Jinavallabha, Pampa's younger brother, set up the inscription on Bommalagutta in the mid-10th century. Its Telugu kanda verses are among the earliest known."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Kakatiyas",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Kakatiyas, the Nayankara system meant that:",
+        "options": [
+          "Village assemblies elected the king",
+          "Military chiefs held land in return for keeping troops for the king",
+          "Traders ran the coastal ports for a fee",
+          "Temples collected all land revenue"
+        ],
+        "why": "Nayakas were given villages and their revenue on condition that they kept a fixed number of soldiers. The Vijayanagara empire later used a similar system."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Kakatiya literature",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ranganatha Ramayanam, a Telugu Ramayana in the dvipada metre, was written by:",
+        "options": [
+          "Bammera Pothana",
+          "Palkuriki Somanatha",
+          "Gona Budda Reddy",
+          "Tikkana"
+        ],
+        "why": "Gona Budda Reddy wrote Ranganatha Ramayanam in the 13th century. Pothana wrote the Telugu Bhagavatam; Tikkana was one of the three poets of the Telugu Mahabharata."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "After the Kakatiyas",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which chiefs drove the Tughluq forces out of Warangal in the 1330s?",
+        "options": [
+          "The Recherla Padmanayakas",
+          "The Qutb Shahis",
+          "The Reddis of Kondavidu",
+          "The Musunuri Nayakas, Prolaya and Kapaya"
+        ],
+        "why": "After Prataparudra's defeat in 1323, Prolaya Nayaka and then Kapaya Nayaka of the Musunuri family led local chiefs against Tughluq rule and recovered Warangal around 1336."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Recherla Padmanayakas",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The Recherla Padmanayaka ruler Sarvajna Singabhupala, who ruled from Rachakonda, wrote:",
+        "options": [
+          "Rasarnava Sudhakaram",
+          "Basava Puranam",
+          "Amuktamalyada",
+          "Nritta Ratnavali"
+        ],
+        "why": "'Rasarnava Sudhakaram' is a Sanskrit work on drama and poetics. 'Amuktamalyada' was written by Krishnadevaraya, 'Nritta Ratnavali' by Jayapa Senani and 'Basava Puranam' by Palkuriki Somanatha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Qutb Shahis",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ponnaganti Telaganarya's 'Yayati Charitra', written in the Qutb Shahi period, is known as:",
+        "options": [
+          "The first kavya in pure Telugu without Sanskrit words",
+          "A Persian history of Golconda",
+          "The first Urdu divan",
+          "A Telugu grammar for court officials"
+        ],
+        "why": "Telaganarya wrote 'Yayati Charitra' in accha Telugu (pure Telugu) and dedicated it to Amin Khan, an officer of Ibrahim Qutb Shah."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Qutb Shahis",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Madanna and Akkanna were ministers under which Golconda ruler?",
+        "options": [
+          "Muhammad Quli Qutb Shah",
+          "Ibrahim Qutb Shah",
+          "Abul Hasan Tana Shah",
+          "Abdullah Qutb Shah"
+        ],
+        "why": "The brothers Madanna and Akkanna held high office under Abul Hasan Tana Shah, the last Qutb Shahi ruler. They were killed in 1686, a year before Golconda fell to Aurangzeb."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Asaf Jahis",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 1798 the Nizam of Hyderabad became the first ruler to sign Lord Wellesley's subsidiary alliance. Which Nizam was it?",
+        "options": [
+          "Mir Osman Ali Khan",
+          "Mahbub Ali Khan",
+          "Nasir-ud-Daulah",
+          "Nizam Ali Khan (Asaf Jah II)"
+        ],
+        "why": "Nizam Ali Khan accepted a British subsidiary force and paid for it. In 1800 he gave up the 'Ceded Districts' to cover that cost."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Asaf Jahis",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The British Residency at Koti in Hyderabad, completed around 1803, was built by Resident:",
+        "options": [
+          "Charles Metcalfe",
+          "James Achilles Kirkpatrick",
+          "Arthur Wellesley",
+          "Thomas Munro"
+        ],
+        "why": "Kirkpatrick built the Residency as the seat of the British Resident at the Nizam's court. The building now houses the Osmania University College for Women."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Science in Hyderabad",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Ronald Ross showed how mosquitoes spread malaria while working in:",
+        "options": [
+          "Madras",
+          "Calcutta",
+          "Secunderabad",
+          "Bombay"
+        ],
+        "why": "Ross found the malaria parasite in an Anopheles mosquito in Secunderabad in August 1897 and won the 1902 Nobel Prize in Medicine. A building at Begumpet marks the work."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Political awakening",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Andhra Mahasabha's first conference, presided over by Suravaram Pratapa Reddy in 1930, was held at:",
+        "options": [
+          "Jogipet",
+          "Warangal",
+          "Suryapet",
+          "Nalgonda"
+        ],
+        "why": "The first Andhra Mahasabha conference met at Jogipet in Medak district in 1930. Later sessions grew more political and the body played a big role in the peasant struggle."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Freedom struggle in Hyderabad",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Hyderabad State Congress, formed in 1938 and banned by the Nizam's government, was led by:",
+        "options": [
+          "Komaram Bheem",
+          "Ravi Narayana Reddy",
+          "Burgula Ramakrishna Rao alone",
+          "Swami Ramananda Tirtha"
+        ],
+        "why": "Swami Ramananda Tirtha led the Hyderabad State Congress through its satyagraha and the 1947–48 struggle for joining India. Burgula Ramakrishna Rao was also a leader and later became Chief Minister."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Hyderabad State",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Raja Bahadur Venkatarama Reddy, after whom the Reddy Hostel is named, served Hyderabad State as:",
+        "options": [
+          "Head of Osmania University",
+          "Kotwal (police chief) of Hyderabad city",
+          "Diwan of the state",
+          "Chief Justice of the High Court"
+        ],
+        "why": "Venkatarama Reddy was Kotwal of Hyderabad from 1920 to 1934, the first Hindu to hold the post, and he promoted education, especially for girls."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "People",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Sarojini Naidu, known as the 'Nightingale of India', grew up in:",
+        "options": [
+          "Calcutta",
+          "Hyderabad",
+          "Lucknow",
+          "Madras"
+        ],
+        "why": "Sarojini Naidu was born in Hyderabad in 1879. She became the first woman Governor of an Indian state (United Provinces) in 1947."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "People",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Makhdoom Mohiuddin is remembered as:",
+        "options": [
+          "An Urdu poet and a leader of the Telangana people's struggle",
+          "The first Chief Minister of Telangana",
+          "A Qutb Shahi architect",
+          "The founder of the Asaf Jahi dynasty"
+        ],
+        "why": "Makhdoom Mohiuddin (1908–1969) was a revolutionary Urdu poet and a communist leader in the Telangana armed struggle. Many of his poems were later sung in films."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Statehood movement",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Telangana Rashtra Samithi, which led the final phase of the statehood movement, was founded on:",
+        "options": [
+          "2 June 2014",
+          "1 November 1956",
+          "27 April 2001",
+          "9 December 2009"
+        ],
+        "why": "K. Chandrashekar Rao founded the TRS on 27 April 2001. The party was renamed Bharat Rashtra Samithi in 2022."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Heritage",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Chowmahalla Palace in Hyderabad was the seat of:",
+        "options": [
+          "The British Resident",
+          "The Bahmani sultans",
+          "The Kakatiya kings",
+          "The Asaf Jahi Nizams"
+        ],
+        "why": "Chowmahalla (four palaces) was the Nizams' official palace where they held court and received guests. Its restoration won a UNESCO Asia-Pacific heritage award in 2010."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Heritage",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Medak Cathedral, completed in 1924, belongs to which church?",
+        "options": [
+          "The Syrian Orthodox Church",
+          "The Lutheran Church",
+          "The Roman Catholic Church",
+          "The Church of South India"
+        ],
+        "why": "Medak Cathedral was built between 1914 and 1924 under Rev. Charles Walker Posnett and is today a cathedral of the Church of South India. It is one of the largest churches in Asia."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which two Telangana crafts received Geographical Indication tags in 2018?",
+        "options": [
+          "Warangal durries and Adilabad Dokra",
+          "Cheriyal scrolls and Bidri ware",
+          "Gadwal sarees and Nirmal toys",
+          "Pochampally ikat and Karimnagar filigree"
+        ],
+        "why": "Warangal's woven cotton durries and the Adilabad Dokra metal castings both got GI tags in 2018. Pochampally ikat had received its tag much earlier, in 2004."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Adilabad Dokra figures are made by:",
+        "options": [
+          "Weaving tie-dyed silk",
+          "Carving soft ponniki wood",
+          "Lost-wax metal casting",
+          "Painting on cloth scrolls"
+        ],
+        "why": "Dokra artisans of the Ojja community shape wax models over clay, cover them in clay and pour molten brass in as the wax melts out. Ponniki wood is used for Nirmal toys."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Dance",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Lambadi dance of Telangana is performed by which community?",
+        "options": [
+          "The Gond community",
+          "The Banjara (Lambada) community",
+          "The Koya community",
+          "The Chenchu community"
+        ],
+        "why": "Lambada (Banjara) women dance in mirror-worked costumes and heavy ornaments, often at festivals like Teej. The Gussadi dance belongs to the Gonds."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Scholars",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Kolachala Mallinatha Suri, linked with Kolcharam in Medak district, is famous for:",
+        "options": [
+          "Writing the first Telugu grammar in English",
+          "Founding the Andhra Mahasabha",
+          "Sanskrit commentaries on Kalidasa's poems",
+          "Building the Golconda fort"
+        ],
+        "why": "Mallinatha (14th–15th century) wrote widely read Sanskrit commentaries such as 'Sanjivini' on Kalidasa's Raghuvamsha, Kumarasambhava and Meghaduta."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Telangana State Archives and Department of Heritage public pages; Telangana Sahitya Akademi material; GI Registry journal; P. V. Parabrahma Sastry, 'The Kakatiyas of Warangal'."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

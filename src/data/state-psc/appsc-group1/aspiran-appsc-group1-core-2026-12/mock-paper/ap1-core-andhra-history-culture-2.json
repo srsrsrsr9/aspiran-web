@@ -1,0 +1,454 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-andhra-history-culture-2",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Andhra Pradesh history and culture subject test"
+  },
+  "languages": [
+    "en"
+  ],
+  "paper": "appsc-group1-pre1",
+  "section": "Andhra Pradesh: history, movements and culture",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set from Aspiran. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Early history",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Salankayanas, who ruled coastal Andhra in the 4th and 5th centuries, had their capital at:",
+        "options": [
+          "Dharanikota",
+          "Nagarjunakonda",
+          "Vengi (Pedavegi, near Eluru)",
+          "Kondavidu"
+        ],
+        "why": "The Salankayanas ruled from Vengi, now Pedavegi near Eluru. Vengi later became the centre of the Eastern Chalukyas. Nagarjunakonda (Vijayapuri) was the Ikshvaku capital."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Buddhist sites",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Salihundam, with remains of stupas and monasteries, stands on the banks of which river?",
+        "options": [
+          "Penna",
+          "Vamsadhara",
+          "Krishna",
+          "Tungabhadra"
+        ],
+        "why": "Salihundam in Srikakulam district overlooks the Vamsadhara near the coast. Its Buddhist remains date from about the 2nd century BCE to the 12th century CE."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Art",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Sculptures of the Amaravati school were carved mainly in:",
+        "options": [
+          "Greenish-white limestone, often called Palnad marble",
+          "Red sandstone from Mathura",
+          "Grey schist of Gandhara",
+          "Black basalt"
+        ],
+        "why": "Amaravati artists carved lively narrative panels in a pale greenish limestone. Red sandstone marks the Mathura school and grey schist the Gandhara school."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Cave temples",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Undavalli caves near Vijayawada are best known for:",
+        "options": [
+          "A Jain colossus of Bahubali",
+          "Buddhist paintings like those at Ajanta",
+          "Qutb Shahi tombs",
+          "A large rock-cut reclining Vishnu"
+        ],
+        "why": "Undavalli is a multi-storey rock-cut cave on the Krishna's south bank, usually linked with the Vishnukundins. Its most famous image is the reclining Vishnu (Anantapadmanabha)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Literature",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Molla, a 16th-century poet from a potter family, is known for:",
+        "options": [
+          "A history of the Reddi kings",
+          "A simple Telugu Ramayana",
+          "A Sanskrit commentary on the Vedas",
+          "The first Telugu grammar"
+        ],
+        "why": "Molla, linked with Gopavaram in Kadapa district, wrote 'Molla Ramayanam' in plain Telugu. She is among the best-known women poets of medieval Telugu."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Music",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Most of Tyagaraja's kritis, central to Carnatic music, were composed in which language?",
+        "options": [
+          "Telugu",
+          "Tamil",
+          "Kannada",
+          "Sanskrit"
+        ],
+        "why": "Tyagaraja (1767–1847), born in a Telugu family at Tiruvarur, wrote nearly all his kritis in Telugu. Telugu became the main language of Carnatic music compositions."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Music",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Narayana Tirtha, linked with Kaza near Mangalagiri, wrote which Sanskrit work sung in Kuchipudi and Bhajana traditions?",
+        "options": [
+          "Amuktamalyada",
+          "Gita Govinda",
+          "Krishna Leela Tarangini",
+          "Sringara Naishadham"
+        ],
+        "why": "Narayana Tirtha's 'Krishna Leela Tarangini' tells Krishna's story in songs (tarangams). 'Gita Govinda' is Jayadeva's; 'Sringara Naishadham' is Srinatha's Telugu work."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Folk arts",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Tholu Bommalata of Andhra Pradesh is a form of:",
+        "options": [
+          "Temple wall painting",
+          "Wooden toy-making",
+          "Martial dance with sticks",
+          "Shadow puppet theatre with painted leather puppets"
+        ],
+        "why": "In Tholu Bommalata, translucent painted leather puppets are moved behind a lit screen to tell stories from the epics. Andhra Pradesh leather puppetry has a GI tag."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Crafts",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which musical instrument made in Vizianagaram district has a GI tag?",
+        "options": [
+          "The Bobbili veena",
+          "The Mysore violin",
+          "The Thanjavur veena",
+          "The Kerala chenda"
+        ],
+        "why": "The Bobbili veena is carved from a single piece of jackfruit wood by craftsmen of Gollapalli near Bobbili. It received a GI tag in 2011–12."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Festivals",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Gangamma Jatara, with devotees in disguise for several days, is held in which town?",
+        "options": [
+          "Ongole",
+          "Srikakulam",
+          "Tirupati",
+          "Anantapur"
+        ],
+        "why": "Tirupati's Gangamma Jatara honours the town's village goddess, believed to be the sister of Lord Venkateswara. Devotees wear different disguises each day of the festival."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Temples",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sri Satyanarayana Swamy temple at Annavaram stands on which hill?",
+        "options": [
+          "Indrakeeladri",
+          "Tirumala",
+          "Mangalagiri",
+          "Ratnagiri"
+        ],
+        "why": "Annavaram's temple is on Ratnagiri hill near the Pampa river in Kakinada district. The Kanaka Durga temple in Vijayawada is on Indrakeeladri."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Temples",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Srisailam is unusual among pilgrim centres because it has:",
+        "options": [
+          "No temple, only a sacred tank",
+          "Both a jyotirlinga and a shakti peetha",
+          "The only Sun temple in South India",
+          "A Jain and a Buddhist shrine in one hall"
+        ],
+        "why": "Srisailam has the Mallikarjuna jyotirlinga and the Bhramaramba shakti peetha in the same complex, in the Nallamala hills on the Krishna."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "European trade",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 1605 the Dutch set up one of their first factories on the Indian coast at:",
+        "options": [
+          "Kakinada",
+          "Visakhapatnam",
+          "Pulicat",
+          "Masulipatnam"
+        ],
+        "why": "The Dutch East India Company opened a factory at Masulipatnam (Machilipatnam) in 1605. They later made Pulicat their main base on the Coromandel coast and also traded from Bheemunipatnam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1840s revolt",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Uyyalawada Narasimha Reddy, who rose against the East India Company in 1846–47, belonged to which region?",
+        "options": [
+          "The Godavari delta",
+          "Rayalaseema (Kurnool area)",
+          "Nellore coast",
+          "North coastal Andhra"
+        ],
+        "why": "Narasimha Reddy, a poligar of the Koilkuntla area in Kurnool district, led a revolt after his pension was cut. He was captured and hanged in 1847, ten years before the great revolt of 1857."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Education",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who was the first Vice-Chancellor of Andhra University, founded in 1926?",
+        "options": [
+          "Pattabhi Sitaramayya",
+          "S. Radhakrishnan",
+          "C. R. Reddy",
+          "V. S. Srinivasa Sastri"
+        ],
+        "why": "Cattamanchi Ramalinga Reddy (C. R. Reddy) was the first Vice-Chancellor. S. Radhakrishnan held the post later, from 1931 to 1936."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Language",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Telugu Language Day, 29 August, marks the birth anniversary of:",
+        "options": [
+          "Gidugu Venkata Ramamurthy",
+          "Gurajada Apparao",
+          "Kandukuri Veeresalingam",
+          "Nannaya"
+        ],
+        "why": "Gidugu Venkata Ramamurthy led the movement to write Telugu in its spoken form (vyavaharika bhasha) rather than the old classical style. Telangana's own Telugu day, 9 September, honours Kaloji."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Literature",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about modern Telugu writers:",
+        "statements": [
+          "Viswanatha Satyanarayana was the first Telugu writer to receive the Jnanpith Award.",
+          "Unnava Lakshminarayana wrote the novel 'Malapalli'.",
+          "Sri Sri wrote the play 'Kanyasulkam'."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 and 3 only",
+          "1 only",
+          "1 and 2 only",
+          "1, 2 and 3"
+        ],
+        "why": "1. Correct: Viswanatha Satyanarayana received the Jnanpith in 1970 for 'Ramayana Kalpavrukshamu', the first for Telugu.\n2. Correct: Unnava Lakshminarayana's novel 'Malapalli' (1922) dealt with caste and landlessness and was banned by the British.\n3. Wrong: 'Kanyasulkam' is Gurajada Apparao's play; Sri Sri is known for the poem collection 'Mahaprasthanam'."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The forest satyagraha of 1921–22, when villagers defied forest rules during Non-Cooperation, is linked mainly with which area?",
+        "options": [
+          "Chittoor",
+          "Srikakulam",
+          "Ongole",
+          "Palnadu"
+        ],
+        "why": "In Palnadu, villagers grazed cattle in reserved forests in defiance of forest laws as part of the Non-Cooperation Movement, led locally by Kanneganti Hanumanthu, who was shot by police in 1922."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Quit India",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 1942 Andhra Congress leaders issued a programme for the Quit India Movement known as the:",
+        "options": [
+          "Kurnool circular",
+          "Vizag declaration",
+          "Nellore resolution",
+          "Guntur manifesto"
+        ],
+        "why": "The Andhra Provincial Congress Committee's Kurnool circular set out a plan of protest for the Quit India Movement in the region."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Dance",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who revived the old temple dance of Andhra and named it 'Andhra Natyam'?",
+        "options": [
+          "Vempati Chinna Satyam",
+          "Nataraja Ramakrishna",
+          "Uday Shankar",
+          "Rukmini Devi Arundale"
+        ],
+        "why": "Nataraja Ramakrishna revived the temple and court dances of the Telugu region as Andhra Natyam and also Perini. Vempati Chinna Satyam is famous for shaping modern Kuchipudi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Dance",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Vempati Chinna Satyam is known as a guru of:",
+        "options": [
+          "Kuchipudi",
+          "Kathakali",
+          "Odissi",
+          "Bharatanatyam"
+        ],
+        "why": "Vempati Chinna Satyam (1929–2012) set up the Kuchipudi Art Academy in Chennai and created many dance dramas. He was born in Kuchipudi village."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Marco Polo described a kingdom ruled by a wise queen. The port he reached in her kingdom, Motupalli, is in present-day:",
+        "options": [
+          "Srikakulam district",
+          "Kurnool district",
+          "Bapatla district",
+          "Chittoor district"
+        ],
+        "why": "Motupalli, a port of the Kakatiya kingdom under Rudrama Devi, is in Chinaganjam mandal of Bapatla district (earlier Prakasam). An inscription there records Ganapatideva's grant of safety to traders."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Medieval",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Bhuvana Vijayam was the name of:",
+        "options": [
+          "A Buddhist university",
+          "A Qutb Shahi fort",
+          "The Kakatiya treasury",
+          "Krishnadevaraya's literary assembly hall"
+        ],
+        "why": "Bhuvana Vijayam was Krishnadevaraya's court where poets such as the Ashtadiggajas met. It became a byword for a great literary gathering, and the form is still staged today."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Modern AP",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Andhra Pradesh capital city of Amaravati is being built on land pooled from farmers mainly in which district?",
+        "options": [
+          "East Godavari",
+          "Guntur",
+          "Prakasam",
+          "Krishna"
+        ],
+        "why": "The capital region's core villages, such as Thullur, are in Guntur district on the south bank of the Krishna, across from Vijayawada."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Arts",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Burra Katha, the narrative ballad form, uses which drum-like instrument held by the lead singer?",
+        "options": [
+          "A tambura with a hollow gourd body",
+          "The nadaswaram",
+          "The mridangam",
+          "The tabla"
+        ],
+        "why": "The lead performer in Burra Katha holds a tambura whose resonator is a hollow gourd (burra), which gives the form its name; two side performers play small drums called dakkis."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Archaeological Survey of India (Amaravati circle) public pages; Andhra Pradesh Department of Archaeology and Museums; Sahitya Akademi and Bharatiya Jnanpith award lists; GI Registry journal."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}
