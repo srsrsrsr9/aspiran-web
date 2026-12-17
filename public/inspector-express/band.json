@@ -1,0 +1,46 @@
+{
+ "en": {
+  "pill": "Free game · SSC CGL",
+  "headline": "Inspector Express",
+  "lede": "Chase a sweet-box smuggler down the Jugnu Express. Every coach door is a quick Quant, Reasoning, English or GA question, in the same mix as the real Tier-I paper.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "legs"
+   },
+   {
+    "n": 128,
+    "label": "questions"
+   },
+   {
+    "n": 13,
+    "label": "minutes a run"
+   }
+  ],
+  "button": "Play Inspector Express",
+  "small": "An independent practice game by Aspiran. Not affiliated with the Staff Selection Commission (SSC).",
+  "posterAlt": "A cartoon inspector running down a train coach after a man carrying a sweet box, with the title Inspector Express"
+ },
+ "hi": {
+  "pill": "Free game · SSC CGL",
+  "headline": "Inspector Express",
+  "lede": "Jugnu Express में sweet-box वाले smuggler का पीछा करो. हर coach का दरवाज़ा एक quick Quant, Reasoning, English या GA सवाल है, असली Tier-I paper जैसे mix में.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "legs"
+   },
+   {
+    "n": 128,
+    "label": "सवाल"
+   },
+   {
+    "n": 13,
+    "label": "मिनट एक run में"
+   }
+  ],
+  "button": "Inspector Express खेलें",
+  "small": "Aspiran का एक independent practice game. Staff Selection Commission (SSC) से कोई संबंध नहीं.",
+  "posterAlt": "Train coach में sweet box लेकर भागते आदमी के पीछे दौड़ता cartoon inspector, title Inspector Express"
+ }
+}

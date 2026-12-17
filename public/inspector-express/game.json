@@ -1,0 +1,70 @@
+{
+ "id": "inspector-express",
+ "brand": "aspiran",
+ "exam": "ssc-cgl",
+ "title": {
+  "en": "Inspector Express",
+  "hi": "Inspector Express"
+ },
+ "tagline": {
+  "en": "First posting. One long train. One very slippery smuggler.",
+  "hi": "पहली posting. एक लंबी train. एक बहुत चालाक smuggler."
+ },
+ "path": "aspiran/inspector-express/",
+ "langs": [
+  "en",
+  "hi"
+ ],
+ "minutes": {
+  "relaxed": 15,
+  "standard": 13,
+  "rush": 7
+ },
+ "recallItems": 128,
+ "events": 132,
+ "roles": [
+  "cust"
+ ],
+ "difficulties": [
+  "easy",
+  "normal",
+  "hard"
+ ],
+ "paces": [
+  "relaxed",
+  "standard",
+  "rush"
+ ],
+ "query": {
+  "lang": [
+   "en",
+   "hi"
+  ],
+  "diff": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "pace": [
+   "relaxed",
+   "standard",
+   "rush"
+  ],
+  "from": [
+   "app"
+  ],
+  "embed": [
+   "1"
+  ]
+ },
+ "comingSoonRoles": [
+  "tax",
+  "audit"
+ ],
+ "version": "1.0.0",
+ "made": "2026-12-17",
+ "by": "Claude",
+ "review": {
+  "status": "draft"
+ }
+}

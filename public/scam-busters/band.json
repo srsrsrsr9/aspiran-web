@@ -1,0 +1,46 @@
+{
+ "en": {
+  "pill": "Free game · SBI PO",
+  "headline": "Scam Busters",
+  "lede": "Run a bank's fraud desk for a week: sort scam alerts, spot the English error in each scam message, solve seating and family puzzles to find the mule account, and freeze the money before it leaves.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "shifts"
+   },
+   {
+    "n": 50,
+    "label": "quick questions"
+   },
+   {
+    "n": 14,
+    "label": "minutes a run"
+   }
+  ],
+  "button": "Play Scam Busters",
+  "small": "An independent practice game by Aspiran. Not affiliated with the State Bank of India (SBI) or any bank.",
+  "posterAlt": "A drawing of a shield with a padlock, a scam message with one part marked, six seats round a table and a Freeze button, with the title Scam Busters"
+ },
+ "hi": {
+  "pill": "Free game · SBI PO",
+  "headline": "Scam Busters",
+  "lede": "एक हफ़्ते bank का fraud desk चलाओ: scam alerts छाँटो, हर scam message की English error पकड़ो, seating और family puzzles से mule account ढूँढो, और पैसा निकलने से पहले freeze करो.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "shifts"
+   },
+   {
+    "n": 50,
+    "label": "quick सवाल"
+   },
+   {
+    "n": 14,
+    "label": "मिनट एक run में"
+   }
+  ],
+  "button": "Scam Busters खेलें",
+  "small": "Aspiran का एक independent practice game. State Bank of India (SBI) या किसी bank से कोई संबंध नहीं.",
+  "posterAlt": "Padlock वाली ढाल, एक हिस्सा marked scam message, round table की छह seats और Freeze button, title Scam Busters"
+ }
+}

@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandal Rush</title>
+<meta name="description" content="Run a revenue division for one festival week. A free practice game for TGPSC Group 1 by Aspiran.">
+<meta name="theme-color" content="#a8381a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+.gm{--bg:#f6efe2;--ink:#1d1a16;--ink2:#4a443b;--card:#fffaf0;--line:#d8ccb6;--acc:#b3401c;--acc2:#1f6f78;--good:#1d7a3a;--bad:#b3261e;--warn:#8a5a00;--top:#fffaf0;
+position:fixed;inset:0;display:flex;justify-content:center;background:var(--bg2,#2a241d);color:var(--ink);
+font:16px/1.4 var(--font,system-ui),"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.gm *,.gm *::before,.gm *::after{box-sizing:border-box}
+.gm .app{position:relative;width:100%;max-width:560px;height:100%;overflow:hidden;background:var(--bg);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm .scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gm [hidden]{display:none!important}
+.gm .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding:16px}
+.gm h1,.gm h2,.gm h3{margin:.2em 0;line-height:1.15}
+.gm p{margin:.4em 0}
+.gm button,.gm .btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.gm button:focus-visible,.gm a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.gm button:disabled{opacity:.5;cursor:default}
+.gm .btn.pri,.gm button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.gm .btn.sec,.gm button.sec{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.gm .btn.ghost,.gm button.ghost{background:transparent;border-color:var(--line)}
+.gm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm .col{display:flex;flex-direction:column;gap:8px}
+.gm .grow{flex:1}
+.gm .small{font-size:16px;color:var(--ink2)}
+.gm .tiny{font-size:16px;color:var(--ink2);opacity:.95}
+.gm .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.gm .seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.gm .seg button{border:0;border-radius:0;flex:1;background:var(--card);min-height:44px;padding:6px 8px}
+.gm .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:700}
+.gm .hud-btns{position:absolute;top:calc(6px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex;gap:6px;z-index:60}
+.gm .hud-btns button{min-height:44px;min-width:44px;padding:4px 8px;border-radius:22px;background:rgba(255,250,240,.95);font-weight:700}
+.gm .sheet-wrap{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(20,16,10,.45)}
+.gm .sheet{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:3px solid var(--ink);animation:gmUp .22s ease-out}
+.gm .sheet h3{font-size:20px}
+.gm .sheet .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm .sheet .opts button{justify-content:flex-start;text-align:left;width:100%}
+.gm .tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}
+.gm .tbar i{display:block;height:100%;background:var(--acc);width:100%;transform-origin:left}
+.gm .fact{border-left:4px solid var(--good);padding:6px 10px;background:rgba(29,122,58,.08);border-radius:6px;margin-top:8px}
+.gm .fact.no{border-color:var(--bad);background:rgba(179,38,30,.07)}
+.gm .src{font-size:16px;color:var(--ink2);word-break:break-word}
+.gm .toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:12px;max-width:88%;text-align:center;pointer-events:none;animation:gmToast 2.6s ease forwards}
+.gm .popn{position:absolute;z-index:65;font-weight:800;font-size:20px;pointer-events:none;animation:gmPop 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+.gm .bump{animation:gmBump .35s ease}
+.gm .shake{animation:gmShake .35s ease}
+.gm .paper{background:#fbf7ee;border:2px solid var(--ink);border-radius:6px;padding:12px;font-family:Georgia,"Times New Roman",serif;color:#1d1a16}
+.gm .paper .mast{text-align:center;border-bottom:3px double #1d1a16;padding-bottom:6px;margin-bottom:8px}
+.gm .paper .mast b{font-size:28px;letter-spacing:.5px}
+.gm .paper .hl{font-weight:800;font-size:19px;margin:8px 0 2px}
+.gm .paper .ad{border:2px dashed #1d1a16;padding:10px;margin-top:10px;font-family:inherit}
+.gm .grade{font-size:72px;font-weight:900;line-height:1;color:var(--acc)}
+.gm .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.gm .stats div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.gm .stats b{display:block;font-size:22px}
+.gm .indep{font-size:16px;color:var(--ink2);text-align:center;margin:12px 0 4px}
+.gm .confetti{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.gm .confetti i{position:absolute;top:-12px;width:9px;height:14px;animation:gmFall 1.6s linear forwards}
+.gm .imgprev{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+@keyframes gmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gmToast{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@keyframes gmPop{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-46px) scale(1.25)}}
+@keyframes gmBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes gmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes gmFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.gm *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.gm .confetti{display:none}}
+.gm.rm *{animation-duration:.01ms!important;transition:none!important}.gm.rm .confetti{display:none}
+
+.gm{--font:"Baloo Tammudu 2";--bg:#f3e7cf;--bg2:#3a2e22;--acc:#a8381a;--acc2:#1b6670;--card:#fffaf0;--line:#d3c3a3}
+.gm .mr-hero{background:linear-gradient(160deg,#a8381a,#d9822b);color:#fff;border-radius:18px;padding:18px 16px 14px;margin-top:44px;position:relative;overflow:hidden}
+.gm .mr-hero h1{font-size:40px;font-weight:800;letter-spacing:.3px}
+.gm .mr-hero p{font-size:17px}
+.gm .mr-hero svg{position:absolute;right:-10px;bottom:-14px;opacity:.25}
+.gm .mr-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gm .mr-role{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.gm .mr-role.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.gm .mr-role b{font-size:20px}
+.gm .mr-role button{min-height:44px;font-size:16px;padding:4px 8px;width:100%}
+.gm .mr-diffs{display:flex;flex-direction:column;gap:8px}
+.gm .mr-diffs button{justify-content:space-between;text-align:left;padding:10px 14px}
+.gm .mr-diffs button b{font-size:20px}
+.gm .mr-diffs button.pri span{color:#fff}
+.gm .mr-top{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:56px 8px 6px;background:var(--card);border-bottom:2px solid var(--ink);min-height:58px;align-items:center}
+.gm .mr-m{display:flex;flex-direction:column;font-size:16px;line-height:1.1}
+.gm .mr-m .lb{display:flex;align-items:center;gap:3px;font-size:16px;color:var(--ink2)}
+.gm .mr-m .lb svg{width:16px;height:16px;flex:none}
+.gm .mr-m b{font-size:19px}
+.gm .mr-m .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:2px}
+.gm .mr-m .bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.gm .mr-m.low .bar i{background:var(--bad)}
+.gm .mr-day{position:absolute;left:8px;top:8px;z-index:5;min-height:40px;background:rgba(255,250,240,.92);border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
+.gm .mr-day i{display:block;width:70px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.gm .mr-day i b{display:block;height:100%;background:#e0a100}
+.gm .mr-board{position:relative;flex:1;overflow:hidden;touch-action:none}
+.gm #mr-canvas{position:absolute;inset:0;width:100%;height:100%}
+.gm .mr-pins{position:absolute;inset:0;pointer-events:none}
+.gm .pin{position:absolute;pointer-events:auto;width:48px;height:48px;min-width:48px;min-height:48px;margin:-24px 0 0 -24px;border-radius:50%;padding:0;border:0;background:conic-gradient(var(--pc,#b3261e) calc(var(--sev,0)*1%),rgba(0,0,0,.15) 0);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.gm .pin span{width:38px;height:38px;border-radius:50%;background:#fffaf0;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.gm .pin svg{width:24px;height:24px}
+.gm .pin.crisis{background:#e0a100;animation:mrPulse 1s ease-in-out infinite}
+.gm .pin.crisis span{background:#fff3c4}
+.gm .pin.chai{width:44px;height:44px;margin:-22px 0 0 -22px;background:#7a4b22}
+.gm .pin.tut{animation:mrPulse .9s ease-in-out infinite}
+.gm .pin.target{outline:3px dashed var(--acc2);outline-offset:3px}
+.gm .mr-tip{position:absolute;left:8px;right:8px;bottom:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:16px;z-index:6}
+.gm .mr-dock{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--ink);overflow-x:auto}
+.gm .unit{flex:1 0 64px;flex-direction:column;gap:0;padding:4px 4px;min-height:64px;font-size:16px;line-height:1.1;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.gm .unit svg{width:28px;height:28px}
+.gm .unit .n{position:absolute;top:2px;right:4px;font-weight:800;font-size:16px}
+.gm .unit[aria-pressed=true]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.gm .unit.busy{opacity:.45}
+.gm .ghost{position:absolute;z-index:90;pointer-events:none;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--acc2);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.gm .ghost svg{width:30px;height:30px}
+.gm .mini-tokens{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gm .mini-tokens button{font-size:16px;padding:6px 10px}
+.gm .mini-line{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:8px;font-weight:700}
+.gm .hold{width:100%;min-height:96px;font-size:22px;font-weight:800;border-radius:18px;background:#7a4b22;color:#fff;border-color:#4b2c10;user-select:none;-webkit-user-select:none;touch-action:none}
+.gm .hold.on{background:#a8381a}
+.gm .bund{height:26px;border-radius:8px;background:var(--line);overflow:hidden;border:2px solid var(--ink);margin:10px 0}
+.gm .bund i{display:block;height:100%;background:repeating-linear-gradient(90deg,#c9a46a 0 18px,#a7834d 18px 20px);width:0}
+.gm .shakebox{padding:6px 10px;border-radius:10px;text-align:center;font-weight:800;min-height:40px}
+.gm .shakebox.red{background:var(--bad);color:#fff}
+.gm .recs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm .recs .card{padding:8px}
+.gm .recs button{width:100%;justify-content:flex-start;text-align:left;margin-top:4px;font-size:16px;padding:6px 8px;flex-direction:column;align-items:flex-start;gap:0}
+.gm .recs button small{font-size:16px;color:var(--ink2)}
+.gm .recs .ro{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:4px}
+.gm .recs .ro small{display:block;font-size:16px;color:var(--ink2)}
+.gm .sig{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.gm .sig button{justify-content:space-between;width:100%}
+.gm .sig .q{flex:1;height:14px;margin-left:10px;border-radius:7px;background:var(--line);overflow:hidden}
+.gm .sig .q i{display:block;height:100%;background:var(--warn)}
+.gm .sig button.green{border-color:var(--good);box-shadow:0 0 0 3px var(--good) inset}
+.gm .sig .lamp{width:16px;height:16px;border-radius:50%;background:var(--bad);flex:none}
+.gm .sig button.green .lamp{background:var(--good)}
+@keyframes mrPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+</style></head>
+<body style="margin:0">
+<div id="gm" class="gm"><div class="app">
+<section class="scr" id="s-intro"><div class="scroll" id="intro-body"></div></section>
+<section class="scr" id="s-map" hidden>
+  <header class="mr-top" id="mr-top"></header>
+  <div class="mr-board" id="mr-board">
+    <canvas id="mr-canvas" aria-hidden="true"></canvas>
+    <div class="mr-pins" id="mr-pins"></div>
+    <div class="mr-tip" id="mr-tip" role="status" hidden></div>
+  </div>
+  <nav class="mr-dock" id="mr-dock" aria-label="Teams"></nav>
+</section>
+<section class="scr" id="s-paper" hidden><div class="scroll" id="paper-body"></div></section>
+
+</div></div>
+<script>
+(function(){'use strict';
+/* ===== Settings you can edit ===== */
+const CFG = {
+  brand: 'aspiran',
+  game: 'mandal-rush',
+  exam: 'tspsc-group1',
+  site: 'https://aspiran.in',
+  api: 'https://app.aspiran.in',
+  appPath: '/app/',
+  live: false,
+  claims: {
+    en: ['Aspiran is a study app for Indian government exams.', 'Prep for this exam is coming to Aspiran.', "It's free to start."],
+    te: ['Aspiran అనేది Indian government exams కోసం ఒక study app.', 'ఈ exam prep త్వరలో Aspiran కి వస్తోంది.', 'మొదలుపెట్టడం free.']
+  }
+};
+
+/* ===== Every player-facing string ===== */
+const STRINGS = {
+  en: {
+    title: 'Mandal Rush',
+    examShort: 'TGPSC Group 1',
+    examBody: 'the Telangana Public Service Commission (TGPSC)',
+    tagline: 'One festival week as RDO. Crowds, floods and a very senior inspection.',
+    introLede: 'You are the new Revenue Divisional Officer of Mallepuvvu Division. Five days. One jatara, one rainstorm, one land-record mess, Bonalu traffic, and an inspection. Your attender has already made chai.',
+    pickRole: 'Your post',
+    role_rdo: 'RDO', role_rdo_d: 'Revenue Divisional Officer',
+    role_dsp: 'DSP', role_dsp_d: 'Deputy Superintendent of Police',
+    role_cto: 'CTO', role_cto_d: 'Commercial Tax Officer',
+    pickDiff: 'Pick a difficulty to start',
+    diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'More time, hints, fewer crises at once',
+    diffd_normal: 'The intended game',
+    diffd_hard: 'Short timers, harder flashbacks, bonus points',
+    m_trust: 'Trust', m_calm: 'Calm', m_pts: 'Points', m_chai: 'Chai',
+    clock: 'Day {d} of 5',
+    u_police: 'Police jeep', u_rescue: 'Rescue boat', u_jcb: 'JCB and sandbags', u_medic: 'Medical team', u_rev: 'Tahsildar team',
+    h_crowd: 'Crowd surge', h_faint: 'Someone fainted', h_flood: 'Flooding', h_breach: 'Tank bund breach', h_records: 'Farmers waiting on records', h_traffic: 'Traffic jam', h_relief: 'Relief camp needs food',
+    pinCrisis: 'Urgent: open it', pinChai: 'Irani chai: tap to drink',
+    dockHint: 'Drag a team onto a pin. Or tap a team, then tap the pin.',
+    tut1: 'A crowd is building at the hill. Drag the police jeep onto the pulsing pin.',
+    tut2: 'Good. Teams return to the office after each job. Watch the Calm meter.',
+    tut3: 'An urgent file: tap the pin with the bell to decide.',
+    pickFirst: 'Pick a team from the dock first.',
+    noUnit: 'That team is busy. Wait for it to come back.',
+    sent: '{u} on the way',
+    wrongTeam: 'Wrong team. They help, but slowly.',
+    okTeam: 'They can help a little.',
+    cleared: 'Cleared!',
+    overflow: 'It spread! Trust drops.',
+    chaiGot: 'Chai power: teams move faster for a bit.',
+    flashBtn: 'Ashok Nagar flashback (10 s)',
+    flashHead: 'Ashok Nagar flashback: you remember a class from your coaching days...',
+    flashRight: 'Masterstroke unlocked!',
+    flashWrong: 'The memory is blurry. Choose normally.',
+    msLabel: 'Masterstroke: ',
+    crisisLate: 'Nobody decided, so the file decided itself.',
+    day1: 'Day 1 · Gutta Jatara', day1d: 'The hilltop jatara draws a crowd of thousands. Keep it moving, keep it safe.',
+    day2: 'Day 2 · The rain', day2d: 'Heavy rain overnight. Pedda Cheruvu is full and the bund is weak.',
+    day3: 'Day 3 · Land records', day3d: 'A data mix-up has swapped names in land records. Farmers are queueing at dawn.',
+    day4: 'Day 4 · Bonalu', day4d: 'Bonalu processions to the Ammavari temple. Drums, pots, and every vehicle in the division.',
+    day5: 'Day 5 · The inspection', day5d: 'A very senior Inspecting Officer is touring the division today. Keep the route clean.',
+    startDay: 'Start the day',
+    dayOver: 'Sunset. Day {d} done.',
+    n_hq: 'RDO Office', n_gutta: 'Gutta (hill)', n_gong: 'Gongurapeta', n_katta: 'Tank bund', n_mirchi: 'Mirchipalli', n_saki: 'Sakinalapalli', n_chow: 'Chowrasta', n_temple: 'Ammavari temple', n_market: 'Market yard', n_rail: 'Railway gate', n_kova: 'Kovaguda', n_nh: 'Highway cross',
+    lake: 'Pedda Cheruvu',
+    /* mini-games */
+    mAnnTitle: 'The announcement', mAnnBody: 'A grandfather has wandered off near the bangle stalls. Tap the words in order to make the mic announcement.',
+    mAnnDone: 'Found him! He was judging the jalebi stall.', mAnnFail: 'The mic squeals. Constable Yadagiri finds him anyway.',
+    mSandTitle: 'Seal the bund', mSandBody: 'Hold the button to stack sandbags. Let go when the bund shakes red, or the bags slip.',
+    mSandHold: 'Hold to stack', mSandShake: 'Shaking! Let go!', mSandDone: 'The bund holds. Pedda Cheruvu sulks but stays put.', mSandFail: 'Half sealed. Water still trickles out.',
+    mRecTitle: 'Record match', mRecBody: 'The register and the passbook should match. Tap the line that does not.',
+    mRecReg: 'Village register', mRecBook: 'Passbook',
+    f_name: 'Owner', f_sy: 'Survey no.', f_ext: 'Extent', f_vil: 'Village',
+    mRecDone: 'Records fixed: {n} of {t}.',
+    mSigTitle: 'Signal juggle', mSigBody: 'Three roads, one crossing. Tap a road to give it the green. Do not let any queue reach the end.',
+    road_a: 'Temple road', road_b: 'Market road', road_c: 'Highway road',
+    mSigDone: 'The procession passed. Nobody honked more than twice.', mSigFail: 'Gridlock, briefly. The drummers kept everyone entertained.',
+    go: 'Go!',
+    /* inspection */
+    insArrive: 'The Inspecting Officer has reached {n}.',
+    insClean: 'The officer nods slowly. That is a very good nod.',
+    insMess: 'The officer notices the mess and writes something in a small notebook.',
+    insQ: 'Inspection question',
+    /* paper */
+    paperName: 'Mallepuvvu Mail',
+    paperDate: 'Evening edition · Day {d}',
+    pStats: 'Today: {c} problems cleared, {f} flashbacks right, {k} chai cups.',
+    adText: 'Aspiran is a study app for Indian government exams. TGPSC Group 1 prep is coming to Aspiran. Free to start.',
+    adCta: 'Tell me when it opens',
+    nextDay: 'Next day',
+    toFinal: 'See your report',
+    /* end */
+    endKicker: 'Your RDO rating after five days',
+    g_Ap: 'Collector material', g_A: 'Division favourite', g_B: 'Solid officer', g_C: 'Still learning', g_D: 'Transfer order pending',
+    shareLine: 'I got {g} as RDO in Mandal Rush, a game about TGPSC Group 1. {p} points, {m} flashbacks right.',
+    st_pts: 'points', st_trust: 'final trust', st_ms: 'flashbacks right', st_chai: 'chai cups', st_clear: 'problems cleared', st_master: 'masterstrokes',
+    wonLine: 'Five days, and the division still trusts you. Mallepuvvu thanks you, mostly.',
+    lostLine: 'The division survived you. Next time, more chai and more flashbacks.',
+    voteThanks: 'Noted. We will tell the team you want the {r} version.'
+  },
+  te: {
+    title: 'మండల్ రష్',
+    examShort: 'TGPSC Group 1',
+    examBody: 'Telangana Public Service Commission (TGPSC)',
+    tagline: 'ఒక festival వారం, మీరు RDO. జనం, వరదలు, ఇంకా ఒక చాలా senior inspection.',
+    introLede: 'మీరు మల్లెపువ్వు డివిజన్ కి కొత్త Revenue Divisional Officer. ఐదు రోజులు. ఒక జాతర, ఒక పెద్ద వాన, land records గందరగోళం, బోనాల traffic, ఇంకా inspection. మీ attender ఆల్రెడీ చాయ్ పెట్టేశాడు.',
+    pickRole: 'మీ post',
+    role_rdo: 'RDO', role_rdo_d: 'Revenue Divisional Officer',
+    role_dsp: 'DSP', role_dsp_d: 'Deputy Superintendent of Police',
+    role_cto: 'CTO', role_cto_d: 'Commercial Tax Officer',
+    pickDiff: 'Difficulty ఎంచుకుని మొదలుపెట్టండి',
+    diff_easy: 'Learner', diff_normal: 'Aspirant', diff_hard: 'Topper',
+    diffd_easy: 'ఎక్కువ టైమ్, hints, ఒకేసారి తక్కువ సమస్యలు',
+    diffd_normal: 'అసలైన game',
+    diffd_hard: 'తక్కువ టైమ్, కష్టమైన flashbacks, bonus points',
+    m_trust: 'నమ్మకం', m_calm: 'ప్రశాంతత', m_pts: 'Points', m_chai: 'చాయ్',
+    clock: 'Day {d} / 5',
+    u_police: 'Police jeep', u_rescue: 'Rescue boat', u_jcb: 'JCB, ఇసుక బస్తాలు', u_medic: 'Medical team', u_rev: 'Tahsildar team',
+    h_crowd: 'జనం తోపులాట', h_faint: 'ఎవరో కళ్ళు తిరిగి పడ్డారు', h_flood: 'వరద నీరు', h_breach: 'చెరువు కట్ట గండి', h_records: 'Records కోసం రైతుల line', h_traffic: 'Traffic jam', h_relief: 'Relief camp లో భోజనం కావాలి',
+    pinCrisis: 'Urgent: open చేయండి', pinChai: 'ఇరానీ చాయ్: tap చేసి తాగండి',
+    dockHint: 'Team ని pin మీదకు drag చేయండి. లేదా team tap చేసి, తర్వాత pin tap చేయండి.',
+    tut1: 'గుట్ట దగ్గర జనం పెరుగుతున్నారు. Police jeep ని మెరుస్తున్న pin మీదకు drag చేయండి.',
+    tut2: 'Super. ప్రతి పని తర్వాత team office కి తిరిగి వస్తుంది. ప్రశాంతత meter చూస్తూ ఉండండి.',
+    tut3: 'Urgent file వచ్చింది: గంట ఉన్న pin tap చేసి decide చేయండి.',
+    pickFirst: 'ముందు dock నుంచి ఒక team ఎంచుకోండి.',
+    noUnit: 'ఆ team busy గా ఉంది. తిరిగి వచ్చేదాకా ఆగండి.',
+    sent: '{u} బయలుదేరింది',
+    wrongTeam: 'తప్పు team. హెల్ప్ చేస్తారు కానీ నెమ్మదిగా.',
+    okTeam: 'కొంచెం హెల్ప్ చేయగలరు.',
+    cleared: 'Clear అయింది!',
+    overflow: 'పక్కకి పాకింది! నమ్మకం తగ్గింది.',
+    chaiGot: 'చాయ్ power: కాసేపు teams స్పీడ్ గా వెళ్తాయి.',
+    flashBtn: 'అశోక్ నగర్ flashback (10 s)',
+    flashHead: 'అశోక్ నగర్ flashback: coaching రోజుల్లో ఒక class గుర్తొస్తోంది...',
+    flashRight: 'Masterstroke unlock అయింది!',
+    flashWrong: 'గుర్తు సరిగ్గా రావట్లేదు. మామూలుగా ఎంచుకోండి.',
+    msLabel: 'Masterstroke: ',
+    crisisLate: 'ఎవరూ decide చేయలేదు, file తనంతట తానే decide చేసుకుంది.',
+    day1: 'Day 1 · గుట్ట జాతర', day1d: 'కొండ మీది జాతరకు వేల మంది వస్తున్నారు. జనం కదులుతూ, safe గా ఉండాలి.',
+    day2: 'Day 2 · వాన', day2d: 'రాత్రంతా భారీ వర్షం. పెద్ద చెరువు నిండిపోయింది, కట్ట బలహీనంగా ఉంది.',
+    day3: 'Day 3 · Land records', day3d: 'Data mix-up వల్ల land records లో పేర్లు మారిపోయాయి. తెల్లవారుజాము నుంచే రైతులు line లో ఉన్నారు.',
+    day4: 'Day 4 · బోనాలు', day4d: 'అమ్మవారి గుడికి బోనాల ఊరేగింపులు. డప్పులు, బోనాలు, డివిజన్ లో ఉన్న ప్రతి బండి.',
+    day5: 'Day 5 · Inspection', day5d: 'ఈరోజు ఒక చాలా senior Inspecting Officer డివిజన్ tour చేస్తున్నారు. Route clean గా ఉంచండి.',
+    startDay: 'రోజు మొదలుపెట్టండి',
+    dayOver: 'సూర్యాస్తమయం. Day {d} అయిపోయింది.',
+    n_hq: 'RDO Office', n_gutta: 'గుట్ట (కొండ)', n_gong: 'గోంగూరపేట', n_katta: 'చెరువు కట్ట', n_mirchi: 'మిర్చిపల్లి', n_saki: 'సకినాలపల్లి', n_chow: 'చౌరస్తా', n_temple: 'అమ్మవారి గుడి', n_market: 'మార్కెట్ యార్డ్', n_rail: 'రైల్వే గేట్', n_kova: 'కోవగూడ', n_nh: 'హైవే క్రాస్',
+    lake: 'పెద్ద చెరువు',
+    mAnnTitle: 'Announcement', mAnnBody: 'గాజుల దుకాణాల దగ్గర ఒక తాతగారు తప్పిపోయారు. Mic announcement కోసం పదాలను వరుసగా tap చేయండి.',
+    mAnnDone: 'దొరికారు! జిలేబీ stall కి judge గా కూర్చున్నారు.', mAnnFail: 'Mic కీచుమంది. అయినా Constable యాదగిరి ఆయన్ని వెతికి తెచ్చాడు.',
+    mSandTitle: 'కట్ట గండి పూడ్చండి', mSandBody: 'ఇసుక బస్తాలు పేర్చడానికి button నొక్కి పట్టండి. కట్ట ఎర్రగా వణికితే వదిలేయండి, లేకపోతే బస్తాలు జారిపోతాయి.',
+    mSandHold: 'నొక్కి పట్టండి', mSandShake: 'వణుకుతోంది! వదిలేయండి!', mSandDone: 'కట్ట నిలబడింది. పెద్ద చెరువు అలిగింది కానీ కదల్లేదు.', mSandFail: 'సగమే పూడింది. ఇంకా నీరు కారుతోంది.',
+    mRecTitle: 'Record match', mRecBody: 'Village register, passbook రెండూ match అవ్వాలి. Match కాని line tap చేయండి.',
+    mRecReg: 'Village register', mRecBook: 'Passbook',
+    f_name: 'యజమాని', f_sy: 'Survey no.', f_ext: 'విస్తీర్ణం', f_vil: 'గ్రామం',
+    mRecDone: 'Records సరిచేశారు: {t} లో {n}.',
+    mSigTitle: 'Signal juggle', mSigBody: 'మూడు రోడ్లు, ఒకే crossing. Green ఇవ్వడానికి road tap చేయండి. ఏ queue కూడా చివరిదాకా రాకూడదు.',
+    road_a: 'గుడి రోడ్డు', road_b: 'మార్కెట్ రోడ్డు', road_c: 'హైవే రోడ్డు',
+    mSigDone: 'ఊరేగింపు సాఫీగా వెళ్ళింది. ఎవరూ రెండుసార్ల కంటే ఎక్కువ horn కొట్టలేదు.', mSigFail: 'కాసేపు gridlock. డప్పుల వాళ్ళు అందరినీ entertain చేశారు.',
+    go: 'Go!',
+    insArrive: 'Inspecting Officer {n} కి వచ్చారు.',
+    insClean: 'Officer నెమ్మదిగా తల ఊపారు. అది చాలా మంచి తల ఊపు.',
+    insMess: 'Officer గందరగోళం చూసి ఒక చిన్న notebook లో ఏదో రాసుకున్నారు.',
+    insQ: 'Inspection ప్రశ్న',
+    paperName: 'మల్లెపువ్వు మెయిల్',
+    paperDate: 'సాయంత్రం edition · Day {d}',
+    pStats: 'ఈరోజు: {c} సమస్యలు clear, {f} flashbacks కరెక్ట్, {k} చాయ్ కప్పులు.',
+    adText: 'Aspiran అనేది Indian government exams కోసం ఒక study app. TGPSC Group 1 prep త్వరలో Aspiran కి వస్తోంది. మొదలుపెట్టడం free.',
+    adCta: 'మొదలైనప్పుడు చెప్పండి',
+    nextDay: 'తర్వాతి రోజు',
+    toFinal: 'మీ report చూడండి',
+    endKicker: 'ఐదు రోజుల తర్వాత మీ RDO rating',
+    g_Ap: 'Collector material', g_A: 'డివిజన్ కి ఇష్టమైన officer', g_B: 'నమ్మకమైన officer', g_C: 'ఇంకా నేర్చుకుంటున్నారు', g_D: 'Transfer order pending',
+    shareLine: 'Mandal Rush లో RDO గా నాకు {g} వచ్చింది. ఇది TGPSC Group 1 గురించిన game. {p} points, {m} flashbacks కరెక్ట్.',
+    st_pts: 'points', st_trust: 'చివరి నమ్మకం', st_ms: 'flashbacks కరెక్ట్', st_chai: 'చాయ్ కప్పులు', st_clear: 'clear చేసిన సమస్యలు', st_master: 'masterstrokes',
+    wonLine: 'ఐదు రోజులు అయినా డివిజన్ మిమ్మల్ని నమ్ముతోంది. మల్లెపువ్వు థ్యాంక్స్ చెబుతోంది, దాదాపుగా.',
+    lostLine: 'డివిజన్ మిమ్మల్ని తట్టుకుంది. ఈసారి ఇంకా ఎక్కువ చాయ్, ఎక్కువ flashbacks.',
+    voteThanks: 'Noted. మీకు {r} version కావాలని team కి చెబుతాం.'
+  }
+};
+
+/* ===== Recall pool (every fact listed in SOURCES.md) ===== */
+/* R(id, level, source, q_en, q_te, answers_en (correct first), answers_te|null, fact_en, fact_te) */
+function R(id, lv, s, qe, qt, ae, at, fe, ft) { return { id, lv, s, q: { en: qe, te: qt }, a: ae.map((x, i) => ({ en: x, te: at ? at[i] : x })), f: { en: fe, te: ft } }; }
+const S_TG = 'Wikipedia: Telangana', S_BON = 'Wikipedia: Bonalu', S_BAT = 'Wikipedia: Bathukamma', S_MED = 'Wikipedia: Sammakka Saralamma Jatara', S_RAM = 'Wikipedia: Ramappa Temple', S_KAK = 'Wikipedia: Kakatiya dynasty', S_CHA = 'Wikipedia: Charminar', S_HUS = 'Wikipedia: Hussain Sagar', S_GOL = 'Wikipedia: Golconda', S_POC = 'Wikipedia: Bhoodan Pochampally', S_NAG = 'Wikipedia: Nagoba Jatara', S_KOM = 'Wikipedia: Komaram Bheem', S_KUN = 'Wikipedia: Kuntala Waterfall', S_GOD = 'Wikipedia: Godavari River', S_NSD = 'Wikipedia: Nagarjuna Sagar Dam', S_SRS = 'Wikipedia: Sriram Sagar Project', S_MK = 'Wikipedia: Mission Kakatiya', S_FR = 'Wikipedia: Fundamental rights in India', S_PR = 'Wikipedia: Panchayati raj in India', S_316 = 'UPSC: Article 316 of the Constitution', S_DM = 'Wikipedia: Disaster Management Act, 2005', S_BNSS = 'Wikipedia: Bharatiya Nagarik Suraksha Sanhita', S_IMD = 'Deccan Herald: IMD colour-coded warnings', S_RD = 'Wikipedia: List of revenue divisions in Telangana';
+const RECALL = [
+  R('r1', 1, S_TG, 'Telangana was formed as a state on...', 'తెలంగాణ రాష్ట్రం ఏ రోజు ఏర్పడింది?', ['2 June 2014', '1 November 1956', '15 August 2014', '26 January 2015'], ['2 జూన్ 2014', '1 నవంబర్ 1956', '15 ఆగస్టు 2014', '26 జనవరి 2015'], 'Telangana was officially formed on 2 June 2014.', 'తెలంగాణ 2 జూన్ 2014 న అధికారికంగా ఏర్పడింది.'),
+  R('r2', 1, S_TG, 'Which Act of Parliament provided for the formation of Telangana?', 'తెలంగాణ ఏర్పాటుకు Parliament ఏ Act తెచ్చింది?', ['Andhra Pradesh Reorganisation Act, 2014', 'States Reorganisation Act, 1956', 'Government of India Act, 1935', 'Representation of the People Act, 1951'], null, 'The Andhra Pradesh Reorganisation Act, 2014 provided for the new state.', 'Andhra Pradesh Reorganisation Act, 2014 ద్వారా కొత్త రాష్ట్రం ఏర్పడింది.'),
+  R('r3', 1, S_BON, 'Bonalu is dedicated to which goddess?', 'బోనాలు ఏ అమ్మవారికి అంకితం?', ['Goddess Mahakali', 'Goddess Saraswati', 'Goddess Gauri', 'Goddess Lakshmi'], ['మహాకాళి అమ్మవారు', 'సరస్వతి దేవి', 'గౌరీ దేవి', 'లక్ష్మీ దేవి'], 'Bonalu is offered to Goddess Mahakali to thank her for protection.', 'కాపాడినందుకు కృతజ్ఞతగా మహాకాళి అమ్మవారికి బోనాలు సమర్పిస్తారు.'),
+  R('r4', 2, S_BON, 'In which Hindu month is Bonalu observed?', 'బోనాలు ఏ మాసంలో జరుపుకుంటారు?', ['Ashada', 'Kartika', 'Magha', 'Chaitra'], ['ఆషాఢం', 'కార్తీకం', 'మాఘం', 'చైత్రం'], 'Bonalu falls in Ashada, around July and August.', 'బోనాలు ఆషాఢ మాసంలో, అంటే జూలై-ఆగస్టులో వస్తాయి.'),
+  R('r5', 2, S_BON, 'The word "Bonam" comes from "bhojanam". What does it mean?', '"బోనం" అనే పదం "భోజనం" నుంచి వచ్చింది. దాని అర్థం?', ['A ceremonial meal', 'A drum beat', 'A clay lamp', 'A flower stack'], ['ఒక పండుగ భోజనం', 'డప్పు దరువు', 'మట్టి దీపం', 'పూల బతుకమ్మ'], 'Bonam means a ceremonial meal: rice cooked with milk and jaggery, carried in a decorated pot.', 'బోనం అంటే పాలు, బెల్లంతో వండిన అన్నం, అలంకరించిన కుండలో తీసుకెళ్తారు.'),
+  R('r6', 2, S_BON, 'After 2014, what status did the Telangana government give Bonalu?', '2014 తర్వాత తెలంగాణ ప్రభుత్వం బోనాలుకు ఏ హోదా ఇచ్చింది?', ['State festival', 'National holiday', 'UNESCO heritage', 'Optional festival only'], ['రాష్ట్ర పండుగ', 'జాతీయ సెలవు', 'UNESCO heritage', 'Optional పండుగ మాత్రమే'], 'Bonalu was declared a state festival soon after Telangana was formed.', 'రాష్ట్రం ఏర్పడిన కొద్ది కాలానికే బోనాలును రాష్ట్ర పండుగగా ప్రకటించారు.'),
+  R('r7', 1, S_BAT, 'Bathukamma is best described as...', 'బతుకమ్మ అంటే...', ['A floral festival led by women', 'A kite festival', 'A boat race', 'A lamp festival'], ['మహిళలు జరుపుకునే పూల పండుగ', 'గాలిపటాల పండుగ', 'పడవ పోటీ', 'దీపాల పండుగ'], 'In Bathukamma, women stack flowers like a temple tower and honour Goddess Gauri.', 'బతుకమ్మలో మహిళలు గోపురంలా పూలు పేర్చి గౌరీ దేవిని పూజిస్తారు.'),
+  R('r8', 2, S_BAT, 'The last day of Bathukamma is called...', 'బతుకమ్మ చివరి రోజును ఏమంటారు?', ['Saddula Bathukamma', 'Engili Pula Bathukamma', 'Atkala Bathukamma', 'Vennamuddala Bathukamma'], ['సద్దుల బతుకమ్మ', 'ఎంగిలిపూల బతుకమ్మ', 'అట్ల బతుకమ్మ', 'వెన్నముద్దల బతుకమ్మ'], 'The nine days end with Saddula (Pedda) Bathukamma, on Durgashtami.', 'తొమ్మిది రోజులు సద్దుల (పెద్ద) బతుకమ్మతో దుర్గాష్టమి రోజున ముగుస్తాయి.'),
+  R('r9', 1, S_MED, 'The Medaram jatara honours which goddesses?', 'మేడారం జాతర ఏ దేవతలకు?', ['Sammakka and Saralamma', 'Rudrama and Mahakali', 'Yellamma and Pochamma', 'Gauri and Durga'], ['సమ్మక్క, సారలమ్మ', 'రుద్రమ, మహాకాళి', 'ఎల్లమ్మ, పోచమ్మ', 'గౌరీ, దుర్గ'], 'Medaram honours Sammakka and Saralamma.', 'మేడారం జాతర సమ్మక్క సారలమ్మల కోసం.'),
+  R('r10', 2, S_MED, 'How often is the Medaram jatara held?', 'మేడారం జాతర ఎన్నేళ్లకు ఒకసారి?', ['Every two years', 'Every year', 'Every twelve years', 'Every four years'], ['రెండేళ్లకు ఒకసారి', 'ప్రతి ఏటా', 'పన్నెండేళ్లకు ఒకసారి', 'నాలుగేళ్లకు ఒకసారి'], 'The jatara is held every two years and lasts four days.', 'జాతర రెండేళ్లకు ఒకసారి, నాలుగు రోజులు జరుగుతుంది.'),
+  R('r11', 2, S_MED, 'Medaram village is in which district?', 'మేడారం ఏ జిల్లాలో ఉంది?', ['Mulugu', 'Adilabad', 'Nalgonda', 'Medak'], ['ములుగు', 'ఆదిలాబాద్', 'నల్గొండ', 'మెదక్'], 'Medaram is in Tadvai mandal of Mulugu district.', 'మేడారం ములుగు జిల్లా తాడ్వాయి మండలంలో ఉంది.'),
+  R('r12', 3, S_MED, 'The Medaram rituals are performed by priests of which tribe?', 'మేడారం పూజలు ఏ తెగ పూజారులు చేస్తారు?', ['Koya', 'Gond', 'Chenchu', 'Lambada'], ['కోయ', 'గోండు', 'చెంచు', 'లంబాడా'], 'Koya priests perform the Medaram rituals; devotees offer jaggery, called bangaram.', 'కోయ పూజారులు పూజలు చేస్తారు; భక్తులు బెల్లం (బంగారం) సమర్పిస్తారు.'),
+  R('r13', 1, S_RAM, 'Ramappa Temple became a UNESCO World Heritage Site in...', 'రామప్ప గుడి UNESCO World Heritage Site ఎప్పుడు అయింది?', ['2021', '2014', '2018', '2004'], null, 'Ramappa Temple was inscribed by UNESCO in July 2021.', 'రామప్ప గుడి జూలై 2021 లో UNESCO జాబితాలో చేరింది.'),
+  R('r14', 2, S_RAM, 'Ramappa Temple is named after...', 'రామప్ప గుడికి ఆ పేరు ఎవరి వల్ల వచ్చింది?', ['Its sculptor', 'A king', 'A river', 'A village headman'], ['దాన్ని చెక్కిన శిల్పి', 'ఒక రాజు', 'ఒక నది', 'ఒక గ్రామ పెద్ద'], 'It is named after Ramappa, the sculptor who built it: a temple named after its craftsman.', 'కట్టిన శిల్పి రామప్ప పేరే గుడికి పెట్టారు.'),
+  R('r15', 3, S_RAM, 'Who built the Ramappa Temple (inscription dated 1213 CE)?', 'రామప్ప గుడిని (1213 శాసనం) ఎవరు కట్టించారు?', ['Recherla Rudra, a general of Ganapati Deva', 'Muhammad Quli Qutb Shah', 'Prataparudra II', 'Rani Rudrama Devi'], ['గణపతి దేవుని సేనాని రేచర్ల రుద్రుడు', 'మహమ్మద్ కులీ కుతుబ్ షా', 'రెండవ ప్రతాపరుద్రుడు', 'రాణి రుద్రమదేవి'], 'Recherla Rudra, a general of the Kakatiya ruler Ganapati Deva, built it; an inscription dates it to 1213 CE.', 'కాకతీయ రాజు గణపతి దేవుని సేనాని రేచర్ల రుద్రుడు కట్టించాడు; శాసనం 1213 నాటిది.'),
+  R('r16', 2, S_RAM, 'Ramappa Temple stands in which village?', 'రామప్ప గుడి ఏ గ్రామంలో ఉంది?', ['Palampet', 'Keslapur', 'Pochampally', 'Hanamkonda'], ['పాలంపేట', 'కేస్లాపూర్', 'పోచంపల్లి', 'హనుమకొండ'], 'Ramappa Temple is at Palampet in Mulugu district.', 'రామప్ప గుడి ములుగు జిల్లా పాలంపేటలో ఉంది.'),
+  R('r17', 1, S_KAK, 'What was the Kakatiya capital?', 'కాకతీయుల రాజధాని ఏది?', ['Orugallu (Warangal)', 'Golconda', 'Vengi', 'Bidar'], ['ఓరుగల్లు (వరంగల్)', 'గోల్కొండ', 'వేంగి', 'బీదర్'], 'Orugallu, now Warangal, was the Kakatiya base from 1195.', 'ఓరుగల్లు, ఇప్పటి వరంగల్, 1195 నుంచి కాకతీయుల రాజధాని.'),
+  R('r18', 2, S_KAK, 'Who built the Thousand Pillar Temple at Hanamkonda?', 'హనుమకొండ వేయి స్తంభాల గుడిని ఎవరు కట్టించారు?', ['Rudra Deva', 'Ganapati Deva', 'Ibrahim Qutb Shah', 'Prataparudra II'], ['రుద్రదేవుడు', 'గణపతి దేవుడు', 'ఇబ్రహీం కుతుబ్ షా', 'రెండవ ప్రతాపరుద్రుడు'], 'Kakatiya ruler Rudra Deva built it; its inscription is dated 1163.', 'కాకతీయ రాజు రుద్రదేవుడు కట్టించాడు; శాసనం 1163 నాటిది.'),
+  R('r19', 3, S_KAK, 'The Thousand Pillar Temple inscription is dated...', 'వేయి స్తంభాల గుడి శాసనం ఏ సంవత్సరం?', ['1163', '1213', '1323', '1591'], null, 'The foundation inscription of the Thousand Pillar Temple is dated 1163.', 'వేయి స్తంభాల గుడి శాసనం 1163 నాటిది.'),
+  R('r20', 1, S_KAK, 'Rudrama Devi was...', 'రుద్రమదేవి ఎవరు?', ['A Kakatiya queen who ruled in her own right', 'A Qutb Shahi poet', 'A Nizam-era minister', 'A Vijayanagara general'], ['స్వయంగా పాలించిన కాకతీయ రాణి', 'కుతుబ్ షాహీ కవయిత్రి', 'నిజాం కాలపు మంత్రి', 'విజయనగర సేనాని'], 'Rudrama Devi ruled the Kakatiya kingdom from 1262 to 1289, one of few queen regnants in Indian history.', 'రుద్రమదేవి 1262-1289 మధ్య కాకతీయ రాజ్యాన్ని పాలించింది.'),
+  R('r21', 3, S_KAK, 'Pakhal Lake was created under which Kakatiya ruler?', 'పాకాల చెరువు ఏ కాకతీయ రాజు కాలంలో కట్టారు?', ['Ganapati Deva', 'Rudra Deva', 'Rudrama Devi', 'Prataparudra II'], ['గణపతి దేవుడు', 'రుద్రదేవుడు', 'రుద్రమదేవి', 'రెండవ ప్రతాపరుద్రుడు'], 'Ganapati Deva created Pakhal Lake and fortified Orugallu with a granite wall.', 'గణపతి దేవుడు పాకాల చెరువు కట్టించి, ఓరుగల్లుకు రాతి గోడ కట్టించాడు.'),
+  R('r22', 1, S_KAK, 'The Kakatiyas are remembered for building many...', 'కాకతీయులు ఎక్కువగా ఏవి కట్టించారు?', ['Irrigation tanks', 'Sea ports', 'Step-wells in deserts', 'Railway lines'], ['సాగునీటి చెరువులు', 'ఓడరేవులు', 'ఎడారి బావులు', 'రైలు మార్గాలు'], 'Kakatiya-era families built thousands of irrigation tanks; many are still in use.', 'కాకతీయుల కాలంలో వేల చెరువులు కట్టారు; చాలా ఇప్పటికీ వాడుకలో ఉన్నాయి.'),
+  R('r23', 3, S_KAK, 'The Kakatiya dynasty ended in...', 'కాకతీయ వంశం ఏ సంవత్సరంలో ముగిసింది?', ['1323', '1163', '1518', '1687'], null, 'The dynasty ended in 1323 after a Tughlaq siege of Orugallu.', 'తుగ్లక్ సేనల ముట్టడి తర్వాత 1323 లో వంశం ముగిసింది.'),
+  R('r24', 1, S_CHA, 'Who built the Charminar?', 'చార్మినార్ ఎవరు కట్టించారు?', ['Muhammad Quli Qutb Shah', 'Ibrahim Quli Qutb Shah', 'Rudra Deva', 'Asaf Jah I'], ['మహమ్మద్ కులీ కుతుబ్ షా', 'ఇబ్రహీం కులీ కుతుబ్ షా', 'రుద్రదేవుడు', 'మొదటి అసఫ్ జా'], 'Muhammad Quli Qutb Shah built the Charminar.', 'మహమ్మద్ కులీ కుతుబ్ షా చార్మినార్ కట్టించాడు.'),
+  R('r25', 2, S_CHA, 'Charminar is commonly dated to...', 'చార్మినార్ సాధారణంగా ఏ సంవత్సరం నాటిదని అంటారు?', ['1591', '1562', '1163', '1724'], null, 'Charminar is commonly dated to 1591.', 'చార్మినార్ 1591 నాటిదని అంటారు.'),
+  R('r26', 2, S_CHA, 'Charminar is widely believed to mark...', 'చార్మినార్ దేనికి గుర్తుగా కట్టారని ఎక్కువగా నమ్ముతారు?', ['The end of a plague', 'A royal wedding', 'A war victory', 'A new canal'], ['ప్లేగు వ్యాధి అంతం', 'రాజ వివాహం', 'యుద్ధ విజయం', 'కొత్త కాలువ'], 'The ASI says it is widely accepted that Charminar commemorates the end of a plague.', 'ప్లేగు అంతానికి గుర్తుగా కట్టారని ASI చెబుతోంది.'),
+  R('r27', 1, S_HUS, 'Hussain Sagar lake was built in 1562 under...', 'హుస్సేన్ సాగర్ 1562 లో ఎవరి కాలంలో కట్టారు?', ['Ibrahim Quli Qutb Shah', 'Muhammad Quli Qutb Shah', 'Ganapati Deva', 'Asaf Jah I'], ['ఇబ్రహీం కులీ కుతుబ్ షా', 'మహమ్మద్ కులీ కుతుబ్ షా', 'గణపతి దేవుడు', 'మొదటి అసఫ్ జా'], 'Hussain Sagar was built in 1562 during the rule of Ibrahim Quli Qutb Shah.', 'హుస్సేన్ సాగర్ 1562 లో ఇబ్రహీం కులీ కుతుబ్ షా కాలంలో కట్టారు.'),
+  R('r28', 2, S_HUS, 'Hussain Sagar is named after...', 'హుస్సేన్ సాగర్ కి ఆ పేరు ఎవరి పేరు మీద?', ['Hussain Shah Wali', 'A Nizam', 'A river god', 'A British resident'], ['హుస్సేన్ షా వలీ', 'ఒక నిజాం', 'ఒక నదీ దేవత', 'ఒక బ్రిటిష్ రెసిడెంట్'], 'It is named after Hussain Shah Wali, who oversaw its building.', 'హుస్సేన్ షా వలీ పేరు మీద ఆ పేరు వచ్చింది.'),
+  R('r29', 2, S_GOL, 'Before Hyderabad, Golconda was the capital of which sultanate?', 'హైదరాబాద్ కంటే ముందు గోల్కొండ ఏ సుల్తానుల రాజధాని?', ['The Qutb Shahis', 'The Adil Shahis', 'The Nizam Shahis', 'The Barid Shahis'], ['కుతుబ్ షాహీలు', 'ఆదిల్ షాహీలు', 'నిజాం షాహీలు', 'బరీద్ షాహీలు'], 'Golconda was the Qutb Shahi capital until the move to Hyderabad around 1590.', '1590 ప్రాంతంలో హైదరాబాద్ కి మారే దాకా గోల్కొండ కుతుబ్ షాహీల రాజధాని.'),
+  R('r30', 3, S_GOL, 'In which year did Sultan Quli become independent and found the Qutb Shahi rule?', 'సుల్తాన్ కులీ ఏ సంవత్సరంలో స్వతంత్రుడై కుతుబ్ షాహీ పాలన మొదలుపెట్టాడు?', ['1518', '1591', '1323', '1687'], null, 'Sultan Quli became independent in 1518, founding the Sultanate of Golconda.', '1518 లో సుల్తాన్ కులీ స్వతంత్రుడై గోల్కొండ సుల్తానేట్ స్థాపించాడు.'),
+  R('r31', 3, S_GOL, 'What is special about Golconda\'s Fateh Darwaza?', 'గోల్కొండ ఫతే దర్వాజా ప్రత్యేకత ఏమిటి?', ['A hand clap there can be heard far up at Bala Hisar', 'It turns gold at noon', 'It has a thousand pillars', 'It floats on water'], ['అక్కడ చప్పట్లు కొడితే బాలా హిసార్ దాకా వినిపిస్తుంది', 'మధ్యాహ్నం బంగారంలా మెరుస్తుంది', 'వేయి స్తంభాలు ఉన్నాయి', 'నీటిపై తేలుతుంది'], 'A clap under the dome at Fateh Darwaza can be heard at the Bala Hisar pavilion, almost a kilometre away.', 'ఫతే దర్వాజా గుమ్మటం కింద చప్పట్లు కొడితే దాదాపు కిలోమీటర్ దూరంలోని బాలా హిసార్ కి వినిపిస్తుంది.'),
+  R('r32', 1, S_POC, 'Pochampally is famous for...', 'పోచంపల్లి దేనికి ప్రసిద్ధి?', ['Ikat handloom sarees', 'Wooden toys', 'Scroll paintings', 'Brassware'], ['ఇక్కత్ చేనేత చీరలు', 'చెక్క బొమ్మలు', 'పటం చిత్రాలు', 'ఇత్తడి సామాను'], 'Pochampally is known for hand-woven ikat sarees; the Pochampalli saree got a GI tag in 2004.', 'పోచంపల్లి ఇక్కత్ చీరలకు ప్రసిద్ధి; 2004 లో GI tag వచ్చింది.'),
+  R('r33', 2, S_POC, 'The "Bhoodan" in Bhoodan Pochampally refers to whose 1951 land-gift movement?', '"భూదాన్" పోచంపల్లి లోని భూదాన్ ఎవరి 1951 ఉద్యమం?', ['Vinoba Bhave', 'Mahatma Gandhi', 'B. R. Ambedkar', 'Jawaharlal Nehru'], ['వినోబా భావే', 'మహాత్మా గాంధీ', 'బి. ఆర్. అంబేద్కర్', 'జవహర్‌లాల్ నెహ్రూ'], 'On 18 April 1951, after Vinoba Bhave\'s appeal, a landlord there gifted 100 acres: the start of Bhoodan.', '18 ఏప్రిల్ 1951 న వినోబా భావే పిలుపుతో అక్కడ 100 ఎకరాలు దానం చేశారు: భూదాన్ మొదలు.'),
+  R('r34', 2, S_POC, 'In 2021 Pochampally was recognised by the UN tourism body as...', '2021 లో పోచంపల్లికి UN tourism సంస్థ ఏ గుర్తింపు ఇచ్చింది?', ['One of the Best Tourism Villages', 'A World Heritage City', 'A Ramsar site', 'A Biosphere Reserve'], ['Best Tourism Villages లో ఒకటి', 'World Heritage City', 'Ramsar site', 'Biosphere Reserve'], 'Pochampally was named one of the UNWTO Best Tourism Villages in 2021.', '2021 లో UNWTO Best Tourism Villages లో పోచంపల్లి ఒకటిగా నిలిచింది.'),
+  R('r35', 2, S_NAG, 'The Nagoba Jatara at Keslapur is celebrated by...', 'కేస్లాపూర్ నాగోబా జాతర ఎవరు జరుపుకుంటారు?', ['The Mesram clan of the Gonds', 'Koya priests of Medaram', 'Fishing communities of the coast', 'Weavers of Pochampally'], ['గోండుల మెస్రం వంశం', 'మేడారం కోయ పూజారులు', 'తీర ప్రాంత మత్స్యకారులు', 'పోచంపల్లి నేతన్నలు'], 'The Mesram clan of the Gond and Pardhan tribes celebrate Nagoba for ten days.', 'గోండు, పర్ధాన్ తెగల మెస్రం వంశం పది రోజులు నాగోబా జాతర చేస్తారు.'),
+  R('r36', 3, S_NAG, 'Keslapur, home of the Nagoba Jatara, is in which district?', 'నాగోబా జాతర జరిగే కేస్లాపూర్ ఏ జిల్లాలో ఉంది?', ['Adilabad', 'Mulugu', 'Nalgonda', 'Khammam'], ['ఆదిలాబాద్', 'ములుగు', 'నల్గొండ', 'ఖమ్మం'], 'Keslapur is in Indravelly mandal, Adilabad district; the jatara begins in Pushya masam.', 'కేస్లాపూర్ ఆదిలాబాద్ జిల్లా ఇంద్రవెల్లి మండలంలో ఉంది; పుష్య మాసంలో జాతర మొదలవుతుంది.'),
+  R('r37', 2, S_KOM, 'Which slogan is associated with Komaram Bheem?', 'కొమురం భీమ్ తో ముడిపడిన నినాదం ఏది?', ['Jal, Jangal, Zameen', 'Jai Jawan, Jai Kisan', 'Do or Die', 'Inquilab Zindabad'], null, 'Komaram Bheem, a Gond leader, is said to have coined "Jal, Jangal, Zameen" (water, forest, land).', 'గోండు నాయకుడు కొమురం భీమ్ "జల్, జంగల్, జమీన్" నినాదం ఇచ్చాడని చెబుతారు.'),
+  R('r38', 3, S_KOM, 'Komaram Bheem district was carved out of which district in 2016?', 'కొమురం భీమ్ జిల్లా 2016 లో ఏ జిల్లా నుంచి ఏర్పడింది?', ['Adilabad', 'Karimnagar', 'Warangal', 'Nizamabad'], ['ఆదిలాబాద్', 'కరీంనగర్', 'వరంగల్', 'నిజామాబాద్'], 'Komaram Bheem district was formed from Adilabad district in 2016.', 'కొమురం భీమ్ జిల్లా 2016 లో ఆదిలాబాద్ నుంచి ఏర్పడింది.'),
+  R('r39', 1, S_KUN, 'Kuntala, called the highest waterfall in Telangana, is in which district?', 'తెలంగాణలో ఎత్తైన జలపాతం కుంటాల ఏ జిల్లాలో ఉంది?', ['Adilabad', 'Nalgonda', 'Khammam', 'Medak'], ['ఆదిలాబాద్', 'నల్గొండ', 'ఖమ్మం', 'మెదక్'], 'Kuntala Waterfall is in Neradigonda mandal of Adilabad district.', 'కుంటాల జలపాతం ఆదిలాబాద్ జిల్లా నేరడిగొండ మండలంలో ఉంది.'),
+  R('r40', 3, S_KUN, 'Kuntala Waterfall is formed by which river?', 'కుంటాల జలపాతం ఏ నది వల్ల ఏర్పడుతుంది?', ['Kadam', 'Manjira', 'Musi', 'Pranahita'], ['కడెం', 'మంజీరా', 'మూసీ', 'ప్రాణహిత'], 'The Kadam River forms Kuntala Waterfall.', 'కడెం నది కుంటాల జలపాతాన్ని ఏర్పరుస్తుంది.'),
+  R('r41', 1, S_GOD, 'Where does the Godavari rank among India\'s rivers by length?', 'పొడవులో గోదావరి స్థానం ఏమిటి?', ['Second longest', 'Longest', 'Third longest', 'Fifth longest'], ['రెండవ పొడవైన నది', 'అత్యంత పొడవైనది', 'మూడవది', 'ఐదవది'], 'At 1,465 km the Godavari is India\'s second-longest river, after the Ganga.', '1,465 km తో గోదావరి గంగ తర్వాత దేశంలో రెండవ పొడవైన నది.'),
+  R('r42', 2, S_GOD, 'Which is the largest tributary of the Godavari?', 'గోదావరికి అతిపెద్ద ఉపనది ఏది?', ['Pranahita', 'Manjira', 'Musi', 'Kadam'], ['ప్రాణహిత', 'మంజీరా', 'మూసీ', 'కడెం'], 'The Pranahita is the Godavari\'s largest tributary; the Manjira is its longest.', 'ప్రాణహిత అతిపెద్ద ఉపనది; మంజీరా అతి పొడవైన ఉపనది.'),
+  R('r43', 2, S_GOD, 'The Godavari rises near Trimbakeshwar in which state?', 'గోదావరి త్రయంబకేశ్వర్ దగ్గర ఏ రాష్ట్రంలో పుడుతుంది?', ['Maharashtra', 'Karnataka', 'Chhattisgarh', 'Madhya Pradesh'], ['మహారాష్ట్ర', 'కర్ణాటక', 'ఛత్తీస్‌గఢ్', 'మధ్యప్రదేశ్'], 'The Godavari rises near Trimbakeshwar in Nashik district, Maharashtra.', 'గోదావరి మహారాష్ట్ర నాసిక్ జిల్లా త్రయంబకేశ్వర్ దగ్గర పుడుతుంది.'),
+  R('r44', 1, S_NSD, 'Nagarjuna Sagar Dam is built across which river?', 'నాగార్జున సాగర్ డ్యామ్ ఏ నదిపై ఉంది?', ['Krishna', 'Godavari', 'Musi', 'Tungabhadra'], ['కృష్ణా', 'గోదావరి', 'మూసీ', 'తుంగభద్ర'], 'Nagarjuna Sagar is a masonry dam across the Krishna, built between 1955 and 1967.', 'నాగార్జున సాగర్ కృష్ణా నదిపై 1955-1967 మధ్య కట్టిన రాతి డ్యామ్.'),
+  R('r45', 2, S_SRS, 'The Sriram Sagar (Pochampadu) Project is on which river?', 'శ్రీరాం సాగర్ (పోచంపాడు) ప్రాజెక్ట్ ఏ నదిపై ఉంది?', ['Godavari', 'Krishna', 'Manjira', 'Musi'], ['గోదావరి', 'కృష్ణా', 'మంజీరా', 'మూసీ'], 'Sriram Sagar, also called the Pochampadu Project, is on the Godavari in Nizamabad district.', 'శ్రీరాం సాగర్ (పోచంపాడు) నిజామాబాద్ జిల్లాలో గోదావరిపై ఉంది.'),
+  R('r46', 1, S_TG, 'How many districts does Telangana have?', 'తెలంగాణలో ఎన్ని జిల్లాలు?', ['33', '10', '23', '31'], null, 'Telangana has 33 districts.', 'తెలంగాణలో 33 జిల్లాలు ఉన్నాయి.'),
+  R('r47', 2, S_TG, 'Telangana\'s legislature is...', 'తెలంగాణ శాసనసభ వ్యవస్థ...', ['Bicameral: 119 MLAs and 40 MLCs', 'Unicameral: 119 MLAs', 'Bicameral: 175 MLAs and 58 MLCs', 'Unicameral: 294 MLAs'], ['ద్విసభ: 119 MLAs, 40 MLCs', 'ఏకసభ: 119 MLAs', 'ద్విసభ: 175 MLAs, 58 MLCs', 'ఏకసభ: 294 MLAs'], 'Telangana has a bicameral legislature with 119 MLAs and 40 MLCs.', 'తెలంగాణ శాసనసభ ద్విసభ: 119 MLAs, 40 MLCs.'),
+  R('r48', 2, S_TG, 'Which state does NOT share a border with Telangana?', 'తెలంగాణకు సరిహద్దు లేని రాష్ట్రం ఏది?', ['Odisha', 'Maharashtra', 'Karnataka', 'Chhattisgarh'], ['ఒడిశా', 'మహారాష్ట్ర', 'కర్ణాటక', 'ఛత్తీస్‌గఢ్'], 'Telangana borders Maharashtra, Chhattisgarh, Karnataka and Andhra Pradesh.', 'తెలంగాణకు మహారాష్ట్ర, ఛత్తీస్‌గఢ్, కర్ణాటక, ఆంధ్రప్రదేశ్ సరిహద్దులు.'),
+  R('r49', 2, S_TG, 'Telangana\'s additional (second) official language is...', 'తెలంగాణ రెండవ అధికార భాష ఏది?', ['Urdu', 'Hindi', 'English', 'Marathi'], ['ఉర్దూ', 'హిందీ', 'ఇంగ్లీష్', 'మరాఠీ'], 'Telugu is the official language; Urdu is the additional official language.', 'తెలుగు అధికార భాష; ఉర్దూ రెండవ అధికార భాష.'),
+  R('r50', 1, S_TG, 'Telangana\'s state bird is the...', 'తెలంగాణ రాష్ట్ర పక్షి ఏది?', ['Indian roller (palapitta)', 'Peacock', 'Parrot', 'House sparrow'], ['పాలపిట్ట', 'నెమలి', 'చిలుక', 'పిచ్చుక'], 'The Indian roller (palapitta) is Telangana\'s state bird; the spotted deer is the state animal.', 'పాలపిట్ట రాష్ట్ర పక్షి; జింక రాష్ట్ర జంతువు.'),
+  R('r51', 2, S_TG, 'Telangana\'s state tree, Jammi, is botanically...', 'రాష్ట్ర వృక్షం జమ్మి శాస్త్రీయ నామం?', ['Prosopis cineraria', 'Azadirachta indica', 'Ficus benghalensis', 'Mangifera indica'], null, 'The state tree is Prosopis cineraria (Jammi); the state flower is Senna auriculata (Tangedu).', 'రాష్ట్ర వృక్షం జమ్మి (Prosopis cineraria); రాష్ట్ర పుష్పం తంగేడు (Senna auriculata).'),
+  R('r52', 3, S_TG, 'Telangana\'s highest point is...', 'తెలంగాణలో ఎత్తైన ప్రదేశం?', ['Doli Gutta (965 m)', 'Golconda hill', 'Ananthagiri hills (2,000 m)', 'Bhongir fort'], ['దోలి గుట్ట (965 m)', 'గోల్కొండ కొండ', 'అనంతగిరి కొండలు (2,000 m)', 'భువనగిరి కోట'], 'Doli Gutta, at 965 m, is the highest point in Telangana.', '965 m ఎత్తున్న దోలి గుట్ట తెలంగాణలో ఎత్తైన ప్రదేశం.'),
+  R('r53', 1, S_MK, 'Mission Kakatiya (from 2015) restores...', 'మిషన్ కాకతీయ (2015 నుంచి) దేన్ని పునరుద్ధరిస్తుంది?', ['Minor irrigation tanks and lakes', 'Highways', 'Old forts', 'School buildings'], ['చిన్న సాగునీటి చెరువులు', 'హైవేలు', 'పాత కోటలు', 'బడి భవనాలు'], 'Mission Kakatiya ("Our Village Our Lake") desilts and restores minor irrigation tanks; it began on 12 March 2015.', 'మిషన్ కాకతీయ ("మన ఊరు మన చెరువు") చెరువుల పూడిక తీసి పునరుద్ధరిస్తుంది; 12 మార్చి 2015 న మొదలైంది.'),
+  R('r54', 1, S_FR, 'Article 21 of the Constitution protects...', 'రాజ్యాంగం Article 21 దేన్ని కాపాడుతుంది?', ['Life and personal liberty', 'Freedom of religion', 'Right to property', 'Equality of opportunity in jobs'], ['జీవించే హక్కు, వ్యక్తిగత స్వేచ్ఛ', 'మత స్వేచ్ఛ', 'ఆస్తి హక్కు', 'ఉద్యోగాల్లో సమాన అవకాశం'], 'Article 21: no one is deprived of life or personal liberty except by procedure established by law.', 'Article 21: చట్టం చెప్పిన విధానం లేకుండా ఎవరి ప్రాణం, స్వేచ్ఛ తీసేయకూడదు.'),
+  R('r55', 2, S_FR, 'Article 21A (right to education) was added by the...', 'Article 21A (విద్యా హక్కు) ఏ సవరణతో వచ్చింది?', ['86th Amendment, 2002', '42nd Amendment, 1976', '73rd Amendment, 1992', '44th Amendment, 1978'], ['86వ సవరణ, 2002', '42వ సవరణ, 1976', '73వ సవరణ, 1992', '44వ సవరణ, 1978'], 'The 86th Amendment (2002) added Article 21A: education for children aged 6 to 14.', '86వ సవరణ (2002) Article 21A ను చేర్చింది: 6-14 ఏళ్ల పిల్లలకు విద్య.'),
+  R('r56', 1, S_FR, 'Article 32 gives the right to...', 'Article 32 ఏ హక్కు ఇస్తుంది?', ['Constitutional remedies', 'Property', 'Free speech only', 'Vote'], ['రాజ్యాంగ పరిహారాల హక్కు', 'ఆస్తి హక్కు', 'వాక్ స్వాతంత్ర్యం మాత్రమే', 'ఓటు హక్కు'], 'Article 32 lets people go to the Supreme Court to enforce their fundamental rights.', 'Article 32 ద్వారా ప్రాథమిక హక్కుల కోసం Supreme Court కి వెళ్ళవచ్చు.'),
+  R('r57', 1, S_FR, 'Which Article abolishes untouchability?', 'అంటరానితనాన్ని రద్దు చేసే Article ఏది?', ['Article 17', 'Article 21', 'Article 32', 'Article 51'], null, 'Article 17 abolishes untouchability in any form and makes it punishable.', 'Article 17 అంటరానితనాన్ని రద్దు చేసి, దాన్ని శిక్షార్హం చేసింది.'),
+  R('r58', 1, S_FR, 'Fundamental Rights are in which Part of the Constitution?', 'ప్రాథమిక హక్కులు రాజ్యాంగంలో ఏ భాగంలో ఉన్నాయి?', ['Part III (Articles 12 to 35)', 'Part IV', 'Part IX', 'Part XIV'], ['Part III (Articles 12-35)', 'Part IV', 'Part IX', 'Part XIV'], 'Fundamental Rights are in Part III, Articles 12 to 35; Directive Principles are in Part IV.', 'ప్రాథమిక హక్కులు Part III (12-35); ఆదేశిక సూత్రాలు Part IV లో.'),
+  R('r59', 1, S_PR, 'The 73rd Amendment (1992) is about...', '73వ సవరణ (1992) దేని గురించి?', ['Panchayati Raj', 'Municipalities only', 'Anti-defection', 'Official languages'], ['పంచాయతీ రాజ్', 'మున్సిపాలిటీలు మాత్రమే', 'పార్టీ ఫిరాయింపులు', 'అధికార భాషలు'], 'The 73rd Amendment (1992) gave panchayats constitutional status; it came into force on 24 April 1993.', '73వ సవరణ (1992) పంచాయతీలకు రాజ్యాంగ హోదా ఇచ్చింది; 24 ఏప్రిల్ 1993 నుంచి అమలు.'),
+  R('r60', 2, S_PR, 'Under the 73rd Amendment, at least what share of panchayat seats is reserved for women?', '73వ సవరణ ప్రకారం పంచాయతీ seats లో కనీసం ఎంత మహిళలకు?', ['One-third', 'One-fourth', 'One-fifth', 'One-tenth'], ['మూడో వంతు', 'నాలుగో వంతు', 'ఐదో వంతు', 'పదో వంతు'], 'At least one-third of seats and chairperson posts are reserved for women; some states have raised it to one-half.', 'కనీసం మూడో వంతు seats, chairperson posts మహిళలకు; కొన్ని రాష్ట్రాలు సగానికి పెంచాయి.'),
+  R('r61', 2, S_PR, 'What is the term of a panchayat?', 'పంచాయతీ కాలపరిమితి ఎంత?', ['5 years', '3 years', '4 years', '6 years'], ['5 ఏళ్లు', '3 ఏళ్లు', '4 ఏళ్లు', '6 ఏళ్లు'], 'Panchayat members at every level serve five-year terms; State Election Commissions run the polls.', 'పంచాయతీ సభ్యుల కాలం 5 ఏళ్లు; ఎన్నికలు State Election Commission నిర్వహిస్తుంది.'),
+  R('r62', 1, S_316, 'Who appoints the Chairman of a State Public Service Commission?', 'State Public Service Commission చైర్మన్ ని ఎవరు నియమిస్తారు?', ['The Governor', 'The President', 'The Chief Minister', 'The Chief Justice'], ['గవర్నర్', 'రాష్ట్రపతి', 'ముఖ్యమంత్రి', 'ప్రధాన న్యాయమూర్తి'], 'Under Article 316, the Governor appoints the Chairman and members of a State PSC.', 'Article 316 ప్రకారం State PSC చైర్మన్, సభ్యులను గవర్నర్ నియమిస్తారు.'),
+  R('r63', 3, S_316, 'A State PSC member holds office for six years or until what age?', 'State PSC సభ్యుడు ఆరేళ్లు లేదా ఏ వయసు వరకు పదవిలో ఉంటారు?', ['62', '60', '65', '58'], null, 'Article 316: six years, or until age 62 for State Commissions, whichever is earlier.', 'Article 316: ఆరేళ్లు, లేదా 62 ఏళ్ల వయసు, ఏది ముందు అయితే అది.'),
+  R('r64', 1, S_DM, 'Who chairs the District Disaster Management Authority?', 'District Disaster Management Authority కి chairperson ఎవరు?', ['The District Collector', 'The Superintendent of Police', 'The local MLA', 'The RDO'], ['District Collector', 'Superintendent of Police', 'స్థానిక MLA', 'RDO'], 'Section 25 of the Disaster Management Act, 2005: the Collector chairs the DDMA.', 'Disaster Management Act, 2005 Section 25: DDMA కి Collector chairperson.'),
+  R('r65', 1, S_DM, 'Who chairs the National Disaster Management Authority?', 'NDMA కి chairperson ఎవరు?', ['The Prime Minister', 'The President', 'The Home Minister', 'The Cabinet Secretary'], ['ప్రధాన మంత్రి', 'రాష్ట్రపతి', 'హోం మంత్రి', 'Cabinet Secretary'], 'The Prime Minister chairs NDMA; the Chief Minister chairs a State authority (Section 14).', 'NDMA కి ప్రధాని chairperson; రాష్ట్ర authority కి ముఖ్యమంత్రి (Section 14).'),
+  R('r66', 2, S_DM, 'The Disaster Management Act was enacted in...', 'Disaster Management Act ఏ సంవత్సరంలో వచ్చింది?', ['2005', '1999', '2010', '2014'], null, 'The Disaster Management Act is Act 53 of 2005; the President assented on 23 December 2005.', 'Disaster Management Act 2005 లోని Act 53; 23 డిసెంబర్ 2005 న రాష్ట్రపతి ఆమోదం.'),
+  R('r67', 2, S_DM, 'The National Disaster Response Force (NDRF) is constituted under...', 'NDRF ఏ చట్టం కింద ఏర్పడింది?', ['The Disaster Management Act, 2005', 'The Police Act, 1861', 'The Army Act, 1950', 'Article 352'], ['Disaster Management Act, 2005', 'Police Act, 1861', 'Army Act, 1950', 'Article 352'], 'Sections 44 and 45 of the Disaster Management Act, 2005 provide for the NDRF.', 'Disaster Management Act, 2005 Sections 44-45 NDRF కోసం.'),
+  R('r68', 3, S_BNSS, 'Orders in urgent cases of nuisance or apprehended danger (old CrPC 144) now fall under...', 'అత్యవసర ప్రమాద సందర్భాల్లో ఆదేశాలు (పాత CrPC 144) ఇప్పుడు ఏ section కింద?', ['Section 163 of the BNSS', 'Section 144 of the BNS', 'Section 107 of the BNSS', 'Article 352'], null, 'The BNSS replaced the CrPC from 1 July 2024; Section 163 covers urgent cases of nuisance or apprehended danger.', '1 జూలై 2024 నుంచి CrPC స్థానంలో BNSS; Section 163 అత్యవసర ప్రమాద సందర్భాలకు.'),
+  R('r69', 1, S_IMD, 'An IMD red alert tells authorities to...', 'IMD red alert అంటే అధికారులు ఏం చేయాలి?', ['Take action', 'Be aware', 'Be prepared', 'Relax: all is well'], ['Action తీసుకోవాలి', 'జాగ్రత్తగా ఉండాలి', 'సిద్ధంగా ఉండాలి', 'అంతా బాగుంది'], 'IMD colours: green all well, yellow be aware, orange be prepared, red take action.', 'IMD రంగులు: green అంతా బాగు, yellow జాగ్రత్త, orange సిద్ధంగా, red action.'),
+  R('r70', 2, S_IMD, 'An IMD orange alert means...', 'IMD orange alert అంటే...', ['Be prepared', 'Take action', 'All is well', 'Be aware only'], ['సిద్ధంగా ఉండండి', 'Action తీసుకోండి', 'అంతా బాగుంది', 'జాగ్రత్తగా ఉండండి చాలు'], 'Orange means "be prepared": extremely bad weather, possible power and road disruption.', 'Orange అంటే "సిద్ధంగా ఉండండి": తీవ్ర వాతావరణం, current, రోడ్లకు అంతరాయం రావచ్చు.'),
+  R('r71', 1, S_RD, 'In Telangana, who heads a revenue division?', 'తెలంగాణలో revenue division కి head ఎవరు?', ['The Revenue Divisional Officer (Sub Collector)', 'The Mandal Parishad President', 'The Village Secretary', 'The District Judge'], ['Revenue Divisional Officer (Sub Collector)', 'మండల పరిషత్ అధ్యక్షుడు', 'పంచాయతీ కార్యదర్శి', 'జిల్లా జడ్జి'], 'An RDO (Sub Collector) heads a revenue division, the tier between a district and its mandals.', 'RDO (Sub Collector) revenue division కి head; అది జిల్లా, మండలాల మధ్య స్థాయి.'),
+  R('r72', 3, S_TG, 'By area, Telangana ranks among Indian states as...', 'విస్తీర్ణంలో తెలంగాణ స్థానం?', ['11th', '4th', '7th', '15th'], ['11వ', '4వ', '7వ', '15వ'], 'Telangana is the 11th-largest state by area, about 112,076 sq km.', 'సుమారు 1,12,076 చ.కి.మీ తో తెలంగాణ విస్తీర్ణంలో 11వ పెద్ద రాష్ట్రం.')
+];
+
+/* ===== Crisis events (day, pin node, options). d: tr = trust, ca = calm, p = points. q = tied recall id for the masterstroke ===== */
+function E(id, day, node, te, tt, be, bt, opts, ms) { return { id, day, node, t: { en: te, te: tt }, b: { en: be, te: bt }, o: opts, ms }; }
+function O(le, lt, re, rt, d) { return { l: { en: le, te: lt }, r: { en: re, te: rt }, d }; }
+const EVENTS = [
+  /* Day 1: jatara */
+  E('j1', 1, 'gutta', 'A "VIP line" request', '"VIP line" కావాలంట', 'A local big shot\'s nephew wants a VIP lane through the darshan queue.', 'ఒక పెద్దమనిషి మేనల్లుడికి దర్శనం line లో VIP దారి కావాలంట.', [
+    O('One queue for everyone', 'అందరికీ ఒకే line', 'The crowd cheers. The nephew joins the queue and buys a balloon.', 'జనం చప్పట్లు కొట్టారు. మేనల్లుడు line లో నిలబడి బెలూన్ కొనుక్కున్నాడు.', { tr: 6, p: 20 }),
+    O('Make a small VIP gate', 'చిన్న VIP gate పెట్టండి', 'The small gate grows a big queue. Now everyone is a VIP.', 'చిన్న gate దగ్గర పెద్ద line. ఇప్పుడు అందరూ VIP లే.', { tr: -8, ca: -8 })], { q: 'r57', l: { en: 'Equal access for all: open three equal lanes', te: 'అందరికీ సమాన దారి: మూడు సమాన lines తెరవండి' }, r: { en: 'Three equal lanes, no VIPs, faster darshan. Even the nephew approves.', te: 'మూడు సమాన lines, VIP లేదు, దర్శనం స్పీడ్. మేనల్లుడు కూడా ఒప్పుకున్నాడు.' }, d: { tr: 10, ca: 12, p: 50 } }),
+  E('j2', 1, 'chow', 'Loudspeaker war', 'Loudspeaker యుద్ధం', 'Two stalls are blasting different film songs at full volume, facing each other.', 'రెండు stalls ఎదురెదురుగా వేర్వేరు సినిమా పాటలు full volume లో పెట్టాయి.', [
+    O('Set one volume limit for all stalls', 'అన్ని stalls కి ఒకే volume limit', 'The bazaar can hear itself think again.', 'బజారుకి మళ్ళీ ఆలోచించే అవకాశం వచ్చింది.', { tr: 4, p: 15, ca: 5 }),
+    O('Let the louder one win', 'ఎవరి sound ఎక్కువైతే వాళ్ళే గెలవనీ', 'A third stall joins in with a drum. Nobody wins.', 'మూడో stall డప్పుతో join అయింది. ఎవరూ గెలవలేదు.', { tr: -5, ca: -6 })]),
+  E('j3', 1, 'chow', 'Bangles on the bus stand', 'Bus stand మీద గాజుల దుకాణాలు', 'Bangle stalls have spread across the bus parking. Buses are circling like lost pigeons.', 'గాజుల దుకాణాలు bus parking అంతా పరుచుకున్నాయి. Buses దారి తప్పిన పావురాల్లా తిరుగుతున్నాయి.', [
+    O('Mark a stall zone and move them there', 'Stalls కి ఒక zone mark చేసి అక్కడికి పంపండి', 'Buses park, bangles sell. Everyone gets a little of what they want.', 'Buses park అయ్యాయి, గాజులు అమ్ముడయ్యాయి. అందరికీ కొంచెం సంతోషం.', { tr: 5, p: 20, ca: 5 }),
+    O('Tow the stalls away', 'Stalls ని towing చేయండి', 'The sellers sit down on the road. Now nothing moves at all.', 'అమ్మేవాళ్ళు రోడ్డు మీద కూర్చున్నారు. ఇప్పుడు ఏదీ కదలట్లేదు.', { tr: -8, ca: -6 })]),
+  E('j4', 1, 'gutta', 'The afternoon heat', 'మధ్యాహ్నం ఎండ', 'Pilgrims have queued for hours in the sun. Two people already felt dizzy.', 'గంటల తరబడి ఎండలో line. ఇద్దరికి ఆల్రెడీ కళ్ళు తిరిగాయి.', [
+    O('Water points and shade sheets every 100 m', 'ప్రతి 100 m కి నీళ్లు, నీడ', 'Shade, water, and a volunteer with a very large fan.', 'నీడ, నీళ్లు, ఒక పెద్ద విసనకర్రతో volunteer.', { tr: 6, p: 20, ca: 8 }),
+    O('Ask everyone to come back at night', 'రాత్రి రమ్మని చెప్పండి', 'They did not. They will also remember this.', 'ఎవరూ వెళ్ళలేదు. ఇది గుర్తుపెట్టుకుంటారు కూడా.', { tr: -6, ca: -5 })], { q: 'r64', l: { en: 'Use the district disaster plan: medical and fire teams on standby', te: 'జిల్లా disaster plan వాడండి: medical, fire teams standby' }, r: { en: 'The heat plan clicks into place. Nobody else feels dizzy.', te: 'Heat plan పక్కాగా పనిచేసింది. ఇంకెవరికీ కళ్ళు తిరగలేదు.' }, d: { tr: 10, ca: 14, p: 50 } }),
+  E('j5', 1, 'hq', 'A goat in the control room', 'Control room లో మేక', 'A goat has walked into the control room and refuses to leave.', 'ఒక మేక control room లోకి వచ్చి కదలనంటోంది.', [
+    O('Announce it and return it to its owner', 'Announce చేసి owner కి అప్పగించండి', 'The owner arrives in four minutes. The goat looks slightly disappointed.', 'నాలుగు నిమిషాల్లో owner వచ్చాడు. మేక కొంచెం నిరాశగా చూసింది.', { tr: 3, p: 10 }),
+    O('Appoint it Assistant Control Officer', 'దాన్ని Assistant Control Officer చేయండి', 'Morale rises. Productivity is unchanged.', 'Staff మూడ్ పెరిగింది. పని మాత్రం అంతే.', { tr: 2, p: 5 })]),
+  E('j6', 1, 'temple', 'Who walks first?', 'ముందు ఎవరు?', 'Two groups argue over who leads the procession. Voices are rising.', 'ఊరేగింపు ముందు ఎవరు నడవాలని రెండు గుంపుల మధ్య వాదన. గొంతులు పెరుగుతున్నాయి.', [
+    O('Sit with the elders and fix a written schedule', 'పెద్దలతో కూర్చుని రాతపూర్వక schedule', 'A written schedule, two cups of tea, and a handshake.', 'రాసిన schedule, రెండు చాయ్‌లు, ఒక handshake.', { tr: 8, p: 20, ca: 8 }),
+    O('Ban all gatherings right now', 'అన్ని గుంపులూ ఇప్పుడే ban', 'At a jatara. A bold choice. Nobody follows it.', 'జాతరలో ban. ధైర్యమైన నిర్ణయం. ఎవరూ పాటించలేదు.', { tr: -10, ca: -8 })], { q: 'r68', l: { en: 'A narrow, time-bound order for one lane under BNSS 163, plus the schedule', te: 'BNSS 163 కింద ఒక lane కి మాత్రమే, కొంత సేపు order, plus schedule' }, r: { en: 'Precise, lawful and short. The procession flows.', te: 'చట్టబద్ధంగా, కచ్చితంగా, కొద్దిసేపు. ఊరేగింపు సాఫీగా సాగింది.' }, d: { tr: 10, ca: 15, p: 50 } }),
+  E('j7', 1, 'gutta', 'Drone over the crowd', 'జనం మీద drone', 'A video blogger\'s drone is hovering low over the crowd.', 'ఒక YouTuber drone జనం మీద కిందగా ఎగురుతోంది.', [
+    O('Ask him to land and film from the watchtower', 'Land చేసి watchtower నుంచి shoot చేయమనండి', 'Better angle, no risk. He thanks you in the video.', 'మంచి angle, risk లేదు. Video లో మీకు thanks చెప్పాడు.', { tr: 4, p: 15, ca: 4 }),
+    O('Let it fly', 'ఎగరనీ', 'It gets 40,000 views and one very annoyed kite bird.', '40,000 views, ఒక కోపంగా ఉన్న గద్ద.', { tr: -3, ca: -5 })]),
+  E('j8', 1, 'saki', 'The slipper mountain', 'చెప్పుల కొండ', 'Lost slippers at the temple steps have formed a small mountain.', 'గుడి మెట్ల దగ్గర పోయిన చెప్పులు చిన్న కొండలా పేరుకుపోయాయి.', [
+    O('Set up a lost-and-found slipper desk', 'Lost-and-found చెప్పుల desk పెట్టండి', 'Pairs are reunited. Some emotionally.', 'జతలు మళ్ళీ కలిశాయి. కొన్ని ఎమోషనల్ గా.', { tr: 5, p: 15 }),
+    O('Leave it', 'వదిలేయండి', 'The mountain grows. Someone climbs it for a photo.', 'కొండ పెరిగింది. ఒకాయన photo కోసం ఎక్కాడు.', { tr: -3, ca: -3 })]),
+  /* Day 2: rain */
+  E('r_1', 2, 'kova', 'Evacuate Kovaguda?', 'కోవగూడ ఖాళీ చేయించాలా?', 'Water is entering low houses in Kovaguda. The rain has not stopped.', 'కోవగూడ లో తక్కువ ఎత్తు ఇళ్ళలోకి నీళ్ళు వస్తున్నాయి. వాన ఆగలేదు.', [
+    O('Move families to the school relief camp now', 'ఇప్పుడే కుటుంబాలను బడి relief camp కి', 'Families are dry, fed and complaining about the rain. Perfect.', 'అందరూ పొడిగా, కడుపునిండా ఉన్నారు, వాన మీద complaint. Perfect.', { tr: 8, p: 25, ca: 10 }),
+    O('Wait for the rain to stop', 'వాన ఆగేదాకా ఆగండి', 'The rain did not take the hint.', 'వానకు మీ hint అర్థం కాలేదు.', { tr: -10, ca: -12 })], { q: 'r69', l: { en: 'Red alert means act: evacuate and open two camps', te: 'Red alert అంటే action: ఖాళీ చేయించి రెండు camps తెరవండి' }, r: { en: 'Early, calm, complete. The boat team even rescues a confused duck.', te: 'ముందుగానే, ప్రశాంతంగా, పూర్తిగా. Boat team ఒక బాతుని కూడా కాపాడింది.' }, d: { tr: 12, ca: 15, p: 50 } }),
+  E('r_2', 2, 'mirchi', 'Ammamma and the pickle jars', 'అమ్మమ్మ, ఆవకాయ జాడీలు', 'A grandmother will not leave without her six jars of mango pickle.', 'ఆరు ఆవకాయ జాడీలు లేకుండా అమ్మమ్మ కదలనంటోంది.', [
+    O('Carry the jars in the boat', 'జాడీలను boat లో తీసుకెళ్ళండి', 'The boat smells wonderful. Ammamma shares a jar at the camp.', 'Boat అంతా ఘుమఘుమ. Camp లో అమ్మమ్మ ఒక జాడీ అందరికీ పంచింది.', { tr: 6, p: 15 }),
+    O('Leave the jars behind', 'జాడీలు వదిలేయండి', 'She comes, but she will not speak to you until Sankranti.', 'వచ్చింది కానీ సంక్రాంతి దాకా మీతో మాట్లాడదు.', { tr: -4 })]),
+  E('r_3', 2, 'katta', 'Open the sluice?', 'తూము తెరవాలా?', 'Pedda Cheruvu is close to overflowing. The irrigation engineer is waiting for your call.', 'పెద్ద చెరువు పొంగేలా ఉంది. Irrigation engineer మీ నిర్ణయం కోసం చూస్తున్నారు.', [
+    O('Warn villages downstream, then open the sluice slowly', 'కింది ఊళ్ళను హెచ్చరించి, తూము నెమ్మదిగా తెరవండి', 'The level drops steadily. Downstream was ready.', 'నీటి మట్టం నెమ్మదిగా తగ్గింది. కింది ఊళ్ళు సిద్ధంగా ఉన్నాయి.', { tr: 6, p: 25, ca: 10 }),
+    O('Open it fully, right now', 'పూర్తిగా, ఇప్పుడే తెరవండి', 'Mirchipalli gets a surprise swimming pool.', 'మిర్చిపల్లికి surprise swimming pool.', { tr: -8, ca: -12 })], { q: 'r53', l: { en: 'Use the outlet channel desilted under the tank-restoration scheme', te: 'చెరువుల పునరుద్ధరణ పథకంలో పూడిక తీసిన కాలువ వాడండి' }, r: { en: 'The cleaned channel carries the water away like it was built for this. It was.', te: 'శుభ్రం చేసిన కాలువ నీటిని సాఫీగా తీసుకెళ్ళింది. దాని కోసమే కదా కట్టింది.' }, d: { tr: 10, ca: 16, p: 50 } }),
+  E('r_4', 2, 'mirchi', 'Road washed out', 'రోడ్డు కొట్టుకుపోయింది', 'The road to Mirchipalli is under fast water. People want to cross.', 'మిర్చిపల్లి రోడ్డు మీద వేగంగా నీరు. జనం దాటాలని చూస్తున్నారు.', [
+    O('Close it, mark a diversion, post a constable', 'Close చేసి diversion పెట్టి constable ని ఉంచండి', 'A longer drive, a safer one. Constable Yadagiri: "Hau saar, nobody crosses."', 'కొంచెం దూరం, కానీ safe. Constable యాదగిరి: "హౌ సార్, ఎవరూ దాటరు."', { tr: 6, p: 20, ca: 6 }),
+    O('Let them decide for themselves', 'వాళ్ళకే వదిలేయండి', 'A bullock cart gets stuck. Everyone is fine; the cart is offended.', 'ఒక ఎడ్ల బండి ఇరుక్కుంది. అందరూ safe; బండి మాత్రం అలిగింది.', { tr: -8, ca: -8 })]),
+  E('r_5', 2, 'chow', 'A scary forward', 'భయపెట్టే forward', 'A forwarded message says the tank bund has burst. It has not. People are panicking.', 'చెరువు కట్ట తెగిపోయిందని ఒక forward. నిజం కాదు. జనం భయపడుతున్నారు.', [
+    O('Post an official update with facts and a helpline', 'Facts, helpline తో official update పెట్టండి', 'Panic drops. The family group admin apologises.', 'భయం తగ్గింది. Family group admin sorry చెప్పాడు.', { tr: 8, p: 20, ca: 10 }),
+    O('Ignore it', 'పట్టించుకోవద్దు', 'The forward gets a sequel. Then a remix.', 'ఆ forward కి sequel వచ్చింది. తర్వాత remix కూడా.', { tr: -6, ca: -10 })], { q: 'r70', l: { en: 'Share the real IMD bulletin: orange means be prepared, not panic', te: 'అసలు IMD bulletin share చేయండి: orange అంటే సిద్ధంగా ఉండటం, భయం కాదు' }, r: { en: 'Clear, sourced and calm. The rumour runs out of steam.', te: 'స్పష్టంగా, ఆధారంతో, ప్రశాంతంగా. పుకారు ఆగిపోయింది.' }, d: { tr: 12, ca: 14, p: 50 } }),
+  E('r_6', 2, 'hq', 'Lunch for 600', '600 మందికి భోజనం', 'The relief camp needs 600 lunches by one o\'clock.', 'Relief camp కి ఒంటి గంటలోపు 600 భోజనాలు కావాలి.', [
+    O('Ask local hotels to cook, pay from the relief fund', 'స్థానిక hotels తో వండించి relief fund నుంచి చెల్లించండి', 'Hot rice, dal and a surprise of pulihora.', 'వేడి అన్నం, పప్పు, surprise గా పులిహోర.', { tr: 6, p: 20 }),
+    O('Biscuits for everyone', 'అందరికీ బిస్కెట్లు', 'Biscuits for lunch. And dinner. Morale: crumbly.', 'భోజనానికి బిస్కెట్లు. రాత్రికి కూడా. మూడ్: పొడిపొడి.', { tr: -4 })]),
+  E('r_7', 2, 'gong', 'Power line down', 'Current తీగ తెగింది', 'A power line has fallen across the lane in Gongurapeta.', 'గోంగూరపేటలో current తీగ దారి మీద పడింది.', [
+    O('Get the feeder switched off before anyone goes near', 'ముందు feeder off చేయించండి, తర్వాతే ఎవరైనా దగ్గరికి', 'Switched off, cordoned, fixed. Textbook.', 'Off చేశారు, cordon పెట్టారు, బాగుచేశారు. Textbook.', { tr: 6, p: 25, ca: 6 }),
+    O('Ask volunteers to drag it aside', 'Volunteers తో పక్కకు లాగించండి', 'Constable Yadagiri: "Nakko saar!" He is right. You cancel it and switch off the feeder.', 'Constable యాదగిరి: "నక్కో సార్!" కరెక్టే. మీరు cancel చేసి feeder off చేయించారు.', { tr: -2, p: 5 })]),
+  E('r_8', 2, 'hq', 'A snake visits the camp', 'Camp కి పాము', 'A rat snake has slithered into the relief camp to get out of the rain.', 'వాన నుంచి తప్పించుకోవడానికి ఒక జెర్రిపోతు relief camp లోకి వచ్చింది.', [
+    O('Call the forest department\'s snake rescuer', 'Forest department snake rescuer ని పిలవండి', 'Gently bagged and released by the canal. Applause.', 'మెల్లగా సంచిలో పెట్టి కాలువ దగ్గర వదిలారు. చప్పట్లు.', { tr: 5, p: 15 }),
+    O('Everyone stands on the benches', 'అందరూ benches ఎక్కండి', 'The snake leaves on its own, unimpressed.', 'పాము తనంతట తానే వెళ్ళిపోయింది, అంత impress కాలేదు.', { tr: -2, ca: -4 })]),
+  /* Day 3: land records */
+  E('d_1', 3, 'gong', 'Two owners, one field', 'ఒకే పొలం, ఇద్దరు యజమానులు', 'Two farmers hold passbooks for the same survey number.', 'ఒకే survey number కి ఇద్దరు రైతుల దగ్గర passbooks.', [
+    O('Check the old register and measure the field first', 'ముందు పాత register చూసి పొలం కొలిపించండి', 'The register and the tape measure settle it. Both shake hands, eventually.', 'Register, కొలత తేల్చేశాయి. ఆఖరికి ఇద్దరూ handshake.', { tr: 8, p: 25 }),
+    O('Give it to whoever came first', 'ముందు వచ్చినవాడికి ఇవ్వండి', 'The second farmer arrives with his whole village.', 'రెండో రైతు ఊరంతటినీ తీసుకొచ్చాడు.', { tr: -10, ca: -8 })], { q: 'r71', l: { en: 'As Sub Collector, order a joint field inspection with both parties present', te: 'Sub Collector గా ఇద్దరి సమక్షంలో joint field inspection order చేయండి' }, r: { en: 'Fair, visible and final. The tea afterwards is excellent.', te: 'న్యాయంగా, అందరి ముందు, ఫైనల్ గా. తర్వాత చాయ్ అద్భుతం.' }, d: { tr: 12, ca: 10, p: 50 } }),
+  E('d_2', 3, 'hq', 'The half-name printer', 'సగం పేరు printer', 'The passbook printer prints only half of every name.', 'Passbook printer ప్రతి పేరులో సగమే print చేస్తోంది.', [
+    O('Fix the ink, reprint, and hand-check today\'s list', 'Ink బాగుచేసి reprint, ఈరోజు list చేత్తో check', 'Full names, full smiles.', 'పూర్తి పేర్లు, పూర్తి నవ్వులు.', { tr: 4, p: 15 }),
+    O('Issue the half-names', 'సగం పేర్లతోనే ఇచ్చేయండి', 'Sri Venka... is not pleased.', 'శ్రీ వెంక... గారికి నచ్చలేదు.', { tr: -6 })]),
+  E('d_3', 3, 'saki', 'A daughter\'s name missing', 'కూతురి పేరు లేదు', 'A woman asks why her name is missing as an heir on her late father\'s land.', 'చనిపోయిన తండ్రి భూమిలో వారసురాలిగా తన పేరు ఎందుకు లేదని ఒకామె అడుగుతోంది.', [
+    O('Check the documents and record her as an heir', 'Documents check చేసి వారసురాలిగా నమోదు చేయండి', 'Recorded properly. She thanks the clerk, who blushes.', 'సరిగ్గా నమోదైంది. ఆమె clerk కి thanks చెప్పింది, clerk సిగ్గుపడ్డాడు.', { tr: 10, p: 25 }),
+    O('Tell her to come next month', 'వచ్చే నెల రమ్మనండి', 'She comes back tomorrow. And the day after.', 'రేపే మళ్ళీ వచ్చింది. ఎల్లుండి కూడా.', { tr: -8 })], { q: 'r54', l: { en: 'Fix her record today and hold a camp for every pending heir case', te: 'ఈరోజే record సరిచేసి, pending వారసత్వ cases అన్నిటికీ camp పెట్టండి' }, r: { en: 'Forty families get their records fixed in a day.', te: 'ఒక్క రోజులో నలభై కుటుంబాల records సరయ్యాయి.' }, d: { tr: 12, ca: 8, p: 50 } }),
+  E('d_4', 3, 'chow', 'The man at the gate', 'Gate దగ్గర మనిషి', 'A man at the office gate is "helping" farmers fill forms, for a fee.', 'Office gate దగ్గర ఒకాయన డబ్బులు తీసుకుని రైతులకు forms నింపి "help" చేస్తున్నాడు.', [
+    O('Open a free help desk and put up the fee list', 'Free help desk పెట్టి fee list బోర్డు పెట్టండి', 'The man at the gate takes up a new career selling peanuts.', 'Gate దగ్గర మనిషి ఇప్పుడు పల్లీలు అమ్ముతున్నాడు.', { tr: 8, p: 20 }),
+    O('Ignore it', 'పట్టించుకోవద్దు', 'He opens a second counter.', 'అతను రెండో counter తెరిచాడు.', { tr: -6 })]),
+  E('d_5', 3, 'hq', 'Server down', 'Server down', 'The online land portal is down and the queue is growing.', 'Online land portal పనిచేయట్లేదు, line పెరుగుతోంది.', [
+    O('Take written applications with acknowledgement slips', 'Acknowledgement slips తో రాతపూర్వక applications తీసుకోండి', 'Paper saves the day. Everyone leaves with a receipt.', 'కాగితం కాపాడింది. అందరికీ receipt దొరికింది.', { tr: 6, p: 20, ca: 6 }),
+    O('Ask everyone to come back tomorrow', 'అందరినీ రేపు రమ్మనండి', 'They come back tomorrow, with friends.', 'రేపు వచ్చారు, friends తో సహా.', { tr: -8, ca: -6 })]),
+  E('d_6', 3, 'gong', 'The wandering boundary stone', 'కదిలిన హద్దు రాయి', 'A boundary stone in Gongurapeta has moved two metres overnight.', 'గోంగూరపేటలో హద్దు రాయి రాత్రికి రాత్రే రెండు మీటర్లు కదిలింది.', [
+    O('Send the surveyor to re-fix it from the map', 'Map తో surveyor ని పంపి మళ్ళీ పెట్టించండి', 'The stone returns home. Nobody admits moving it.', 'రాయి సొంతింటికి చేరింది. ఎవరూ కదిలించామని ఒప్పుకోలేదు.', { tr: 5, p: 20 }),
+    O('Let the neighbours sort it out', 'పక్కింటివాళ్ళే తేల్చుకోనీ', 'They sort it out loudly.', 'గట్టిగా అరుచుకుని తేల్చుకున్నారు.', { tr: -4, ca: -8 })]),
+  E('d_7', 3, 'gutta', 'Forest hamlet claims', 'అటవీ గ్రామం claims', 'Families in a forest hamlet have farmed land for generations but hold no papers.', 'ఒక అటవీ గ్రామంలో తరతరాలుగా సాగుచేస్తున్నా కాగితాలు లేవు.', [
+    O('Hold a gram sabha and process their claims by the rules', 'గ్రామ సభ పెట్టి నియమాల ప్రకారం claims process చేయండి', 'Claims filed, signatures witnessed, pakoras shared.', 'Claims వేశారు, సాక్షి సంతకాలు, పకోడీలు పంచుకున్నారు.', { tr: 8, p: 25 }),
+    O('Say it is not your department', 'అది మా department కాదని చెప్పండి', 'Technically true. Practically unhelpful.', 'Technically నిజమే. కానీ ఉపయోగం లేదు.', { tr: -6 })]),
+  E('d_8', 3, 'hq', 'A box of mangoes', 'మామిడి పండ్ల పెట్టె', 'A farmer leaves a box of mangoes "for saar" after his record was fixed.', 'Record సరయ్యాక ఒక రైతు "సార్ కోసం" మామిడి పండ్ల పెట్టె వదిలి వెళ్ళాడు.', [
+    O('Thank him and return it politely', 'Thanks చెప్పి మర్యాదగా తిరిగి ఇవ్వండి', 'Integrity, plus a mango-scented office.', 'నిజాయితీ, plus మామిడి వాసన office.', { tr: 6, p: 20 }),
+    O('Keep it', 'ఉంచేసుకోండి', 'The mangoes are delicious. The evening paper finds out.', 'పండ్లు రుచిగా ఉన్నాయి. సాయంత్రం పేపర్ కి తెలిసిపోయింది.', { tr: -10 })]),
+  /* Day 4: Bonalu */
+  E('b_1', 4, 'temple', 'Same lane, same time', 'ఒకే దారి, ఒకే టైమ్', 'Two processions want the temple lane at exactly the same time.', 'రెండు ఊరేగింపులు సరిగ్గా ఒకే టైమ్ కి గుడి దారి కావాలంటున్నాయి.', [
+    O('Agree time slots and routes with both organisers', 'ఇద్దరు organisers తో time slots, routes ఫిక్స్ చేయండి', 'Slots fixed. Both groups claim they got the better one.', 'Slots ఫిక్స్. ఇద్దరూ మాకే మంచి slot వచ్చిందంటున్నారు.', { tr: 8, p: 25, ca: 10 }),
+    O('First come, first served', 'ముందు వచ్చినవాళ్ళకే', 'Both arrive first. Physics is confused.', 'ఇద్దరూ ముందే వచ్చారు. Physics కి అర్థం కాలేదు.', { tr: -6, ca: -12 })], { q: 'r3', l: { en: 'Plan the route so every group reaches the Mahakali shrine on its own slot', te: 'ప్రతి గుంపు తమ slot లో మహాకాళి గుడికి చేరేలా route plan చేయండి' }, r: { en: 'Every bonam reaches the goddess on time. The drummers salute you.', te: 'ప్రతి బోనం టైమ్ కి అమ్మవారిని చేరింది. డప్పుల వాళ్ళు salute చేశారు.' }, d: { tr: 12, ca: 15, p: 50 } }),
+  E('b_2', 4, 'chow', 'The Potharaju\'s circle', 'పోతరాజు గుండ్రం', 'The Potharaju dancer wants the crossing cleared for his dance.', 'పోతరాజు తన నృత్యం కోసం crossing ఖాళీ చేయమంటున్నాడు.', [
+    O('Rope off a circle for ten minutes', 'పది నిమిషాలు తాడుతో గుండ్రం కట్టండి', 'A great performance. Traffic watches politely.', 'అద్భుతమైన నృత్యం. Traffic మర్యాదగా చూసింది.', { tr: 6, p: 20 }),
+    O('Ask him to dance faster', 'కొంచెం త్వరగా ఆడమనండి', 'He dances slower, on principle.', 'Principle కోసం ఇంకా నెమ్మదిగా ఆడాడు.', { tr: -4, ca: -4 })]),
+  E('b_3', 4, 'market', 'An ambulance needs to cross', 'Ambulance దాటాలి', 'An ambulance needs to cross the procession route to reach the hospital.', 'Hospital కి వెళ్ళడానికి ambulance ఊరేగింపు దారి దాటాలి.', [
+    O('Open a green corridor with police at every junction', 'ప్రతి junction లో police తో green corridor', 'The procession parts like a well-rehearsed wave. The ambulance is through.', 'ఊరేగింపు బాగా practice చేసిన అలలా తప్పుకుంది. Ambulance దాటేసింది.', { tr: 10, p: 30, ca: 8 }),
+    O('Wait for the procession to pass', 'ఊరేగింపు అయిపోయేదాకా ఆగండి', 'It takes forty minutes. Everyone in the procession agrees this was wrong.', 'నలభై నిమిషాలు పట్టింది. ఊరేగింపులో అందరూ ఇది తప్పన్నారు.', { tr: -10, ca: -6 })]),
+  E('b_4', 4, 'nh', 'The prasadam queue', 'ప్రసాదం line', 'A free prasadam stall has a queue that now reaches the highway.', 'Free ప్రసాదం stall line ఇప్పుడు highway దాకా వచ్చింది.', [
+    O('Move the queue to the school ground with volunteers', 'Volunteers తో line ని బడి ground కి మార్చండి', 'The queue moves, the highway breathes.', 'Line కదిలింది, highway ఊపిరి పీల్చుకుంది.', { tr: 5, p: 20, ca: 8 }),
+    O('Close the stall', 'Stall మూసేయండి', 'Two hundred people now want to talk to you.', 'ఇప్పుడు రెండు వందల మంది మీతో మాట్లాడాలంటున్నారు.', { tr: -8 })]),
+  E('b_5', 4, 'nh', 'Crackers near the fuel bunk', 'Petrol bunk దగ్గర టపాసులు', 'Someone wants to burst big crackers right next to the fuel bunk.', 'Petrol bunk పక్కనే పెద్ద టపాసులు కాల్చాలని ఒకాయన చూస్తున్నాడు.', [
+    O('Move them to the open ground with a fire tender nearby', 'Fire tender ఉంచి ఖాళీ ground కి మార్చండి', 'Sparkles in the right place. The bunk owner breathes again.', 'సరైన చోట వెలుగులు. Bunk owner ఊపిరి పీల్చుకున్నాడు.', { tr: 6, p: 20, ca: 6 }),
+    O('Allow it this once', 'ఈ ఒక్కసారికి ok', 'The bunk owner grows three grey hairs. Luckily, nothing else happens.', 'Bunk owner కి మూడు తెల్ల వెంట్రుకలు. అదృష్టం, ఇంకేమీ జరగలేదు.', { tr: -4, ca: -10 })]),
+  E('b_6', 4, 'rail', 'Railway gate closed', 'Railway gate పడింది', 'A goods train is due and the procession is ten metres from the gate.', 'Goods train వస్తోంది, ఊరేగింపు gate కి పది మీటర్ల దూరంలో ఉంది.', [
+    O('Hold the procession at a safe distance with drum breaks', 'డప్పు break తో ఊరేగింపును safe దూరంలో ఆపండి', 'The drummers play a waiting song. The train waves back.', 'డప్పుల వాళ్ళు ఎదురుచూపు పాట వాయించారు. Train కూడా wave చేసింది.', { tr: 6, p: 20, ca: 6 }),
+    O('Ask the gatekeeper to hurry the train', 'Gatekeeper ని train ని త్వరగా పంపమనండి', 'The gatekeeper explains, slowly, that trains do not hurry for anyone.', 'Train ఎవరి కోసం తొందరపడదని gatekeeper నెమ్మదిగా వివరించాడు.', { tr: -3, ca: -4 })]),
+  E('b_7', 4, 'chow', 'The signal is dead', 'Signal పనిచేయట్లేదు', 'The only traffic signal in town has gone dark.', 'ఊర్లో ఉన్న ఒకే ఒక్క signal ఆగిపోయింది.', [
+    O('Traffic constables now, repair crew on the way', 'ఇప్పుడే traffic constables, repair crew బయలుదేరింది', 'Hand signals, whistles, a working light by evening.', 'చేతి సైగలు, విజిల్స్, సాయంత్రానికి light పనిచేసింది.', { tr: 5, p: 20, ca: 6 }),
+    O('Let traffic sort itself out', 'Traffic తనంతట తానే సర్దుకుంటుంది', 'It does not.', 'సర్దుకోలేదు.', { tr: -4, ca: -10 })]),
+  E('b_8', 4, 'temple', 'Drums past ten', 'రాత్రి పది తర్వాత డప్పులు', 'Two drum troupes are in a friendly battle, and it is nearly ten at night.', 'రెండు డప్పు బృందాలు friendly పోటీ, టైమ్ దాదాపు రాత్రి పది.', [
+    O('Agree a ten o\'clock finale with both troupes', 'రెండు బృందాలతో పది గంటలకు finale ఒప్పందం', 'A grand finale at ten. Then, blessed quiet.', 'పదింటికి grand finale. తర్వాత హాయైన నిశ్శబ్దం.', { tr: 6, p: 20 }),
+    O('Unplug the speakers', 'Speakers plug తీసేయండి', 'They were acoustic drums. You unplugged a fan.', 'అవి acoustic డప్పులు. మీరు fan plug తీశారు.', { tr: -4 })]),
+  /* Day 5: inspection */
+  E('i_1', 5, 'hq', 'Paint the office?', 'Office కి paint వేయాలా?', 'Staff want to paint the whole office before the Inspecting Officer arrives.', 'Inspecting Officer వచ్చేలోపు office అంతా paint వేయాలని staff అంటున్నారు.', [
+    O('No paint. Clear the pending files instead.', 'Paint వద్దు. Pending files clear చేయండి.', 'The files are done. The walls remain honest.', 'Files పూర్తి. గోడలు నిజాయితీగా ఉన్నాయి.', { tr: 6, p: 25 }),
+    O('Paint everything', 'అంతా paint వేయండి', 'The officer leans on a wet wall.', 'Officer తడి గోడకు ఆనుకున్నారు.', { tr: -4 })]),
+  E('i_2', 5, 'nh', 'The welcome banner', 'Welcome banner', 'Someone printed a giant welcome banner with your photo on it.', 'ఎవరో మీ photo తో పెద్ద welcome banner print చేశారు.', [
+    O('Take it down, politely', 'మర్యాదగా తీసేయించండి', 'Modesty noticed. Points earned.', 'వినయం గమనించారు. Points వచ్చాయి.', { tr: 6, p: 20 }),
+    O('Keep it up', 'ఉండనీ', 'The officer asks who the man on the banner is.', 'Banner మీది మనిషి ఎవరని officer అడిగారు.', { tr: -6 })]),
+  E('i_3', 5, 'market', 'Fourteen bouquets', 'పద్నాలుగు bouquets', 'Every section has bought a bouquet and a shawl for the officer.', 'ప్రతి section officer కోసం bouquet, శాలువా కొన్నారు.', [
+    O('One simple welcome, no gifts', 'ఒక్క సింపుల్ welcome, gifts వద్దు', 'The officer smiles for the first time today.', 'ఈరోజు మొదటిసారి officer నవ్వారు.', { tr: 5, p: 15 }),
+    O('All fourteen, one by one', 'పద్నాలుగూ, ఒక్కొక్కటిగా', 'It takes twenty minutes. The officer sneezes at the eleventh.', 'ఇరవై నిమిషాలు పట్టింది. పదకొండో దాని దగ్గర officer తుమ్మారు.', { tr: -3 })]),
+  E('i_4', 5, 'hq', 'How many files pending?', 'ఎన్ని files pending?', 'The officer asks how many files are pending in the division.', 'డివిజన్ లో ఎన్ని files pending అని officer అడిగారు.', [
+    O('Give the real number and the plan to clear them', 'అసలు number, clear చేసే plan చెప్పండి', 'Honesty with a plan. The small notebook stays closed.', 'Plan తో నిజాయితీ. చిన్న notebook మూసే ఉంది.', { tr: 8, p: 25 }),
+    O('Round it down. A lot.', 'కొంచెం తగ్గించి చెప్పండి. చాలా.', 'The register on the table disagrees with you.', 'Table మీది register మీతో ఏకీభవించలేదు.', { tr: -10 })]),
+  E('i_5', 5, 'temple', 'Grievance line', 'ఫిర్యాదుల line', 'Citizens have lined up hoping to meet the officer.', 'Officer ని కలవాలని ప్రజలు line లో నిలబడ్డారు.', [
+    O('Let them in; you note every case and give dates', 'లోపలికి రానివ్వండి; ప్రతి case రాసుకుని తేదీలు ఇవ్వండి', 'Forty grievances, forty dates. The officer copies your format.', 'నలభై ఫిర్యాదులు, నలభై తేదీలు. Officer మీ format copy చేసుకున్నారు.', { tr: 8, p: 25 }),
+    O('Send them away for today', 'ఈరోజుకి పంపేయండి', 'The line follows the officer\'s car to the next stop.', 'Line officer car వెనకే తర్వాతి stop కి వెళ్ళింది.', { tr: -10, ca: -6 })]),
+  E('i_6', 5, 'market', 'Lunch menu', 'Lunch menu', 'Grand biryani lunch, or simple meals from the office canteen?', 'Grand biryani lunch, లేదా office canteen సింపుల్ భోజనం?', [
+    O('Simple meals from the canteen', 'Canteen సింపుల్ భోజనం', 'The officer has two helpings of the dal.', 'Officer పప్పు రెండుసార్లు వడ్డించుకున్నారు.', { tr: 4, p: 15 }),
+    O('Grand biryani lunch', 'Grand biryani lunch', 'Lovely biryani. The officer asks which budget paid for it.', 'Biryani అద్భుతం. ఏ budget నుంచి అని officer అడిగారు.', { tr: -3 })]),
+  E('i_7', 5, 'hq', 'Your exam days', 'మీ exam రోజులు', 'The officer asks how you prepared for the Group 1 exam.', 'Group 1 exam కి ఎలా prepare అయ్యారని officer అడిగారు.', [
+    O('Tell the honest story, slow days included', 'నిజమైన కథ చెప్పండి, కష్టమైన రోజులతో సహా', 'The officer laughs and shares their own exam story.', 'Officer నవ్వి తమ exam కథ చెప్పారు.', { tr: 5, p: 15 }),
+    O('Claim you never studied', 'అస్సలు చదవలేదని చెప్పండి', 'Nobody believes this. Ever.', 'దీన్ని ఎవరూ నమ్మరు. ఎప్పటికీ.', { tr: -3 })], { q: 'r62', l: { en: 'Mention Article 316 and how the State PSC is set up', te: 'Article 316, State PSC ఎలా ఏర్పడుతుందో చెప్పండి' }, r: { en: 'The officer is impressed you still remember your polity.', te: 'ఇప్పటికీ polity గుర్తుందని officer impress అయ్యారు.' }, d: { tr: 8, p: 50 } }),
+  E('i_8', 5, 'hq', 'Power cut', 'Power cut', 'The power goes out in the middle of your presentation.', 'మీ presentation మధ్యలో current పోయింది.', [
+    O('Switch to paper charts and carry on', 'Paper charts తో కొనసాగించండి', 'Your hand-drawn chart gets a round of applause.', 'చేత్తో గీసిన chart కి చప్పట్లు.', { tr: 6, p: 20 }),
+    O('Wait in the dark', 'చీకట్లో ఎదురుచూడండి', 'Twelve silent minutes. Someone\'s phone plays a ringtone.', 'పన్నెండు నిమిషాల నిశ్శబ్దం. ఎవరో ఫోన్ ringtone మోగింది.', { tr: -4 })])
+];
+
+/* ===== Evening paper headlines: [good, bad, filler...] per day ===== */
+const HEADLINES = {
+  1: { good: [{ en: 'Jatara ends safely; balloon sales hit a record', te: 'జాతర సురక్షితంగా ముగిసింది; బెలూన్ల అమ్మకాలు record' }], bad: [{ en: 'Jatara crowd tests everyone\'s patience, including the new RDO\'s', te: 'జాతర జనం అందరి ఓపికను పరీక్షించారు, కొత్త RDO తో సహా' }], fill: [{ en: 'Goat promoted to control room, quietly demoted by evening', te: 'మేకకు control room లో promotion, సాయంత్రానికి demotion' }, { en: 'Jalebi stall declares itself a tourist spot', te: 'జిలేబీ stall తనను తాను tourist spot గా ప్రకటించుకుంది' }, { en: 'Lost slippers: 412 found, 409 claimed, 3 under investigation', te: 'పోయిన చెప్పులు: 412 దొరికాయి, 409 తీసుకెళ్ళారు, 3 పై విచారణ' }] },
+  2: { good: [{ en: 'Bund holds; Pedda Cheruvu "disappointed", say sources', te: 'కట్ట నిలిచింది; పెద్ద చెరువు "నిరాశ" చెందిందని సమాచారం' }], bad: [{ en: 'Rain wins round one; officials promise round two', te: 'మొదటి round వానదే; రెండో round మాదే అంటున్న అధికారులు' }], fill: [{ en: 'Pickle jars evacuated with full honours', te: 'ఆవకాయ జాడీలకు పూర్తి మర్యాదతో తరలింపు' }, { en: 'Umbrella prices rise faster than the tank', te: 'చెరువు కంటే వేగంగా పెరిగిన గొడుగుల ధరలు' }, { en: 'Relief camp kids rate the pulihora five stars', te: 'Camp లో పిల్లలు పులిహోరకు ఐదు stars ఇచ్చారు' }] },
+  3: { good: [{ en: 'Farmers leave with correct names, some for the first time in years', te: 'సరైన పేర్లతో రైతులు ఇంటికి, కొందరికి ఏళ్ల తర్వాత' }], bad: [{ en: 'Records still confused; one buffalo now appears to own two acres', te: 'Records ఇంకా గందరగోళం; ఒక గేదె పేరు మీద రెండు ఎకరాలు' }], fill: [{ en: 'Printer prints full names; staff stunned', te: 'Printer పూర్తి పేర్లు print చేసింది; staff షాక్' }, { en: 'Gate "helper" opens peanut stall instead', te: 'Gate "helper" ఇప్పుడు పల్లీల stall నడుపుతున్నాడు' }, { en: 'Boundary stone returns home, refuses to comment', te: 'హద్దు రాయి ఇంటికి తిరిగొచ్చింది, comment చేయలేదు' }] },
+  4: { good: [{ en: 'Bonalu passes smoothly; drummers\' arms "very tired"', te: 'బోనాలు సాఫీగా; డప్పుల వాళ్ళ చేతులు "బాగా అలిసిపోయాయి"' }], bad: [{ en: 'Bonalu traffic: commuters now know every drum beat by heart', te: 'బోనాల traffic: ప్రయాణికులకు ప్రతి దరువు కంఠతా వచ్చేసింది' }], fill: [{ en: 'Potharaju dance gets a standing ovation from stopped traffic', te: 'ఆగిన traffic నుంచి పోతరాజుకు standing ovation' }, { en: 'Prasadam queue measured in kilometres', te: 'ప్రసాదం line కిలోమీటర్లలో కొలిచారు' }, { en: 'Signal light back; town unsure how to feel', te: 'Signal మళ్ళీ వెలిగింది; ఊరికి ఎలా feel అవ్వాలో తెలియట్లేదు' }] },
+  5: { good: [{ en: 'Inspecting Officer nods twice; office in shock', te: 'Inspecting Officer రెండుసార్లు తల ఊపారు; office షాక్' }], bad: [{ en: 'Small notebook fills up; RDO to read it "later"', te: 'చిన్న notebook నిండిపోయింది; RDO "తర్వాత" చదువుతారట' }], fill: [{ en: 'Wet paint: still wet', te: 'తడి paint: ఇంకా తడిగానే' }, { en: 'Canteen dal earns a mention in the official report', te: 'Canteen పప్పుకు official report లో ప్రస్తావన' }, { en: 'Bouquet count stabilises at fourteen', te: 'Bouquets సంఖ్య పద్నాలుగు దగ్గర స్థిరపడింది' }] }
+};
+
+/* ===== Mini-game content ===== */
+const ANNOUNCE = [
+  { en: ['Attention please:', 'a grandfather', 'in a white cap', 'is waiting', 'near the bangle stalls.', 'Family, please come', 'to the control room.'], te: ['దయచేసి వినండి:', 'తెల్ల టోపీ పెట్టుకున్న', 'ఒక తాతగారు', 'గాజుల దుకాణాల దగ్గర', 'ఎదురుచూస్తున్నారు.', 'కుటుంబ సభ్యులు', 'control room కి రండి.'] },
+  { en: ['Attention please:', 'a green umbrella', 'with a duck handle', 'has been found.', 'The owner', 'can collect it', 'at the help desk.'], te: ['దయచేసి వినండి:', 'బాతు handle ఉన్న', 'ఒక ఆకుపచ్చ గొడుగు', 'దొరికింది.', 'దాని యజమాని', 'help desk దగ్గర', 'తీసుకోవచ్చు.'] },
+  { en: ['Attention please:', 'the free water point', 'has moved', 'to the big neem tree', 'behind the temple.', 'Please walk,', 'do not run.'], te: ['దయచేసి వినండి:', 'free నీళ్ల point', 'గుడి వెనక', 'పెద్ద వేప చెట్టు దగ్గరికి', 'మారింది.', 'దయచేసి నడవండి,', 'పరిగెత్తకండి.'] }
+];
+const REC_NAMES = [{ en: 'Bandi Mallesham', te: 'బండి మల్లేశం', alt: { en: 'Bandi Mallaiah', te: 'బండి మల్లయ్య' } }, { en: 'Gaddam Pochamma', te: 'గడ్డం పోచమ్మ', alt: { en: 'Gaddam Pochavva', te: 'గడ్డం పోచవ్వ' } }, { en: 'Kommu Srinivas', te: 'కొమ్ము శ్రీనివాస్', alt: { en: 'Kommu Sreenu', te: 'కొమ్ము శ్రీను' } }, { en: 'Tallapalli Saroja', te: 'తల్లపల్లి సరోజ', alt: { en: 'Tallapalli Sarojini', te: 'తల్లపల్లి సరోజిని' } }, { en: 'Erra Venkanna', te: 'ఎర్ర వెంకన్న', alt: { en: 'Erra Venkaiah', te: 'ఎర్ర వెంకయ్య' } }, { en: 'Muddam Lakshmi', te: 'ముద్దం లక్ష్మి', alt: { en: 'Muddam Laxmamma', te: 'ముద్దం లక్ష్మమ్మ' } }];
+
+/* ---------- shared game kit (inlined into each game; lives inside the game's one wrapping function) ---------- */
+const KIT_STRINGS = {
+  en: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'Language', leaveQ: 'Leave the game?', leaveBody: 'Your progress in this round will be lost.', leaveYes: 'Yes, leave', leaveNo: 'Keep playing', cont: 'Continue', timeUp: "Time's up", correct: 'Right!', wrong: 'Not quite.', hint: 'Hint: remove two', source: 'Source', five: '5 things you now know', share: 'Share result', shareImg: 'Share image', copied: 'Copied. Paste it anywhere.', saveImg: 'Save image', tryHarder: 'Try it harder', again: 'Play again', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'Coming soon', want: 'I want this', voted: 'Noted. Thank you!', ctaLive: 'Start preparing free on {brand}', ctaWait: 'Tell me when {exam} prep opens', ctaWaitT: 'Tell me when {exam} practice opens', ctaHome: 'Visit {brand}', backApp: 'Back to the app', indep: 'An independent practice game by {brand}. Not affiliated with {body}.', estimate: 'Practice estimate only.', changeSettings: 'Change settings', seconds: 's', of: 'of', ad: 'Advert', thanksVote: 'Thanks! We count every vote.' },
+  te: { mute: 'Sound off', unmute: 'Sound on', close: 'Close', lang: 'భాష', leaveQ: 'గేమ్ నుంచి బయటకు వెళ్తారా?', leaveBody: 'ఈ round లో progress పోతుంది.', leaveYes: 'అవును, వెళ్తా', leaveNo: 'ఆడుతూనే ఉంటా', cont: 'ముందుకు', timeUp: 'టైమ్ అయిపోయింది', correct: 'కరెక్ట్!', wrong: 'కాదు.', hint: 'Hint: రెండు తీసేయ్', source: 'Source', five: 'ఇప్పుడు మీకు తెలిసిన 5 విషయాలు', share: 'Result share చేయండి', shareImg: 'Image share', copied: 'Copy అయింది. ఎక్కడైనా paste చేయండి.', saveImg: 'Image save', tryHarder: 'ఇంకా కష్టంగా ఆడండి', again: 'మళ్ళీ ఆడండి', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'త్వరలో', want: 'ఇది కావాలి', voted: 'Noted. థ్యాంక్స్!', ctaLive: '{brand} లో free గా prep మొదలుపెట్టండి', ctaWait: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaWaitT: '{exam} prep మొదలైనప్పుడు చెప్పండి', ctaHome: '{brand} చూడండి', backApp: 'App కి వెనక్కి', indep: '{brand} చేసిన ఒక independent practice game. {body} తో సంబంధం లేదు.', estimate: 'ఇది practice estimate మాత్రమే.', changeSettings: 'Settings మార్చండి', seconds: 's', of: '/', ad: 'ప్రకటన', thanksVote: 'థ్యాంక్స్! ప్రతి vote లెక్కలోకి వస్తుంది.' },
+  hi: { mute: 'Sound off', unmute: 'Sound on', close: 'बंद करें', lang: 'भाषा', leaveQ: 'गेम छोड़ना है?', leaveBody: 'इस round की progress चली जाएगी.', leaveYes: 'हाँ, छोड़ो', leaveNo: 'खेलते रहो', cont: 'आगे', timeUp: 'टाइम खत्म', correct: 'सही!', wrong: 'नहीं.', hint: 'Hint: दो हटाओ', source: 'Source', five: 'अब आपको पता हैं ये 5 बातें', share: 'Result share करें', shareImg: 'Image share', copied: 'Copy हो गया. कहीं भी paste करें.', saveImg: 'Image save', tryHarder: 'और मुश्किल खेलें', again: 'फिर से खेलें', diff: 'Difficulty', pace: 'Pace', relaxed: 'Relaxed', standard: 'Standard', rush: 'Rush', comingSoon: 'जल्द आ रहा है', want: 'मुझे ये चाहिए', voted: 'Noted. शुक्रिया!', ctaLive: '{brand} पर free में तैयारी शुरू करें', ctaWait: '{exam} की prep शुरू हो तो बताना', ctaWaitT: '{exam} की prep शुरू हो तो बताना', ctaHome: '{brand} देखें', backApp: 'App पर वापस', indep: '{brand} का एक independent practice game. {body} से कोई संबंध नहीं.', estimate: 'सिर्फ practice estimate.', changeSettings: 'Settings बदलें', seconds: 's', of: '/', ad: 'विज्ञापन', thanksVote: 'शुक्रिया! हर vote गिना जाता है.' },
+  es: { mute: 'Sin sonido', unmute: 'Con sonido', close: 'Cerrar', lang: 'Idioma', leaveQ: '¿Salir del juego?', leaveBody: 'Se perderá el progreso de esta ronda.', leaveYes: 'Sí, salir', leaveNo: 'Seguir jugando', cont: 'Continuar', timeUp: 'Se acabó el tiempo', correct: '¡Correcto!', wrong: 'No exactamente.', hint: 'Pista: quitar dos', source: 'Fuente', five: '5 cosas que ahora sabes', share: 'Compartir resultado', shareImg: 'Compartir imagen', copied: 'Copiado. Pégalo donde quieras.', saveImg: 'Guardar imagen', tryHarder: 'Probar más difícil', again: 'Jugar otra vez', diff: 'Dificultad', pace: 'Ritmo', relaxed: 'Tranquilo', standard: 'Normal', rush: 'Rápido', comingSoon: 'Próximamente', want: 'Lo quiero', voted: 'Anotado. ¡Gracias!', ctaLive: 'Empieza a practicar gratis en {brand}', ctaWait: 'Avísame cuando abra la práctica de {exam}', ctaWaitT: 'Avísame cuando abra la práctica de {exam}', ctaHome: 'Visitar {brand}', backApp: 'Volver a la app', indep: 'Un juego de práctica independiente de {brand}. Sin afiliación con {body}.', estimate: 'Solo es una estimación de práctica.', changeSettings: 'Cambiar ajustes', seconds: 's', of: 'de', ad: 'Anuncio', thanksVote: '¡Gracias! Contamos cada voto.' },
+  ja: { mute: 'おと オフ', unmute: 'おと オン', close: 'とじる', lang: 'Language', leaveQ: 'ゲームを やめますか？', leaveBody: 'このラウンドの きろくは きえます。', leaveYes: 'はい、やめます', leaveNo: 'つづけます', cont: 'つぎへ', timeUp: 'じかん ぎれ', correct: 'せいかい！', wrong: 'ざんねん。', hint: 'ヒント：2つ けす', source: 'Source', five: 'きょう わかった 5つの こと', share: 'けっかを シェア', shareImg: 'がぞうを シェア', copied: 'コピーしました。', saveImg: 'がぞうを ほぞん', tryHarder: 'もっと むずかしく', again: 'もう いちど', diff: 'Difficulty', pace: 'Pace', relaxed: 'ゆっくり', standard: 'ふつう', rush: 'はやい', comingSoon: 'じゅんびちゅう', want: 'ほしい', voted: 'ありがとう！', ctaLive: '{brand}で むりょうで はじめる', ctaWait: '{exam}の れんしゅうが はじまったら しらせて', ctaWaitT: '{exam}の れんしゅうが はじまったら しらせて', ctaHome: '{brand}を みる', backApp: 'アプリに もどる', indep: '{brand}の どくりつした れんしゅうゲームです。{body}とは かんけいありません。', estimate: 'れんしゅうの めやす です。', changeSettings: 'せってい', seconds: 'びょう', of: '/', ad: 'こうこく', thanksVote: 'ありがとう！' }
+};
+const LANG_NAMES = { en: 'English', te: 'తెలుగు', hi: 'हिंदी', es: 'Español', ja: '日本語' };
+
+/* ---------- address options ---------- */
+const QS = new URLSearchParams(location.search);
+const HASH = location.hash.toLowerCase();
+const TEST = HASH.includes('test');
+const FAST = HASH.includes('fast');
+const FROM_APP = QS.get('from') === 'app';
+const EMBED = QS.get('embed') === '1';
+const SPEED = TEST ? 14 : FAST ? 8 : 1;
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- storage (prefixed, never throws) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.game + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.game + '-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+let IID = store.get('iid', null);
+if (!IID) { IID = 'w' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); store.set('iid', IID); }
+
+/* ---------- language ---------- */
+for (const l in STRINGS) STRINGS[l] = Object.assign({}, KIT_STRINGS[l] || KIT_STRINGS.en, STRINGS[l]);
+const LANGS = Object.keys(STRINGS);
+let L = (() => { const q = QS.get('lang'); if (q && STRINGS[q]) return q; const s = store.get('lang', null); if (s && STRINGS[s]) return s; return 'en'; })();
+const langHooks = [];
+function T(k, v) {
+  let s = (STRINGS[L] && STRINGS[L][k]);
+  if (s == null) s = STRINGS.en[k];
+  if (s == null) { if (TEST) console.error('MISSING STRING ' + k); return k; }
+  if (typeof s === 'function') return s(v || {});
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m);
+  return s;
+}
+/* item text in an object like {en:'..',te:'..'} */
+function TX(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[L] != null ? o[L] : o.en; }
+function setLang(l) {
+  if (!STRINGS[l]) return; L = l; store.set('lang', l);
+  document.documentElement.lang = l;
+  applyT(document); langHooks.forEach(f => { try { f(); } catch (e) { if (TEST) throw e; } });
+}
+function applyT(rootEl) {
+  rootEl.querySelectorAll('[data-t]').forEach(n => { n.textContent = T(n.getAttribute('data-t')); });
+  rootEl.querySelectorAll('[data-ta]').forEach(n => { n.setAttribute('aria-label', T(n.getAttribute('data-ta'))); });
+}
+function nextLang() { const i = LANGS.indexOf(L); setLang(LANGS[(i + 1) % LANGS.length]); SFX.play('tap'); }
+
+/* ---------- DOM helpers ---------- */
+const ROOT = document.getElementById('gm');
+const APP = ROOT.querySelector('.app');
+function $(s, r) { return (r || ROOT).querySelector(s); }
+function $$(s, r) { return Array.from((r || ROOT).querySelectorAll(s)); }
+function h(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') n.className = v; else if (k === 'text') n.textContent = v; else if (k === 'html') n.innerHTML = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  (Array.isArray(kids) ? kids : kids != null ? [kids] : []).forEach(c => { if (c != null && c !== false) n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function ri(a, b) { return Math.floor(rnd(a, b + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function showScreen(id) { $$('.scr').forEach(s => { s.hidden = s.id !== id; }); const s = document.getElementById(id); if (s) { const sc = s.querySelector('.scroll'); if (sc) sc.scrollTop = 0; } }
+function toast(msg) { const t = h('div', { cls: 'toast', role: 'status' }, msg); APP.appendChild(t); setTimeout(() => t.remove(), 2700); }
+function popAt(x, y, txt, col) { const p = h('div', { cls: 'popn', style: `left:${x}px;top:${y}px;color:${col || 'var(--good)'}` }, txt); APP.appendChild(p); setTimeout(() => p.remove(), 1000); }
+function bump(n, cls) { if (!n) return; cls = cls || 'bump'; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+function confetti() { if (RM) return; const c = h('div', { cls: 'confetti' }); const cols = ['#b3401c', '#1f6f78', '#e0a100', '#1d7a3a', '#6b3fa0']; for (let i = 0; i < 40; i++) c.appendChild(h('i', { style: `left:${rnd(0, 100)}%;background:${pick(cols)};animation-delay:${rnd(0, .6)}s` })); APP.appendChild(c); setTimeout(() => c.remove(), 2400); }
+if (RM) ROOT.classList.add('rm');
+
+/* ---------- sound (Web Audio, silent until first tap) ---------- */
+const SFX = (() => {
+  let ac = null, muted = store.get('mute', false), noiseBuf = null;
+  function ensure() {
+    if (ac || muted) return;
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); } catch (e) { ac = null; }
+  }
+  function tone(f, d, type, vol, f2, delay) {
+    if (!ac || muted) return;
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .15, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  }
+  function noise(d, vol, fType, fFreq, delay) {
+    if (!ac || muted) return;
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = fType || 'lowpass'; f.frequency.value = fFreq || 1200;
+    g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + .02);
+  }
+  const lib = {
+    tap: () => tone(660, .06, 'triangle', .08),
+    pick: () => tone(520, .08, 'square', .05, 780),
+    drop: () => { tone(300, .09, 'triangle', .1, 180); },
+    good: () => { tone(660, .1, 'triangle', .12); tone(990, .16, 'triangle', .12, null, .08); },
+    bad: () => { tone(220, .25, 'sawtooth', .07, 110); },
+    coin: () => { tone(1320, .07, 'square', .05); tone(1760, .12, 'square', .05, null, .07); },
+    pop: () => tone(880, .05, 'sine', .1, 440),
+    alarm: () => { tone(740, .12, 'square', .05); tone(560, .12, 'square', .05, null, .14); },
+    tick: () => tone(1200, .03, 'square', .03),
+    whoosh: () => noise(.35, .08, 'bandpass', 900),
+    splash: () => noise(.5, .12, 'lowpass', 700),
+    horn: () => { tone(330, .18, 'sawtooth', .05); tone(415, .18, 'sawtooth', .04); },
+    fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .1, null, i * .11)); },
+    drum: () => { tone(140, .18, 'sine', .25, 60); noise(.08, .06, 'highpass', 2000); },
+    stamp: () => { noise(.09, .2, 'lowpass', 500); tone(90, .1, 'sine', .2, 50); }
+  };
+  function unlock() { ensure(); if (ac && ac.state === 'suspended') ac.resume(); }
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock);
+  return {
+    play(n) { try { if (lib[n]) lib[n](); } catch (e) { } },
+    get muted() { return muted; },
+    toggle() { muted = !muted; store.set('mute', muted); if (!muted) unlock(); return muted; },
+    vibrate(ms) { if (!muted && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+  };
+})();
+
+/* ---------- tracking (only on the brand's own domain) ---------- */
+const BRAND_NAME = 'Aspiran';
+const BRAND_DOMAIN = 'aspiran.in';
+const ON_BRAND = location.hostname === BRAND_DOMAIN || location.hostname === 'www.' + BRAND_DOMAIN;
+function track(name, props) {
+  props = Object.assign({ g: CFG.game }, props || {});
+  if (TEST) { (window.__events = window.__events || []).push({ name, props }); }
+  if (!ON_BRAND) return;
+  try { fetch(CFG.api + '/events', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ installId: IID, platform: 'web', events: [{ name, props }] }) }).catch(() => { }); } catch (e) { }
+}
+function srcCode() {
+  if (FROM_APP) return 'app';
+  try { if (document.referrer) return new URL(document.referrer).hostname.slice(0, 30); } catch (e) { }
+  return 'direct';
+}
+
+/* ---------- links ---------- */
+function appUrl(where) {
+  let u = `${CFG.api}${CFG.appPath}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}&exam=${CFG.exam}`;
+  if (L !== 'en') u += '&lang=' + L;
+  if (!CFG.live) u += '&intent=waitlist';
+  return u;
+}
+function siteUrl(where, path) { return `${CFG.site}${path || '/'}?utm_source=game&utm_medium=${encodeURIComponent(where)}&utm_campaign=${CFG.game}`; }
+function ctaLink(where, href, label, cls, vote) {
+  return h('a', { cls: 'btn ' + (cls || ''), href, target: '_blank', rel: 'noopener', 'data-cta': where, 'data-vote': vote ? '1' : null }, label);
+}
+let ROLE = 'none';
+ROOT.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[data-cta]');
+  if (!a) return;
+  track('game_cta', { where: a.getAttribute('data-cta') });
+  if (a.getAttribute('data-vote')) track('game_vote', { role: ROLE });
+});
+function mainCta(where) {
+  return CFG.live ? ctaLink(where, appUrl(where), T('ctaLive', { brand: BRAND_NAME }), 'pri')
+    : ctaLink(where, appUrl(where), T('ctaWait', { exam: T('examShort') }), 'pri', true);
+}
+function claimsList() { const c = (CFG.claims[L] || CFG.claims.en); return c; }
+
+/* ---------- settings: difficulty and pace ---------- */
+const DIFFS = ['easy', 'normal', 'hard'], PACES = ['relaxed', 'standard', 'rush'];
+let DIFF = DIFFS.includes(QS.get('diff')) ? QS.get('diff') : store.get('diff', 'normal');
+let PACE = PACES.includes(QS.get('pace')) ? QS.get('pace') : store.get('pace', 'standard');
+if (!DIFFS.includes(DIFF)) DIFF = 'normal'; if (!PACES.includes(PACE)) PACE = 'standard';
+function setDiff(d) { DIFF = d; store.set('diff', d); $$('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-diff') === d)); }
+function setPace(p) { PACE = p; store.set('pace', p); $$('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-pace') === p)); }
+/* timer multiplier for decisions and recall; spawn multiplier for arrivals */
+function timeMul() { return DIFF === 'easy' ? 1.5 : DIFF === 'hard' ? 0.7 : 1; }
+function spawnMul() { return (DIFF === 'easy' ? 0.7 : DIFF === 'hard' ? 1.35 : 1) * (PACE === 'rush' ? 1.45 : 1); }
+function levelLen(base) { return base * (PACE === 'rush' ? 0.55 : 1); }
+function scoreMul() { return DIFF === 'hard' ? 1.5 : DIFF === 'easy' ? 0.8 : 1; }
+function settingsBlock(onChange) {
+  const box = h('div', { cls: 'col' });
+  const d = h('div', { cls: 'seg', role: 'group', 'aria-label': T('diff') });
+  DIFFS.forEach(x => d.appendChild(h('button', { 'data-diff': x, 'aria-pressed': x === DIFF, onclick: () => { setDiff(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': 'diff_' + x }, T('diff_' + x)))));
+  const p = h('div', { cls: 'seg', role: 'group', 'aria-label': T('pace') });
+  PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); onChange && onChange(); } }, h('span', { 'data-t': x }, T(x)))));
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'diff' }, T('diff'))); box.appendChild(d);
+  box.appendChild(h('div', { cls: 'small', 'data-t': 'pace' }, T('pace'))); box.appendChild(p);
+  return box;
+}
+
+/* ---------- game clock (pausable, scaled) ---------- */
+const CLOCK = { t: 0, paused: 0, last: 0, hooks: [] };
+function pauseClock() { CLOCK.paused++; }
+function resumeClock() { CLOCK.paused = Math.max(0, CLOCK.paused - 1); }
+function onTick(f) { CLOCK.hooks.push(f); }
+function frame(ts) {
+  const dtReal = CLOCK.last ? Math.min(100, ts - CLOCK.last) : 16; CLOCK.last = ts;
+  const dt = dtReal * SPEED;
+  if (!CLOCK.paused) CLOCK.t += dt;
+  for (const f of CLOCK.hooks.slice()) { try { f(dt, !!CLOCK.paused); } catch (e) { fail(e); } }
+  requestAnimationFrame(frame);
+}
+/* real-time timers that respect SPEED (used by sheets, recall, minigames) */
+function makeTimer(ms, onEnd, bar, opts) {
+  opts = opts || {}; let left = ms, done = false;
+  const tk = (dt, paused) => {
+    if (done) return; if (paused && !opts.ignorePause) return;
+    left -= dt; if (bar) bar.style.transform = `scaleX(${clamp(left / ms, 0, 1)})`;
+    if (left <= 0) { done = true; onEnd && onEnd(); }
+  };
+  CLOCK.hooks.push(tk);
+  return { stop() { done = true; const i = CLOCK.hooks.indexOf(tk); if (i >= 0) CLOCK.hooks.splice(i, 1); }, get left() { return left; } };
+}
+
+/* ---------- sheets ---------- */
+let SHEET = null;
+function closeSheet() { if (SHEET) { SHEET.wrap.remove(); if (SHEET.paused) resumeClock(); if (SHEET.timer) SHEET.timer.stop(); SHEET = null; } }
+/* opts: {title, body(node|string), options:[{label, cls, fn, auto}], timeMs, onTimeout, pause(bool), noClose} */
+function sheet(opts) {
+  closeSheet();
+  const wrap = h('div', { cls: 'sheet-wrap', role: 'dialog', 'aria-modal': 'true' });
+  const s = h('div', { cls: 'sheet' });
+  if (opts.kicker) s.appendChild(h('div', { cls: 'small' }, opts.kicker));
+  if (opts.title) s.appendChild(h('h3', null, opts.title));
+  if (opts.body) s.appendChild(typeof opts.body === 'string' ? h('p', null, opts.body) : opts.body);
+  let bar = null;
+  if (opts.timeMs) { const tb = h('div', { cls: 'tbar' }); bar = h('i'); tb.appendChild(bar); s.appendChild(tb); }
+  const ob = h('div', { cls: 'opts' });
+  (opts.options || []).forEach(o => {
+    const b = h('button', { cls: o.cls || '', 'data-auto': o.auto === false ? null : '1', onclick: () => { if (b.disabled) return; SFX.play('tap'); const keep = o.fn && o.fn(); if (!keep && SHEET && SHEET.wrap === wrap) closeSheet(); } }, o.label);
+    if (o.disabled) b.disabled = true;
+    ob.appendChild(b);
+  });
+  s.appendChild(ob);
+  wrap.appendChild(s); APP.appendChild(wrap);
+  const pause = opts.pause !== false;
+  SHEET = { wrap, paused: pause, timer: null };
+  if (pause) pauseClock();
+  if (opts.timeMs) SHEET.timer = makeTimer(opts.timeMs, () => { const cb = opts.onTimeout; closeSheet(); cb && cb(); }, bar, { ignorePause: true });
+  const first = ob.querySelector('button'); if (first && !TEST) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  return { el: s, wrap, opts: ob };
+}
+
+/* ---------- recall items ---------- */
+/* item: {id, lv, q:{en,..}, a:[{en..} correct first, ...], f:{en..} fact line, s: source short name} ; game sets RECALL_SRC map id->url */
+const KNOWN = [];
+let seenIds = store.get('seen', []);
+function drawRecall(pool, used) {
+  const lvOk = it => DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2;
+  let cand = pool.filter(it => lvOk(it) && !used.has(it.id));
+  if (!cand.length) cand = pool.filter(it => !used.has(it.id));
+  if (!cand.length) cand = pool.slice();
+  const fresh = cand.filter(it => !seenIds.includes(it.id));
+  const it = pick(fresh.length ? fresh : cand);
+  used.add(it.id);
+  if (!seenIds.includes(it.id)) { seenIds.push(it.id); if (seenIds.length > 400) seenIds = seenIds.slice(-400); store.set('seen', seenIds); }
+  return it;
+}
+/* shows a recall card; cb(correct:boolean) after the player reads the fact */
+function recallCard(it, header, cb) {
+  const body = h('div');
+  body.appendChild(h('p', { style: 'font-size:18px;font-weight:700' }, TX(it.q)));
+  const ans = shuffle(it.a.map((a, i) => ({ a, ok: i === 0 })));
+  const ob = h('div', { cls: 'opts' });
+  let timer = null, done = false;
+  const finish = (ok, btn) => {
+    if (done) return; done = true; if (timer) timer.stop();
+    $$('button', ob).forEach(b => { b.disabled = true; });
+    if (btn) btn.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+    const right = ans.find(x => x.ok); const rb = $$('button', ob)[ans.indexOf(right)]; if (rb) { rb.style.background = 'rgba(29,122,58,.15)'; rb.style.borderColor = 'var(--good)'; }
+    SFX.play(ok ? 'good' : 'bad');
+    KNOWN.push(it);
+    const f = h('div', { cls: 'fact' + (ok ? '' : ' no') }, [h('b', null, (ok ? T('correct') : btn ? T('wrong') : T('timeUp')) + ' '), TX(it.f)]);
+    body.appendChild(f);
+    body.appendChild(h('div', { cls: 'src' }, T('source') + ': ' + (it.s || '')));
+    const c = h('button', { cls: 'pri', 'data-auto': '1', style: 'margin-top:10px;width:100%', onclick: () => { closeSheet(); cb(ok); } }, T('cont'));
+    body.appendChild(c);
+    if (!TEST) setTimeout(() => { try { c.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  };
+  ans.forEach(x => { const b = h('button', { 'data-auto': '1', onclick: () => finish(x.ok, b) }, TX(x.a)); ob.appendChild(b); });
+  body.appendChild(ob);
+  if (DIFF === 'easy') {
+    const hb = h('button', { cls: 'ghost', style: 'margin-top:8px', onclick: () => { hb.disabled = true; let n = 0; ans.forEach((x, i) => { if (!x.ok && n < 2) { n++; $$('button', ob)[i].disabled = true; } }); } }, T('hint'));
+    body.appendChild(hb);
+  }
+  const sh = sheet({ kicker: header, body, options: [], pause: true });
+  if (PACE !== 'relaxed') {
+    const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.insertBefore(tb, ob);
+    timer = makeTimer(10000 * timeMul(), () => finish(false, null), bar, { ignorePause: true });
+  }
+  return sh;
+}
+
+/* ---------- newspaper / payoff ---------- */
+function adBox(where, textKey) {
+  return h('div', { cls: 'ad' }, [h('div', { cls: 'tiny', 'data-t': 'ad' }, T('ad')), h('p', { style: 'font-weight:700' }, T(textKey)), ctaLink(where, appUrl(where), T('adCta'), 'sec', !CFG.live)]);
+}
+
+/* ---------- share ---------- */
+function gameUrl() { return CFG.site + '/' + CFG.game + '/'; }
+async function shareText(line) {
+  const text = line + ' ' + gameUrl();
+  if (navigator.share && !EMBED) {
+    try { await navigator.share({ title: T('title'), text, url: gameUrl() }); track('game_share', { how: 'native', role: ROLE }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; APP.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) { } ta.remove(); }
+  toast(T('copied')); track('game_share', { how: 'copy', role: ROLE });
+}
+/* draw a share image; drawArt(ctx,w,h) is the game's art for the top half */
+function shareImage(opts) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); if (!x) { toast(T('copied')); return; }
+  x.fillStyle = opts.bg || '#f6efe2'; x.fillRect(0, 0, W, H);
+  try { if (opts.drawArt) { x.save(); x.beginPath(); x.rect(0, 0, W, 760); x.clip(); opts.drawArt(x, W, 760); x.restore(); } } catch (e) { }
+  x.fillStyle = opts.panel || '#1d1a16'; x.fillRect(0, 740, W, H - 740);
+  x.fillStyle = '#fff'; x.textAlign = 'center';
+  const ff = '"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif';
+  x.font = '800 72px ' + ff; x.fillText(T('title'), W / 2, 850);
+  x.font = '900 180px ' + ff; x.fillStyle = opts.acc || '#ffb347'; x.fillText(opts.grade || '', W / 2, 1040);
+  x.fillStyle = '#fff'; x.font = '600 40px ' + ff;
+  wrapText(x, opts.line || '', W / 2, 1110, W - 120, 50);
+  x.font = '500 34px ' + ff; x.fillStyle = '#e8dcc8'; x.fillText(gameUrl().replace(/^https?:\/\//, ''), W / 2, 1300);
+  const url = c.toDataURL('image/png');
+  const body = h('div', null, [h('img', { cls: 'imgprev', src: url, alt: opts.line || '' })]);
+  const dl = h('a', { cls: 'btn pri', href: url, download: CFG.game + '-result.png', style: 'width:100%;margin-top:8px' }, T('saveImg'));
+  dl.addEventListener('click', () => track('game_share', { how: 'image', role: ROLE }));
+  body.appendChild(dl);
+  if (navigator.canShare && !EMBED) {
+    c.toBlob(b => {
+      try {
+        const f = new File([b], CFG.game + '.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) body.appendChild(h('button', { cls: 'sec', style: 'width:100%;margin-top:8px', onclick: async () => { try { await navigator.share({ files: [f], text: (opts.line || '') + ' ' + gameUrl() }); track('game_share', { how: 'image', role: ROLE }); } catch (e) { } } }, T('shareImg')));
+      } catch (e) { }
+    });
+  }
+  sheet({ body, options: [{ label: T('cont'), fn: () => { } }] });
+}
+function wrapText(x, text, cx, y, maxW, lh) {
+  const words = String(text).split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = t; }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+
+/* ---------- top-level chrome: mute, language, close ---------- */
+let IN_RUN = false, DAY = 0;
+function hudButtons() {
+  const box = h('div', { cls: 'hud-btns' });
+  const mute = h('button', { 'aria-label': SFX.muted ? T('unmute') : T('mute'), onclick: () => { const m = SFX.toggle(); mute.textContent = m ? '🔇' : '🔊'; mute.setAttribute('aria-label', m ? T('unmute') : T('mute')); } }, SFX.muted ? '🔇' : '🔊');
+  langHooks.push(() => mute.setAttribute('aria-label', SFX.muted ? T('unmute') : T('mute')));
+  box.appendChild(mute);
+  if (LANGS.length > 1) {
+    const lb = h('button', { 'data-auto': TEST ? '1' : null, 'aria-label': T('lang'), onclick: nextLang }, LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]);
+    langHooks.push(() => { lb.textContent = LANG_NAMES[LANGS[(LANGS.indexOf(L) + 1) % LANGS.length]]; lb.setAttribute('aria-label', T('lang')); });
+    box.appendChild(lb);
+  }
+  const cb = h('button', { 'aria-label': T('close'), onclick: () => exitGame('close') }, '✕');
+  langHooks.push(() => cb.setAttribute('aria-label', T('close')));
+  box.appendChild(cb);
+  APP.appendChild(box);
+}
+function leaveNow(where) {
+  track('game_exit', { where, role: ROLE, day: DAY });
+  if (FROM_APP) { try { history.back(); } catch (e) { } setTimeout(() => { try { window.close(); } catch (e) { } }, 400); return; }
+  let dest = CFG.site + '/';
+  try { if (document.referrer) { const r = new URL(document.referrer); if (r.hostname === BRAND_DOMAIN || r.hostname === 'www.' + BRAND_DOMAIN) dest = document.referrer; } } catch (e) { }
+  location.href = dest;
+}
+function exitGame(where) {
+  if (!IN_RUN) return leaveNow(where);
+  sheet({ title: T('leaveQ'), body: T('leaveBody'), options: [{ label: T('leaveYes'), cls: 'pri', auto: false, fn: () => { IN_RUN = false; leaveNow(where); } }, { label: T('leaveNo'), fn: () => { } }] });
+}
+
+/* ---------- end screen ---------- */
+/* o: {won, grade, gradeName, line, stats:[[label,value]], facts:[items], shareLine, drawArt, colors, goodRun, onAgain, onHarder, extra(node)} */
+let END_MK = null;
+function endScreen(mk, quiet) {
+  if (typeof mk !== 'function') { const o0 = mk; mk = () => o0; }
+  END_MK = mk; const o = mk();
+  IN_RUN = false;
+  let scr = document.getElementById('s-end');
+  if (!scr) { scr = h('section', { cls: 'scr', id: 's-end' }); APP.insertBefore(scr, APP.firstChild); }
+  scr.innerHTML = '';
+  const sc = h('div', { cls: 'scroll' }); scr.appendChild(sc);
+  sc.appendChild(h('div', { cls: 'small', style: 'margin-top:40px' }, T('endKicker')));
+  sc.appendChild(h('div', { cls: 'row', style: 'align-items:flex-end;gap:14px' }, [h('div', { cls: 'grade' }, o.grade), h('div', null, [h('h2', null, o.gradeName), h('div', { cls: 'small' }, T('diff_' + DIFF) + ' · ' + T(PACE))])]));
+  sc.appendChild(h('p', { style: 'font-size:18px' }, o.line));
+  const st = h('div', { cls: 'stats' }); (o.stats || []).forEach(s => st.appendChild(h('div', null, [h('b', null, String(s[1])), s[0]]))); sc.appendChild(st);
+  if (o.extra) sc.appendChild(o.extra);
+  sc.appendChild(h('h3', null, T('five')));
+  const ol = h('ol', { style: 'padding-left:22px;margin:6px 0' });
+  (o.facts || []).slice(0, 5).forEach(f => ol.appendChild(h('li', { style: 'margin:6px 0' }, [TX(f.f), h('div', { cls: 'src' }, T('source') + ': ' + (f.s || ''))])));
+  sc.appendChild(ol);
+  const pitch = h('div', { cls: 'card col', style: 'margin:12px 0' });
+  pitch.appendChild(h('div', { style: 'font-weight:700' }, claimsList().join(' ')));
+  pitch.appendChild(mainCta('end-main'));
+  if (FROM_APP) pitch.appendChild(h('button', { onclick: () => leaveNow('end-back') }, T('backApp')));
+  else pitch.appendChild(ctaLink('end-second', siteUrl('end-second', '/'), T('ctaHome', { brand: BRAND_NAME }), 'ghost'));
+  sc.appendChild(pitch);
+  const sh = h('div', { cls: 'row' });
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareText(o.shareLine) }, T('share')));
+  sh.appendChild(h('button', { cls: 'grow', onclick: () => shareImage({ grade: o.grade, line: o.shareLine, drawArt: o.drawArt, bg: o.colors && o.colors.bg, panel: o.colors && o.colors.panel, acc: o.colors && o.colors.acc }) }, T('shareImg')));
+  sc.appendChild(sh);
+  const again = h('div', { cls: 'row', style: 'margin-top:8px' });
+  if (o.goodRun && DIFF !== 'hard') again.appendChild(h('button', { cls: 'sec grow', 'data-auto': TEST ? null : '1', onclick: () => { setDiff(DIFF === 'easy' ? 'normal' : 'hard'); o.onAgain(); } }, T('tryHarder')));
+  again.appendChild(h('button', { cls: 'grow', onclick: () => o.onAgain() }, T('again')));
+  sc.appendChild(again);
+  sc.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+  showScreen('s-end');
+  if (o.won && !quiet) { confetti(); SFX.play('fanfare'); }
+}
+langHooks.push(() => { const e = document.getElementById('s-end'); if (e && !e.hidden && END_MK) endScreen(END_MK, true); });
+
+/* ---------- service worker, install prompt ---------- */
+function registerSW() {
+  if (EMBED || TEST || !('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); } catch (e) { }
+}
+window.addEventListener('beforeinstallprompt', e => { if (FROM_APP || EMBED) e.preventDefault(); });
+
+/* ---------- test harness ---------- */
+let TEST_DONE = false;
+function fail(e) {
+  if (!TEST) { console.error(e); return; }
+  if (TEST_DONE) return; TEST_DONE = true;
+  console.error('TEST FAIL: ' + (e && e.stack || e));
+}
+function testPass() { if (TEST && !TEST_DONE) { TEST_DONE = true; console.log('TEST PASS'); } }
+function isShown(n) { for (let p = n; p && p !== document; p = p.parentNode) { if (p.hidden) return false; } return !n.disabled; }
+let AUTO_HOOK = null; /* game may set: returns true if it acted */
+if (TEST) {
+  window.addEventListener('error', e => fail(e.error || e.message));
+  window.addEventListener('unhandledrejection', e => fail(e.reason));
+  const started = Date.now();
+  setInterval(() => {
+    if (TEST_DONE) return;
+    if (Date.now() - started > (window.__testTimeout || 240000)) return fail('timeout: no end screen reached');
+    try {
+      if (AUTO_HOOK && Math.random() < 0.7 && AUTO_HOOK()) return;
+      let c = $$('[data-auto]').filter(isShown);
+      if (SHEET) c = c.filter(n => SHEET.wrap.contains(n));
+      const nonLang = c.filter(n => !n.closest('.hud-btns'));
+      if (nonLang.length && Math.random() < 0.985) c = nonLang;
+      if (c.length) pick(c).click();
+    } catch (e) { fail(e); }
+  }, 40);
+}
+
+function kitBoot() {
+  document.documentElement.lang = L;
+  hudButtons();
+  applyT(document);
+  track('game_open', { src: srcCode(), lang: L });
+  if (ON_BRAND) { try { fetch(CFG.api + '/web/hit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ magnet: CFG.game }) }).catch(() => { }); } catch (e) { } }
+  registerSW();
+  requestAnimationFrame(frame);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && SHEET && SHEET.escClose) closeSheet(); });
+}
+
+/* ===================== Mandal Rush: game ===================== */
+/* ---- icons (inline SVG, drawn in currentColor) ---- */
+const ICON = {
+  police: '<path d="M3 15h18v4H3zM5 15l2-6h10l2 6M9 6h6v3H9z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><rect x="10" y="3" width="4" height="3" fill="#1b6670"/>',
+  rescue: '<path d="M2 15c3 3 17 3 20 0l-3 4H5zM8 15V8l6 3-6 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 21c2-1 4-1 6 0s4 1 6 0 4-1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  jcb: '<path d="M2 17h12v-6H8l-2 3H2zM14 13l4-6 4 2-2 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/>',
+  medic: '<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7h4v3h3v4h-3v3h-4v-3H7v-4h3z"/>',
+  rev: '<path d="M6 2h9l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10h7M9 14h7M9 18h4" stroke="currentColor" stroke-width="2"/>',
+  crowd: '<circle cx="6" cy="8" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="12" cy="6" r="3"/><path d="M1 21c0-5 3-8 5-8s5 3 5 8M13 21c0-5 3-8 5-8s5 3 5 8M6 21c0-6 3-9 6-9s6 3 6 9" />',
+  faint: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#b3261e"/>',
+  flood: '<path d="M2 8c3-3 5 3 8 0s5 3 8 0 4 0 4 0M2 14c3-3 5 3 8 0s5 3 8 0 4 0 4 0M2 20c3-3 5 3 8 0s5 3 8 0 4 0 4 0" fill="none" stroke="#1f5fa8" stroke-width="2.4"/>',
+  breach: '<path d="M2 18h20v4H2zM4 18l4-12h8l4 12" fill="#a7834d"/><path d="M12 6l-2 5 3 2-2 5" stroke="#1f5fa8" stroke-width="2.4" fill="none"/>',
+  records: '<path d="M5 3h10l4 4v14H5z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M8 11h8M8 15h8" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="4" fill="#e0a100"/>',
+  traffic: '<rect x="3" y="9" width="18" height="8" rx="2" fill="#b3261e"/><path d="M6 9l2-4h8l2 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  relief: '<path d="M3 11h18c0 6-4 9-9 9s-9-3-9-9z" fill="#7a4b22"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="2" fill="none"/>',
+  crisis: '<path d="M12 2c4 0 6 3 6 7v5l2 3H4l2-3V9c0-4 2-7 6-7zM9 19a3 3 0 006 0" fill="#7a4b22"/>',
+  chai: '<path d="M4 8h13v6a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 10h2a2 2 0 010 4h-2" fill="#fff" stroke="#fff" stroke-width="1.5"/><path d="M7 4c0-2 2-2 2-3M11 4c0-2 2-2 2-3" stroke="#fff" stroke-width="1.5" fill="none"/>',
+  trust: '<path d="M2 12l5-5 5 3 5-3 5 5-10 9z" fill="currentColor"/>',
+  calm: '<path d="M2 14c4-6 8 6 12 0s6-2 8 0" stroke="currentColor" stroke-width="2.5" fill="none"/>',
+  pts: '<path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z" fill="currentColor"/>',
+  car: '<rect x="2" y="8" width="20" height="9" rx="3" fill="#f6efe2" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
+};
+function svg(name, extra) { return `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra || ''} fill="currentColor">${ICON[name]}</svg>`; }
+function iconEl(name) { const s = h('span'); s.innerHTML = svg(name); return s.firstChild; }
+
+/* ---- the division map ---- */
+const NODES = {
+  hq: { x: 500, y: 760 }, gutta: { x: 230, y: 270 }, gong: { x: 770, y: 250 }, katta: { x: 660, y: 610, low: 1 }, mirchi: { x: 860, y: 830, low: 1 },
+  saki: { x: 170, y: 640 }, chow: { x: 430, y: 500 }, temple: { x: 250, y: 1010 }, market: { x: 640, y: 1040, low: 1 }, rail: { x: 470, y: 1240 },
+  kova: { x: 850, y: 1210, low: 1 }, nh: { x: 130, y: 1280 }
+};
+const EDGES = [['hq', 'chow'], ['chow', 'gutta'], ['chow', 'gong'], ['gong', 'katta'], ['katta', 'hq'], ['katta', 'mirchi'], ['hq', 'mirchi'], ['hq', 'saki'], ['saki', 'gutta'], ['hq', 'temple'], ['temple', 'nh'], ['hq', 'market'], ['market', 'rail'], ['rail', 'temple'], ['market', 'kova'], ['mirchi', 'kova'], ['rail', 'nh'], ['saki', 'temple']];
+const ADJ = {}; for (const k in NODES) ADJ[k] = [];
+EDGES.forEach(([a, b]) => { ADJ[a].push(b); ADJ[b].push(a); });
+function dist(a, b) { const A = NODES[a], B = NODES[b]; return Math.hypot(A.x - B.x, A.y - B.y); }
+function route(from, to) {
+  const d = {}, prev = {}, q = new Set(Object.keys(NODES)); for (const k of q) d[k] = Infinity; d[from] = 0;
+  while (q.size) { let u = null; for (const k of q) if (u == null || d[k] < d[u]) u = k; q.delete(u); if (u === to) break; for (const v of ADJ[u]) { const nd = d[u] + dist(u, v); if (nd < d[v]) { d[v] = nd; prev[v] = u; } } }
+  const p = [to]; while (p[0] !== from) { const pr = prev[p[0]]; if (!pr) break; p.unshift(pr); } return p;
+}
+
+/* ---- team and problem types ---- */
+const UTYPES = ['police', 'rescue', 'jcb', 'medic', 'rev'];
+const HOT = { crowd: { best: 'police', ok: ['medic'] }, faint: { best: 'medic', ok: ['police'] }, flood: { best: 'rescue', ok: ['jcb'] }, breach: { best: 'jcb', ok: [] }, records: { best: 'rev', ok: [] }, traffic: { best: 'police', ok: ['jcb'] }, relief: { best: 'rev', ok: ['medic'] } };
+const DAYS = {
+  1: { units: { police: 2, medic: 1, rev: 1 }, mix: { crowd: 5, faint: 2, traffic: 1, relief: 1 }, nodes: ['gutta', 'chow', 'saki', 'temple', 'hq', 'gong'] },
+  2: { units: { rescue: 2, jcb: 1, medic: 1, rev: 1 }, mix: { flood: 3, relief: 2, faint: 1 }, nodes: ['mirchi', 'kova', 'market', 'katta', 'hq', 'gong'] },
+  3: { units: { rev: 2, police: 1, medic: 1 }, mix: { records: 5, crowd: 2, faint: 1 }, nodes: ['gong', 'saki', 'gutta', 'mirchi', 'kova', 'chow', 'hq'] },
+  4: { units: { police: 3, medic: 1, jcb: 1 }, mix: { traffic: 5, crowd: 3, faint: 1 }, nodes: ['temple', 'chow', 'market', 'rail', 'nh', 'hq', 'saki'] },
+  5: { units: { police: 2, rescue: 1, jcb: 1, medic: 1, rev: 1 }, mix: { records: 2, crowd: 2, traffic: 2, faint: 1, relief: 1 }, nodes: ['nh', 'temple', 'market', 'hq', 'chow', 'saki', 'rail'] }
+};
+const PC = { crowd: '#b3401c', faint: '#b3261e', flood: '#1f5fa8', breach: '#1f5fa8', records: '#8a5a00', traffic: '#b3261e', relief: '#7a4b22' };
+
+/* ---- run state ---- */
+let S = null;
+function newRun() {
+  S = { day: 0, trust: 60, pts: 0, chai: 0, ms: 0, masters: 0, cleared: 0, usedRecall: new Set(), usedEvents: new Set(), dayStats: null, log: [] };
+}
+let M = null; /* map state for the current day */
+
+/* ---- canvas & layout ---- */
+const cv = $('#mr-canvas'), cx = cv.getContext('2d');
+let VW = 360, VH = 480, SC = 1, OX = 0, OY = 0, DPR = 1, staticLayer = null;
+function layout() {
+  const b = $('#mr-board'); const r = b.getBoundingClientRect();
+  VW = Math.max(200, r.width || 360); VH = Math.max(200, r.height || 480); DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  SC = Math.min(VW / 1000, VH / 1400) * 1.0; OX = (VW - 1000 * SC) / 2; OY = (VH - 1400 * SC) / 2;
+  staticLayer = null; placePins();
+}
+function sx(x) { return OX + x * SC; } function sy(y) { return OY + y * SC; }
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function wobblyLine(c, pts, r, wob) {
+  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const mx = (x0 + x1) / 2 + (r() - .5) * wob, my = (y0 + y1) / 2 + (r() - .5) * wob; c.quadraticCurveTo(mx, my, x1, y1); }
+}
+/* draw the hand-drawn map into context c at scale s with offsets ox,oy (used for the board, poster and share image) */
+function drawMap(c, s, ox, oy, w, hgt, labels) {
+  const X = x => ox + x * s, Y = y => oy + y * s, r = rng(7);
+  c.fillStyle = '#efe1c2'; c.fillRect(0, 0, w, hgt);
+  for (let i = 0; i < 46; i++) { const x = r() * 1000, y = r() * 1400, ww = 80 + r() * 140, hh = 60 + r() * 110; c.save(); c.translate(X(x), Y(y)); c.rotate((r() - .5) * .6); c.fillStyle = ['rgba(122,150,72,.22)', 'rgba(200,170,80,.22)', 'rgba(150,120,70,.16)', 'rgba(90,130,70,.2)'][i % 4]; c.fillRect(-ww * s / 2, -hh * s / 2, ww * s, hh * s); c.restore(); }
+  /* stream from the tank down to Kovaguda */
+  c.strokeStyle = '#6fa3cf'; c.lineWidth = 12 * s; c.lineCap = 'round';
+  wobblyLine(c, [[X(720), Y(560)], [X(800), Y(700)], [X(900), Y(880)], [X(880), Y(1050)], [X(860), Y(1210)], [X(960), Y(1400)]], r, 30 * s); c.stroke();
+  /* tank */
+  c.fillStyle = '#8fbbe0'; c.strokeStyle = '#3d6f9a'; c.lineWidth = 3 * s;
+  c.beginPath(); c.ellipse(X(780), Y(450), 150 * s, 95 * s, -.3, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2 * s; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(X(720 + i * 30), Y(420 + (i % 2) * 40), 14 * s, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+  c.strokeStyle = '#8a6a3a'; c.lineWidth = 9 * s; c.beginPath(); c.moveTo(X(600), Y(520)); c.quadraticCurveTo(X(640), Y(610), X(760), Y(560)); c.stroke();
+  /* hill */
+  for (let i = 0; i < 4; i++) { c.fillStyle = ['#b9a06e', '#a88d5a', '#967b49', '#84693a'][i]; c.beginPath(); c.ellipse(X(230), Y(200), (150 - i * 32) * s, (110 - i * 24) * s, 0, 0, Math.PI * 2); c.fill(); }
+  c.strokeStyle = '#3a2e22'; c.lineWidth = 2 * s; c.beginPath(); c.moveTo(X(230), Y(150)); c.lineTo(X(230), Y(100)); c.stroke(); c.fillStyle = '#e0a100'; c.beginPath(); c.moveTo(X(230), Y(100)); c.lineTo(X(268), Y(112)); c.lineTo(X(230), Y(124)); c.fill();
+  /* railway */
+  c.strokeStyle = '#4a443b'; c.lineWidth = 4 * s; c.beginPath(); c.moveTo(X(0), Y(1235)); c.lineTo(X(1000), Y(1255)); c.stroke();
+  c.lineWidth = 2 * s; for (let x = 0; x <= 1000; x += 26) { c.beginPath(); c.moveTo(X(x), Y(1225 + x * .02)); c.lineTo(X(x), Y(1265 + x * .02)); c.stroke(); }
+  /* roads */
+  EDGES.forEach(([a, b]) => { const A = NODES[a], B = NODES[b]; const rr = rng(a.length * 31 + b.length * 7); c.lineCap = 'round';
+    c.strokeStyle = '#7a6040'; c.lineWidth = 15 * s; wobblyLine(c, [[X(A.x), Y(A.y)], [X(B.x), Y(B.y)]], rr, 40 * s); c.stroke();
+    const rr2 = rng(a.length * 31 + b.length * 7); c.strokeStyle = '#e8d3a5'; c.lineWidth = 9 * s; wobblyLine(c, [[X(A.x), Y(A.y)], [X(B.x), Y(B.y)]], rr2, 40 * s); c.stroke(); });
+  /* villages */
+  for (const k in NODES) { const n = NODES[k]; const rr = rng(k.charCodeAt(0) * 13 + k.length);
+    for (let i = 0; i < (k === 'hq' ? 1 : 4); i++) { const hx = X(n.x + (rr() - .5) * 70), hy = Y(n.y - 40 + (rr() - .5) * 30), hs = (k === 'hq' ? 26 : 13) * s;
+      c.fillStyle = k === 'hq' ? '#c9b48a' : ['#e7c48c', '#d99c6a', '#f0d9b5'][i % 3]; c.strokeStyle = '#3a2e22'; c.lineWidth = 1.5 * s;
+      c.fillRect(hx - hs, hy - hs * .6, hs * 2, hs * 1.2); c.strokeRect(hx - hs, hy - hs * .6, hs * 2, hs * 1.2);
+      c.fillStyle = k === 'temple' ? '#e0a100' : '#a8381a'; c.beginPath(); c.moveTo(hx - hs * 1.2, hy - hs * .6); c.lineTo(hx, hy - hs * 1.5); c.lineTo(hx + hs * 1.2, hy - hs * .6); c.closePath(); c.fill(); c.stroke(); } }
+  if (labels) {
+    const fs = Math.max(11, 30 * s);
+    c.font = `700 ${fs}px "Baloo Tammudu 2","Noto Sans Telugu",system-ui,sans-serif`; c.textAlign = 'center';
+    for (const k in NODES) { const n = NODES[k]; const t = T('n_' + k); const tw = c.measureText(t).width; c.fillStyle = 'rgba(255,250,240,.85)'; c.fillRect(X(n.x) - tw / 2 - 4, Y(n.y + 34) - fs * .85, tw + 8, fs * 1.15); c.fillStyle = '#1d1a16'; c.fillText(t, X(n.x), Y(n.y + 34)); }
+    c.fillStyle = '#1f3f5a'; c.font = `italic 700 ${fs}px "Baloo Tammudu 2",system-ui,sans-serif`; c.fillText(T('lake'), X(800), Y(460));
+  }
+}
+function buildStatic() {
+  staticLayer = document.createElement('canvas'); staticLayer.width = cv.width; staticLayer.height = cv.height;
+  const c = staticLayer.getContext('2d'); if (!c) return; c.scale(DPR, DPR); drawMap(c, SC, OX, OY, VW, VH, true);
+}
+langHooks.push(() => { staticLayer = null; });
+
+/* ---- pins (HTML buttons over the map) ---- */
+const PINS = $('#mr-pins');
+function pinPos(node, slot) { const n = NODES[node]; const off = [[0, 0], [34, -28], [-34, -28], [0, -54]][slot || 0]; return [sx(n.x) + off[0], sy(n.y) + off[1] - 6]; }
+function placePins() { $$('.pin', PINS).forEach(p => { const [x, y] = pinPos(p.dataset.node, +p.dataset.slot || 0); p.style.left = x + 'px'; p.style.top = y + 'px'; }); }
+function slotFree(node) { const used = new Set($$('.pin', PINS).filter(p => p.dataset.node === node).map(p => +p.dataset.slot)); for (let i = 0; i < 4; i++) if (!used.has(i)) return i; return 3; }
+function addPin(kind, node, label, icon, onclick) {
+  const slot = slotFree(node);
+  const p = h('button', { cls: 'pin ' + kind, 'data-node': node, 'data-slot': slot, 'data-auto': '1', 'aria-label': label, onclick });
+  p.innerHTML = '<span>' + svg(icon) + '</span>';
+  PINS.appendChild(p); const [x, y] = pinPos(node, slot); p.style.left = x + 'px'; p.style.top = y + 'px';
+  return p;
+}
+
+/* ---- top bar and dock ---- */
+function meter(id, icon, key) { return h('div', { cls: 'mr-m', id: 'm-' + id }, [h('div', { cls: 'lb', html: svg(icon) + `<span data-t="${key}">${esc(T(key))}</span>` }), h('b', null, '0'), h('div', { cls: 'bar' }, h('i'))]); }
+function buildTop() {
+  const top = $('#mr-top'); top.innerHTML = '';
+  top.appendChild(h('div', { cls: 'mr-day' }, [h('span', { id: 'm-day' }, ''), h('i', null, h('b', { id: 'm-sun' }))]));
+  top.appendChild(meter('trust', 'trust', 'm_trust')); top.appendChild(meter('calm', 'calm', 'm_calm'));
+  const p = meter('pts', 'pts', 'm_pts'); p.querySelector('.bar').remove(); top.appendChild(p);
+  const ch = meter('chai', 'relief', 'm_chai'); ch.querySelector('.bar').remove(); top.appendChild(ch);
+}
+function setMeter(id, v, bar) { const m = $('#m-' + id); if (!m) return; const b = m.querySelector('b'); const nv = String(Math.round(v)); if (b.textContent !== nv) { b.textContent = nv; } if (bar) { m.querySelector('.bar i').style.width = clamp(v, 0, 100) + '%'; m.classList.toggle('low', v < 35); } }
+function refreshTop() {
+  if (!S || !M) return;
+  setMeter('trust', S.trust, true); setMeter('calm', M.calm, true); setMeter('pts', S.pts); setMeter('chai', S.chai);
+  const d = $('#m-day'); if (d) d.textContent = T('clock', { d: S.day }); const sun = $('#m-sun'); if (sun) sun.style.width = clamp(M.t / M.len * 100, 0, 100) + '%';
+}
+let SEL = null, DRAG = null;
+function buildDock() {
+  const dock = $('#mr-dock'); dock.innerHTML = '';
+  const cfg = DAYS[S.day].units;
+  UTYPES.forEach(u => {
+    const n = (cfg[u] || 0) + (DIFF === 'easy' && cfg[u] ? (u === 'police' || u === 'rescue' || u === 'rev' ? 1 : 0) : 0);
+    if (!n) return;
+    const b = h('button', { cls: 'unit', 'data-u': u, 'data-auto': '1', 'aria-pressed': 'false', 'aria-label': T('u_' + u) }, []);
+    b.innerHTML = svg(u) + `<span class="nm">${esc(T('u_' + u))}</span><span class="n"></span>`;
+    b.addEventListener('pointerdown', e => startDrag(e, u, b));
+    b.addEventListener('click', e => { if (DRAG && DRAG.moved) return; selectUnit(SEL === u ? null : u); });
+    dock.appendChild(b);
+  });
+  refreshDock();
+}
+function refreshDock() {
+  $$('.unit').forEach(b => { const u = b.dataset.u; const free = M ? M.units.filter(x => x.type === u && x.state === 'home').length : 0; b.querySelector('.n').textContent = '×' + free; b.classList.toggle('busy', free === 0); b.setAttribute('aria-pressed', SEL === u ? 'true' : 'false'); b.querySelector('.nm').textContent = T('u_' + u); b.setAttribute('aria-label', T('u_' + u) + ' ×' + free); });
+}
+function selectUnit(u) { SEL = u; SFX.play(u ? 'pick' : 'tap'); refreshDock(); $$('.pin.hot').forEach(p => p.classList.toggle('target', !!u)); }
+function startDrag(e, u, b) {
+  if (e.button && e.button !== 0) return;
+  DRAG = { u, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, id: e.pointerId };
+  const move = ev => {
+    if (!DRAG) return;
+    if (!DRAG.moved && Math.hypot(ev.clientX - DRAG.x0, ev.clientY - DRAG.y0) > 10) { DRAG.moved = true; DRAG.ghost = h('div', { cls: 'ghost', html: svg(u, 'style="color:#fff"') }); APP.appendChild(DRAG.ghost); selectUnit(u); }
+    if (DRAG.moved) { const r = APP.getBoundingClientRect(); DRAG.ghost.style.left = (ev.clientX - r.left) + 'px'; DRAG.ghost.style.top = (ev.clientY - r.top) + 'px'; }
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    if (!DRAG) return; const d = DRAG;
+    if (d.ghost) d.ghost.remove();
+    if (d.moved) {
+      const el = document.elementFromPoint && document.elementFromPoint(ev.clientX, ev.clientY);
+      const pin = el && el.closest && el.closest('.pin.hot');
+      if (pin) dispatchTo(d.u, pin._hot); else selectUnit(null);
+      setTimeout(() => { DRAG = null; }, 0);
+    } else DRAG = null;
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}
+
+/* ---- tips ---- */
+function tip(key) { const t = $('#mr-tip'); if (!key) { t.hidden = true; return; } t.textContent = T(key); t.hidden = false; t._key = key; }
+langHooks.push(() => { const t = $('#mr-tip'); if (t && !t.hidden && t._key) t.textContent = T(t._key); });
+
+/* ---- day setup ---- */
+function startDay(d) {
+  S.day = d; DAY = d; closeSheet();
+  const cfg = DAYS[d];
+  const units = []; UTYPES.forEach(u => { let n = cfg.units[u] || 0; if (DIFF === 'easy' && n && (u === 'police' || u === 'rescue' || u === 'rev')) n++; for (let i = 0; i < n; i++) units.push({ type: u, state: 'home', x: NODES.hq.x, y: NODES.hq.y, path: null, seg: 0, prog: 0, hot: null }); });
+  const len = levelLen(60000);
+  M = { t: 0, len, units, hots: [], crises: [], chais: [], nextSpawn: 2500, nextChai: 9000 + rnd(0, 6000), calm: 100, stats: { c: 0, f: 0, k: 0, trust0: S.trust }, events: planEvents(d), minis: planMinis(d), chaiBoost: 0, over: false, started: d !== 1, inspector: null, tutStep: d === 1 ? 1 : 0 };
+  PINS.innerHTML = ''; SEL = null;
+  showScreen('s-map'); buildTop(); buildDock(); layout(); refreshTop(); tip(null);
+  sheet({ kicker: T('clock', { d }), title: T('day' + d), body: T('day' + d + 'd'), options: [{ label: T('startDay'), cls: 'pri', fn: () => beginDay() }] });
+}
+function beginDay() {
+  IN_RUN = true;
+  if (S.day === 1 && !S.started) { S.started = true; track('game_start', { role: ROLE }); }
+  if (S.day === 1) { const hspot = spawnHot('crowd', 'gutta', 32); hspot.slow = true; hspot.pin.classList.add('tut'); tip('tut1'); $$('.unit[data-u=police]').forEach(b => b.classList.add('tut')); }
+  if (S.day === 2) { spawnHot('breach', 'katta', 40); M.nextFlood = 6000; }
+  if (S.day === 5) M.inspector = PACE === 'rush' ? { path: ['temple', 'market', 'hq'], stops: [0.25, 0.55, 0.85], x: NODES.nh.x, y: NODES.nh.y, visited: 0 } : { path: ['nh', 'temple', 'market', 'hq'], stops: [0.18, 0.42, 0.66, 0.9], x: NODES.nh.x, y: NODES.nh.y, visited: 0 };
+  SFX.play('drum');
+}
+function planEvents(d) {
+  const pool = EVENTS.filter(e => e.day === d);
+  const fresh = pool.filter(e => !store.get('ev', []).includes(e.id));
+  const n = PACE === 'rush' ? 1 : ([1, 3, 4].includes(d) ? 2 : 3);
+  const chosen = shuffle(fresh.length >= n ? fresh : pool).slice(0, n);
+  const seen = store.get('ev', []).concat(chosen.map(e => e.id)).slice(-60); store.set('ev', seen);
+  const at = n === 1 ? [0.4] : n === 2 ? [0.22, 0.74] : [0.2, 0.47, 0.76];
+  return chosen.map((e, i) => ({ e, at: at[i], shown: false }));
+}
+function planMinis(d) { return { 1: [{ k: 'ann', at: 0.58 }], 2: [], 3: [{ k: 'rec', at: 0.55 }], 4: [{ k: 'sig', at: 0.55 }], 5: [] }[d].map(x => Object.assign({ done: false }, x)); }
+
+/* ---- problems on the map ---- */
+function spawnHot(type, node, sev) {
+  const hs = { type, node, sev: sev || 25, units: [], pin: null, id: Math.random().toString(36).slice(2) };
+  hs.pin = addPin('hot', node, T('h_' + type), type, () => onHotPin(hs)); hs.pin._hot = hs; hs.pin.style.setProperty('--pc', PC[type]);
+  if (SEL) hs.pin.classList.add('target');
+  M.hots.push(hs); SFX.play('pop'); return hs;
+}
+function freeNodes() { const busy = new Set(M.hots.map(x => x.node)); return DAYS[S.day].nodes.filter(n => !busy.has(n) && n !== 'katta'); }
+function maxHots() { return (DIFF === 'easy' ? 3 : DIFF === 'hard' ? 6 : 4) + (PACE === 'rush' ? 1 : 0); }
+function weighted(mix) { const tot = Object.values(mix).reduce((a, b) => a + b, 0); let r = Math.random() * tot; for (const k in mix) { r -= mix[k]; if (r <= 0) return k; } return Object.keys(mix)[0]; }
+function onHotPin(hs) {
+  if (!M || M.over) return;
+  if (!SEL) { toast(T('pickFirst')); bump($('#mr-dock'), 'shake'); return; }
+  dispatchTo(SEL, hs);
+}
+function dispatchTo(u, hs) {
+  if (!hs || !M.hots.includes(hs)) return;
+  const unit = M.units.find(x => x.type === u && x.state === 'home');
+  if (!unit) { toast(T('noUnit')); SFX.play('bad'); return; }
+  unit.path = route('hq', hs.node); unit.seg = 0; unit.prog = 0; unit.state = 'out'; unit.hot = hs; hs.units.push(unit);
+  SFX.play('whoosh'); popAt(sx(NODES.hq.x), sy(NODES.hq.y) + 40, T('sent', { u: T('u_' + u) }), 'var(--acc2)');
+  selectUnit(null);
+  if (M.tutStep === 1) { M.tutStep = 2; M.started = true; hs.pin.classList.remove('tut'); $$('.unit.tut').forEach(b => b.classList.remove('tut')); tip('tut2'); setTimeout(() => { if (M && M.tutStep === 2) tip(null); }, 5000 / SPEED); }
+  refreshDock();
+}
+function effOf(u, type) { const h0 = HOT[type]; if (h0.best === u) return 1; if (h0.ok.includes(u)) return 0.45; return 0.18; }
+function resolveHot(hs, good) {
+  M.hots = M.hots.filter(x => x !== hs); hs.pin.remove();
+  hs.units.forEach(u => sendHome(u));
+  const gain = Math.round((15 + (good ? 5 : 0)) * scoreMul()); S.pts += gain; S.cleared++; M.stats.c++; S.trust = clamp(S.trust + 1.5, 0, 100);
+  const [x, y] = pinPos(hs.node, 0); popAt(x, y - 20, '+' + gain); SFX.play('good');
+  if (S.day === 2 && hs.type === 'breach') M.nextFlood = Infinity;
+}
+function sendHome(u) {
+  const from = u.atNode || (u.path ? u.path[Math.min(u.seg + 1, u.path.length - 1)] : 'hq');
+  u.hot = null; u.state = 'back'; u.path = route(from, 'hq'); u.seg = 0; u.prog = 0; u.atNode = null;
+}
+
+/* ---- crises ---- */
+function showCrisis(ev) {
+  const e = ev.e;
+  const p = addPin('crisis', e.node, T('pinCrisis') + ': ' + TX(e.t), 'crisis', () => openCrisis(cr));
+  const cr = { ev, pin: p, left: 18000 * timeMul() * (PACE === 'relaxed' ? 2 : 1) };
+  M.crises.push(cr); SFX.play('alarm');
+  if (S.day === 1 && ev === M.events[0]) tip('tut3');
+}
+function applyD(d, x, y) {
+  d = d || {}; const tr = d.tr || 0, ca = d.ca || 0, p = Math.round((d.p || 0) * scoreMul());
+  S.trust = clamp(S.trust + tr, 0, 100); S.pts += p;
+  if (ca) M.hots.forEach(hs => { hs.sev = clamp(hs.sev - ca * 1.5, 5, 99); });
+  if (tr) { bump($('#m-trust')); popAt(x || VW / 2, y || 120, (tr > 0 ? '+' : '') + tr + ' ' + T('m_trust'), tr > 0 ? 'var(--good)' : 'var(--bad)'); }
+}
+function finishCrisis(cr) { M.crises = M.crises.filter(c => c !== cr); cr.pin.remove(); if (M.tutStep === 2 || M.tutStep === 3) { M.tutStep = 4; tip(null); } }
+function openCrisis(cr, msOn, noFlash) {
+  if (!M || M.over || !M.crises.includes(cr)) return;
+  const e = cr.ev.e; tip(null);
+  const opts = [];
+  if (msOn && e.ms) opts.push({ label: T('msLabel') + TX(e.ms.l), cls: 'sec', fn: () => outcome(cr, e.ms, true) });
+  e.o.forEach(o => opts.push({ label: TX(o.l), fn: () => outcome(cr, o) }));
+  if (!noFlash) opts.push({ label: T('flashBtn'), cls: 'ghost', fn: () => { flashback(cr); } });
+  const worst = e.o.reduce((a, b) => ((b.d.tr || 0) < (a.d.tr || 0) ? b : a));
+  sheet({ kicker: T('n_' + e.node), title: TX(e.t), body: TX(e.b), options: opts, timeMs: PACE === 'relaxed' ? 0 : 16000 * timeMul(), onTimeout: () => { toast(T('crisisLate')); outcome(cr, worst, false, true); } });
+}
+function flashback(cr) {
+  const e = cr.ev.e;
+  const it = e.ms && e.ms.q && !S.usedRecall.has(e.ms.q) && levelOk(e.ms.q) ? useRecall(e.ms.q) : drawRecall(RECALL, S.usedRecall);
+  recallCard(it, T('flashHead'), ok => {
+    if (ok) { S.ms++; M.stats.f++; }
+    if (ok && e.ms) { toast(T('flashRight')); openCrisis(cr, true, true); }
+    else if (ok) { const g = Math.round(30 * scoreMul()); S.pts += g; S.trust = clamp(S.trust + 3, 0, 100); popAt(VW / 2, 140, '+' + g); openCrisis(cr, false, true); }
+    else { toast(T('flashWrong')); openCrisis(cr, false, true); }
+  });
+}
+function levelOk(id) { const it = RECALL.find(r => r.id === id); if (!it) return false; return DIFF === 'easy' ? it.lv === 1 : DIFF === 'hard' ? it.lv >= 2 : it.lv <= 2; }
+function useRecall(id) { S.usedRecall.add(id); const it = RECALL.find(r => r.id === id); if (!seenIds.includes(id)) { seenIds.push(id); store.set('seen', seenIds); } return it; }
+function outcome(cr, o, master, late) {
+  finishCrisis(cr);
+  applyD(o.d, sx(NODES[cr.ev.e.node].x), sy(NODES[cr.ev.e.node].y));
+  if (master) { S.masters++; SFX.play('fanfare'); confetti(); }
+  else SFX.play((o.d.tr || 0) >= 0 ? 'good' : 'bad');
+  S.log.push({ day: S.day, id: cr.ev.e.id, good: (o.d.tr || 0) >= 0 });
+  sheet({ kicker: TX(cr.ev.e.t), body: h('p', { style: 'font-size:18px' }, TX(o.r)), options: [{ label: T('cont'), cls: 'pri', fn: () => { } }], timeMs: PACE === 'relaxed' ? 0 : 7000, onTimeout: () => { } });
+  refreshTop();
+}
+
+/* ---- chai collectables ---- */
+function spawnChai() {
+  const n = pick(Object.keys(NODES).filter(k => k !== 'katta'));
+  const c = { node: n, life: 9000 };
+  c.pin = addPin('chai', n, T('pinChai'), 'chai', () => { if (!M.chais.includes(c)) return; M.chais = M.chais.filter(x => x !== c); c.pin.remove(); S.chai++; M.stats.k++; M.chaiBoost = 8000; SFX.play('coin'); toast(T('chaiGot')); bump($('#m-chai')); });
+  M.chais.push(c);
+}
+
+/* ---- main loop ---- */
+let lastTop = 0;
+onTick((dt, paused) => {
+  if (!M || M.over || $('#s-map').hidden) { return; }
+  if (!paused && IN_RUN) stepMap(dt);
+  draw();
+  lastTop += dt; if (lastTop > 150) { lastTop = 0; refreshTop(); refreshDock(); }
+});
+function stepMap(dt) {
+  const s = dt / 1000;
+  if (M.started) M.t += dt;
+  const frac = M.t / M.len;
+  M.chaiBoost = Math.max(0, M.chaiBoost - dt);
+  /* spawns */
+  if (M.started) {
+    M.nextSpawn -= dt * spawnMul();
+    if (M.nextSpawn <= 0) { M.nextSpawn = rnd(6500, 9500); if (M.hots.length < maxHots()) { const nodes = freeNodes(); if (nodes.length) spawnHot(weighted(DAYS[S.day].mix), pick(nodes), rnd(18, 34)); } }
+    M.nextChai -= dt; if (M.nextChai <= 0) { M.nextChai = rnd(13000, 20000); if (M.chais.length < 2) spawnChai(); }
+  }
+  /* flood from a broken bund */
+  if (S.day === 2 && M.nextFlood !== Infinity && M.started) { M.nextFlood -= dt * spawnMul(); if (M.nextFlood <= 0) { M.nextFlood = 9000; const lows = ['mirchi', 'kova', 'market'].filter(n => !M.hots.some(x => x.node === n)); if (lows.length && M.hots.length < maxHots() + 1) spawnHot('flood', lows[0], 30); } }
+  /* crises and mini-games */
+  M.events.forEach(ev => { if (!ev.shown && frac >= ev.at && M.started) { ev.shown = true; showCrisis(ev); } });
+  M.crises.slice().forEach(cr => { cr.left -= dt; if (cr.left <= 0) { const worst = cr.ev.e.o.reduce((a, b) => ((b.d.tr || 0) < (a.d.tr || 0) ? b : a)); toast(T('crisisLate')); finishCrisis(cr); applyD(worst.d); } });
+  for (const mi of M.minis) if (!mi.done && frac >= mi.at && !SHEET) { mi.done = true; runMini(mi.k); return; }
+  M.chais.slice().forEach(c => { c.life -= dt; if (c.life <= 0) { M.chais = M.chais.filter(x => x !== c); c.pin.remove(); } });
+  /* growth */
+  const g = (DIFF === 'easy' ? 2.2 : DIFF === 'hard' ? 4.2 : 3.1) * (PACE === 'rush' ? 1.25 : 1);
+  M.hots.slice().forEach(hs => {
+    const working = hs.units.filter(u => u.state === 'work');
+    if (hs.type === 'breach') { hs.sev = clamp(hs.sev + g * .5 * s, 0, 99); }
+    else if (working.length) { let rate = 0; working.forEach(u => rate += 26 * effOf(u.type, hs.type)); hs.sev -= rate * s; if (hs.sev <= 0) { resolveHot(hs, working.some(u => HOT[hs.type].best === u.type)); return; } }
+    else hs.sev += g * (hs.slow ? .35 : 1) * s;
+    if (hs.sev >= 100) {
+      hs.sev = 55; S.trust = clamp(S.trust - 6, 0, 100); S.pts = Math.max(0, S.pts - 10); SFX.play('bad'); SFX.vibrate(60);
+      const [x, y] = pinPos(hs.node, 0); popAt(x, y - 20, T('overflow'), 'var(--bad)'); bump(hs.pin, 'shake');
+      const nb = ADJ[hs.node].filter(n => n !== 'katta' && !M.hots.some(x2 => x2.node === n));
+      if (nb.length && M.hots.length < maxHots() + 1) spawnHot(hs.type === 'breach' ? 'flood' : hs.type, pick(nb), 45);
+    }
+    hs.pin.style.setProperty('--sev', Math.round(clamp(hs.sev, 0, 100)));
+  });
+  /* calm meter */
+  const load = M.hots.reduce((a, x) => a + x.sev, 0);
+  M.calm = clamp(100 - load * 0.33, 0, 100);
+  /* units */
+  const speed = 260 * (M.chaiBoost > 0 ? 1.6 : 1) * (DIFF === 'easy' ? 1.15 : 1);
+  M.units.forEach(u => {
+    if (u.state !== 'out' && u.state !== 'back') return;
+    if (u.state === 'out' && (!u.hot || !M.hots.includes(u.hot))) { u.atNode = null; const cur = u.path[Math.min(u.seg + 1, u.path.length - 1)]; u.hot = null; u.state = 'back'; u.path = route(cur, 'hq'); u.seg = 0; u.prog = 0; }
+    if (!u.path || u.path.length < 2) { arrive(u); return; }
+    const a = NODES[u.path[u.seg]], b = NODES[u.path[u.seg + 1]]; const L0 = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    u.prog += speed * s / L0;
+    while (u.prog >= 1) { u.prog -= 1; u.seg++; if (u.seg >= u.path.length - 1) { u.x = NODES[u.path[u.path.length - 1]].x; u.y = NODES[u.path[u.path.length - 1]].y; arrive(u); return; } }
+    const a2 = NODES[u.path[u.seg]], b2 = NODES[u.path[u.seg + 1]]; u.x = a2.x + (b2.x - a2.x) * u.prog; u.y = a2.y + (b2.y - a2.y) * u.prog;
+  });
+  /* inspection tour */
+  if (M.inspector) stepInspector(dt, frac);
+  /* end of day */
+  if (M.t >= M.len && !SHEET && !M.crises.length) endDay();
+}
+function arrive(u) {
+  if (u.state === 'back') { u.state = 'home'; u.path = null; u.x = NODES.hq.x; u.y = NODES.hq.y; refreshDock(); return; }
+  if (u.state === 'out') {
+    const hs = u.hot; if (!hs || !M.hots.includes(hs)) { u.state = 'home'; refreshDock(); return; }
+    u.state = 'work'; u.atNode = hs.node; SFX.play('drop');
+    const e = effOf(u.type, hs.type); if (e < 1) toast(T(e > .3 ? 'okTeam' : 'wrongTeam'));
+    if (hs.type === 'breach' && u.type === 'jcb') { runSandbag(hs); }
+  }
+}
+
+/* ---- inspection (day 5) ---- */
+function stepInspector(dt, frac) {
+  const I = M.inspector; const nextStop = I.stops[I.visited];
+  if (nextStop == null) return;
+  const node = I.path[I.visited];
+  /* glide the car towards the next stop node */
+  const target = NODES[node]; const k = clamp(dt / 1000 * 2.2, 0, 1); I.x += (target.x - I.x) * k * .35; I.y += (target.y - I.y) * k * .35;
+  if (frac >= nextStop && !SHEET) {
+    I.visited++; I.x = target.x; I.y = target.y;
+    const near = [node].concat(ADJ[node]);
+    const mess = M.hots.some(hs => near.includes(hs.node) && hs.sev > 40);
+    if (mess) { S.trust = clamp(S.trust - 8, 0, 100); SFX.play('bad'); } else { S.pts += Math.round(25 * scoreMul()); S.trust = clamp(S.trust + 3, 0, 100); SFX.play('good'); }
+    const body = h('div', null, [h('p', null, T('insArrive', { n: T('n_' + node) })), h('p', { style: 'font-weight:700' }, T(mess ? 'insMess' : 'insClean'))]);
+    sheet({ title: T('insQ'), body, options: [{ label: T('cont'), cls: 'pri', fn: () => {
+      const it = drawRecall(RECALL, S.usedRecall);
+      recallCard(it, T('insQ'), ok => { if (ok) { S.ms++; M.stats.f++; const g = Math.round(30 * scoreMul()); S.pts += g; S.trust = clamp(S.trust + 3, 0, 100); popAt(VW / 2, 140, '+' + g); } });
+    } }] });
+  }
+}
+
+/* ---- drawing ---- */
+function draw() {
+  if (!cx) return;
+  if (!staticLayer) buildStatic();
+  cx.setTransform(1, 0, 0, 1, 0, 0); if (staticLayer) cx.drawImage(staticLayer, 0, 0);
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const t = CLOCK.t / 1000;
+  M.hots.forEach(hs => {
+    const n = NODES[hs.node], X = sx(n.x), Y = sy(n.y);
+    if (hs.type === 'flood' || hs.type === 'breach') { cx.fillStyle = 'rgba(40,110,190,.28)'; cx.beginPath(); cx.arc(X, Y, (30 + hs.sev * 1.1) * SC, 0, Math.PI * 2); cx.fill(); }
+    if (hs.type === 'crowd' || hs.type === 'records' || hs.type === 'relief') { const cnt = Math.round(6 + hs.sev / 4); cx.fillStyle = hs.type === 'records' ? '#5a4a2a' : '#3a2e22'; for (let i = 0; i < cnt; i++) { const a = i * 2.4 + (RM ? 0 : t * .3), r = (28 + (i % 5) * 12 + hs.sev * .5) * SC; cx.beginPath(); cx.arc(X + Math.cos(a) * r, Y + Math.sin(a) * r * .7, 4.5 * SC + 1, 0, Math.PI * 2); cx.fill(); } }
+    if (hs.type === 'traffic') { const nb = ADJ[hs.node][0], B = NODES[nb]; const cnt = Math.round(3 + hs.sev / 12); for (let i = 0; i < cnt; i++) { const f = .08 + i * .07; const x = X + (sx(B.x) - X) * f, y = Y + (sy(B.y) - Y) * f; cx.fillStyle = ['#b3261e', '#e0a100', '#1b6670'][i % 3]; cx.fillRect(x - 8 * SC - 2, y - 5 * SC - 1, 16 * SC + 4, 10 * SC + 2); } }
+  });
+  M.units.forEach(u => {
+    if (u.state === 'home') return;
+    const X = sx(u.x), Y = sy(u.y) + (u.state === 'work' ? 18 : 0), r = Math.max(10, 20 * SC);
+    cx.fillStyle = u.state === 'back' ? '#6b6457' : { police: '#1b3f8a', rescue: '#1f5fa8', jcb: '#c98a00', medic: '#b3261e', rev: '#1b6670' }[u.type];
+    cx.beginPath(); cx.arc(X, Y, r, 0, Math.PI * 2); cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = '#fff'; cx.font = `800 ${Math.round(r * 1.1)}px system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText({ police: 'P', rescue: 'B', jcb: 'J', medic: '+', rev: 'T' }[u.type], X, Y + 1); cx.textBaseline = 'alphabetic';
+  });
+  if (M.inspector && M.inspector.visited < M.inspector.stops.length) { const I = M.inspector; const X = sx(I.x), Y = sy(I.y) - 30 * SC; cx.fillStyle = '#fff'; cx.strokeStyle = '#1d1a16'; cx.lineWidth = 2; cx.fillRect(X - 18, Y - 9, 36, 18); cx.strokeRect(X - 18, Y - 9, 36, 18); cx.fillStyle = '#e0a100'; cx.beginPath(); cx.arc(X, Y - 12, 4 + (RM ? 0 : Math.abs(Math.sin(t * 6)) * 2), 0, Math.PI * 2); cx.fill(); }
+}
+
+/* ======================= mini-games ======================= */
+function runMini(k) { if (k === 'ann') miniAnnounce(); else if (k === 'rec') miniRecords(); else if (k === 'sig') miniSignals(); }
+function miniDone(ok, key, bonus, text) {
+  const g = Math.round((ok ? bonus : bonus / 3) * scoreMul()); S.pts += g; S.trust = clamp(S.trust + (ok ? 5 : -2), 0, 100);
+  SFX.play(ok ? 'fanfare' : 'bad'); if (ok) confetti();
+  sheet({ body: h('div', null, [h('p', { style: 'font-size:18px' }, text || T(key)), h('p', { style: 'font-weight:800' }, '+' + g + ' ' + T('m_pts'))]), options: [{ label: T('cont'), cls: 'pri', fn: () => { } }] });
+}
+/* 1: the announcement (tap the phrases in order) */
+function miniAnnounce() {
+  const A = pick(ANNOUNCE), words = A[L] || A.en; let next = 0, miss = 0, timer = null, done = false;
+  const line = h('div', { cls: 'mini-line', 'aria-live': 'polite' }), toks = h('div', { cls: 'mini-tokens' });
+  const body = h('div', null, [h('p', null, T('mAnnBody')), line, toks]);
+  const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar);
+  if (PACE !== 'relaxed') body.insertBefore(tb, line);
+  const end = ok => { if (done) return; done = true; if (timer) timer.stop(); closeSheet(); miniDone(ok, ok ? 'mAnnDone' : 'mAnnFail', 60); };
+  shuffle(words.map((w, i) => ({ w, i }))).forEach(o => {
+    const b = h('button', { 'data-auto': '1', onclick: () => {
+      if (done) return;
+      if (o.i === next || (TEST && Math.random() < .5 && (o.i = next) === next)) { next++; line.textContent += (line.textContent ? ' ' : '') + words[next - 1]; b.disabled = true; b.style.visibility = 'hidden'; SFX.play('tap'); if (next >= words.length) end(true); }
+      else { miss++; SFX.play('bad'); bump(b, 'shake'); if (miss >= (DIFF === 'easy' ? 5 : 3)) end(false); }
+    } }, o.w);
+    toks.appendChild(b);
+  });
+  sheet({ kicker: T('day1'), title: T('mAnnTitle'), body, options: [] });
+  if (PACE !== 'relaxed') timer = makeTimer(26000 * timeMul(), () => end(false), bar, { ignorePause: true });
+}
+/* 2: seal the bund (hold, release on shake) */
+let SAND = null;
+function runSandbag(hs) {
+  if (SHEET || !M) { setTimeout(() => runSandbag(hs), 300); return; }
+  if (!M.hots.includes(hs)) return;
+  const body = h('div');
+  body.appendChild(h('p', null, T('mSandBody')));
+  const fill = h('i'); body.appendChild(h('div', { cls: 'bund' }, fill));
+  const warn = h('div', { cls: 'shakebox', 'aria-live': 'assertive' }); body.appendChild(warn);
+  const btn = h('button', { cls: 'hold', 'aria-label': T('mSandHold') }, T('mSandHold')); body.appendChild(btn);
+  const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); if (PACE !== 'relaxed') body.appendChild(tb);
+  const st = { prog: 0, hold: false, shake: 0, next: rnd(1200, 2000), done: false, t: 0 };
+  SAND = st;
+  const down = e => { if (e) e.preventDefault(); st.hold = true; btn.classList.add('on'); };
+  const up = () => { st.hold = false; btn.classList.remove('on'); };
+  btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up); btn.addEventListener('pointercancel', up);
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  sheet({ kicker: T('day2'), title: T('mSandTitle'), body, options: [] });
+  const limit = 16000 * timeMul() * (PACE === 'relaxed' ? 3 : 1);
+  const tick = dt => {
+    if (st.done) return;
+    st.t += dt; if (PACE !== 'relaxed') bar.style.transform = `scaleX(${clamp(1 - st.t / limit, 0, 1)})`;
+    st.next -= dt;
+    if (st.shake > 0) { st.shake -= dt; if (st.shake <= 0) { warn.className = 'shakebox'; warn.textContent = ''; st.next = rnd(1100, 2100); } }
+    else if (st.next <= 0) { st.shake = DIFF === 'hard' ? 650 : DIFF === 'easy' ? 1000 : 800; warn.className = 'shakebox red'; warn.textContent = T('mSandShake'); SFX.play('alarm'); }
+    if (st.hold) {
+      if (st.shake > 0) { st.prog = Math.max(0, st.prog - 0.9 * dt / 1000 * 100 / 100); if (!st.slip) { st.slip = true; SFX.play('splash'); bump(btn, 'shake'); } }
+      else { st.slip = false; st.prog += dt / 1000 * (DIFF === 'easy' ? .2 : .16); if (Math.random() < .05) SFX.play('stamp'); }
+    }
+    fill.style.width = clamp(st.prog * 100, 0, 100) + '%';
+    if (st.prog >= 1 || st.t >= limit) {
+      st.done = true; const ok = st.prog >= 1; CLOCK.hooks.splice(CLOCK.hooks.indexOf(tick), 1); SAND = null; closeSheet();
+      if (ok) { resolveHot(hs, true); M.nextFlood = Infinity; }
+      else { hs.sev = 50; hs.units.slice().forEach(u => sendHome(u)); hs.units = []; }
+      miniDone(ok, ok ? 'mSandDone' : 'mSandFail', 80);
+    }
+  };
+  CLOCK.hooks.push(tick);
+}
+/* 3: record match (spot the field that differs) */
+function miniRecords() {
+  const rounds = PACE === 'rush' ? 3 : 5; let r = 0, right = 0, timer = null;
+  const vill = ['gong', 'mirchi', 'saki', 'kova'];
+  const body = h('div'); sheet({ kicker: T('day3'), title: T('mRecTitle'), body, options: [] });
+  const round = () => {
+    if (timer) timer.stop();
+    if (r >= rounds) { closeSheet(); miniDone(right >= Math.ceil(rounds * .6), null, 70, T('mRecDone', { n: right, t: rounds })); return; }
+    r++; body.innerHTML = '';
+    body.appendChild(h('p', null, T('mRecBody') + ' (' + r + '/' + rounds + ')'));
+    const nm = pick(REC_NAMES), sy0 = ri(11, 398) + '/' + pick(['A', 'B', 'AA', '1']), ac = ri(1, 6), gu = ri(0, 39), vi = pick(vill);
+    const real = { name: TX(nm), sy: sy0, ext: ac + ' ac ' + gu + ' gt', vil: T('n_' + vi) };
+    const diffF = pick(['name', 'sy', 'ext', 'vil']);
+    const fake = Object.assign({}, real);
+    if (diffF === 'name') fake.name = TX(nm.alt);
+    if (diffF === 'sy') fake.sy = sy0.replace(/\d/, d => String((+d + 3) % 10));
+    if (diffF === 'ext') fake.ext = ac + ' ac ' + ((gu + 10) % 40) + ' gt';
+    if (diffF === 'vil') fake.vil = T('n_' + pick(vill.filter(v => v !== vi)));
+    const F = ['name', 'sy', 'ext', 'vil'], FK = { name: 'f_name', sy: 'f_sy', ext: 'f_ext', vil: 'f_vil' };
+    const reg = h('div', { cls: 'card' }, [h('b', null, T('mRecReg'))].concat(F.map(f => h('div', { cls: 'ro' }, [h('small', null, T(FK[f])), real[f]]))));
+    const book = h('div', { cls: 'card' }, [h('b', null, T('mRecBook'))]);
+    F.forEach(f => { const b = h('button', { 'data-auto': '1', onclick: () => { const ok = f === diffF; if (ok) right++; SFX.play(ok ? 'good' : 'bad'); b.style.borderColor = ok ? 'var(--good)' : 'var(--bad)'; setTimeout(round, 350 / SPEED); } }, [h('small', null, T(FK[f])), fake[f]]); book.appendChild(b); });
+    body.appendChild(h('div', { cls: 'recs' }, [reg, book]));
+    if (PACE !== 'relaxed') { const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar); body.appendChild(tb); timer = makeTimer(9000 * timeMul(), () => { SFX.play('bad'); round(); }, bar, { ignorePause: true }); }
+  };
+  round();
+}
+/* 4: signal juggle */
+function miniSignals() {
+  const roads = ['a', 'b', 'c']; const q = { a: 30, b: 20, c: 10 }, rate = { a: 9, b: 7, c: 6 }; let green = 'a', t = 0, done = false;
+  const dur = (PACE === 'rush' ? 14000 : 20000) / (DIFF === 'easy' ? 1 : 1);
+  const growK = DIFF === 'easy' ? .75 : DIFF === 'hard' ? 1.3 : 1;
+  const box = h('div', { cls: 'sig' }), btns = {};
+  roads.forEach(k => { const bar = h('i'); const b = h('button', { 'data-auto': '1', onclick: () => { green = k; SFX.play('tap'); paint(); } }, [h('span', { cls: 'lamp' }), h('span', null, T('road_' + k)), h('span', { cls: 'q' }, bar)]); b._bar = bar; btns[k] = b; box.appendChild(b); });
+  const tb = h('div', { cls: 'tbar' }), bar = h('i'); tb.appendChild(bar);
+  const body = h('div', null, [h('p', null, T('mSigBody')), tb, box]);
+  const paint = () => roads.forEach(k => { btns[k].classList.toggle('green', green === k); btns[k]._bar.style.width = clamp(q[k], 0, 100) + '%'; btns[k]._bar.style.background = q[k] > 75 ? 'var(--bad)' : 'var(--warn)'; });
+  sheet({ kicker: T('day4'), title: T('mSigTitle'), body, options: [] });
+  paint();
+  const tick = dt => {
+    if (done) return; const s = dt / 1000; t += dt; bar.style.transform = `scaleX(${clamp(1 - t / dur, 0, 1)})`;
+    roads.forEach(k => { if (k === green) q[k] = Math.max(0, q[k] - 22 * s); else q[k] += rate[k] * growK * s; if (Math.random() < .004) rate[k] = rnd(5, 11); });
+    if (TEST) { const worst = roads.reduce((a, b) => q[b] > q[a] ? b : a); if (q[worst] > 60) green = worst; }
+    paint();
+    const jam = roads.some(k => q[k] >= 100);
+    if (jam || t >= dur) { done = true; CLOCK.hooks.splice(CLOCK.hooks.indexOf(tick), 1); closeSheet(); SFX.play(jam ? 'horn' : 'good'); miniDone(!jam, jam ? 'mSigFail' : 'mSigDone', 70); }
+  };
+  CLOCK.hooks.push(tick);
+}
+
+/* ---- end of day and the evening paper ---- */
+function endDay() {
+  if (M.over) return; M.over = true; IN_RUN = true;
+  S.trust = clamp(S.trust + (M.calm - 50) / 10, 0, 100);
+  M.units.forEach(u => { u.state = 'home'; });
+  SFX.play('fanfare');
+  S.dayStats = Object.assign({}, M.stats, { trust1: S.trust, day: S.day });
+  renderPaper(); showScreen('s-paper');
+}
+function renderPaper() {
+  const b = $('#paper-body'); if (!b || !S || !S.dayStats) return; b.innerHTML = '';
+  const st = S.dayStats, d = st.day, good = st.trust1 >= st.trust0;
+  const HL = HEADLINES[d];
+  if (!S.fill || S.fill.d !== d) S.fill = { d, items: shuffle(HL.fill).slice(0, 2) };
+  const paper = h('div', { cls: 'paper', style: 'margin-top:48px' }, [
+    h('div', { cls: 'mast' }, [h('b', null, T('paperName')), h('div', { cls: 'tiny' }, T('paperDate', { d }))]),
+    h('div', { cls: 'hl', style: 'font-size:24px' }, TX(good ? HL.good[0] : HL.bad[0])),
+    h('p', { cls: 'small' }, T('dayOver', { d })),
+    ...S.fill.items.map(x => h('div', { cls: 'hl' }, TX(x))),
+    h('p', null, T('pStats', { c: st.c, f: st.f, k: st.k }))
+  ]);
+  if (d === 2 || d === 4) paper.appendChild(adBox('ad-' + (d === 2 ? 1 : 2), 'adText'));
+  b.appendChild(paper);
+  const stats = h('div', { cls: 'stats' }, [h('div', null, [h('b', null, String(Math.round(S.trust))), T('st_trust')]), h('div', null, [h('b', null, String(S.pts)), T('st_pts')])]);
+  b.appendChild(stats);
+  if (d < 5) { const det = h('details', { cls: 'card', style: 'margin:8px 0' }, [h('summary', { style: 'min-height:44px;display:flex;align-items:center;cursor:pointer' }, T('changeSettings')), settingsBlock()]); b.appendChild(det); }
+  b.appendChild(h('button', { cls: 'pri', 'data-auto': '1', style: 'width:100%;margin:8px 0 20px', onclick: () => { if (d < 5) startDay(d + 1); else finish(); } }, T(d < 5 ? 'nextDay' : 'toFinal')));
+}
+langHooks.push(() => { if (!$('#s-paper').hidden) renderPaper(); if (!$('#s-intro').hidden) renderIntro(); if (!$('#s-map').hidden && S) { buildTop(); buildDock(); refreshTop(); $$('.pin.hot', PINS).forEach(p => p._hot && p.setAttribute('aria-label', T('h_' + p._hot.type))); } });
+
+/* ---- final ---- */
+function finish() {
+  const pts = S.pts, tr = Math.round(S.trust);
+  const metric = 0.5 * tr + 0.5 * Math.min(100, pts / 17);
+  const g = metric >= 85 ? 'A+' : metric >= 72 ? 'A' : metric >= 58 ? 'B' : metric >= 42 ? 'C' : 'D';
+  const gk = { 'A+': 'g_Ap', A: 'g_A', B: 'g_B', C: 'g_C', D: 'g_D' }[g];
+  const won = tr >= 40;
+  track('game_end', { role: ROLE, won: won ? 1 : 0, grade: g, day: S.day, gems: S.chai, ms: S.ms, gov: pts, diff: DIFF, pace: PACE });
+  const best = store.get('best', null); if (!best || metric > best.m) store.set('best', { m: metric, g });
+  const facts = shuffle(KNOWN.filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
+  while (facts.length < 5) { const it = drawRecall(RECALL, S.usedRecall); facts.push(it); }
+  endScreen(() => ({
+    won, grade: g, gradeName: T(gk), line: T(won ? 'wonLine' : 'lostLine'),
+    stats: [[T('st_pts'), pts], [T('st_trust'), tr], [T('st_ms'), S.ms], [T('st_master'), S.masters], [T('st_clear'), S.cleared], [T('st_chai'), S.chai]],
+    facts, shareLine: T('shareLine', { g, p: pts, m: S.ms }), goodRun: metric >= 72,
+    drawArt: (c, w, hh) => { const s = Math.max(w / 1000, hh / 1400); drawMap(c, s, (w - 1000 * s) / 2, (hh - 1400 * s) / 2 - 200 * s, w, hh, false); },
+    colors: { bg: '#efe1c2', panel: '#3a2e22', acc: '#ffb347' },
+    onAgain: () => { renderIntro(); showScreen('s-intro'); }
+  }));
+  testPass();
+}
+
+/* ---- intro ---- */
+function renderIntro() {
+  const b = $('#intro-body'); b.innerHTML = '';
+  const hero = h('div', { cls: 'mr-hero' }, [h('h1', null, T('title')), h('p', { style: 'font-weight:700' }, T('tagline'))]);
+  hero.insertAdjacentHTML('beforeend', '<svg width="150" height="150" viewBox="0 0 24 24" fill="#fff">' + ICON.crowd + '</svg>');
+  b.appendChild(hero);
+  b.appendChild(h('p', { style: 'margin:12px 0' }, T('introLede')));
+  b.appendChild(h('h3', null, T('pickRole')));
+  const roles = h('div', { cls: 'mr-roles' });
+  roles.appendChild(h('div', { cls: 'mr-role on' }, [h('b', null, T('role_rdo')), h('span', { cls: 'tiny' }, T('role_rdo_d'))]));
+  ['dsp', 'cto'].forEach(r => { const box = h('div', { cls: 'mr-role' }, [h('b', null, T('role_' + r)), h('span', { cls: 'tiny' }, T('role_' + r + '_d')), h('span', { cls: 'tiny', style: 'font-weight:700' }, T('comingSoon'))]);
+    const vb = h('button', { 'data-auto': '1', onclick: () => { track('game_vote', { role: r }); vb.disabled = true; vb.textContent = T('voted'); toast(T('voteThanks', { r: T('role_' + r) })); SFX.play('coin'); } }, T('want'));
+    box.appendChild(vb); roles.appendChild(box); });
+  b.appendChild(roles);
+  b.appendChild(h('div', { style: 'margin:12px 0' }, h('div', { cls: 'col' }, [h('div', { cls: 'small' }, T('pace')), (() => { const p = h('div', { cls: 'seg' }); PACES.forEach(x => p.appendChild(h('button', { 'data-pace': x, 'aria-pressed': x === PACE, onclick: () => { setPace(x); SFX.play('tap'); } }, T(x)))); return p; })()])));
+  b.appendChild(h('h3', null, T('pickDiff')));
+  const ds = h('div', { cls: 'mr-diffs' });
+  DIFFS.forEach(d => ds.appendChild(h('button', { cls: d === DIFF ? 'pri' : '', 'data-auto': (!TEST || !QS.get('diff') || d === DIFF) ? '1' : null, onclick: () => { setDiff(d); begin(); } }, [h('b', null, T('diff_' + d)), h('span', { cls: 'small' }, T('diffd_' + d))])));
+  b.appendChild(ds);
+  b.appendChild(h('div', { cls: 'indep' }, T('indep', { brand: BRAND_NAME, body: T('examBody') })));
+}
+function begin() { SFX.play('drum'); ROLE = 'rdo'; KNOWN.length = 0; newRun(); startDay(1); }
+
+/* ---- test autoplay: dispatch sensible teams and hold the sandbag button ---- */
+AUTO_HOOK = () => {
+  if (SAND) { SAND.hold = SAND.shake <= 0; return true; }
+  if (!M || M.over || SHEET || $('#s-map').hidden || !IN_RUN) return false;
+  if (Math.random() < .5) {
+    const hs = pick(M.hots.filter(x => !x.units.some(u => u.state !== 'back')) .concat([null]));
+    if (hs) { const best = HOT[hs.type].best; const u = M.units.find(x => x.state === 'home' && x.type === best) ? best : (M.units.find(x => x.state === 'home') || {}).type; if (u) { dispatchTo(u, hs); return true; } }
+  }
+  return false;
+};
+
+/* ---- boot ---- */
+window.addEventListener('resize', () => { if (!$('#s-map').hidden) layout(); });
+kitBoot();
+renderIntro(); showScreen('s-intro');
+
+})();
+</script>
+</body></html>

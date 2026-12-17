@@ -1,0 +1,70 @@
+---
+// /games/ and /hi/games/: every free exam game on one page (lib/games.ts reads each game's own game.json and band.json).
+// Each tile: the poster, the exam, the game's own words, run length, and a button per language it can be played in.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GAMES, LANG_NAMES, bandFor, gameUrl } from '../lib/games';
+import type { Lang } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const site = 'https://aspiran.in';
+const title = T('Free exam games: TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO, RRB NTPC and UPSC', 'फ़्री exam games: TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO, RRB NTPC और UPSC');
+const exams = [...new Set(GAMES.map((g) => g.examName))];
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Games', 'Games') }];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: title, numberOfItems: GAMES.length,
+  itemListElement: GAMES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/${g.id}/`,
+    item: { '@type': 'Game', name: g.title.en, description: g.tagline.en, url: `${site}/${g.id}/`, image: `${site}${g.poster}`, isAccessibleForFree: true,
+      inLanguage: g.langs, audience: { '@type': 'EducationalAudience', educationalRole: 'student' }, about: `${g.examName} exam preparation` } })),
+}];
+---
+<SiteLayout title={`${title} | Aspiran`} description={T(`${GAMES.length} free browser games for government exam aspirants, in English, Hindi and Telugu. Run a revenue division, a cyclone response, a bank branch, a fraud desk, a train and a railway junction, with real syllabus facts in every round. No sign-up, any phone.`,
+  `सरकारी exam की तैयारी के लिए ${GAMES.length} फ़्री browser games, English, हिंदी और తెలుగు में। Revenue division, cyclone, bank branch, fraud desk, train और railway junction चलाइए, हर round में syllabus के असली facts। कोई sign-up नहीं, किसी भी phone पर।`)}
+  lang={lang} alternates={{ en: '/games/', hi: '/hi/games/' }} crumbs={crumbs} jsonLd={jsonLd} current="game" where="games">
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">{T('Free · any phone · no sign-up', 'फ़्री · किसी भी phone पर · कोई sign-up नहीं')}</p>
+      <h1>{T('Play the job before you get it', 'नौकरी मिलने से पहले उसे खेलकर देखिए')}</h1>
+      <p class="lede">{T(`One game for each exam: ${exams.join(', ')}. Every game puts you in the post the exam leads to, and the facts you studied are how you win. About 7 to 17 minutes a run, with three levels and three paces.`,
+        `हर exam के लिए एक game: ${exams.join(', ')}। हर game में आप उसी post पर हैं जहाँ वो exam ले जाता है, और जो पढ़ा वही जीत दिलाता है। एक run लगभग 7 से 17 मिनट, तीन levels और तीन paces के साथ।`)}</p>
+    </header>
+    <div class="games-grid">
+      {GAMES.map((g) => {
+        const b = bandFor(g, lang);
+        const other = g.langs.filter((l) => l !== 'en' && l !== lang);
+        return (
+          <article class="card game-tile" id={g.id}>
+            <a class="game-poster" href={gameUrl(g, lang)} aria-label={b.button}><img src={g.poster} width="390" height="844" loading="lazy" alt={b.posterAlt} /></a>
+            <div>
+              <p class="kick">{b.pill}</p>
+              <h2>{b.headline}</h2>
+              <p>{b.lede}</p>
+              <ul class="game-counts">{b.counts.map((c) => <li><b>{c.n}</b><span>{c.label}</span></li>)}</ul>
+              <p class="ctas">
+                <a class="btn primary" href={gameUrl(g, lang)} data-cta="game" data-where={`games-${g.id}`}>{b.button}</a>
+                {other.map((l) => <a class="btn ghost sm" href={gameUrl(g, l)} lang={l} data-cta="game" data-where={`games-${g.id}-${l}`}>{T(`Play in ${LANG_NAMES[l]}`, `${LANG_NAMES[l]} में खेलें`)}</a>)}
+              </p>
+              <p class="small muted">{b.small}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .games-grid { display: grid; gap: 22px; margin: 18px 0 40px; }
+  .game-tile { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 22px; align-items: start; }
+  .game-tile h2 { margin: 0 0 8px; }
+  .game-poster { display: block; border: 6px solid #11131a; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .game-poster img { display: block; width: 100%; height: auto; }
+  .game-counts { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; padding: 0; margin: 10px 0 14px; }
+  .game-counts li { display: flex; flex-direction: column; }
+  .game-counts b { font-size: 24px; line-height: 1.1; }
+  .game-counts span { font-size: 14px; color: var(--ink-2, inherit); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  @media (max-width: 620px) { .game-tile { grid-template-columns: 1fr; } .game-poster { width: min(220px, 70vw); justify-self: center; } }
+</style>

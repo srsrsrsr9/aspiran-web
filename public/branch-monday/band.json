@@ -1,0 +1,46 @@
+{
+ "en": {
+  "pill": "Free game · IBPS PO",
+  "headline": "Monday at the Branch",
+  "lede": "Run a busy bank branch on your first Monday as a PO: route the queue, clear KYC, check small loans with quick sums, solve the staff rota and keep the passbook printer alive.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "hours"
+   },
+   {
+    "n": 58,
+    "label": "quick questions"
+   },
+   {
+    "n": 13,
+    "label": "minutes a run"
+   }
+  ],
+  "button": "Play Monday at the Branch",
+  "small": "An independent practice game by Aspiran. Not affiliated with the Institute of Banking Personnel Selection (IBPS) or any bank.",
+  "posterAlt": "A drawing of a bank building with a queue of customers and a loan desk sum, with the title Monday at the Branch"
+ },
+ "hi": {
+  "pill": "Free game · IBPS PO",
+  "headline": "Monday at the Branch",
+  "lede": "PO के रूप में पहले Monday को busy bank branch चलाओ: queue संभालो, KYC clear करो, quick sums से छोटे loans check करो, staff rota सुलझाओ और passbook printer चालू रखो.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "घंटे"
+   },
+   {
+    "n": 58,
+    "label": "quick सवाल"
+   },
+   {
+    "n": 13,
+    "label": "मिनट एक run में"
+   }
+  ],
+  "button": "Monday at the Branch खेलें",
+  "small": "Aspiran का एक independent practice game. Institute of Banking Personnel Selection (IBPS) या किसी bank से कोई संबंध नहीं.",
+  "posterAlt": "Bank building, customers की queue और loan desk का sum, title Monday at the Branch"
+ }
+}

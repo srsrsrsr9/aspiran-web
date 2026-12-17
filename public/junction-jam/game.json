@@ -1,0 +1,70 @@
+{
+ "id": "junction-jam",
+ "brand": "aspiran",
+ "exam": "rrb-ntpc",
+ "title": {
+  "en": "Junction Jam",
+  "hi": "Junction Jam"
+ },
+ "tagline": {
+  "en": "Festival rush at a one-chai-stall junction. Every train wants platform 1.",
+  "hi": "एक chai stall वाले junction पर festival rush. हर train को platform 1 चाहिए."
+ },
+ "path": "aspiran/junction-jam/",
+ "langs": [
+  "en",
+  "hi"
+ ],
+ "minutes": {
+  "relaxed": 17,
+  "standard": 14,
+  "rush": 8
+ },
+ "recallItems": 59,
+ "events": 288,
+ "roles": [
+  "sm"
+ ],
+ "difficulties": [
+  "easy",
+  "normal",
+  "hard"
+ ],
+ "paces": [
+  "relaxed",
+  "standard",
+  "rush"
+ ],
+ "query": {
+  "lang": [
+   "en",
+   "hi"
+  ],
+  "diff": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "pace": [
+   "relaxed",
+   "standard",
+   "rush"
+  ],
+  "from": [
+   "app"
+  ],
+  "embed": [
+   "1"
+  ]
+ },
+ "comingSoonRoles": [
+  "gtm",
+  "cts"
+ ],
+ "version": "1.0.0",
+ "made": "2026-12-17",
+ "by": "Claude",
+ "review": {
+  "status": "draft"
+ }
+}

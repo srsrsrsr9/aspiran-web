@@ -5,6 +5,7 @@ import { SECTIONS, PAPERS, paperName, paperUrl, pagesIn, pageUrl, sectionUrl, DA
 import { GUIDES, guideUrl } from './guides';
 import { OPTIONALS, optionalUrl, topicsOf, topicUrl, shortTitle, bi } from './optionals';
 import { LABS, GROUPS, labUrl } from '../data/labs';
+import { GAMES } from './games';
 import { SHORTS, MINUTE, shortUrl } from './shorts';
 
 const S = 'https://aspiran.in';
@@ -44,6 +45,7 @@ const sections = () => [
   `- [TGPSC Group 1 (Telangana) free practice](${u('/tgpsc-group-1/')}): Prelims pattern, a full-length 150-question timed mock and 18 subject-wise practice sets (597 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Telangana history and movement timeline, Constitution at a glance`,
   `- [APPSC Group 1 (Andhra Pradesh) free practice](${u('/appsc-group-1/')}): Prelims pattern with the one-third negative mark, full-length mocks of Paper I and Paper II and 18 subject-wise practice sets (685 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Andhra history timeline, Constitution at a glance`,
   `- [Labs: 108 interactive simulators](${u('/labs/')}): play a constitutional process, an economic policy or a physical system in the browser`,
+  `- [Free exam games](${u('/games/')}): browser games for TGPSC Group 1, APPSC Group 1, SSC CGL, IBPS PO, SBI PO, RRB NTPC and UPSC; each puts the player in the post the exam leads to, with syllabus facts in every round; English, Hindi and Telugu; no sign-up`,
   `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
   `- [Study guides](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR, current affairs method and optionals`,
   `- [All 48 UPSC optional subjects](${u('/optionals/')}): syllabus by paper and unit, where to start, books and written topic notes`,
@@ -71,6 +73,9 @@ export function llmsTxt(): string {
     '## Optional subjects',
     ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`),
     '',
+    '## Games',
+    ...GAMES.map((g) => `- [${g.title.en}](${u(`/${g.id}/`)}): ${g.examName}. ${g.tagline.en}`),
+    '',
     '## Labs',
     ...GROUPS.map((g) => `- ${g.name} (${g.paper}): ${LABS.filter((l) => l.group === g.id).map((l) => `[${l.title}](${u(labUrl(l))})`).join(', ')}`),
     '',
@@ -91,6 +96,7 @@ export function llmsFullTxt(): string {
   out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
   out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');
   out.push('## Optional topic notes', '', ...OPTIONALS.flatMap((o) => topicsOf(o).map((t) => `- [${bi(o.name, 'en')}: ${shortTitle(t.title, 'en')}](${u(topicUrl(o, t))})`)), '');
+  out.push('## Games', '', ...GAMES.map((g) => `- [${g.title.en}](${u(`/${g.id}/`)}): a free browser game for ${g.examName}, in ${g.langs.map((l) => ({ en: 'English', hi: 'Hindi', te: 'Telugu' } as Record<string, string>)[l] ?? l).join(' and ')}. ${g.band.en?.lede ?? g.tagline.en}`), '');
   out.push('## Labs', '', ...LABS.map((l) => `- [${l.title} Lab](${u(labUrl(l))}): ${l.hook}`), '');
   out.push('## Videos', '', ...[...SHORTS, ...MINUTE].map((s) => `- [${s.en.title}](${u(shortUrl(s, 'en'))}): ${one(s.en.transcript, 200)}`), '');
   return out.join('\n');

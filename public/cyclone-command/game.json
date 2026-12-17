@@ -1,0 +1,70 @@
+{
+  "id": "cyclone-command",
+  "brand": "aspiran",
+  "exam": "appsc-group1",
+  "title": {
+    "en": "Cyclone Command",
+    "te": "సైక్లోన్ కమాండ్"
+  },
+  "tagline": {
+    "en": "One storm. Four days. Get every village to high ground.",
+    "te": "ఒక తుఫాను. నాలుగు రోజులు. ప్రతి ఊరిని ఎత్తైన చోటికి చేర్చండి."
+  },
+  "path": "aspiran/cyclone-command/",
+  "langs": [
+    "en",
+    "te"
+  ],
+  "minutes": {
+    "relaxed": 16,
+    "standard": 13,
+    "rush": 7
+  },
+  "recallItems": 64,
+  "events": 38,
+  "roles": [
+    "so"
+  ],
+  "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+  ],
+  "paces": [
+    "relaxed",
+    "standard",
+    "rush"
+  ],
+  "query": {
+    "lang": [
+      "en",
+      "te"
+    ],
+    "diff": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "pace": [
+      "relaxed",
+      "standard",
+      "rush"
+    ],
+    "from": [
+      "app"
+    ],
+    "embed": [
+      "1"
+    ]
+  },
+  "comingSoonRoles": [
+    "imd",
+    "port"
+  ],
+  "version": "1.0.0",
+  "made": "2026-12-17",
+  "by": "Claude",
+  "review": {
+    "status": "draft"
+  }
+}

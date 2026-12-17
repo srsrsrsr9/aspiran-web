@@ -1,0 +1,46 @@
+{
+ "en": {
+  "pill": "Free game · RRB NTPC",
+  "headline": "Junction Jam",
+  "lede": "Run a busy railway junction on festival day: route trains to the right platform, clear them into the block section, make the station announcements and answer quick maths, reasoning and general awareness questions between rushes.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "rushes"
+   },
+   {
+    "n": 59,
+    "label": "quick questions"
+   },
+   {
+    "n": 14,
+    "label": "minutes a run"
+   }
+  ],
+  "button": "Play Junction Jam",
+  "small": "An independent practice game by Aspiran. Not affiliated with the Railway Recruitment Boards (RRBs) or Indian Railways.",
+  "posterAlt": "A drawing of a junction with three tracks, three trains, two signals and a station announcement card, with the title Junction Jam"
+ },
+ "hi": {
+  "pill": "Free game · RRB NTPC",
+  "headline": "Junction Jam",
+  "lede": "Festival के दिन एक busy railway junction चलाओ: trains को सही platform पर लो, block section clear होने पर निकालो, station announcements करो, और rushes के बीच maths, reasoning और general awareness के quick सवाल हल करो.",
+  "counts": [
+   {
+    "n": 4,
+    "label": "rushes"
+   },
+   {
+    "n": 59,
+    "label": "quick सवाल"
+   },
+   {
+    "n": 14,
+    "label": "मिनट एक run में"
+   }
+  ],
+  "button": "Junction Jam खेलें",
+  "small": "Aspiran का एक independent practice game. Railway Recruitment Boards (RRBs) या Indian Railways से कोई संबंध नहीं.",
+  "posterAlt": "तीन tracks, तीन trains, दो signals और एक announcement card वाला junction, title Junction Jam"
+ }
+}
