@@ -1,0 +1,66 @@
+{
+ "schema": "upsc-pods/long-read@1",
+ "id": "tg1-core-read-prelims-guide",
+ "exam": "tspsc-group1",
+ "tone": "NEUTRAL",
+ "title": {
+  "en": "TGPSC Group 1 Prelims: the paper, the syllabus and a 60-day plan"
+ },
+ "topic": "Exam guide",
+ "minutes": 6,
+ "free": true,
+ "en": {
+  "dek": "By the end you will know what the Prelims paper looks like, what it covers, and how to spend the next 60 days on it.",
+  "sections": [
+   {
+    "head": "What the paper is",
+    "body": "TGPSC Group 1 Prelims is one objective paper called General Studies and Mental Ability. The commission's scheme of examination sets it at 150 questions, 150 marks and two and a half hours, which gives you one minute a question.\n\nPrelims is a screening test. It decides who is called to the written Mains, where the real ranking happens. So the aim is a safe score above the cut-off, not a perfect one.\n\nThe scheme we checked does not provide for negative marking. That changes how you should treat a question you half know: an educated guess costs nothing. Check the notification for your cycle before the exam, because the commission can change this."
+   },
+   {
+    "head": "What it covers",
+    "body": "The scheme lists 13 areas for the Prelims paper:\n\n1. Current affairs, regional, national and international.\n2. International relations and events.\n3. General science, and India's achievements in science and technology.\n4. Environmental issues, and disaster management: prevention and mitigation.\n5. Economic and social development of India.\n6. World geography, Indian geography and the geography of Telangana.\n7. History and cultural heritage of India.\n8. Indian Constitution and polity.\n9. Governance and public policy in India.\n10. Policies of Telangana State.\n11. Society, culture, heritage, arts and literature of Telangana.\n12. Social exclusion: rights issues such as gender, caste, tribe and disability, and inclusive policies.\n13. Logical reasoning, analytical ability and data interpretation.\n\nTelangana has three areas of its own (geography, policies, and society and culture), and it turns up inside others, for example in history and heritage. The detailed history of the Telangana movement is a Mains paper of its own, but knowing it well also helps with Prelims questions on heritage and policies."
+   },
+   {
+    "head": "Where the marks are easiest",
+    "body": "Static topics such as the Constitution, Indian geography and the national movement change little from year to year. Standard books and the NCERTs cover them well, so start there.\n\nTelangana's geography, society, culture and heritage come next. They are less crowded with material, which means a focused week can lift your score more than a month of general reading.\n\nCurrent affairs and state policies move fast. Keep a running notebook from the last 12 to 15 months before the exam, and revise it in the final weeks rather than at the start."
+   },
+   {
+    "head": "A 60-day plan",
+    "body": "Days 1 to 10: Constitution and polity, one practice set every two days. Read every explanation, including for questions you got right.\n\nDays 11 to 20: modern India and the national movement, then the history and heritage of the Deccan and Telangana, from the Satavahanas and Kakatiyas to 1948.\n\nDays 21 to 30: world, Indian and Telangana geography, and the Telangana movement from 1948 to 2014, which also sets you up for Mains.\n\nDays 31 to 40: economy of India and Telangana, science and technology, environment and disaster management.\n\nDays 41 to 50: Telangana society, culture and state policies; governance and public policy; social exclusion and inclusive policies; reasoning and data interpretation every day for 30 minutes.\n\nDays 51 to 60: full-length timed papers every other day, with the day between spent on your mistakes. Read your current affairs notebook twice."
+   },
+   {
+    "head": "How to practise well",
+    "body": "Time yourself from the first set. One minute a question feels generous until a long statement question eats three.\n\nKeep a mistakes list. Every wrong or lucky answer gets one line: the fact you missed and where you will read it. Before the exam, this list is worth more than any new book.\n\nWith no negative marking, never leave a question blank. Eliminate what you can and choose from what is left."
+   }
+  ],
+  "keyFacts": [
+   "Prelims: one paper, General Studies and Mental Ability.",
+   "150 questions, 150 marks, 150 minutes, according to the commission's scheme of examination.",
+   "The scheme provides no negative marking; confirm in your cycle's notification.",
+   "Prelims screens candidates for Mains.",
+   "Telangana geography, Telangana state policies, and Telangana society and culture are separate Prelims areas.",
+   "The Telangana movement and state formation is a Mains paper of its own.",
+   "Logical reasoning, analytical ability and data interpretation are part of the same paper."
+  ],
+  "examAngle": "Questions on Telangana often join two areas, such as a Kakatiya temple asked as a heritage question, or an irrigation project asked as geography. Statement questions reward exact reading: one wrong word makes a statement false.",
+  "selfCheck": [
+   "How many questions and minutes does the Prelims paper have?",
+   "Does the scheme we checked provide for negative marking, and what should you do with a question you half know?",
+   "Name the three Prelims areas that are specific to Telangana.",
+   "Why should current affairs be revised in the final weeks rather than first?"
+  ]
+ },
+ "sources": {
+  "en": "TGPSC scheme of examination and Prelims syllabus for Group 1 services (copies checked December 2026); TGPSC Group 1 notifications as published on the commission's website. Check the notification for your cycle."
+ },
+ "review": {
+  "status": "draft",
+  "checkedBy": null,
+  "checkedOn": null,
+  "note": "Written by our editors from the named sources. No Telugu yet."
+ },
+ "provenance": {
+  "createdOn": "2026-12-17",
+  "note": "Written from the named sources, not copied from them."
+ }
+}

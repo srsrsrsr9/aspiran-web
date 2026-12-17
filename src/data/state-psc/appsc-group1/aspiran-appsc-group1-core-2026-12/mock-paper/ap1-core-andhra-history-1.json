@@ -1,0 +1,451 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "ap1-core-andhra-history-1",
+  "exam": "appsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Andhra history, culture and the making of the state: set 1"
+  },
+  "paper": "appsc-group1-pre1",
+  "section": "History and culture of Andhra; the Andhra movement and state formation",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": -0.3333,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set written by our editors. Not an official APPSC paper. Marked as in APPSC's notification 07/2026: a third of a mark off for each wrong answer."
+  },
+  "free": true,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "appsc-group1-pre1"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Satavahanas",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Satavahana ruler is praised in the Nasik inscription of his mother Gautami Balashri?",
+        "options": [
+          "Simuka",
+          "Yajna Sri Satakarni",
+          "Gautamiputra Satakarni",
+          "Hala"
+        ],
+        "why": "The Nasik prasasti issued by Gautami Balashri describes Gautamiputra Satakarni's victories over the Sakas, Yavanas and Pahlavas. Simuka founded the dynasty; Hala compiled the Prakrit anthology Gathasaptasati."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Satavahanas",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Gathasaptasati, a collection of Prakrit verses, is attributed to which Satavahana king?",
+        "options": [
+          "Hala",
+          "Simuka",
+          "Gautamiputra Satakarni",
+          "Vasishthiputra Pulumavi"
+        ],
+        "why": "Hala, a Satavahana king, is credited with compiling the Gathasaptasati (Gaha Sattasai), 700 Prakrit verses on love and everyday life."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Buddhism",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The great stupa at Amaravati stood near which ancient city that served as a Satavahana centre?",
+        "options": [
+          "Vengi",
+          "Dhanyakataka",
+          "Vijayapuri",
+          "Pratishthana"
+        ],
+        "why": "Amaravati stupa was near Dhanyakataka (modern Dharanikota) on the Krishna. Vijayapuri at Nagarjunakonda was the Ikshvaku capital, Vengi the Eastern Chalukya capital, and Pratishthana (Paithan) an early Satavahana capital in Maharashtra."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Ikshvakus",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Nagarjunakonda, whose Buddhist remains were moved when the Nagarjuna Sagar dam was built, was the capital of the:",
+        "options": [
+          "Kakatiyas",
+          "Eastern Chalukyas",
+          "Vishnukundins",
+          "Ikshvakus of Andhra"
+        ],
+        "why": "The Ikshvakus ruled from Vijayapuri in the Nagarjunakonda valley in the 3rd and 4th centuries CE. Before the valley was flooded, several monuments were moved to the hilltop, now an island museum."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Eastern Chalukyas",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Eastern Chalukya kingdom of Vengi was founded in the 7th century by:",
+        "options": [
+          "Pulakeshin II",
+          "Vijayaditya III",
+          "Rajaraja Narendra",
+          "Kubja Vishnuvardhana"
+        ],
+        "why": "Kubja Vishnuvardhana, brother of Pulakeshin II of Badami, was made viceroy of Vengi around 624 CE and founded the Eastern Chalukya line. Rajaraja Narendra ruled in the 11th century from Rajahmundry."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Literature",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Nannaya began the Telugu translation of the Mahabharata under the patronage of:",
+        "options": [
+          "Ganapati Deva",
+          "Rajaraja Narendra",
+          "Prolaya Vema Reddy",
+          "Krishnadevaraya"
+        ],
+        "why": "Nannaya, called Adikavi (the first poet), wrote the first two and a half parvas in the court of Rajaraja Narendra at Rajahmundry. Tikkana and Errana completed it; the three are called the Kavitrayam."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Reddy kingdom",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Reddy kingdom of the 14th and 15th centuries had its capitals at Addanki and then:",
+        "options": [
+          "Kondaveedu",
+          "Penukonda",
+          "Chandragiri",
+          "Rajahmundry"
+        ],
+        "why": "Prolaya Vema Reddy founded the kingdom around 1325 with Addanki as capital, later moving to Kondaveedu; a branch ruled from Rajahmundry. Srinatha, the poet, was in the Reddy court. Penukonda and Chandragiri were later Vijayanagara capitals."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vijayanagara",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Vijayanagara empire was founded in 1336 by:",
+        "options": [
+          "Saluva Narasimha",
+          "Devaraya II",
+          "Harihara and Bukka",
+          "Krishnadevaraya"
+        ],
+        "why": "The brothers Harihara I and Bukka I of the Sangama dynasty founded Vijayanagara on the Tungabhadra in 1336, guided by the sage Vidyaranya according to tradition."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vijayanagara",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Krishnadevaraya wrote which Telugu work?",
+        "options": [
+          "Vasu Charitra",
+          "Amuktamalyada",
+          "Manucharitra",
+          "Panduranga Mahatmyam"
+        ],
+        "why": "Amuktamalyada, about the saint Andal, is Krishnadevaraya's. Manucharitra is by Allasani Peddana, Panduranga Mahatmyam by Tenali Ramakrishna, and Vasu Charitra by Ramaraja Bhushana, all poets of his court known as the Ashtadiggajas."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Vijayanagara",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The battle of 1565 that broke the power of Vijayanagara is known as the battle of:",
+        "options": [
+          "Golconda",
+          "Panipat",
+          "Talikota (Rakkasa-Tangadi)",
+          "Raichur"
+        ],
+        "why": "A league of Deccan Sultanates defeated Vijayanagara's forces under Aliya Rama Raya in January 1565, and the capital, Hampi, was sacked. Krishnadevaraya had won the battle of Raichur in 1520."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Architecture",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Lepakshi, with its 'hanging pillar' and huge monolithic Nandi, is known for which temple?",
+        "options": [
+          "Veerabhadra temple",
+          "Mallikarjuna temple",
+          "Simhachalam temple",
+          "Kanaka Durga temple"
+        ],
+        "why": "The Veerabhadra temple at Lepakshi in Sri Sathya Sai district was built in the 16th century by the brothers Virupanna and Viranna, Vijayanagara officials. It is known for its ceiling murals in the Vijayanagara style."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Dance",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Kuchipudi dance takes its name from a village in which district of Andhra Pradesh?",
+        "options": [
+          "East Godavari",
+          "Prakasam",
+          "Guntur",
+          "Krishna"
+        ],
+        "why": "Kuchipudi village is in the Krishna region. Siddhendra Yogi is credited with shaping the form; his Bhama Kalapam is a classic of its repertoire."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social reform",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Kandukuri Veeresalingam is known for:",
+        "options": [
+          "Designing the national flag",
+          "Leading the Rampa rebellion",
+          "Promoting widow remarriage and writing the first Telugu novel, Rajasekhara Charitramu",
+          "Founding the Andhra Mahasabha in 1913"
+        ],
+        "why": "Veeresalingam, from Rajahmundry, arranged the first widow remarriage in the region in 1881 and wrote Rajasekhara Charitramu. Pingali Venkayya designed the flag, and Alluri Sitarama Raju led the Rampa rebellion."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Literature",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Gurajada Apparao's play 'Kanyasulkam' attacks which social practice?",
+        "options": [
+          "Sati",
+          "The devadasi system",
+          "Untouchability",
+          "Paying a bride price for young girls married to old men"
+        ],
+        "why": "Kanyasulkam (1892) satirises the custom of 'bride price', in which families sold young girls in marriage to old men. Gurajada pioneered the use of spoken Telugu in literature."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Chirala-Perala movement of 1919-21, in which residents left their town in protest against a new municipality, was led by:",
+        "options": [
+          "Ayyadevara Kaleswara Rao",
+          "Duggirala Gopalakrishnayya",
+          "Konda Venkatappayya",
+          "Tanguturi Prakasam"
+        ],
+        "why": "Duggirala Gopalakrishnayya, called Andhra Ratna, led the people of Chirala and Perala to move out and set up a new settlement, Ramnagar, rather than pay the heavy municipal tax. The Pedanandipadu no-tax campaign and the Palnadu forest satyagraha belong to the same period."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which leader was called 'Andhra Kesari'?",
+        "options": [
+          "Tanguturi Prakasam",
+          "Potti Sriramulu",
+          "Bhogaraju Pattabhi Sitaramayya",
+          "N. G. Ranga"
+        ],
+        "why": "Tanguturi Prakasam earned the title after baring his chest before police guns in Madras in 1928 during the Simon Commission protest. He became the first Chief Minister of Andhra State in 1953."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National movement",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Pingali Venkayya, who designed the flag that became the basis of India's national flag, came from:",
+        "options": [
+          "Visakhapatnam",
+          "Anantapur",
+          "Machilipatnam region",
+          "Tirupati"
+        ],
+        "why": "Pingali Venkayya, from near Machilipatnam in the Krishna region, presented a flag design to Gandhi in 1921 at the Congress session at Vijayawada (Bezawada)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra movement",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Where was the first Andhra Mahasabha (Andhra Conference) held in 1913?",
+        "options": [
+          "Bapatla",
+          "Kakinada",
+          "Nandyal",
+          "Visakhapatnam"
+        ],
+        "why": "The first Andhra Mahasabha met at Bapatla in 1913, demanding a separate Andhra province. The 1928 conference at Nandyal is where the name Rayalaseema was adopted for the Ceded Districts."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra movement",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Sri Bagh Pact of 1937 was an agreement between leaders of:",
+        "options": [
+          "The Congress and the Justice Party",
+          "Coastal Andhra and Rayalaseema",
+          "Telangana and Coastal Andhra",
+          "Andhra and Tamil regions"
+        ],
+        "why": "Signed at Sri Bagh, the Madras home of Kasinathuni Nageswara Rao, it promised Rayalaseema safeguards such as a university, a High Court seat or capital, and priority for irrigation, to win its support for a separate Andhra province."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra State",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Potti Sriramulu died after a fast for a separate Andhra State on:",
+        "options": [
+          "1 October 1953",
+          "1 November 1956",
+          "26 January 1950",
+          "15 December 1952"
+        ],
+        "why": "Potti Sriramulu began his fast on 19 October 1952 and died on 15 December 1952 after 58 days. Nehru then announced that Andhra State would be formed; it came into being on 1 October 1953."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra State",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "What was the capital of Andhra State when it was formed in 1953?",
+        "options": [
+          "Kurnool",
+          "Hyderabad",
+          "Guntur",
+          "Vijayawada"
+        ],
+        "why": "Kurnool was the capital of Andhra State from 1953 to 1956, in line with the Sri Bagh Pact. The High Court sat at Guntur. In 1956 Andhra Pradesh was formed with Hyderabad as capital."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Andhra Pradesh",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who was the first Chief Minister of Andhra Pradesh, formed on 1 November 1956?",
+        "options": [
+          "Tanguturi Prakasam",
+          "Bezawada Gopala Reddy",
+          "Kasu Brahmananda Reddy",
+          "Neelam Sanjiva Reddy"
+        ],
+        "why": "Neelam Sanjiva Reddy became the first Chief Minister of the merged state. He later became President of India (1977-82). Bezawada Gopala Reddy had been Chief Minister of Andhra State in 1955-56."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Movements",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The slogan 'Visakha Ukku, Andhrula Hakku' was raised in the 1960s in support of:",
+        "options": [
+          "A university at Tirupati",
+          "A steel plant at Visakhapatnam",
+          "A railway zone at Visakhapatnam",
+          "A port at Kakinada"
+        ],
+        "why": "The 1966 agitation demanded a public-sector steel plant at Visakhapatnam ('Visakha steel is the right of the Andhra people'). The plant, Rashtriya Ispat Nigam Limited, started production in 1990-92."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Bifurcation",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the Andhra Pradesh Reorganisation Act, 2014:",
+        "statements": [
+          "It declares the Polavaram Irrigation Project a national project.",
+          "The state was divided with effect from 2 June 2014.",
+          "It made Hyderabad a Union territory for ten years."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 3 only",
+          "2 only",
+          "1 and 2 only",
+          "1, 2 and 3"
+        ],
+        "why": "1. Correct: Section 90 declares the Polavaram Irrigation Project a national project, with the Centre to execute it.\n2. Correct: the appointed day for the division of the state was 2 June 2014.\n3. Wrong: Hyderabad was made the common capital for a period not exceeding ten years, which ended in June 2024; it was never a Union territory."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Andhra Bank was founded in 1923 at Machilipatnam by:",
+        "options": [
+          "Tanguturi Prakasam",
+          "Bhogaraju Pattabhi Sitaramayya",
+          "Konda Venkatappayya",
+          "Kasinathuni Nageswara Rao"
+        ],
+        "why": "Pattabhi Sitaramayya, freedom fighter and later Congress president (1948), founded Andhra Bank at Machilipatnam. It merged into Union Bank of India in 2020. Kasinathuni Nageswara Rao founded the newspaper Andhra Patrika."
+      }
+    }
+  ],
+  "sources": {
+    "en": "APPSC Group I syllabus (notification 07/2026); Andhra Pradesh government history pages; Archaeological Survey of India site notes for Amaravati and Nagarjunakonda; the Andhra State Act, 1953; the Andhra Pradesh Reorganisation Act, 2014."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

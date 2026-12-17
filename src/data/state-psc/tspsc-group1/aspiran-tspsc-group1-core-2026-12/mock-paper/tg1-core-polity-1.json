@@ -1,0 +1,469 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-polity-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Indian Constitution and polity: set 1"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "Indian Constitution, political system and governance",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set written by our editors. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": true,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Constitution making",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who was the chairman of the Drafting Committee of the Constituent Assembly?",
+        "options": [
+          "B. R. Ambedkar",
+          "Jawaharlal Nehru",
+          "Rajendra Prasad",
+          "B. N. Rau"
+        ],
+        "why": "B. R. Ambedkar chaired the Drafting Committee, set up on 29 August 1947. Rajendra Prasad was President of the Constituent Assembly, and B. N. Rau was its Constitutional Adviser, who prepared the first draft."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitution making",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "On which date did the Constitution of India come into force as a whole?",
+        "options": [
+          "24 January 1950",
+          "26 November 1949",
+          "26 January 1950",
+          "15 August 1947"
+        ],
+        "why": "The Assembly adopted the Constitution on 26 November 1949 (now Constitution Day), and it came into force on 26 January 1950. A few provisions, such as citizenship and elections, came into force on 26 November 1949. 24 January 1950 is when members signed it and Rajendra Prasad was elected President."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Preamble",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Preamble:",
+        "statements": [
+          "The words 'socialist' and 'secular' were added by the 42nd Constitutional Amendment.",
+          "The Supreme Court has held that the Preamble is a part of the Constitution.",
+          "The Preamble is an independent source of legislative power that courts can enforce."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1, 2 and 3",
+          "1 and 3 only",
+          "2 and 3 only",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: the 42nd Amendment (1976) added 'socialist', 'secular' and 'integrity'.\n2. Correct: in Kesavananda Bharati (1973) the Supreme Court held the Preamble is part of the Constitution, overruling the Berubari view (1960).\n3. Wrong: the Preamble is not a source of power or a limit on power, and courts cannot enforce it on its own; it helps interpret the text."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fundamental Rights",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Which Article of the Constitution abolishes untouchability?",
+        "options": [
+          "Article 15",
+          "Article 17",
+          "Article 46",
+          "Article 23"
+        ],
+        "why": "Article 17 abolishes untouchability and forbids its practice in any form. Article 15 bars discrimination on grounds such as religion, race, caste, sex or place of birth; Article 23 bans trafficking and forced labour; Article 46 is a Directive Principle on the interests of the weaker sections."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fundamental Rights",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "B. R. Ambedkar called one Article 'the very soul of the Constitution and the very heart of it'. Which right does that Article give?",
+        "options": [
+          "The right to constitutional remedies (Article 32)",
+          "Protection of life and personal liberty (Article 21)",
+          "The right to equality (Article 14)",
+          "Freedom of speech and expression (Article 19)"
+        ],
+        "why": "Ambedkar said this of Article 32, the right to move the Supreme Court to enforce Fundamental Rights through writs such as habeas corpus, mandamus, prohibition, certiorari and quo warranto."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fundamental Rights",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which writ is issued to free a person who has been detained unlawfully?",
+        "options": [
+          "Mandamus",
+          "Quo warranto",
+          "Certiorari",
+          "Habeas corpus"
+        ],
+        "why": "Habeas corpus ('you may have the body') orders the authority holding a person to produce them before the court, which frees them if the detention is unlawful. Mandamus orders a public authority to do its duty; certiorari quashes a lower court's order; quo warranto asks by what right a person holds a public office."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fundamental Rights",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The right to education for children of 6 to 14 years was made a Fundamental Right by which amendment?",
+        "options": [
+          "The 93rd Amendment, 2005 (Article 15(5))",
+          "The 42nd Amendment, 1976 (Article 45)",
+          "The 86th Amendment, 2002 (Article 21A)",
+          "The 73rd Amendment, 1992 (Article 243G)"
+        ],
+        "why": "The 86th Amendment (2002) inserted Article 21A, changed Article 45 to cover early childhood care up to age six, and added a duty on parents in Article 51A(k). The Right of Children to Free and Compulsory Education Act, 2009 gives it effect."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Directive Principles",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the Directive Principles of State Policy:",
+        "statements": [
+          "They cannot be enforced by any court.",
+          "The idea of Directive Principles was borrowed from the Constitution of the USA.",
+          "Organising village panchayats is one of the Directive Principles."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 and 3 only",
+          "1 and 3 only",
+          "1, 2 and 3",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: Article 37 says they are not enforceable by any court but are fundamental in governance.\n2. Wrong: the idea was borrowed from the Constitution of Ireland, not the USA.\n3. Correct: Article 40 directs the State to organise village panchayats."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Fundamental Duties",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "On the recommendation of which committee were Fundamental Duties added to the Constitution?",
+        "options": [
+          "Balwant Rai Mehta Committee",
+          "Ashok Mehta Committee",
+          "Swaran Singh Committee",
+          "Sarkaria Commission"
+        ],
+        "why": "The Swaran Singh Committee (1976) recommended them, and the 42nd Amendment added Part IVA (Article 51A) with ten duties. The 86th Amendment (2002) added the eleventh. Sarkaria dealt with Centre-State relations; Balwant Rai Mehta and Ashok Mehta with panchayati raj."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Union executive",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who elects the President of India?",
+        "options": [
+          "Elected members of both Houses of Parliament and of the State Legislative Councils",
+          "Elected members of both Houses of Parliament and of the Legislative Assemblies of the States and the Union territories of Delhi and Puducherry",
+          "Elected members of the Lok Sabha and the State Legislative Assemblies only",
+          "All members of both Houses of Parliament"
+        ],
+        "why": "Article 54: the electoral college is the elected members of both Houses of Parliament and of the Legislative Assemblies of the States, including (since the 70th Amendment) Delhi and Puducherry. Nominated members and members of Legislative Councils do not vote."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Union executive",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under Article 123, the President can promulgate an ordinance when:",
+        "options": [
+          "Either House of Parliament is not in session and the President is satisfied that immediate action is needed",
+          "Parliament is in session but the Lok Sabha has been adjourned for the day",
+          "The Supreme Court advises it under Article 143",
+          "The Rajya Sabha has rejected a Money Bill"
+        ],
+        "why": "An ordinance can be made only when both Houses, or either House, is not in session. It must be laid before Parliament when it reassembles and lapses six weeks after that unless approved earlier. The Rajya Sabha cannot reject a Money Bill; it can only delay it by 14 days."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Parliament",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about a Money Bill:",
+        "statements": [
+          "It can be introduced only in the Lok Sabha.",
+          "If a question arises whether a Bill is a Money Bill, the decision of the Speaker of the Lok Sabha is final.",
+          "If the two Houses disagree on a Money Bill, the President calls a joint sitting."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 and 3 only",
+          "1, 2 and 3",
+          "1 and 3 only",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: Article 109 says a Money Bill can be introduced only in the Lok Sabha.\n2. Correct: Article 110(3) makes the Speaker's decision final.\n3. Wrong: the Rajya Sabha can only make recommendations within 14 days; the Lok Sabha may accept or reject them. There is no joint sitting on a Money Bill."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Parliament",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who presides over a joint sitting of the two Houses of Parliament?",
+        "options": [
+          "The Vice-President of India",
+          "The Deputy Chairman of the Rajya Sabha",
+          "The Speaker of the Lok Sabha",
+          "The President of India"
+        ],
+        "why": "Under Article 118(4) the Speaker presides over a joint sitting called under Article 108. In the Speaker's absence the Deputy Speaker presides, then the Deputy Chairman of the Rajya Sabha."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In which case did the Supreme Court lay down the 'basic structure' doctrine?",
+        "options": [
+          "Kesavananda Bharati v. State of Kerala (1973)",
+          "Minerva Mills v. Union of India (1980)",
+          "Maneka Gandhi v. Union of India (1978)",
+          "Golaknath v. State of Punjab (1967)"
+        ],
+        "why": "A 13-judge bench in Kesavananda Bharati held that Parliament can amend any part of the Constitution but cannot destroy its basic structure. Golaknath had said Parliament could not amend Fundamental Rights; Minerva Mills applied the doctrine to parts of the 42nd Amendment; Maneka Gandhi widened Article 21."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Judiciary",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The advisory jurisdiction of the Supreme Court, under which the President may refer a question of law to it, is in:",
+        "options": [
+          "Article 136",
+          "Article 131",
+          "Article 137",
+          "Article 143"
+        ],
+        "why": "Article 143 lets the President seek the Court's opinion. Article 131 is original jurisdiction in disputes between the Centre and States; Article 136 is special leave to appeal; Article 137 is the Court's power to review its own judgments."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Federalism",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Residuary powers of legislation, on matters not listed in any of the three Lists, belong to:",
+        "options": [
+          "Both Parliament and the State Legislatures concurrently",
+          "Parliament",
+          "State Legislatures",
+          "The President by order"
+        ],
+        "why": "Article 248 and Entry 97 of the Union List give residuary powers to Parliament. This follows the Government of India Act, 1935 pattern and differs from the USA, where residuary powers lie with the states."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Federalism",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the Goods and Services Tax Council:",
+        "statements": [
+          "It was created by the 101st Constitutional Amendment.",
+          "It is chaired by the Union Finance Minister.",
+          "The Union government's vote alone is enough to carry a decision."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 and 3 only",
+          "1, 2 and 3",
+          "1 only",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: Article 279A was added by the 101st Amendment (2016).\n2. Correct: the Union Finance Minister chairs it, and each State's finance minister or another nominated minister is a member.\n3. Wrong: decisions need three-fourths of the weighted votes present and voting; the Centre's vote counts for one-third and the States' together for two-thirds, so neither side can carry a decision alone."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "State government",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Under the Constitution, the Governor of a State is appointed by:",
+        "options": [
+          "The President, by warrant under his hand and seal",
+          "The Chief Minister of the State",
+          "The Chief Justice of the High Court",
+          "The State Legislative Assembly by election"
+        ],
+        "why": "Article 155. The Governor holds office during the pleasure of the President (Article 156), usually for five years."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Local government",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 73rd Constitutional Amendment Act, 1992 added which Part and Schedule to the Constitution?",
+        "options": [
+          "Part IX and the Twelfth Schedule",
+          "Part IX and the Eleventh Schedule",
+          "Part IXA and the Twelfth Schedule",
+          "Part IXA and the Eleventh Schedule"
+        ],
+        "why": "The 73rd Amendment added Part IX (Panchayats) and the Eleventh Schedule with 29 subjects. The 74th Amendment added Part IXA (Municipalities) and the Twelfth Schedule with 18 subjects. Both came into force in 1993."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Local government",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under Article 243D, what share of seats in panchayats must at least be reserved for women?",
+        "options": [
+          "One-fourth, excluding SC and ST seats",
+          "One-third of the seats not reserved for SCs and STs only",
+          "One-third, including seats reserved for SC and ST women",
+          "One-half of all seats"
+        ],
+        "why": "The Constitution requires at least one-third of seats, counting the one-third of SC and ST seats that go to women, and one-third of chairpersons' posts. Many States, including Telangana and Andhra Pradesh, have raised women's reservation in panchayats to 50% by their own laws."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of the following is NOT a constitutional body?",
+        "options": [
+          "Comptroller and Auditor General of India",
+          "Election Commission of India",
+          "NITI Aayog",
+          "Finance Commission"
+        ],
+        "why": "NITI Aayog was set up by a Union Cabinet resolution on 1 January 2015, replacing the Planning Commission, which was also non-constitutional. The Election Commission (Article 324), Finance Commission (Article 280) and CAG (Article 148) are created by the Constitution."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Constitutional bodies",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Finance Commission is constituted under Article 280 every:",
+        "options": [
+          "Five years, or earlier if the President thinks it necessary",
+          "Year, before the Union Budget",
+          "Ten years, after each Census",
+          "Three years, on the advice of the RBI"
+        ],
+        "why": "Article 280 requires a Finance Commission every five years or earlier. It recommends how the net proceeds of shareable taxes are split between the Centre and the States, and how they are shared among the States."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Amendment",
+      "answer": 3,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Which kind of amendment needs ratification by the Legislatures of at least half of the States, besides a special majority in Parliament?",
+        "options": [
+          "An amendment creating a new State",
+          "An amendment changing a Fundamental Right",
+          "An amendment changing the qualifications for citizenship",
+          "An amendment changing the manner of election of the President"
+        ],
+        "why": "Article 368(2) lists matters such as the election of the President (Articles 54 and 55), the extent of Union and State executive power, the Supreme Court and High Courts, the Seventh Schedule, representation of States in Parliament and Article 368 itself. Creating a State is done by an ordinary law under Articles 2 to 4, which is not treated as an amendment under Article 368."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Emergency",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "After the 44th Amendment, a proclamation of National Emergency under Article 352 can be made on which grounds?",
+        "options": [
+          "Armed rebellion or failure of constitutional machinery in a State",
+          "War, external aggression or armed rebellion",
+          "War, external aggression or internal disturbance",
+          "War or financial instability"
+        ],
+        "why": "The 44th Amendment (1978) replaced 'internal disturbance' with 'armed rebellion' and required the Cabinet's written advice. Failure of constitutional machinery in a State is President's Rule under Article 356; a financial emergency falls under Article 360."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Elections",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of the following statements about the anti-defection law is correct?",
+        "options": [
+          "The Election Commission decides questions of disqualification for defection",
+          "It is in the Tenth Schedule, added by the 52nd Amendment in 1985",
+          "A member who votes against the party whip is protected if the party condones it within six months",
+          "It is in the Ninth Schedule, added by the First Amendment in 1951"
+        ],
+        "why": "The Tenth Schedule came with the 52nd Amendment (1985). The Speaker or Chairman decides disqualification, and their decision is open to judicial review (Kihoto Hollohan, 1992). A party may condone a vote against its whip within 15 days, not six months. The Ninth Schedule shields certain land laws."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Constitution of India (Legislative Department, Government of India, current text); Supreme Court judgments named in the explanations."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

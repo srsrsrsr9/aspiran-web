@@ -20,7 +20,8 @@ cycle; read the new notification on the commission's site, tspsc.gov.in, as soon
 - **150 questions, 150 marks, 150 minutes.**
 - **Qualifying:** Prelims marks don't count in your final rank, but the cut-off is competitive, so treat it as a full exam.
 - **Languages:** the paper has been set in English, Telugu and Urdu.
-- **Negative marking:** sources disagree. Check the new notification before you decide how much to guess. If there is
+- **Negative marking:** the commission's scheme of examination that we checked has none, but some coaching guides say
+  otherwise. Check the new notification before you decide how much to guess. If there is
   a penalty of one-third of a mark, a blind guess gains nothing on average, while ruling out even one option makes a
   guess worth it. With no penalty, answer every question.
 
@@ -83,6 +84,8 @@ For each point, note who, what was promised, and what happened next. Mains quest
 | After that | Science, social exclusion, current affairs; full mocks | Review every mistake |
 
 When the notification comes out, check the pattern against section 1, then switch to full 150-question mocks.
+
+Start today with our [free TGPSC Group 1 practice sets](/tgpsc-group-1/): 25 questions each, every answer explained.
 
 ## 5. Sources and checks
 

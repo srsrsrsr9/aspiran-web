@@ -41,6 +41,8 @@ const sections = () => [
   `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
   ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
   `- [Free UPSC tools](${u('/tools/')}): eligibility and attempts calculator, real odds from UPSC data, week-by-week study planner, IAS vs IPS vs IFS comparison, the exam explained; no sign-up`,
+  `- [TGPSC Group 1 (Telangana) free practice](${u('/tgpsc-group-1/')}): Prelims pattern, 9 practice sets of 25 questions with worked answers, Telangana history and movement timeline, Constitution at a glance`,
+  `- [APPSC Group 1 (Andhra Pradesh) free practice](${u('/appsc-group-1/')}): Prelims pattern with the one-third negative mark, 9 practice sets of 25 questions with worked answers, Andhra history timeline, Constitution at a glance`,
   `- [Labs: 108 interactive simulators](${u('/labs/')}): play a constitutional process, an economic policy or a physical system in the browser`,
   `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
   `- [Study guides](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR, current affairs method and optionals`,
@@ -84,6 +86,7 @@ export function llmsFullTxt(): string {
   }
   out.push('## Current affairs by day', '', ...DAYS.map((d) => `- [Current affairs, ${longDate(d.day, 'en')}](${u(dayUrl(d.day, 'en'))}): ${one(d.cards.map((c: any) => c.headline).filter(Boolean).join('; '), 240)}`), '');
   out.push('## Free UPSC tools', '', ...toolLines(), '');
+  out.push('## State PSC Group 1 (Telangana and Andhra Pradesh)', '', `- [TGPSC Group 1 hub](${u('/tgpsc-group-1/')})`, `- [APPSC Group 1 hub](${u('/appsc-group-1/')})`, '');
   out.push('## PYQ papers', '', ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions, one page each at ${u(paperUrl(p, 'en'))}q<number>/`), '');
   out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
   out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');

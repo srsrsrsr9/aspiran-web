@@ -1,0 +1,68 @@
+---
+// /tgpsc-group-1/ and /appsc-group-1/: the exam at a glance, free practice sets and revision sheets, and the FAQ.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import JoinGate from '../JoinGate.astro';
+import { type StateExam, stateSets, stateReads } from '../../lib/statePsc';
+interface Props { exam: StateExam }
+const { exam } = Astro.props;
+const sets = stateSets(exam.id);
+const reads = stateReads(exam.id);
+const qCount = sets.reduce((n, s) => n + s.questions.length, 0);
+const freeQ = sets.filter((s) => s.free).reduce((n, s) => n + s.questions.length, 0);
+const title = `${exam.name} Prelims: free practice questions with explanations`;
+const base = `/${exam.slug}/`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: exam.name }];
+const ld = [
+  { '@type': 'FAQPage', mainEntity: exam.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'ItemList', name: `${exam.name} practice sets`, itemListElement: sets.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://aspiran.in${base}${s.slug}/`, name: s.title })) },
+];
+---
+<SiteLayout title={`${title} | Aspiran`} description={`${qCount} ${exam.name} Prelims practice questions with worked explanations, ${freeQ} of them open to all, plus revision sheets and the exam pattern for the ${exam.commission}.`}
+  lang="en" alternates={{ en: base }} crumbs={crumbs} jsonLd={ld} current="free" where={`state-${exam.slug}`}>
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">{exam.state} · Group 1 · Prelims</p>
+      <h1>{exam.name} Prelims practice</h1>
+      <p class="lede">{qCount} questions in sets of 25, each with a worked explanation. {freeQ} are open to everyone, no sign-up.</p>
+    </header>
+
+    <section class="narrow">
+      <h2>The exam at a glance</h2>
+      <table class="state-facts">{exam.facts.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</table>
+      <p class="small mute">From the commission's own documents. Always check the notification for your cycle.</p>
+      <p><a href={`/guides/${exam.slug}-exam-pattern/`}>Read the full {exam.name} exam guide →</a> Prelims and Mains pattern, the syllabus and a study plan.</p>
+    </section>
+
+    <section>
+      <h2>Practice sets</h2>
+      <div class="grid">
+        {sets.map((s) => (
+          <a class="card" href={`${base}${s.slug}/`}>
+            <p class="kick">{s.free ? 'Free · open to all' : '🔒 Free with sign-up'}</p>
+            <h3>{s.title}</h3>
+            <p class="small mute">{s.questions.length} questions · {s.minutes} minutes · {s.section}</p>
+            <span class="more">{s.free ? 'Start →' : 'See the set →'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>Revision sheets</h2>
+      <ul class="index-list">{reads.map((r) => <li><a href={`${base}${r.slug}/`}>{r.title}</a> <span class="small mute">· {r.minutes} min</span>{!r.free && <span class="lock-badge" style="margin-left:8px">🔒 Join free</span>}</li>)}</ul>
+    </section>
+
+    <section class="narrow">
+      <h2>Questions people ask</h2>
+      {exam.faq.map(([q, a]) => <details class="state-faq"><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+    <div class="narrow"><JoinGate lang="en" where={`state-${exam.slug}`} /></div>
+  </div>
+</SiteLayout>
+<style is:global>
+  .state-facts { width: 100%; border-collapse: collapse; font-size: 17px; margin: 12px 0; }
+  .state-facts th, .state-facts td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .state-facts th { width: 40%; font-weight: 600; }
+  .state-faq { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .state-faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+</style>

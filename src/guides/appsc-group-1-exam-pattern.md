@@ -84,6 +84,8 @@ These come up across Paper I and again in Mains. Make one page of notes on each:
 
 In weeks 4 and 5, take full 120-minute papers under exam conditions, and use the guessing rule from section 2.
 
+Start today with our [free APPSC Group 1 practice sets](/appsc-group-1/): 25 questions each, every answer explained.
+
 ## 6. Sources and checks
 
 Pattern from APPSC's Group 1 notification 07/2026, as read on 17 December 2026; dates as announced for this cycle.

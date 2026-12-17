@@ -32,6 +32,9 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
       <p class="sci">{T('One catch: reading once is not enough. Most of it is gone in a week. The free Aspiran app asks you small questions on what you read, just before you forget. ', 'बस एक बात: एक बार पढ़ना काफ़ी नहीं। ज़्यादातर हफ़्ते भर में उड़ जाता है। फ़्री Aspiran ऐप भूलने से ठीक पहले, पढ़े हुए पर छोटे सवाल पूछता है। ')}<b>{T('Proof:', 'सबूत:')}</b> {T('students who tested themselves remembered 61% after a week. Re-readers remembered 40%.', 'ख़ुद को test करने वालों को हफ़्ते भर बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
     </header>
     <div class="narrow"><BiteDoor lang={lang} where="free-hub" /></div>
+    {lang === 'en' && (
+      <p class="lede" style="margin-top:12px">State exams: free practice for <a href="/tgpsc-group-1/">TGPSC Group 1</a> and <a href="/appsc-group-1/">APPSC Group 1</a>, with worked answers.</p>
+    )}
 
     <div class="grid">
       {latest && (

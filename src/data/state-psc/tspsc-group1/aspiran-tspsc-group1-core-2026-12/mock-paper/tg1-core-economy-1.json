@@ -1,0 +1,457 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-economy-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Indian economy and planning: set 1"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "Economy: Indian economy and planning",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set written by our editors. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": false,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "National income",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "GDP at market prices minus net indirect taxes equals:",
+        "options": [
+          "Personal income",
+          "GDP at factor cost",
+          "NDP at market prices",
+          "GNP at market prices"
+        ],
+        "why": "Factor cost is what the factors of production receive. Net indirect taxes (indirect taxes minus subsidies) separate market prices from factor cost. Subtracting depreciation gives net (NDP), and adding net factor income from abroad gives national (GNP)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "National income",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is NOT counted in GDP?",
+        "options": [
+          "Wages of a government teacher",
+          "A new house built this year",
+          "Sale of a second-hand car",
+          "Services of a hired driver"
+        ],
+        "why": "GDP counts goods and services produced in the year. Selling a used car only transfers an asset made earlier, so its price is left out (a dealer's commission would count, because it is a service)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Planning",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The First Five-Year Plan (1951-56) was based on which model, and what did it stress?",
+        "options": [
+          "The Gadgil formula, with stress on exports",
+          "The Mahalanobis model, with stress on heavy industry",
+          "The Lewis model, with stress on services",
+          "The Harrod-Domar model, with stress on agriculture"
+        ],
+        "why": "The First Plan followed the Harrod-Domar model and gave priority to agriculture, irrigation and power. The Second Plan (1956-61) followed P. C. Mahalanobis's model and stressed heavy industry. The Gadgil formula was used to share central plan help among states."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Planning",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Planning Commission was replaced by NITI Aayog in:",
+        "options": [
+          "2015",
+          "2017",
+          "2012",
+          "2014"
+        ],
+        "why": "NITI Aayog (National Institution for Transforming India) was set up on 1 January 2015. The Prime Minister is its chairperson. The Twelfth Plan (2012-17) was the last Five-Year Plan."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Reforms",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "India's economic reforms known as LPG began in:",
+        "options": [
+          "2000",
+          "1991",
+          "1995",
+          "1985"
+        ],
+        "why": "Liberalisation, Privatisation and Globalisation began in July 1991, during a balance of payments crisis, under Prime Minister P. V. Narasimha Rao and Finance Minister Manmohan Singh."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Money and banking",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a quantitative tool of the Reserve Bank's monetary policy?",
+        "options": [
+          "Cash Reserve Ratio",
+          "Margin requirements on specific loans",
+          "Selective credit control",
+          "Moral suasion"
+        ],
+        "why": "Quantitative tools such as the CRR, SLR, repo rate and open market operations change the total amount of credit. Moral suasion, selective credit controls and margin requirements are qualitative tools that steer credit to or away from particular uses."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Money and banking",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The repo rate is the rate at which:",
+        "options": [
+          "Banks lend to their best borrowers",
+          "Banks park surplus funds with the RBI",
+          "The government borrows from the public",
+          "The RBI lends short-term funds to banks against government securities"
+        ],
+        "why": "Under the repo rate the RBI lends to banks against securities, with an agreement to repurchase. When banks park money with the RBI, that is the reverse repo or, since 2022, the Standing Deposit Facility. The rate banks charge their best borrowers is a lending rate."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Money and banking",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the Monetary Policy Committee (MPC):",
+        "statements": [
+          "It has six members.",
+          "The inflation target it works to is set by the central government in consultation with the RBI.",
+          "When votes are tied, the Union Finance Minister has the casting vote."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 3 only",
+          "1, 2 and 3",
+          "1 and 2 only",
+          "2 and 3 only"
+        ],
+        "why": "1. Correct: the MPC has six members, three from the RBI (including the Governor) and three appointed by the central government.\n2. Correct: under Section 45ZA of the RBI Act, the central government sets the inflation target in consultation with the RBI, once every five years. It has been 4 per cent CPI inflation within a band of 2 to 6 per cent.\n3. Wrong: in a tie the Governor has a second, casting vote; the Finance Minister is not on the MPC."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Inflation",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which index does the RBI use as the main measure of inflation for setting policy?",
+        "options": [
+          "Consumer Price Index (Combined)",
+          "Wholesale Price Index",
+          "GDP deflator",
+          "Index of Industrial Production"
+        ],
+        "why": "Since 2014, on the Urjit Patel Committee's advice, the RBI has used headline CPI (Combined) inflation. The Index of Industrial Production measures output, not prices."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Public finance",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Fiscal deficit is:",
+        "options": [
+          "Total expenditure minus tax revenue",
+          "Revenue expenditure minus revenue receipts",
+          "Fiscal deficit minus interest payments",
+          "Total expenditure minus total receipts other than borrowings"
+        ],
+        "why": "Fiscal deficit shows how much the government must borrow. Revenue expenditure minus revenue receipts is the revenue deficit; fiscal deficit minus interest payments is the primary deficit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Public finance",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is a direct tax?",
+        "options": [
+          "Customs duty",
+          "Goods and Services Tax",
+          "Corporation tax",
+          "Excise duty"
+        ],
+        "why": "A direct tax is paid by the person or firm on whom it falls, such as income tax and corporation tax. GST, customs and excise are indirect taxes, passed on through prices."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Public finance",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "GST came into force across India on:",
+        "options": [
+          "1 April 2017",
+          "1 July 2017",
+          "1 January 2016",
+          "8 November 2016"
+        ],
+        "why": "GST began on 1 July 2017 after the 101st Constitutional Amendment (2016). 8 November 2016 is the date of demonetisation of the old 500 and 1,000 rupee notes."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "External sector",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which of these is recorded in the capital account of the balance of payments?",
+        "options": [
+          "Foreign direct investment",
+          "Import of crude oil",
+          "Remittances from Indians abroad",
+          "Export of software services"
+        ],
+        "why": "The capital account records flows of assets and liabilities such as FDI, portfolio investment and external borrowing. Trade in goods and services, and transfers like remittances, go into the current account."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Poverty and employment",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "MGNREGA guarantees each rural household, in a financial year, wage employment of at least:",
+        "options": [
+          "150 days",
+          "200 days",
+          "120 days",
+          "100 days"
+        ],
+        "why": "The Mahatma Gandhi National Rural Employment Guarantee Act, 2005 guarantees at least 100 days of unskilled manual work to every rural household whose adults volunteer. If work is not given within 15 days, an unemployment allowance is due."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Poverty and employment",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "The multidimensional poverty index (MPI) published for India by NITI Aayog uses which three dimensions?",
+        "options": [
+          "Education, housing and land ownership",
+          "Health, income and employment",
+          "Health, education and standard of living",
+          "Income, consumption and assets"
+        ],
+        "why": "Following the global MPI of UNDP and Oxford's OPHI, India's national MPI measures deprivation in health, education and standard of living, through indicators such as nutrition, years of schooling, cooking fuel, sanitation and housing."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture economy",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Minimum Support Prices are announced by the government on the recommendation of:",
+        "options": [
+          "The Reserve Bank of India",
+          "The Commission for Agricultural Costs and Prices",
+          "NABARD",
+          "The Food Corporation of India"
+        ],
+        "why": "The CACP recommends MSPs for 22 mandated crops (plus a fair and remunerative price for sugarcane). The Cabinet Committee on Economic Affairs takes the final decision. FCI procures and stores grain; NABARD refinances rural credit."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Agriculture economy",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Green Revolution of the late 1960s first raised output most in:",
+        "options": [
+          "Wheat",
+          "Oilseeds",
+          "Pulses",
+          "Coarse grains"
+        ],
+        "why": "High-yielding varieties, irrigation and fertilisers raised wheat output sharply, especially in Punjab, Haryana and western Uttar Pradesh. Rice followed later; pulses and oilseeds gained little at first, which led to the Yellow Revolution for oilseeds."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Industry",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which industrial policy resolution is often called the 'economic constitution of India'?",
+        "options": [
+          "Industrial Policy Resolution, 1948",
+          "New Industrial Policy, 1991",
+          "Industrial Policy Resolution, 1956",
+          "Industrial Policy Statement, 1980"
+        ],
+        "why": "The 1956 Resolution, tied to the Second Plan, divided industries into three schedules and gave the public sector a leading role. It is often called India's economic constitution."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Banking",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 1969 how many major commercial banks were nationalised?",
+        "options": [
+          "6",
+          "10",
+          "20",
+          "14"
+        ],
+        "why": "Fourteen banks with deposits above 50 crore rupees were nationalised on 19 July 1969. Six more followed in 1980."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Financial inclusion",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Pradhan Mantri Jan Dhan Yojana, launched in 2014, mainly aims to:",
+        "options": [
+          "Provide houses to the urban poor",
+          "Open basic bank accounts for households without one",
+          "Give crop insurance to farmers",
+          "Give pensions to unorganised workers"
+        ],
+        "why": "PMJDY gives zero-balance savings accounts with a RuPay debit card and accident insurance cover. Crop insurance is PM Fasal Bima Yojana; urban housing is PMAY-Urban; pensions for unorganised workers come through schemes such as PM Shram Yogi Maan-dhan and Atal Pension Yojana."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Concepts",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "When nominal GDP grows by 10 per cent and the GDP deflator rises by 4 per cent, real GDP growth is roughly:",
+        "options": [
+          "6 per cent",
+          "40 per cent",
+          "2.5 per cent",
+          "14 per cent"
+        ],
+        "why": "Real growth is roughly nominal growth minus inflation: 10 minus 4 gives about 6 per cent. More exactly, 1.10 divided by 1.04 is about 1.058, or 5.8 per cent."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Concepts",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Disguised unemployment is most common in:",
+        "options": [
+          "Information technology",
+          "Banking",
+          "Large manufacturing",
+          "Agriculture"
+        ],
+        "why": "Disguised unemployment means more people work than are needed, so some add nothing to output. It is typical of family farms, where taking some workers away would not cut production."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Concepts",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about a currency's depreciation in a floating exchange rate system:",
+        "statements": [
+          "It tends to make the country's exports cheaper abroad.",
+          "It can raise inflation through costlier imports.",
+          "It is a deliberate official cut in the currency's value."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "2 only",
+          "1, 2 and 3",
+          "1 and 2 only",
+          "1 and 3 only"
+        ],
+        "why": "1. Correct: a weaker rupee makes Indian goods cheaper abroad, which tends to help exports.\n2. Correct: imports such as crude oil cost more in rupees, which can raise inflation.\n3. Wrong: depreciation happens through market forces; devaluation is an official cut in a fixed rate by the government or central bank."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Institutions",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "SEBI, the regulator of India's securities market, became a statutory body in:",
+        "options": [
+          "1988",
+          "1992",
+          "1997",
+          "2002"
+        ],
+        "why": "SEBI was set up in 1988 and given statutory powers by the SEBI Act, 1992."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Taxes",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the GST system, the tax on a sale between two states is collected as:",
+        "options": [
+          "IGST, by the Centre",
+          "SGST, by the exporting state",
+          "CGST and SGST shared equally",
+          "Customs duty"
+        ],
+        "why": "Supplies between states carry Integrated GST (IGST), collected by the Centre and then shared with the consuming state. Supplies within a state carry CGST and SGST."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 11 'Indian Economic Development' and Class 12 'Introductory Macroeconomics'; Reserve Bank of India and Ministry of Finance explainers."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

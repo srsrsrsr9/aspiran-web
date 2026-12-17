@@ -1,0 +1,451 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-telangana-history-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Telangana history and the statehood movement: set 1"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "History and cultural heritage; the Telangana movement (also the core of Mains Paper VI)",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set written by our editors. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": true,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "Kakatiyas",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "What was the capital of the Kakatiya kingdom?",
+        "options": [
+          "Kondapalli",
+          "Orugallu (Warangal)",
+          "Golconda",
+          "Vemulavada"
+        ],
+        "why": "The Kakatiyas ruled from Orugallu, now Warangal, from the 12th to the early 14th century. Golconda was later the seat of the Qutb Shahis; Vemulavada was a centre of the Vemulavada Chalukyas."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Kakatiyas",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Ramappa (Rudreswara) temple at Palampet, a UNESCO World Heritage Site since 2021, was built by:",
+        "options": [
+          "Prataparudra",
+          "Krishnadevaraya",
+          "Recharla Rudra, a general of Ganapati Deva",
+          "Rudrama Devi"
+        ],
+        "why": "The temple was built in 1213 CE by Recharla Rudra under the Kakatiya king Ganapati Deva. It is named after its chief sculptor, Ramappa, and is known for its floating bricks and sculpted brackets."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Kakatiyas",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Kakatiya ruler was a woman who ruled in her own right in the 13th century?",
+        "options": [
+          "Mallamma",
+          "Rani Durgavati",
+          "Nayakuralu Nagamma",
+          "Rudrama Devi"
+        ],
+        "why": "Rudrama Devi, daughter of Ganapati Deva, ruled from about 1262 to 1289. The Venetian traveller Marco Polo, who visited the Motupalli port, wrote about her rule. Rani Durgavati ruled Gondwana in central India in the 16th century."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Kakatiyas",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Thousand Pillar Temple at Hanamkonda was built in the reign of:",
+        "options": [
+          "Rudra Deva",
+          "Ganapati Deva",
+          "Prataparudra",
+          "Beta I"
+        ],
+        "why": "Rudra Deva (Rudra I) built the Thousand Pillar Temple around 1163, dedicated to Shiva, Vishnu and Surya. Prataparudra was the last Kakatiya king, defeated by the Delhi Sultanate's forces in 1323."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Qutb Shahis",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Hyderabad city was founded in 1591 by:",
+        "options": [
+          "Muhammad Quli Qutb Shah",
+          "Ibrahim Qutb Shah",
+          "Abdullah Qutb Shah",
+          "Quli Qutb-ul-Mulk"
+        ],
+        "why": "Muhammad Quli Qutb Shah, the fifth Qutb Shahi Sultan, founded Hyderabad on the Musi and built the Charminar in 1591. He was also a Dakhni and Telugu poet. Quli Qutb-ul-Mulk founded the dynasty at Golconda in 1518."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Qutb Shahis",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Hussain Sagar lake in Hyderabad was built during the reign of:",
+        "options": [
+          "Muhammad Quli Qutb Shah",
+          "Ibrahim Qutb Shah",
+          "Nizam-ul-Mulk Asaf Jah I",
+          "Mir Osman Ali Khan"
+        ],
+        "why": "Hussain Sagar was built in 1562, in Ibrahim Qutb Shah's time, and is named after Hussain Shah Wali, who oversaw the work. It was built on a tributary of the Musi to supply water to the city."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Asaf Jahis",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Asaf Jahi dynasty of Hyderabad was founded in 1724 by:",
+        "options": [
+          "Mir Osman Ali Khan",
+          "Nasir Jung",
+          "Salar Jung I",
+          "Mir Qamaruddin Khan, Nizam-ul-Mulk"
+        ],
+        "why": "Mir Qamaruddin Khan, a Mughal governor of the Deccan, became independent in effect after the battle of Shakar Kheda (1724) and took the title Asaf Jah. Mir Osman Ali Khan was the seventh and last Nizam. Salar Jung I was a Prime Minister who modernised the administration in the 19th century."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Asaf Jahis",
+      "answer": 2,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Osmania University in Hyderabad was set up in:",
+        "options": [
+          "1948",
+          "1857",
+          "1918",
+          "1926"
+        ],
+        "why": "Mir Osman Ali Khan founded Osmania University in 1918. It was among the first Indian universities to teach in an Indian language, Urdu. Andhra University at Waltair was founded in 1926."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Asaf Jahis",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "After the great Musi flood of 1908, which engineer advised on flood control for Hyderabad, leading to Osman Sagar and Himayat Sagar?",
+        "options": [
+          "A. C. Mitra",
+          "Arthur Cotton",
+          "M. Visvesvaraya",
+          "K. L. Rao"
+        ],
+        "why": "The Nizam's government invited M. Visvesvaraya, who proposed reservoirs upstream on the Musi and its tributary the Esi. Osman Sagar (Gandipet) and Himayat Sagar were completed in the 1920s. Arthur Cotton built the Godavari anicut at Dowleswaram."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1857",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who led an attack on the British Residency in Hyderabad on 17 July 1857?",
+        "options": [
+          "Shoebullah Khan",
+          "Turrebaz Khan",
+          "Komaram Bheem",
+          "Ramji Gond"
+        ],
+        "why": "Turrebaz Khan, a Rohilla jamedar, led about 500 men against the Residency, backed by Maulvi Allauddin. The attack failed; he was later caught and shot. Ramji Gond led a Gond and Rohilla revolt around Nirmal in 1857-60."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Tribal resistance",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Komaram Bheem, who fought the Nizam's government in the Jodeghat area, is linked with the slogan:",
+        "options": [
+          "Jal, Jangal, Zameen",
+          "Do or Die",
+          "Jai Jawan, Jai Kisan",
+          "Land to the tiller"
+        ],
+        "why": "Komaram Bheem led the Gonds of the Asifabad region against forest officials and landlords, claiming 'Jal, Jangal, Zameen' (water, forest, land). He was killed in 1940 at Jodeghat."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Political awakening",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which organisation, formed in the Nizam's state in the 1920s and 1930s, worked for Telugu language, libraries and later political rights?",
+        "options": [
+          "Majlis-e-Ittehadul Muslimeen",
+          "Telangana Praja Samithi",
+          "Hyderabad Rationalist Society",
+          "Andhra Mahasabha (Andhra Jana Sangham)"
+        ],
+        "why": "The Andhra Jana Sangham (1921) grew into the Andhra Mahasabha (first conference at Jogipet, 1930). It ran libraries and schools and campaigned against vetti (forced labour). Telangana Praja Samithi came much later, in 1969."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Armed struggle",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The killing of which person at Kadavendi in July 1946 is often taken as the spark of the Telangana armed struggle?",
+        "options": [
+          "Chakali Ilamma",
+          "Doddi Komaraiah",
+          "Bandagi",
+          "Ravi Narayan Reddy"
+        ],
+        "why": "Doddi Komaraiah was shot by the men of the landlord Visnur Ramachandra Reddy at Kadavendi in Jangaon on 4 July 1946. Chakali Ilamma's resistance to the same landlord over her land is another famous episode of the movement."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Integration",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Hyderabad State was integrated with the Indian Union after Operation Polo ended on:",
+        "options": [
+          "17 September 1948",
+          "15 August 1947",
+          "26 January 1950",
+          "1 November 1956"
+        ],
+        "why": "Operation Polo began on 13 September 1948; the Nizam's forces surrendered on 17 September. The Razakars, a militia led by Qasim Razvi, were disbanded."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Integration",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who became the first elected Chief Minister of Hyderabad State in 1952?",
+        "options": [
+          "Marri Chenna Reddy",
+          "M. K. Vellodi",
+          "Neelam Sanjiva Reddy",
+          "Burgula Ramakrishna Rao"
+        ],
+        "why": "After the 1952 elections Burgula Ramakrishna Rao formed the first popular government. M. K. Vellodi had headed the civil administration before that. Neelam Sanjiva Reddy was the first Chief Minister of Andhra Pradesh (1956)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Bhoodan",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Vinoba Bhave received the first land gift of the Bhoodan movement on 18 April 1951 at:",
+        "options": [
+          "Bhongir",
+          "Kadavendi",
+          "Pochampally",
+          "Chilkur"
+        ],
+        "why": "At Pochampally, in today's Yadadri Bhuvanagiri district, landowner V. Ramachandra Reddy offered 100 acres. The village is now also known as Bhoodan Pochampally and is famous for its ikat weaving."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Statehood question",
+      "answer": 0,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the States Reorganisation Commission (1953-55):",
+        "statements": [
+          "It was chaired by Fazl Ali.",
+          "It recommended that the Telangana region stay a separate state for some years.",
+          "Andhra State was formed in 1953 on its recommendation."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 2 only",
+          "1 only",
+          "2 and 3 only",
+          "1, 2 and 3"
+        ],
+        "why": "1. Correct: it was chaired by Fazl Ali, with K. M. Panikkar and H. N. Kunzru as members.\n2. Correct: it suggested that Telangana remain a separate state (as Hyderabad State) for the time being, with a merger possible after the 1961 elections if its assembly agreed by a two-thirds majority.\n3. Wrong: Andhra State had been formed earlier, on 1 October 1953, after Potti Sriramulu's death, not on the Commission's advice."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1956 merger",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Gentlemen's Agreement of 1956 was meant to:",
+        "options": [
+          "Decide the boundary between Telangana and Maharashtra",
+          "Divide river waters between Andhra and Karnataka",
+          "Settle the language of administration in Madras State",
+          "Protect the interests of the Telangana region within the new state of Andhra Pradesh"
+        ],
+        "why": "Leaders of Andhra and Telangana agreed on safeguards such as a Regional Council, the Mulki rules for jobs and a share of spending for Telangana. Complaints that these were not honoured fed later movements."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1969 movement",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "In 1969 the Telangana Praja Samithi was led by:",
+        "options": [
+          "K. Chandrashekar Rao",
+          "P. V. Narasimha Rao",
+          "Marri Chenna Reddy",
+          "Konda Laxman Bapuji"
+        ],
+        "why": "M. Chenna Reddy led the Telangana Praja Samithi, which won 10 of the 14 Telangana Lok Sabha seats in 1971. Konda Laxman Bapuji resigned as a minister in 1969 in support of the movement."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1969 movement",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Article 371D, which provides for equal opportunities in public jobs and education for different parts of the state, was added by:",
+        "options": [
+          "The 73rd Amendment, 1992",
+          "The 32nd Amendment, 1973, after the Six-Point Formula",
+          "The 7th Amendment, 1956",
+          "The 42nd Amendment, 1976"
+        ],
+        "why": "After the 1969 and 1972 agitations, the Six-Point Formula (1973) led to the 32nd Amendment, which added Articles 371D and 371E. 371E allowed a central university in the state (the University of Hyderabad, 1974)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Final phase",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which Committee, headed by a retired Supreme Court judge, was set up in 2010 to consult on the demand for Telangana?",
+        "options": [
+          "Wanchoo Committee",
+          "Srikrishna Committee",
+          "Girglani Commission",
+          "Bhargava Committee"
+        ],
+        "why": "The Committee led by Justice B. N. Srikrishna submitted its report in December 2010 with six options. The Girglani Commission (2001) looked into breaches of the Presidential Order on jobs."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Final phase",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which form of protest by employees and the public in 2011 brought work across Telangana to a halt for about six weeks?",
+        "options": [
+          "Million March",
+          "Vanta Varpu",
+          "Sagara Haram",
+          "Sakala Janula Samme"
+        ],
+        "why": "The Sakala Janula Samme ('strike by all people', September to October 2011) shut offices, schools, transport and Singareni mines. The Million March was held on Tank Bund on 10 March 2011; Sagara Haram on Necklace Road in September 2012; Vanta Varpu was the cooking-on-the-road protest."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Final phase",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who is often called the ideologue of the Telangana movement?",
+        "options": [
+          "Suravaram Pratapa Reddy",
+          "Gaddar",
+          "Professor K. Jayashankar",
+          "Kaloji Narayana Rao"
+        ],
+        "why": "Professor Kothapalli Jayashankar argued the case for Telangana for decades. The state agricultural university and Jayashankar Bhupalpally district are named after him. Kaloji was the people's poet; 9 September, his birthday, is Telangana Language Day."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Formation",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Telangana came into being as a separate state on:",
+        "options": [
+          "2 June 2014",
+          "1 November 2014",
+          "17 September 2014",
+          "9 December 2009"
+        ],
+        "why": "The Andhra Pradesh Reorganisation Act, 2014 created Telangana with effect from 2 June 2014, now Telangana Formation Day. On 9 December 2009 the Union Home Minister had announced that the process of forming Telangana would begin."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Formation",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Under the Andhra Pradesh Reorganisation Act, 2014, Hyderabad was to be the common capital of Telangana and Andhra Pradesh for a period of up to:",
+        "options": [
+          "Five years",
+          "Three years",
+          "Ten years",
+          "Fifteen years"
+        ],
+        "why": "Section 5 of the Act made Hyderabad the common capital for up to ten years, a period that ended on 2 June 2024. After that Hyderabad is the capital of Telangana alone."
+      }
+    }
+  ],
+  "sources": {
+    "en": "Telangana State Archives and the Telangana government's 'Telangana Today' history pages; the Andhra Pradesh Reorganisation Act, 2014; the Constitution (32nd Amendment) Act, 1973; Report of the States Reorganisation Commission, 1955."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "schema": "upsc-pods/mock-paper@1",
+  "id": "tg1-core-modern-india-1",
+  "exam": "tspsc-group1",
+  "tone": "NEUTRAL",
+  "title": {
+    "en": "Modern India and the national movement: set 1"
+  },
+  "paper": "tspsc-group1-pre",
+  "section": "History: modern India and the freedom struggle",
+  "minutes": 25,
+  "marking": {
+    "right": 1,
+    "wrong": 0,
+    "blank": 0
+  },
+  "note": {
+    "en": "Practice set written by our editors. Not an official TGPSC paper. TGPSC's scheme states no negative marking; check the latest notification."
+  },
+  "free": true,
+  "timer": {
+    "default": "off",
+    "counts": "up",
+    "note": "Never a countdown. The suggested time is shown as plain text."
+  },
+  "tags": {
+    "stage": [
+      "prelims"
+    ],
+    "papers": [
+      "tspsc-group1-pre"
+    ]
+  },
+  "questions": [
+    {
+      "format": "single",
+      "topic": "1857",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The revolt of 1857 broke out first at Meerut on which date?",
+        "options": [
+          "10 May 1857",
+          "11 May 1857",
+          "29 March 1857",
+          "4 June 1857"
+        ],
+        "why": "Sepoys at Meerut rose on 10 May 1857 and marched to Delhi, reaching it on 11 May and proclaiming Bahadur Shah Zafar their leader. On 29 March 1857 Mangal Pandey had attacked officers at Barrackpore, but that was a single act, not the start of the general revolt."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "1857",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Match the leader with the centre of the 1857 revolt. Which pair is correctly matched?",
+        "options": [
+          "Rani Lakshmibai: Bareilly",
+          "Begum Hazrat Mahal: Kanpur",
+          "Nana Saheb: Lucknow",
+          "Kunwar Singh: Jagdishpur (Arrah)"
+        ],
+        "why": "Kunwar Singh led the revolt from Jagdishpur near Arrah in Bihar. Begum Hazrat Mahal led at Lucknow, Nana Saheb at Kanpur, Rani Lakshmibai at Jhansi, and Khan Bahadur Khan at Bareilly."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Company rule",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Doctrine of Lapse is associated with which Governor-General?",
+        "options": [
+          "Lord William Bentinck",
+          "Lord Cornwallis",
+          "Lord Dalhousie",
+          "Lord Wellesley"
+        ],
+        "why": "Dalhousie (1848 to 1856) annexed states such as Satara, Jhansi and Nagpur when a ruler died without a natural heir. Wellesley is linked with the Subsidiary Alliance, Cornwallis with the Permanent Settlement, and Bentinck with the abolition of sati (1829)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Company rule",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Permanent Settlement of 1793 fixed land revenue permanently with:",
+        "options": [
+          "Moneylenders",
+          "Zamindars",
+          "Individual cultivators (ryots)",
+          "Village communities"
+        ],
+        "why": "Cornwallis's Permanent Settlement in Bengal, Bihar and Orissa made zamindars owners of the land, with revenue fixed for ever. The Ryotwari system, introduced in Madras and Bombay by Thomas Munro and others, dealt directly with cultivators. The Mahalwari system dealt with village communities."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social reform",
+      "answer": 0,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who founded the Brahmo Samaj?",
+        "options": [
+          "Raja Ram Mohan Roy",
+          "Ishwar Chandra Vidyasagar",
+          "Keshab Chandra Sen",
+          "Swami Dayananda Saraswati"
+        ],
+        "why": "Ram Mohan Roy founded the Brahmo Sabha in 1828, later called the Brahmo Samaj. Dayananda Saraswati founded the Arya Samaj in 1875. Keshab Chandra Sen led the Brahmo Samaj of India after a split, and Vidyasagar campaigned for the Hindu Widows' Remarriage Act, 1856."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Social reform",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who founded the Satyashodhak Samaj in 1873?",
+        "options": [
+          "Narayana Guru",
+          "Gopal Ganesh Agarkar",
+          "Mahadev Govind Ranade",
+          "Jyotirao Phule"
+        ],
+        "why": "Jyotirao Phule founded the Satyashodhak Samaj in Pune in 1873 to fight caste discrimination; his book Gulamgiri appeared the same year. Sree Narayana Guru led the reform movement in Kerala through the SNDP Yogam (1903)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Congress",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Who presided over the first session of the Indian National Congress in 1885?",
+        "options": [
+          "Dadabhai Naoroji",
+          "W. C. Bonnerjee",
+          "A. O. Hume",
+          "Surendranath Banerjee"
+        ],
+        "why": "The first session met in Bombay in December 1885 with W. C. Bonnerjee presiding and 72 delegates. A. O. Hume, a retired civil servant, helped found it. Dadabhai Naoroji presided in 1886, 1893 and 1906."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Congress",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The 'drain of wealth' theory, which argued that British rule moved India's wealth to Britain, was set out by:",
+        "options": [
+          "G. K. Gokhale in 'Discovery of India'",
+          "R. C. Dutt in 'Gitanjali'",
+          "Dadabhai Naoroji in 'Poverty and Un-British Rule in India'",
+          "M. G. Ranade in 'Hind Swaraj'"
+        ],
+        "why": "Naoroji developed the drain theory, collected in 'Poverty and Un-British Rule in India' (1901). R. C. Dutt also wrote on it in 'The Economic History of India'. 'Gitanjali' is Tagore's, 'Hind Swaraj' Gandhi's, and 'The Discovery of India' Nehru's."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Swadeshi",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Consider the following statements about the partition of Bengal:",
+        "statements": [
+          "It took effect in 1905 during Lord Curzon's time as Viceroy.",
+          "It led to the Swadeshi and boycott movement.",
+          "It was annulled by the Government of India Act, 1919."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1 and 2 only",
+          "2 and 3 only",
+          "1, 2 and 3",
+          "1 only"
+        ],
+        "why": "1. Correct: the partition was announced under Lord Curzon and took effect on 16 October 1905.\n2. Correct: it sparked the Swadeshi and boycott movement.\n3. Wrong: it was annulled in 1911, announced at the Delhi Durbar of George V, when the capital was also moved from Calcutta to Delhi."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Moderates and extremists",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "In which session did the Congress split into Moderates and Extremists?",
+        "options": [
+          "Calcutta, 1906",
+          "Surat, 1907",
+          "Lahore, 1929",
+          "Lucknow, 1916"
+        ],
+        "why": "The Congress split at Surat in 1907. The two groups reunited at Lucknow in 1916, the same session that saw the Lucknow Pact with the Muslim League. Lahore in 1929 adopted Purna Swaraj."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Home Rule",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Home Rule Leagues of 1916 were started by:",
+        "options": [
+          "Gopal Krishna Gokhale and Pherozeshah Mehta",
+          "Lala Lajpat Rai and Bipin Chandra Pal",
+          "Motilal Nehru and C. R. Das",
+          "Bal Gangadhar Tilak and Annie Besant"
+        ],
+        "why": "Tilak started his League in April 1916 (working in Maharashtra, Karnataka, the Central Provinces and Berar) and Annie Besant hers in September 1916 (the rest of India). Motilal Nehru and C. R. Das later formed the Swaraj Party (1923)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Gandhian phase",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Which was Gandhi's first satyagraha in India?",
+        "options": [
+          "Rowlatt satyagraha, 1919",
+          "Kheda, 1918",
+          "Champaran, 1917",
+          "Ahmedabad mill strike, 1918"
+        ],
+        "why": "Champaran in Bihar (1917) was taken up for indigo cultivators under the tinkathia system. Then came the Ahmedabad mill strike and the Kheda satyagraha (both 1918), and the all-India protest against the Rowlatt Act in 1919."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Gandhian phase",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Non-Cooperation Movement was called off in February 1922 after:",
+        "options": [
+          "The Moplah uprising",
+          "The Jallianwala Bagh massacre",
+          "The violence at Chauri Chaura",
+          "The arrest of Gandhi"
+        ],
+        "why": "At Chauri Chaura (Gorakhpur district) on 5 February 1922, a crowd set fire to a police station and 22 policemen died. Gandhi withdrew the movement. Jallianwala Bagh (13 April 1919) came before the movement began."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Gandhian phase",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Purna Swaraj (complete independence) was adopted as the Congress goal at which session, and who presided?",
+        "options": [
+          "Lahore, 1929, Jawaharlal Nehru",
+          "Calcutta, 1928, Motilal Nehru",
+          "Haripura, 1938, Subhas Chandra Bose",
+          "Karachi, 1931, Vallabhbhai Patel"
+        ],
+        "why": "Nehru presided at Lahore in December 1929, where the Purna Swaraj resolution was passed. 26 January 1930 was observed as Independence Day, which is why the Constitution came into force on 26 January. Karachi (1931) passed the resolution on Fundamental Rights and economic policy."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Civil Disobedience",
+      "answer": 3,
+      "difficulty": "easy",
+      "en": {
+        "stem": "Gandhi began the Dandi March from Sabarmati Ashram on 12 March 1930 and broke the salt law at Dandi on:",
+        "options": [
+          "5 March 1931",
+          "8 August 1930",
+          "26 January 1930",
+          "6 April 1930"
+        ],
+        "why": "He walked about 240 miles (385 km) to Dandi and made salt on 6 April 1930, starting the Civil Disobedience Movement. 5 March 1931 is the date of the Gandhi-Irwin Pact."
+      }
+    },
+    {
+      "format": "statement-code",
+      "topic": "Civil Disobedience",
+      "answer": 1,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Consider the following statements about the Round Table Conferences:",
+        "statements": [
+          "The Indian National Congress did not take part in the First Round Table Conference.",
+          "Gandhi attended the First and Second Round Table Conferences.",
+          "B. R. Ambedkar attended all three Round Table Conferences."
+        ],
+        "ask": "Which of the statements given above are correct?",
+        "options": [
+          "1, 2 and 3",
+          "1 and 3 only",
+          "2 and 3 only",
+          "1 and 2 only"
+        ],
+        "why": "1. Correct: the Congress stayed away from the First Conference (1930-31).\n2. Wrong: Gandhi attended only the Second Conference (1931), as the Congress's sole representative, after the Gandhi-Irwin Pact.\n3. Correct: B. R. Ambedkar attended all three."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Civil Disobedience",
+      "answer": 2,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Poona Pact of 1932 was signed between:",
+        "options": [
+          "Gandhi and Lord Irwin",
+          "The Congress and the Muslim League",
+          "Gandhi and B. R. Ambedkar",
+          "Jinnah and Nehru"
+        ],
+        "why": "After the Communal Award (August 1932) gave separate electorates to the Depressed Classes, Gandhi fasted in Yerawada jail. The Poona Pact replaced separate electorates with reserved seats in joint electorates, and raised the number of reserved seats."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Acts",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Provincial autonomy and a federation of British provinces and princely states were provided for by:",
+        "options": [
+          "The Indian Independence Act, 1947",
+          "The Government of India Act, 1919",
+          "The Indian Councils Act, 1909",
+          "The Government of India Act, 1935"
+        ],
+        "why": "The 1935 Act ended dyarchy in the provinces, brought provincial autonomy and proposed an All-India Federation (which never came into being). Dyarchy in the provinces came with the 1919 Act (Montagu-Chelmsford reforms). The 1909 Act (Morley-Minto) introduced separate electorates for Muslims."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Quit India",
+      "answer": 1,
+      "difficulty": "easy",
+      "en": {
+        "stem": "The Quit India resolution was passed by the All India Congress Committee at Bombay on:",
+        "options": [
+          "9 August 1942",
+          "8 August 1942",
+          "15 August 1942",
+          "26 January 1942"
+        ],
+        "why": "The AICC passed the resolution at Gowalia Tank Maidan on 8 August 1942; Gandhi gave the call 'Do or Die'. Leaders were arrested early on 9 August, now marked as August Kranti Day."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "INA",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Subhas Chandra Bose proclaimed the Provisional Government of Free India (Azad Hind) in 1943 at:",
+        "options": [
+          "Singapore",
+          "Tokyo",
+          "Rangoon",
+          "Berlin"
+        ],
+        "why": "Bose proclaimed the Provisional Government in Singapore on 21 October 1943. Rangoon later became the INA's headquarters. The INA trials at the Red Fort (1945-46) stirred strong public feeling."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Road to independence",
+      "answer": 0,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Cabinet Mission of 1946 was led by:",
+        "options": [
+          "Lord Pethick-Lawrence",
+          "Lord Mountbatten",
+          "Sir Stafford Cripps",
+          "A. V. Alexander"
+        ],
+        "why": "Pethick-Lawrence, the Secretary of State for India, led the Mission; Cripps and A. V. Alexander were its other members. Cripps had led the separate Cripps Mission in 1942. The Cabinet Mission proposed a Constituent Assembly elected by the provincial assemblies."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Road to independence",
+      "answer": 1,
+      "difficulty": "medium",
+      "en": {
+        "stem": "Who was the last Viceroy of British India and the first Governor-General of independent India?",
+        "options": [
+          "Lord Linlithgow",
+          "Lord Mountbatten",
+          "C. Rajagopalachari",
+          "Lord Wavell"
+        ],
+        "why": "Mountbatten became Viceroy in March 1947 and stayed on as Governor-General of the Dominion of India until June 1948. C. Rajagopalachari succeeded him as the first and only Indian Governor-General."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Peasant and tribal movements",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The Rampa rebellion of 1922 to 1924 in the Godavari hill tracts was led by:",
+        "options": [
+          "Birsa Munda",
+          "Tantia Tope",
+          "Komaram Bheem",
+          "Alluri Sitarama Raju"
+        ],
+        "why": "Alluri Sitarama Raju led the tribal uprising in the Rampa area (now in Andhra Pradesh) against forest laws and colonial rule; he was killed in 1924. Komaram Bheem led the Gond struggle against the Nizam's rule with the slogan 'Jal, Jangal, Zameen'. Birsa Munda led the Ulgulan in Chotanagpur (1899-1900)."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Press and organisations",
+      "answer": 2,
+      "difficulty": "hard",
+      "en": {
+        "stem": "Which of these pairs of newspaper and founder is correctly matched?",
+        "options": [
+          "Al-Hilal: Muhammad Ali Jinnah",
+          "Bengal Gazette: Raja Ram Mohan Roy",
+          "Kesari: Bal Gangadhar Tilak",
+          "Young India: Jawaharlal Nehru"
+        ],
+        "why": "Tilak ran Kesari (Marathi) and Mahratta (English). Gandhi edited Young India, Maulana Abul Kalam Azad started Al-Hilal (1912), and James Augustus Hicky started the Bengal Gazette (1780), India's first newspaper."
+      }
+    },
+    {
+      "format": "single",
+      "topic": "Integration of states",
+      "answer": 3,
+      "difficulty": "medium",
+      "en": {
+        "stem": "The princely state of Hyderabad was merged into the Indian Union after the police action called:",
+        "options": [
+          "Operation Blue Star, 1984",
+          "Operation Vijay, December 1961",
+          "Operation Gibraltar, 1965",
+          "Operation Polo, September 1948"
+        ],
+        "why": "Operation Polo ran from 13 to 17 September 1948; the Nizam's forces surrendered on 17 September. Operation Vijay (1961) ended Portuguese rule in Goa, Daman and Diu."
+      }
+    }
+  ],
+  "sources": {
+    "en": "NCERT Class 8 'Our Pasts III' and Class 12 'Themes in Indian History III'; Bipan Chandra, 'India's Struggle for Independence'."
+  },
+  "review": {
+    "status": "draft",
+    "checkedBy": null,
+    "checkedOn": null,
+    "note": "Check every answer and explanation against the sources before approval."
+  }
+}
