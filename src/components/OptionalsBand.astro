@@ -23,7 +23,6 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
         `Coaching apps एक-एक optional अलग बेचते हैं, ${ELSEWHERE.hi} में एक। Aspiran पर सारे ${OPTIONALS.length} हैं, ${LIT_COUNT} literature भी। Optional का अलग course ख़रीदने की ज़रूरत नहीं।`)}</p>
       <ul class="opt-points">
         <li><b>{T(`${list(names)}: the whole syllabus, written.`, `${list(names)}: पूरा syllabus, लिखा हुआ।`)}</b> {T(`Every topic, ${COMPLETE_TOPICS} in all. A note, questions, an answer frame and recall cards for each. In Hindi and English.`, `हर topic, कुल ${COMPLETE_TOPICS}। हर एक का note, सवाल, answer का ढाँचा और recall cards। हिंदी और English दोनों में।`)}</li>
-        <li><b>{T('Anthropology, History, Public Administration:', 'नृविज्ञान (Anthropology), इतिहास, लोक प्रशासन:')}</b> {T('topic notes already up, more added every week.', 'topic notes आ गए हैं, हर हफ़्ते और जुड़ते हैं।')}</li>
         <li><b>{T(`The other ${OPTIONALS.length - 6}, Maithili to Mechanical Engineering:`, `बाकी ${OPTIONALS.length - 6}, Maithili से Mechanical Engineering तक:`)}</b> {T('both papers unit by unit, where to start, the books and questions to write.', 'दोनों papers यूनिट दर यूनिट, कहाँ से शुरू करें, किताबें और लिखने के सवाल।')}</li>
       </ul>
       <div class="ctas">
