@@ -3,17 +3,18 @@
 // one static page in public/play/<id>/ (like the exam games, it sends game_* events to the app server with g = its id).
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import data from '../../data/play.json';
-const PLAY = data as { id: string; langs: string[]; title: Record<string, string>; hook: Record<string, string>; pitch: Record<string, string>; alt: Record<string, string>; poster: string }[];
+import { UPSC_ONLY, shown } from '../../lib/scope';
+const PLAY = (data as { id: string; exam?: string; langs: string[]; title: Record<string, string>; hook: Record<string, string>; pitch: Record<string, string>; alt: Record<string, string>; poster: string }[]).filter((p) => shown(p.exam)); // UPSC only for now (lib/scope.ts)
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'One-minute games' }];
 const pick = (r: Record<string, string>) => r.en ?? Object.values(r)[0] ?? '';
 ---
-<SiteLayout title="One-minute games for exam aspirants | Aspiran" description="Six quick, free games to play and send to a friend: Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi. No sign-up."
+<SiteLayout title="One-minute games for exam aspirants | Aspiran" description={UPSC_ONLY ? 'Five quick, free games to play and send to a friend: Prelims 60, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi. No sign-up.' : 'Six quick, free games to play and send to a friend: Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi. No sign-up.'}
   lang="en" alternates={{ en: '/play/' }} crumbs={crumbs} current="free" where="play">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
       <p class="kick">Free · no sign-up</p>
       <h1>One-minute games</h1>
-      <p class="lede">Quick games to play between classes and send to your study group. Want a longer one? Try the <a href="/games/">exam games</a>.</p>
+      <p class="lede">Quick games to play between classes and send to your study group. Want a longer one? {UPSC_ONLY ? <>Try <a href="/dispatch/">District Dispatch</a>, five days as a District Magistrate.</> : <>Try the <a href="/games/">exam games</a>.</>}</p>
     </header>
     <div class="play-grid">
       {PLAY.map((p) => (

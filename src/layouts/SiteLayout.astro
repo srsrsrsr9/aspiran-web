@@ -14,6 +14,7 @@ import BaseLayout from './BaseLayout.astro';
 import Dock from '../components/Dock.astro';
 import { joinUrl } from '../lib/links';
 import { SECTIONS, sectionUrl, pyqHome, pyqYears, pyqCount, type Lang } from '../lib/content';
+import { UPSC_ONLY } from '../lib/scope';
 
 interface Crumb { name: string; href?: string }
 interface Props {
@@ -46,7 +47,7 @@ const nav = [
   { id: 'labs', href: '/labs/', label: T('Labs', 'Labs') },
   { id: 'tools', href: '/tools/', label: T('Free tools', 'फ़्री tools') },
   { id: 'notes', href: sectionUrl('notes', lang), label: T('Notes', 'Notes') },
-  { id: 'game', href: `${P}/games/`, label: T('Games 🎮', 'Games 🎮') },
+  { id: 'game', href: UPSC_ONLY ? (lang === 'hi' ? '/dispatch/?lang=hi' : '/dispatch/') : `${P}/games/`, label: T('Games 🎮', 'Games 🎮') },
   { id: 'mains-answer-writing', href: sectionUrl('mains-answer-writing', lang), label: T('Answer writing', 'Answer writing') },
   { id: 'optionals', href: `${P}/optionals/`, label: T('Optionals', 'Optionals') },
   { id: 'free', href: `${P}/free/`, label: T('All free material', 'सारा फ़्री material') },
@@ -132,7 +133,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
             <li><a href={`${P}/binge/`}>{T('Binge: 2-minute stories', 'Binge: 2 मिनट की कहानियाँ')}</a></li>
             <li><a href="/labs/">{T('Labs: 108 games from the syllabus', 'Labs: syllabus से बने 108 games')}</a></li>
             <li><a href={hi ? '/dispatch/?lang=hi' : '/dispatch/'}>{T('District Dispatch: the UPSC game', 'District Dispatch: UPSC game')}</a></li>
-            <li><a href={`${P}/games/`}>{T('Free exam games: TGPSC, APPSC, SSC, banks, railways', 'फ़्री exam games: TGPSC, APPSC, SSC, bank, railway')}</a></li>
+            {!UPSC_ONLY && <li><a href={`${P}/games/`}>{T('Free exam games: TGPSC, APPSC, SSC, banks, railways', 'फ़्री exam games: TGPSC, APPSC, SSC, bank, railway')}</a></li>}
             <li><a href={`${P}/methods/`}>{T('Memory tricks for UPSC', 'UPSC के लिए याद की तरकीबें')}</a></li>
             <li><a href="/tools/">{T('Free UPSC tools: eligibility, chances, planner', 'फ़्री UPSC tools: eligibility, chances, planner')}</a></li>
             <li><a href={`${P}/books/`}>{T('Free workbooks', 'फ़्री workbooks')}</a></li>
