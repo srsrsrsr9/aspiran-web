@@ -1,5 +1,8 @@
 ---
 import StateHub from '../../components/state/StateHub.astro';
 import { STATE_EXAMS } from '../../lib/statePsc';
+import { UPSC_ONLY, HELD_TO } from '../../lib/scope';
+// UPSC only for now (lib/scope.ts): this address sends visitors to a UPSC page.
+if (UPSC_ONLY) return Astro.redirect(HELD_TO.state);
 ---
 <StateHub exam={STATE_EXAMS[1]} />

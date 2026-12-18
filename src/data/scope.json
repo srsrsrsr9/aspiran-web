@@ -1,0 +1,20 @@
+{
+  "upscOnly": true,
+  "note": "18 Dec 2026: aspiran.in talks only about UPSC for now. With upscOnly true, pages for other exams are not built (their addresses redirect to a UPSC page) and the files below are taken out of the build. Set upscOnly to false to bring everything back. See src/lib/scope.ts.",
+  "heldPublic": [
+    { "path": "mandal-rush", "to": "/dispatch/" },
+    { "path": "cyclone-command", "to": "/dispatch/" },
+    { "path": "inspector-express", "to": "/dispatch/" },
+    { "path": "branch-monday", "to": "/dispatch/" },
+    { "path": "scam-busters", "to": "/dispatch/" },
+    { "path": "junction-jam", "to": "/dispatch/" },
+    { "path": "play/group1-rapidfire-quiz", "to": "/play/" },
+    { "path": "free-guides", "to": "/books/" },
+    { "path": "exam-day/exam-day-tgpsc-group1-prelims", "to": "/guides/" },
+    { "path": "exam-day/exam-day-appsc-group1-screening", "to": "/guides/" },
+    { "path": "exam-day/exam-day-ssc-cgl-tier1", "to": "/guides/" },
+    { "path": "exam-day/exam-day-ibps-po-prelims", "to": "/guides/" },
+    { "path": "exam-day/exam-day-sbi-po-prelims", "to": "/guides/" },
+    { "path": "exam-day/exam-day-rrb-ntpc-cbt1", "to": "/guides/" }
+  ]
+}

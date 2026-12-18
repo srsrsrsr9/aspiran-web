@@ -1,4 +1,7 @@
 ---
 import GamesHub from '../../components/GamesHub.astro';
+import { UPSC_ONLY, HELD_TO } from '../../lib/scope';
+// UPSC only for now (lib/scope.ts): this address sends visitors to a UPSC page.
+if (UPSC_ONLY) return Astro.redirect(HELD_TO.games);
 ---
 <GamesHub lang="en" />

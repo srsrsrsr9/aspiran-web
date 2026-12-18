@@ -17,5 +17,8 @@ npm run build    # output in dist/
 - Chotu: `src/components/Chotu.astro`
 - Videos and posters: `public/media/`
 - Deploys to GitHub Pages from `main` via `.github/workflows/deploy.yml`
+- UPSC only for now (18 Dec 2026): `src/data/scope.json` has `upscOnly: true`, so the TGPSC, APPSC, SSC CGL, bank PO and
+  RRB NTPC pages, games and guides are not on the site; their addresses redirect to UPSC pages. Every file is still in
+  the repo. To bring them all back, set `upscOnly` to `false` (`src/lib/scope.ts` explains what it switches).
 
 To publish it, follow `GO-LIVE.md`.

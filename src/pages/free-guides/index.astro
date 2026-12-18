@@ -2,8 +2,11 @@
 // /free-guides/: the five free exam guides (lib/freeGuides.ts). Each card opens the guide's own page.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { FREE_GUIDES, freeGuideUrl, coverUrl, examName, native, LANG_NAME } from '../../lib/freeGuides';
+import { UPSC_ONLY, HELD_TO } from '../../lib/scope';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Free exam guides' }];
 const ld = { '@type': 'ItemList', name: 'Free exam study guides', itemListElement: FREE_GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(freeGuideUrl(g), 'https://aspiran.in').toString(), name: g.title.en })) };
+// UPSC only for now (lib/scope.ts): this address sends visitors to a UPSC page.
+if (UPSC_ONLY) return Astro.redirect(HELD_TO.freeGuide);
 ---
 <SiteLayout title="Free study guides for TGPSC, APPSC, SSC CGL, Bank PO and RRB NTPC | Aspiran" description="Five free exam guides, 30 to 53 A4 pages each: the exam on one page, how it's marked, 3- and 6-month plans, method chapters and 40 to 50 practice questions with answers. In English, Hindi and Telugu."
   lang="en" alternates={{ en: '/free-guides/' }} crumbs={crumbs} jsonLd={[ld]} current="free" where="free-guides">

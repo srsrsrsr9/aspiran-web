@@ -7,6 +7,7 @@ import { OPTIONALS, optionalUrl, topicsOf, topicUrl, shortTitle, bi } from './op
 import { LABS, GROUPS, labUrl } from '../data/labs';
 import { GAMES } from './games';
 import { SHORTS, MINUTE, shortUrl } from './shorts';
+import { UPSC_ONLY } from './scope';
 
 const S = 'https://aspiran.in';
 const u = (p: string) => new URL(p, S).toString();
@@ -42,14 +43,16 @@ const sections = () => [
   `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
   ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
   `- [Free UPSC tools](${u('/tools/')}): eligibility and attempts calculator, real odds from UPSC data, week-by-week study planner, IAS vs IPS vs IFS comparison, the exam explained; no sign-up`,
-  `- [TGPSC Group 1 (Telangana) free practice](${u('/tgpsc-group-1/')}): Prelims pattern, a full-length 150-question timed mock and 18 subject-wise practice sets (597 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Telangana history and movement timeline, Constitution at a glance`,
-  `- [APPSC Group 1 (Andhra Pradesh) free practice](${u('/appsc-group-1/')}): Prelims pattern with the one-third negative mark, full-length mocks of Paper I and Paper II and 18 subject-wise practice sets (685 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Andhra history timeline, Constitution at a glance`,
+  ...(UPSC_ONLY ? [] : [`- [TGPSC Group 1 (Telangana) free practice](${u('/tgpsc-group-1/')}): Prelims pattern, a full-length 150-question timed mock and 18 subject-wise practice sets (597 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Telangana history and movement timeline, Constitution at a glance`]),
+  ...(UPSC_ONLY ? [] : [`- [APPSC Group 1 (Andhra Pradesh) free practice](${u('/appsc-group-1/')}): Prelims pattern with the one-third negative mark, full-length mocks of Paper I and Paper II and 18 subject-wise practice sets (685 questions in all) with worked answers, 5 sets also in Telugu, a free how-to-start study plan, Andhra history timeline, Constitution at a glance`]),
   `- [Labs: 108 interactive simulators](${u('/labs/')}): play a constitutional process, an economic policy or a physical system in the browser`,
-  `- [Free exam games](${u('/games/')}): browser games for TGPSC Group 1, APPSC Group 1, SSC CGL, IBPS PO, SBI PO, RRB NTPC and UPSC; each puts the player in the post the exam leads to, with syllabus facts in every round; English, Hindi and Telugu; no sign-up`,
+  UPSC_ONLY ? `- [District Dispatch, the UPSC game](${u('/dispatch/')}): five days as a District Magistrate (IAS or IPS) in a browser game, with the law you studied as your masterstroke; English and Hindi; no sign-up`
+    : `- [Free exam games](${u('/games/')}): browser games for TGPSC Group 1, APPSC Group 1, SSC CGL, IBPS PO, SBI PO, RRB NTPC and UPSC; each puts the player in the post the exam leads to, with syllabus facts in every round; English, Hindi and Telugu; no sign-up`,
   `- [Binge: short illustrated videos](${u('/binge/')}): one- and two-minute videos on syllabus topics, each with a transcript and two quick questions`,
-  `- [Study guides and articles](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR and optionals; study plans and methods for TGPSC and APPSC Group 1, SSC CGL, IBPS PO, SBI PO and RRB NTPC (English with Hindi or Telugu); and an hour-by-hour exam-day guide with a printable checklist for each exam`,
-  `- [Free exam guides](${u('/free-guides/')}): five free A4 study guides (TGPSC Group 1, APPSC Group 1, SSC CGL, Bank PO, RRB NTPC), 30 to 53 pages each with plans and 40 to 50 practice questions, readable online in English and Hindi or Telugu; PDFs sent on WhatsApp`,
-  `- [One-minute games](${u('/play/')}): six quick shareable games (Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine, Kitni chai lagegi); no sign-up`,
+  UPSC_ONLY ? `- [Study guides and articles](${u('/guides/')}): long-form UPSC guides for GS2, GS3, GS4, Essay, CSAT, history, IR and optionals; how to start without coaching, preparing with a full-time job, Hindi-medium Mains and Prelims exam day (English and Hindi)`
+    : `- [Study guides and articles](${u('/guides/')}): long-form guides for GS2, GS3, GS4, Essay, CSAT, history, IR and optionals; study plans and methods for TGPSC and APPSC Group 1, SSC CGL, IBPS PO, SBI PO and RRB NTPC (English with Hindi or Telugu); and an hour-by-hour exam-day guide with a printable checklist for each exam`,
+  ...(UPSC_ONLY ? [] : [`- [Free exam guides](${u('/free-guides/')}): five free A4 study guides (TGPSC Group 1, APPSC Group 1, SSC CGL, Bank PO, RRB NTPC), 30 to 53 pages each with plans and 40 to 50 practice questions, readable online in English and Hindi or Telugu; PDFs sent on WhatsApp`]),
+  `- [One-minute games](${u('/play/')}): ${UPSC_ONLY ? 'five quick shareable games (Prelims 60, Fake ya asli, Kaunsa officer, the Excuse Machine, Kitni chai lagegi)' : 'six quick shareable games (Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine, Kitni chai lagegi)'}; no sign-up`,
   `- [All 48 UPSC optional subjects](${u('/optionals/')}): syllabus by paper and unit, where to start, books and written topic notes`,
   `- [Free workbooks](${u('/books/')}): Polity, Ethics, Economy, Environment, Modern History, Geography and the Syllabus Companion, English and Hindi. Polity and Ethics can be read online (${u('/books/read/polity-workbook-en.html')}, ${u('/books/read/ethics-workbook-en.html')}); the PDFs are sent on WhatsApp`,
   `- [Memory tricks for UPSC](${u('/methods/')}): nine memory methods (acronym hooks like MBBS PAIN for SAARC, number hooks for Articles, memory palace, story chain, tell-apart pairs, why chains, blank-page recall, explain it simply, answer frames like PESTLE), three playable on the page, English and Hindi (${u('/hi/methods/')})`,
@@ -93,7 +96,7 @@ export function llmsFullTxt(): string {
   }
   out.push('## Current affairs by day', '', ...DAYS.map((d) => `- [Current affairs, ${longDate(d.day, 'en')}](${u(dayUrl(d.day, 'en'))}): ${one(d.cards.map((c: any) => c.headline).filter(Boolean).join('; '), 240)}`), '');
   out.push('## Free UPSC tools', '', ...toolLines(), '');
-  out.push('## State PSC Group 1 (Telangana and Andhra Pradesh)', '', `- [TGPSC Group 1 hub](${u('/tgpsc-group-1/')})`, `- [APPSC Group 1 hub](${u('/appsc-group-1/')})`, '');
+  if (!UPSC_ONLY) out.push('## State PSC Group 1 (Telangana and Andhra Pradesh)', '', `- [TGPSC Group 1 hub](${u('/tgpsc-group-1/')})`, `- [APPSC Group 1 hub](${u('/appsc-group-1/')})`, '');
   out.push('## PYQ papers', '', ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions, one page each at ${u(paperUrl(p, 'en'))}q<number>/`), '');
   out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
   out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');

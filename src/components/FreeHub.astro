@@ -7,6 +7,7 @@ import Art from './Art.astro';
 import { pageArt, type Motif } from '../lib/visual';
 import { shortsIn, starters, cut } from '../lib/shorts';
 import { GUIDES, PRIMARY } from '../lib/guides';
+import { UPSC_ONLY } from '../lib/scope';
 import { type Lang, SECTIONS, pagesIn, pageUrl, sectionUrl, caDays, dayUrl, longDate, cardIn, pyqHome, pyqCount } from '../lib/content';
 
 interface Props { lang: Lang }
@@ -32,7 +33,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
       <p class="sci">{T('One catch: reading once is not enough. Most of it is gone in a week. The free Aspiran app asks you small questions on what you read, just before you forget. ', 'बस एक बात: एक बार पढ़ना काफ़ी नहीं। ज़्यादातर हफ़्ते भर में उड़ जाता है। फ़्री Aspiran ऐप भूलने से ठीक पहले, पढ़े हुए पर छोटे सवाल पूछता है। ')}<b>{T('Proof:', 'सबूत:')}</b> {T('students who tested themselves remembered 61% after a week. Re-readers remembered 40%.', 'ख़ुद को test करने वालों को हफ़्ते भर बाद 61% याद रहा। दोबारा पढ़ने वालों को 40%।')} <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a></p>
     </header>
     <div class="narrow"><BiteDoor lang={lang} where="free-hub" /></div>
-    {lang === 'en' && (
+    {lang === 'en' && !UPSC_ONLY && (
       <p class="lede" style="margin-top:12px">State exams: free practice for <a href="/tgpsc-group-1/">TGPSC Group 1</a> and <a href="/appsc-group-1/">APPSC Group 1</a>, with worked answers, and a free plan for how to start each one (<a href="/tgpsc-group-1/how-to-start/">TGPSC</a>, <a href="/appsc-group-1/how-to-start/">APPSC</a>).</p>
     )}
 
@@ -72,6 +73,16 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T("Can you sit the exam? What are your real odds? Make a week-by-week plan. Compare IAS, IPS and IFS.", 'Exam दे सकते हैं या नहीं? असली chances क्या हैं? हफ़्ते-दर-हफ़्ते plan बनाएँ। IAS, IPS, IFS compare करें। (अभी English में)')}</p>
         <span class="more">{T('Try them', 'आज़माएँ')} →</span>
       </a>
+      {UPSC_ONLY && (
+      <a class="card hub-card" href={hi ? '/dispatch/?lang=hi' : '/dispatch/'}>
+        <img src="/dispatch/poster.webp" alt="" width="390" height="844" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
+        <p class="kick">{T('Free game · UPSC', 'फ़्री game · UPSC')}</p>
+        <h3>{T('District Dispatch: five days as a DM', 'District Dispatch: 5 दिन DM बनकर')}</h3>
+        <p class="mute">{T('Pick IAS or IPS, take the oath and run Suryapur through floods, riots and a missing child. The law you studied is your masterstroke.', 'IAS या IPS चुनें, शपथ लें और बाढ़, दंगे और लापता बच्चे के बीच सूर्यपुर चलाएँ। जो क़ानून पढ़ा, वही आपका masterstroke।')}</p>
+        <span class="more">{T('Play free', 'फ़्री खेलें')} →</span>
+      </a>
+      )}
+      {!UPSC_ONLY && (
       <a class="card hub-card" href={`${P}/games/`}>
         <img src="/mandal-rush/poster.webp" alt="" width="390" height="844" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('New · 7 free games', 'नया · 7 फ़्री games')}</p>
@@ -79,6 +90,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T('Run a revenue division in a flood, a bank branch on a Monday or a railway junction at festival time. The syllabus facts are how you win.', 'बाढ़ में revenue division, Monday को bank branch, या त्योहार में railway junction चलाइए। Syllabus के facts से ही जीत मिलती है।')}</p>
         <span class="more">{T('Play free', 'फ़्री खेलें')} →</span>
       </a>
+      )}
       <a class="card hub-card" href={`${P}/books/`}>
         <img src={`/books/covers/polity-workbook-${lang}.webp`} alt="" width="595" height="842" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('Free · 11 workbooks', 'फ़्री · 11 workbooks')}</p>
@@ -86,6 +98,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T('Read Polity and Ethics here. Get the other nine as PDFs on WhatsApp. English and Hindi.', 'Polity और Ethics यहीं पढ़ें। बाक़ी 9 की PDF WhatsApp पर। हिंदी और English में।')}</p>
         <span class="more">{T('See the books', 'किताबें देखें')} →</span>
       </a>
+      {!UPSC_ONLY && (
       <a class="card hub-card" href="/free-guides/">
         <img src="/free-guides/ssc-cgl-guide/cover/ebook-en.png" alt="" width="1600" height="2560" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
         <p class="kick">{T('New · 5 free exam guides', 'नया · 5 फ़्री exam guides')}</p>
@@ -93,20 +106,22 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T('The exam on one page, 3- and 6-month plans, methods and 40 to 50 practice questions with answers. English, Hindi and Telugu.', 'एक पेज में exam, 3 और 6 महीने के plan, तरीक़े और उत्तर सहित 40 से 50 अभ्यास प्रश्न। हिंदी, English और తెలుగు में।')}</p>
         <span class="more">{T('Read free', 'फ़्री पढ़ें')} →</span>
       </a>
-      <a class="card hub-card" href="/guides/#exam-day">
+      )}
+      <a class="card hub-card" href={UPSC_ONLY ? '/guides/exam-day-upsc-prelims/' : '/guides/#exam-day'}>
         <Art seed="hub-examday" motif="page" shape="thumb" class="card-art" />
         <p class="kick">{T('New · exam day', 'नया · exam का दिन')}</p>
         <h3>{T('Exam day, hour by hour', 'Exam का दिन, घंटे-घंटे')}</h3>
-        <p class="mute">{T('For UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC: the week before, what to carry, the common mistakes, and a checklist to save.', 'UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के लिए: एक हफ़्ता पहले, क्या ले जाएँ, आम ग़लतियाँ, और save करने लायक checklist।')}</p>
+        <p class="mute">{UPSC_ONLY ? T('For UPSC Prelims: the week before, what to carry, the common mistakes, and a checklist to save.', 'UPSC Prelims के लिए: एक हफ़्ता पहले, क्या ले जाएँ, आम ग़लतियाँ, और save करने लायक checklist।') : T('For UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC: the week before, what to carry, the common mistakes, and a checklist to save.', 'UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के लिए: एक हफ़्ता पहले, क्या ले जाएँ, आम ग़लतियाँ, और save करने लायक checklist।')}</p>
         <span class="more">{T('Read', 'पढ़ें')} →</span>
       </a>
       <a class="card hub-card" href="/play/">
         <img src="/play/prelims-60/poster.svg" alt="" width="390" height="844" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
-        <p class="kick">{T('New · 6 one-minute games', 'नया · 6 एक-मिनट games')}</p>
+        <p class="kick">{UPSC_ONLY ? T('New · 5 one-minute games', 'नया · 5 एक-मिनट games') : T('New · 6 one-minute games', 'नया · 6 एक-मिनट games')}</p>
         <h3>{T('Quick games to send a friend', 'दोस्त को भेजने वाले छोटे games')}</h3>
-        <p class="mute">{T('Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi.', 'Prelims 60, Group 1 Rapidfire, Fake या असली, कौन-सा officer, बहाना Machine और कितनी चाय लगेगी।')}</p>
+        <p class="mute">{UPSC_ONLY ? T('Prelims 60, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi.', 'Prelims 60, Fake या असली, कौन-सा officer, बहाना Machine और कितनी चाय लगेगी।') : T('Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi.', 'Prelims 60, Group 1 Rapidfire, Fake या असली, कौन-सा officer, बहाना Machine और कितनी चाय लगेगी।')}</p>
         <span class="more">{T('Play free', 'फ़्री खेलें')} →</span>
       </a>
+      {!UPSC_ONLY && (<>
       <a class="card hub-card" href="/guides/appsc-group-1-exam-pattern/">
         <Art seed="hub-appsc" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · state exam', 'नया · राज्य परीक्षा')}</p>
@@ -121,11 +136,12 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T('The pattern, all 13 Prelims syllabus areas, the Telangana movement timeline, and how to start before the notification.', 'Pattern, Prelims के सभी 13 syllabus areas, Telangana आंदोलन की timeline, और notification से पहले तैयारी कैसे शुरू करें। (अभी English में)')}</p>
         <span class="more">{T('Read', 'पढ़ें')} →</span>
       </a>
+      </>)}
       <a class="card hub-card" href="/guides/">
         <Art seed="hub-guides" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T(`New · ${PRIMARY.length} guides`, `नया · ${PRIMARY.length} guides`)}</p>
         <h3>{T('Study guides', 'Study guides')}</h3>
-        <p class="mute">{T('Essay, GS4, IR, CSAT and optionals for UPSC, plus plans and methods for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC.', 'UPSC के लिए Essay, GS4, IR, CSAT और optionals, साथ में TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के plan और तरीक़े। कई हिंदी में भी।')}</p>
+        <p class="mute">{UPSC_ONLY ? T('Essay, GS4, IR, CSAT and optionals for UPSC, plus how to start, prepare with a job, and Hindi-medium Mains.', 'UPSC के लिए Essay, GS4, IR, CSAT और optionals, साथ में शुरुआत कैसे करें, नौकरी के साथ तैयारी और हिंदी medium Mains। कई हिंदी में भी।') : T('Essay, GS4, IR, CSAT and optionals for UPSC, plus plans and methods for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC.', 'UPSC के लिए Essay, GS4, IR, CSAT और optionals, साथ में TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के plan और तरीक़े। कई हिंदी में भी।')}</p>
         <span class="more">{T('Read', 'पढ़ें')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/optionals/`}>

@@ -3,17 +3,18 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import AppBox from '../../components/AppBox.astro';
 import { GUIDES, PRIMARY, GROUP_ORDER, guideUrl, LANG_LABEL, langAttr } from '../../lib/guides';
+import { UPSC_ONLY } from '../../lib/scope';
 const open = PRIMARY.filter((g) => g.free).length;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Study guides' }];
 ---
-<SiteLayout title="Study guides and articles for UPSC, state PSC, SSC, bank and railway exams | Aspiran" description={`${PRIMARY.length} free study guides and articles: UPSC essay, GS4, CSAT and optionals; TGPSC and APPSC Group 1; SSC CGL, IBPS PO, SBI PO and RRB NTPC plans; and an exam-day guide for each exam. In English, Hindi and Telugu.`}
+<SiteLayout title={UPSC_ONLY ? 'UPSC study guides and articles | Aspiran' : 'Study guides and articles for UPSC, state PSC, SSC, bank and railway exams | Aspiran'} description={UPSC_ONLY ? `${PRIMARY.length} free UPSC study guides and articles: essay, GS4, CSAT, IR, history and optionals, how to start, preparing with a job, Hindi-medium Mains and an exam-day guide for Prelims. In English and Hindi.` : `${PRIMARY.length} free study guides and articles: UPSC essay, GS4, CSAT and optionals; TGPSC and APPSC Group 1; SSC CGL, IBPS PO, SBI PO and RRB NTPC plans; and an exam-day guide for each exam. In English, Hindi and Telugu.`}
   lang="en" alternates={{ en: '/guides/' }} crumbs={crumbs} current="free" where="guides">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
       <p class="kick">New · {PRIMARY.length} guides and articles</p>
       <h1>Study guides</h1>
-      <p class="lede">Longer notes for the parts of the exam people find hardest to prepare alone: the essay, GS4, world history, IR, CSAT, the qualifying papers, and starter modules for the Geography and PSIR optionals. Now also plans and methods for TGPSC and APPSC Group 1, SSC CGL, IBPS PO, SBI PO and RRB NTPC, and an hour-by-hour exam-day guide for each exam, most in Hindi or Telugu too.</p>
-      <p class="small">Want it all in one file? Get a <a href="/free-guides/">free study guide</a> for your exam.</p>
+      <p class="lede">Longer notes for the parts of the exam people find hardest to prepare alone: the essay, GS4, world history, IR, CSAT, the qualifying papers, and starter modules for the Geography and PSIR optionals. {UPSC_ONLY ? 'Now also how to start without coaching, how to prepare with a full-time job, Hindi-medium Mains, and an hour-by-hour guide to Prelims day, each in Hindi too.' : 'Now also plans and methods for TGPSC and APPSC Group 1, SSC CGL, IBPS PO, SBI PO and RRB NTPC, and an hour-by-hour exam-day guide for each exam, most in Hindi or Telugu too.'}</p>
+      {!UPSC_ONLY && <p class="small">Want it all in one file? Get a <a href="/free-guides/">free study guide</a> for your exam.</p>}
       <p class="lock-note small">{open} open to everyone. The other {PRIMARY.length - open} open with a free sign-up (🔒).</p>
     </header>
     {GROUP_ORDER.map((grp) => {

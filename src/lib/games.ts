@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Lang } from './content';
+import { shown } from './scope';
 
 export interface GameCount { n: number; label: string }
 export interface GameBand { pill: string; headline: string; lede: string; counts: GameCount[]; button: string; small: string; posterAlt: string }
@@ -70,8 +71,8 @@ function readGames(): Game[] {
   return out.sort((a, b) => ORDER.indexOf(a.exam) - ORDER.indexOf(b.exam));
 }
 
-/** Every game, newest exam games first and District Dispatch last. */
-export const GAMES: Game[] = [...readGames(), DISPATCH];
+/** Every game, newest exam games first and District Dispatch last. While UPSC_ONLY is on (lib/scope.ts), only UPSC games. */
+export const GAMES: Game[] = [...readGames(), DISPATCH].filter((g) => shown(g.exam));
 
 /** The game's address for a page in this language: the game's own copy in that language when it has one. */
 export function gameUrl(g: Game, lang: Lang | string): string {

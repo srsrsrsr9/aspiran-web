@@ -3,6 +3,7 @@
 // reader opens for everyone; the PDF is asked for on WhatsApp (as at /books/).
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { FREE_GUIDES, type FreeGuide, freeGuideUrl, readerUrl, coverUrl, examName, native, pdfAsk, LANG_NAME } from '../../lib/freeGuides';
+import { UPSC_ONLY, HELD_TO } from '../../lib/scope';
 export const getStaticPaths = () => FREE_GUIDES.map((g) => ({ params: { id: g.id }, props: { g } }));
 interface Props { g: FreeGuide }
 const { g } = Astro.props;
@@ -11,6 +12,8 @@ const order = [nat, ...g.langs.filter((l) => l !== nat)];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Free exam guides', href: '/free-guides/' }, { name: g.title.en }];
 const ld = { '@type': 'Book', name: g.title.en, bookFormat: 'https://schema.org/EBook', inLanguage: g.langs.map((l) => `${l}-IN`), isAccessibleForFree: true,
   numberOfPages: g.pages.en, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, image: new URL(coverUrl(g, 'en'), 'https://aspiran.in').toString() };
+// UPSC only for now (lib/scope.ts): this address sends visitors to a UPSC page.
+if (UPSC_ONLY) return Astro.redirect(HELD_TO.freeGuide);
 ---
 <SiteLayout title={`${g.title.en} | Aspiran`} description={g.pitch.en} lang="en" alternates={{ en: freeGuideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`free-guide-${g.id}`}>
   <article class="wrap narrow">

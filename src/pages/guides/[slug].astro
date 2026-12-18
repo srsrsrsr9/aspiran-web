@@ -1,7 +1,10 @@
 ---
 import GuidePage from '../../components/GuidePage.astro';
-import { GUIDES } from '../../lib/guides';
-export const getStaticPaths = () => GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+import { ALL_GUIDES } from '../../lib/guides';
+import { shown, HELD_TO } from '../../lib/scope';
+export const getStaticPaths = () => ALL_GUIDES.map((g) => ({ params: { slug: g.slug }, props: { g } }));
 const { g } = Astro.props;
+// UPSC only for now (lib/scope.ts): a held guide's address sends visitors to the guides list.
+if (!shown(g.exam)) return Astro.redirect(HELD_TO.guide);
 ---
 <GuidePage g={g} />

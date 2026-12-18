@@ -2,6 +2,7 @@
 // Home page band for District Dispatch (5 Dec 2026): the UPSC strategy game at /dispatch/, and a link to /games/ for
 // the exam games (Dec 2026).
 import type { Lang } from '../lib/content';
+import { UPSC_ONLY } from '../lib/scope';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
@@ -24,7 +25,9 @@ const href = hi ? '/dispatch/?lang=hi' : '/dispatch/';
         </ul>
         <div class="ctas">
           <a class="btn primary big" href={href} data-cta="game" data-where="home-game">{T('Play District Dispatch', 'District Dispatch खेलें')}</a>
-          <a class="btn ghost more-games" href={hi ? '/hi/games/' : '/games/'} data-cta="games" data-where="home-game">{T('More games: TGPSC, SSC, banks, railways', 'और games: TGPSC, SSC, bank, railway')}</a>
+          {UPSC_ONLY
+            ? <a class="btn ghost more-games" href="/play/" data-cta="games" data-where="home-game">{T('More quick games', 'और छोटे games')}</a>
+            : <a class="btn ghost more-games" href={hi ? '/hi/games/' : '/games/'} data-cta="games" data-where="home-game">{T('More games: TGPSC, SSC, banks, railways', 'और games: TGPSC, SSC, bank, railway')}</a>}
         </div>
         <p class="small" style="color:var(--night-2)">{T('Free. Any phone. Hindi and English. About 15 minutes.', 'फ़्री। किसी भी phone पर। हिंदी और English। लगभग 15 मिनट।')}</p>
       </div>
