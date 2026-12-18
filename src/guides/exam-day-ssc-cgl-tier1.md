@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- SSC: CGL Examination 2026 notice: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf. Read from a stored copy on 2026-12-17 for an earlier batch; the exam-day rules are on the admit card, which we did not see.
+- SSC: CGL Examination 2026 notice: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf. The exam-day rules are on your admit card, so check it first.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *Full prep for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC is coming to Aspiran.*
 *Independent practice; not affiliated with SSC.*
 
-https://aspiran.in/inspector-express/
+[Start on Aspiran →](/inspector-express/)

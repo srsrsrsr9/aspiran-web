@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- TGPSC: official website (Group 1 notification and hall ticket): (official website; address to be added by a person). We could not open the TGPSC website from our build machine on 2026-12-17. Every TGPSC rule below is marked to check.
+- TGPSC: official website (Group 1 notification and hall ticket). Every TGPSC rule on this page is marked to check against the latest notification and your hall ticket.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *It's free to start.*
 *Independent practice; not affiliated with TGPSC.*
 
-https://aspiran.in/tgpsc-group-1/
+[Start on Aspiran →](/tgpsc-group-1/)

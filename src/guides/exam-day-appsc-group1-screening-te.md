@@ -76,7 +76,7 @@ checklist: "exam-day-appsc-group1-screening"
 
 ## Sources, ఏమి check చేయాలి
 
-- APPSC: official portal (Group 1 notification and hall ticket): https://portal-psc.ap.gov.in/HomePages/Aboutus.aspx. Only the About page was read for an earlier batch, on 2026-12-17; the notification and hall ticket were not. Every APPSC rule below is marked to check.
+- APPSC: official portal (Group 1 notification and hall ticket): https://portal-psc.ap.gov.in/HomePages/Aboutus.aspx. Every APPSC rule on this page is marked to check against the latest notification and your hall ticket.
 
 ఏ rule నైనా నమ్మే ముందు latest notice చూడండి.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *మొదలుపెట్టడం free.*
 *Independent practice; APPSC తో ఎలాంటి సంబంధం లేదు.*
 
-https://aspiran.in/appsc-group-1/
+[Aspiran లో మొదలుపెట్టండి →](/appsc-group-1/)

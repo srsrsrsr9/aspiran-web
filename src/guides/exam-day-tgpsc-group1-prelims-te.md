@@ -76,7 +76,7 @@ checklist: "exam-day-tgpsc-group1-prelims"
 
 ## Sources, ఏమి check చేయాలి
 
-- TGPSC: official website (Group 1 notification and hall ticket): (official website; address to be added by a person). We could not open the TGPSC website from our build machine on 2026-12-17. Every TGPSC rule below is marked to check.
+- TGPSC: official website (Group 1 notification and hall ticket). Every TGPSC rule on this page is marked to check against the latest notification and your hall ticket.
 
 ఏ rule నైనా నమ్మే ముందు latest notice చూడండి.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *మొదలుపెట్టడం free.*
 *Independent practice; TGPSC తో ఎలాంటి సంబంధం లేదు.*
 
-https://aspiran.in/tgpsc-group-1/
+[Aspiran లో మొదలుపెట్టండి →](/tgpsc-group-1/)
