@@ -3,23 +3,33 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import JoinGate from './JoinGate.astro';
-import { type Guide, GUIDES, guideUrl } from '../lib/guides';
+import { type Guide, GUIDES, PRIMARY, guideUrl, LANG_LABEL, langAttr } from '../lib/guides';
 interface Props { g: Guide }
 const { g } = Astro.props;
 const { Content } = g;
-const more = GUIDES.filter((x) => x.group === g.group && x.slug !== g.slug).concat(GUIDES.filter((x) => x.group !== g.group && x.free)).slice(0, 4);
+const more = GUIDES.filter((x) => x.group === g.group && x.slug !== g.slug && x.lang === g.lang && x.family !== g.family).concat(GUIDES.filter((x) => x.group !== g.group && x.free)).slice(0, 4);
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Study guides', href: '/guides/' }, { name: g.title }];
-const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: g.lang === 'hi' ? 'hi-IN' : 'en-IN', dateModified: g.made, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' },
+const kick = g.kind === 'explainer' ? 'Exam day' : g.kind === 'article' ? 'Article' : 'Study guide';
+const twins = Object.entries(g.twins ?? {}).filter(([l]) => l !== g.lang);
+const cl = g.checklist ? (['a4', 'phone'] as const).map((f) => ({ f, href: `/exam-day/${g.checklist}/checklist-${f}-${g.lang}.png` })) : [];
+const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: `${g.lang}-IN`, dateModified: g.made, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' },
   isAccessibleForFree: g.free, ...(g.free ? {} : { hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.locked-body' } }) };
 ---
 <SiteLayout title={g.title.includes(g.exam ?? "UPSC") ? `${g.title} | Aspiran` : `${g.title} | ${g.exam} study guide | Aspiran`} description={g.description || `${g.title}. A free ${g.exam} study guide for ${g.paper || g.group}.`} lang="en" alternates={{ en: guideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`guide-${g.slug}`}>
   <article class="wrap narrow article">
     <header class="article-head">
-      <p class="kick">Study guide · {g.group}</p>
-      <h1 lang={g.lang === 'hi' ? 'hi' : undefined}>{g.title}</h1>
+      <p class="kick">{kick} · {g.group}</p>
+      <h1 lang={langAttr(g)}>{g.title}</h1>
       <div class="meta"><span>{g.paper}</span><span>About {Math.max(1, Math.round(g.words / 200))} min read</span><span>First edition, {g.made}</span></div>
+      {twins.length > 0 && <p class="small twins">{g.lang === 'hi' ? 'दूसरी भाषा में' : g.lang === 'te' ? 'ఇతర భాషలో' : 'Also in'}: {twins.map(([l, href], i) => <>{i > 0 && ' · '}<a href={href} lang={l} hreflang={l}>{LANG_LABEL[l] ?? l}</a></>)}</p>}
     </header>
-    <div class={g.free ? 'prose guide' : 'prose guide locked-body'} lang={g.lang === 'hi' ? 'hi' : undefined}><Content /></div>
+    {cl.length > 0 && (
+      <aside class="card checklist-box">
+        <p lang={langAttr(g)}>{g.lang === 'hi' ? <><b>Checklist save करो.</b> फ़ोन में रखो या exam से पहली रात के लिए print करो.</> : g.lang === 'te' ? <><b>Checklist save చేసుకోండి.</b> ఫోన్‌లో ఉంచుకోండి, లేదా exam ముందు రాత్రికి print తీసుకోండి.</> : <><b>Save the checklist.</b> Keep it on your phone or print it for the night before.</>}</p>
+        <p class="ctas">{cl.map((c) => <a class="btn ghost sm" href={c.href} download data-cta="checklist" data-where={`guide-${g.slug}-${c.f}`}>{c.f === 'a4' ? (g.lang === 'hi' ? 'A4 print' : g.lang === 'te' ? 'A4 print' : 'A4 to print') : (g.lang === 'hi' ? 'फ़ोन के लिए' : g.lang === 'te' ? 'ఫోన్ కోసం' : 'Phone image')}</a>)}</p>
+      </aside>
+    )}
+    <div class={g.free ? 'prose guide' : 'prose guide locked-body'} lang={langAttr(g)}><Content /></div>
     {!g.free && <JoinGate lang="en" where={`guide-${g.slug}`} />}
     <p class="small mute">First edition. Spotted a mistake? Write to <a href="mailto:hello@aspiran.in">hello@aspiran.in</a> and we'll fix it.</p>
     <AppBox lang="en" where={`guide-${g.slug}`} feature={g.group.startsWith('Essay') ? 'essay' : g.group.startsWith('GS4') ? 'ethics' : 'revise'} />
@@ -27,7 +37,7 @@ const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: g.
       <section>
         <h2 style="font-size:24px;margin-top:40px">More study guides</h2>
         <ul class="index-list">{more.map((m) => <li><a href={guideUrl(m)}>{m.title}</a>{!m.free && <span class="lock-badge" style="margin-left:8px">🔒 Join free</span>}</li>)}</ul>
-        <p style="margin-top:16px"><a href="/guides/">All {GUIDES.length} study guides →</a></p>
+        <p style="margin-top:16px"><a href="/guides/">All {PRIMARY.length} study guides →</a></p>
       </section>
     )}
   </article>
@@ -37,5 +47,7 @@ const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: g.
   .guide th, .guide td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .guide th { border-bottom-width: 2px; }
   .guide blockquote { margin: 18px 0; padding: 12px 18px; border-left: 4px solid var(--haldi); background: var(--card); border-radius: 0 10px 10px 0; }
+  .checklist-box { padding: 14px 18px; margin: 10px 0 24px; }
+  .checklist-box p { margin: 6px 0; }
   .guide hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 </style>

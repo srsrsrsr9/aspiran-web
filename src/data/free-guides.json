@@ -1,0 +1,342 @@
+[
+ {
+  "id": "appsc-group1-guide",
+  "exam": "appsc-group1",
+  "langs": [
+   "te",
+   "en"
+  ],
+  "title": {
+   "en": "APPSC Group 1: a free study guide",
+   "te": "APPSC Group 1: ఉచిత స్టడీ గైడ్"
+  },
+  "pages": {
+   "te": 51,
+   "en": 51
+  },
+  "practice": 47,
+  "pitch": {
+   "en": "A free guide to APPSC Group 1 in Telugu and English: the exam on one page, a guessing rule for any penalty, 3- and 6-month plans, methods for Andhra Pradesh GS, aptitude and Mains answers, and 47 original practice items with answers.",
+   "te": "తెలుగు, ఇంగ్లీషులో APPSC Group 1 ఉచిత గైడ్: ఒకే పేజీలో పరీక్ష, ఏ penalty కైనా guess నియమం, 3, 6 నెలల plans, ఆంధ్రప్రదేశ్ GS, aptitude, Mains జవాబులకు పద్ధతులు, జవాబులతో 47 సొంత అభ్యాస ప్రశ్నలు."
+  },
+  "alt": {
+   "en": "Cover of the free APPSC Group 1 study guide from Aspiran: the words APPSC Group 1 in large brown letters on cream, a stack of three notebooks with a ticked box, and a yellow rising sun.",
+   "te": "Aspiran ఉచిత APPSC Group 1 స్టడీ గైడ్ కవర్: క్రీమ్ రంగు మీద పెద్ద గోధుమ రంగు అక్షరాల్లో APPSC Group 1, tick పెట్టిన box ఉన్న మూడు notebooks, పసుపు రంగు ఉదయించే సూర్యుడు."
+  },
+  "landing": {
+   "te": {
+    "bullets": [
+     [
+      "రాష్ట్రాన్ని గుర్తుండేలా చదవండి",
+      "map, timeline, గొలుసు. ఆంధ్రప్రదేశ్ చరిత్ర, భూగోళం, తుఫానులు, విపత్తు నిర్వహణను ప్రశ్నలతో revise చేసే పద్ధతి."
+     ],
+     [
+      "Guess చేయాలా వద్దా, లెక్కతో తెలుసుకోండి",
+      "notification ఏ penalty చెప్పినా పనిచేసే ఒక సులువైన నియమం."
+     ],
+     [
+      "మొదటి నెల నుంచే Mains జవాబులు",
+      "బలహీనమైన జవాబు బలమైనదిగా ఎలా మారుతుందో, పది నిమిషాల essay plan, మీరే marks వేసుకునే checklist."
+     ]
+    ],
+    "headline": "APPSC Group 1, ఒకే ప్రశాంతమైన పేజీలో. తర్వాత tick పెట్టగలిగే ఒక plan.",
+    "inside": "ఒకే పేజీలో పరీక్ష; marking, దాని అర్థం; tick boxes తో 3 నెలల, 6 నెలల plans, screening తర్వాత Mains plan; paper వారీగా ఏం చదవాలి, ఉచిత అధికారిక ఆధారాలతో; మూడు పద్ధతి అధ్యాయాలు (ఆంధ్రప్రదేశ్ GS revision; aptitude, data; Mains జవాబులు); జవాబులతో 47 సొంత అభ్యాస ప్రశ్నలు; పరీక్ష రోజు, సాధారణంగా జరిగే తప్పులు; తర్వాత ఏం చేయాలి. తెలుగులో 51 A4 పేజీలు, ఇంగ్లీషులో 51."
+   },
+   "en": {
+    "bullets": [
+     [
+      "Revise the state so it stays",
+      "the map, the timeline and the chain. A way to revise Andhra Pradesh history, geography, cyclones and disaster management with questions, not rereading."
+     ],
+     [
+      "Guess with arithmetic, not nerves",
+      "one simple rule that works for whatever penalty the notification sets."
+     ],
+     [
+      "Mains answers from month one",
+      "a weak answer turned into a strong one, a ten-minute essay plan and a checklist to mark your own answers."
+     ]
+    ],
+    "headline": "APPSC Group 1, on one calm page. Then a plan you can tick.",
+    "inside": "the exam on one page; how it is marked and what that means; 3-month and 6-month plans with tick boxes, and a plan for the Mains months; what to study, paper by paper, with free official sources; three method chapters (Andhra Pradesh GS revision; aptitude and data; Mains answers); 47 original practice items with answers; exam day and the common traps; what next. 51 A4 pages in Telugu, 51 in English.",
+    "small": "Independent practice; not affiliated with APPSC. Check the latest notification before you rely on any rule."
+   }
+  },
+  "targets": [
+   "/appsc-group-1/",
+   "/cyclone-command/"
+  ]
+ },
+ {
+  "id": "bank-po-guide",
+  "exam": "bank-po",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "en": "Bank PO: a free study guide",
+   "hi": "Bank PO: मुफ़्त study guide"
+  },
+  "pages": {
+   "hi": 47,
+   "en": 49
+  },
+  "practice": 50,
+  "pitch": {
+   "en": "A free guide to IBPS PO and SBI PO: both exams side by side, what the marking means for guessing, 3- and 6-month plans, puzzle and DI methods, banking awareness with dated rates, and 50 original practice questions with full working.",
+   "hi": "IBPS PO और SBI PO की मुफ़्त गाइड: दोनों exams साथ-साथ, marking से guessing पर क्या असर, 3 और 6 महीने के plans, puzzle और DI के तरीके, तारीख़ के साथ banking awareness, और पूरे हल के साथ 50 मौलिक practice सवाल।"
+  },
+  "alt": {
+   "en": "Cover of the free Bank PO study guide from Aspiran: the words Bank PO in large brown letters on cream, a stack of three notebooks with a ticked box, and a yellow rising sun.",
+   "hi": "Aspiran की मुफ़्त Bank PO study guide का cover: क्रीम रंग पर बड़े भूरे अक्षरों में Bank PO, टिक लगे box वाली तीन notebooks और पीला उगता सूरज।"
+  },
+  "landing": {
+   "hi": {
+    "bullets": [
+     [
+      "दोनों exams साथ-साथ",
+      "Prelims, Mains, interview और final merit का weightage, एक table में, ताकि पता रहे कहाँ क्या अलग है।"
+     ],
+     [
+      "Guessing हिसाब से, घबराहट से नहीं",
+      "एक-चौथाई negative marking का हिसाब एक बार में, ताकि पता हो कब जवाब देना फ़ायदेमंद है।"
+     ],
+     [
+      "50 मौलिक सवालों पर practice",
+      "puzzles, DI, quant, English और banking awareness, पूरे हल के साथ।"
+     ]
+    ],
+    "headline": "IBPS PO और SBI PO, एक ही तैयारी में। फ़र्क एक पन्ने पर।",
+    "inside": "दोनों exams एक पन्ने पर; marking और उसका मतलब; टिक करने वाले 3 और 6 महीने के plans; section-wise क्या पढ़ें; तीन method अध्याय (puzzles और seating arrangement; DI और quick arithmetic; reading comprehension और banking awareness, तारीख़ वाले rates के साथ); 50 practice सवाल; exam का दिन और आम गलतियाँ; आगे क्या। A4 PDF, हिंदी और English में।",
+    "small": "Independent practice; IBPS या SBI से कोई संबंध नहीं. किसी भी नियम पर भरोसा करने से पहले latest notice देखें।"
+   },
+   "en": {
+    "bullets": [
+     [
+      "Both exams side by side",
+      "Prelims, Mains, the final stage and the final merit weights in one table, so you know exactly where they differ."
+     ],
+     [
+      "Guess with arithmetic, not nerves",
+      "the one-fourth negative marking worked out once, so you know when an answer is worth giving."
+     ],
+     [
+      "Practise on 50 original questions",
+      "puzzles, DI, quant, English and banking awareness, with the full working."
+     ]
+    ],
+    "headline": "IBPS PO and SBI PO, one preparation. The differences on one page.",
+    "inside": "both exams on one page; how they are marked and what that means; 3-month and 6-month plans with tick boxes; what to study, section by section; three method chapters (puzzles and seating arrangement; data interpretation and quick arithmetic; reading comprehension and banking awareness, with dated rates); 50 practice questions; exam day and the common traps; what next. A4 PDF, in Hindi and English.",
+    "small": "Independent practice; not affiliated with IBPS or SBI. Check the latest notice before you rely on any rule."
+   }
+  },
+  "targets": [
+   "/branch-monday/",
+   "/scam-busters/"
+  ]
+ },
+ {
+  "id": "rrb-ntpc-guide",
+  "exam": "rrb-ntpc",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "en": "RRB NTPC: a free study guide",
+   "hi": "RRB NTPC: मुफ़्त स्टडी गाइड"
+  },
+  "pages": {
+   "hi": 43,
+   "en": 44
+  },
+  "practice": 50,
+  "pitch": {
+   "en": "A free guide to RRB NTPC in Hindi and English: the stages on one page, what one-third negative marking means for guessing, 3- and 6-month plans with tick boxes, train-problem shortcuts, reasoning patterns, a General Awareness revision method, and 50 original practice questions with full working.",
+   "hi": "RRB NTPC की मुफ़्त गाइड, हिंदी और अंग्रेज़ी में: एक पन्ने में भर्ती के चरण, एक-तिहाई negative marking का अंदाज़े पर असर, टिक बॉक्स वाली 3 और 6 महीने की योजना, ट्रेन वाले सवालों के shortcut, Reasoning के पैटर्न, General Awareness दोहराने का तरीका, और पूरे हल के साथ 50 मौलिक अभ्यास प्रश्न।"
+  },
+  "alt": {
+   "en": "Cover of the free RRB NTPC study guide from Aspiran: the words RRB NTPC in large brown letters on cream, a stack of three notebooks with a ticked box, and a yellow rising sun.",
+   "hi": "Aspiran की मुफ़्त RRB NTPC स्टडी गाइड का कवर: क्रीम रंग पर बड़े भूरे अक्षरों में RRB NTPC, टिक लगे बॉक्स वाली तीन नोटबुक और पीला उगता सूरज।"
+  },
+  "landing": {
+   "hi": {
+    "bullets": [
+     [
+      "अंदाज़ा हिसाब से, घबराहट से नहीं",
+      "एक-तिहाई negative marking का हिसाब एक बार में, ताकि पता रहे कि आँख बंद अंदाज़े से कुछ नहीं मिलता, और कब अंदाज़ा फ़ायदा देता है।"
+     ],
+     [
+      "ट्रेन वाले सवाल, एक चित्र से",
+      "खंभा, प्लेटफ़ॉर्म, पुल, आमने-सामने और ओवरटेक, सब एक ही तरीके से। साथ में समय और काम, और प्रतिशत के shortcut।"
+     ],
+     [
+      "50 मौलिक प्रश्नों पर अभ्यास",
+      "गणित, Reasoning और General Awareness (रेलवे, राजव्यवस्था, विज्ञान), हर उत्तर के पूरे हल के साथ।"
+     ]
+    ],
+    "headline": "RRB NTPC, एक शांत पन्ने पर। फिर एक योजना जिस पर टिक लगा सकें।",
+    "inside": "एक पन्ने में भर्ती के चरण; अंक कैसे गिने जाते हैं; टिक बॉक्स वाली 3 और 6 महीने की योजना; विषय-दर-विषय क्या पढ़ें; तरीके के तीन अध्याय (अंकगणित के shortcut; series, coding-decoding और syllogism; General Awareness का दोहराव); 50 अभ्यास प्रश्न; परीक्षा का दिन और आम ग़लतियाँ; आगे क्या। 43 A4 पन्ने हिंदी में, 44 अंग्रेज़ी में।"
+   },
+   "en": {
+    "bullets": [
+     [
+      "Guess with maths, not nerves",
+      "the one-third negative marking, worked out once, so you know a blind guess gains nothing and when a guess does pay."
+     ],
+     [
+      "Train problems, in one picture",
+      "poles, platforms, bridges, trains meeting and overtaking, all with one method. Plus time-and-work and percentage shortcuts."
+     ],
+     [
+      "Practise on 50 original questions",
+      "maths, reasoning and General Awareness (railways, polity, science), with full working for every answer."
+     ]
+    ],
+    "headline": "RRB NTPC, on one calm page. Then a plan you can tick.",
+    "inside": "the stages on one page; how it's marked; 3-month and 6-month plans with tick boxes; what to study, subject by subject; three method chapters (arithmetic shortcuts; series, coding-decoding and syllogisms; General Awareness revision); 50 practice questions; exam day and the common traps; what next. 44 A4 pages in English, 43 in Hindi.",
+    "small": "Independent practice; not affiliated with RRB. Check the latest notice (CEN 06/2026) on your own RRB's website before you rely on any rule."
+   }
+  },
+  "targets": [
+   "/junction-jam/"
+  ]
+ },
+ {
+  "id": "ssc-cgl-guide",
+  "exam": "ssc-cgl",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "en": "SSC CGL: a free study guide",
+   "hi": "SSC CGL: मुफ़्त अध्ययन गाइड"
+  },
+  "pages": {
+   "hi": 30,
+   "en": 30
+  },
+  "practice": 40,
+  "pitch": {
+   "en": "A free 30-page guide to SSC CGL: the exam on one page, how the marking should change your guessing, 3- and 6-month plans, and 40 original practice questions with answers.",
+   "hi": "SSC CGL की 30 पृष्ठों की मुफ़्त गाइड: एक पृष्ठ में परीक्षा, अंकन से अनुमान कैसे बदलता है, 3 और 6 महीने की योजना, और उत्तर सहित 40 मौलिक अभ्यास प्रश्न।"
+  },
+  "alt": {
+   "en": "Cover of the free SSC CGL study guide from Aspiran: the words SSC CGL in large brown letters on cream, a stack of three notebooks with a ticked box, and a yellow rising sun.",
+   "hi": "Aspiran की मुफ़्त SSC CGL अध्ययन गाइड का कवर: क्रीम रंग पर बड़े भूरे अक्षरों में SSC CGL, टिक लगे बॉक्स वाली तीन नोटबुक और पीला उगता सूरज।"
+  },
+  "landing": {
+   "en": {
+    "bullets": [
+     [
+      "Know what counts",
+      "Tier-I only shortlists you, and your final merit comes from Tier-II. See what that changes in how you prepare."
+     ],
+     [
+      "Guess with maths, not nerves",
+      "the negative marking, worked out once, so you know when a guess pays and when it costs."
+     ],
+     [
+      "Practise on 40 original questions",
+      "maths, reasoning, English and General Awareness, with answers and the working."
+     ]
+    ],
+    "headline": "SSC CGL, on one calm page. Then a plan you can tick.",
+    "inside": "the exam on one page; how it's marked; 3-month and 6-month plans with tick boxes; what to study, section by section; two method chapters (percentages and ratios; reasoning patterns and English rules); 40 practice questions; exam day and the common traps; what next. 30 A4 pages, in Hindi and English.",
+    "small": "Independent practice; not affiliated with SSC. Check the latest notice before you rely on any rule."
+   },
+   "hi": {
+    "bullets": [
+     [
+      "जानिए क्या गिना जाता है",
+      "Tier-I सिर्फ़ छँटनी करता है, अंतिम मेरिट Tier-II से बनती है। इससे तैयारी में क्या बदलता है, देखें।"
+     ],
+     [
+      "अनुमान गणित से, घबराहट से नहीं",
+      "नकारात्मक अंकन का हिसाब एक बार में, ताकि पता हो कब अनुमान फ़ायदेमंद है और कब नुकसानदेह।"
+     ],
+     [
+      "40 मौलिक प्रश्नों पर अभ्यास",
+      "गणित, तर्कशक्ति, अंग्रेज़ी और सामान्य जागरूकता, उत्तर और हल के साथ।"
+     ]
+    ],
+    "headline": "SSC CGL, एक शांत पृष्ठ पर। फिर एक योजना जिस पर टिक लगा सकें।",
+    "inside": "एक पृष्ठ में परीक्षा; अंकन कैसे होता है; टिक बॉक्स वाली 3 और 6 महीने की योजना; खंड-दर-खंड क्या पढ़ें; विधि के दो अध्याय (प्रतिशत और अनुपात; तर्कशक्ति के पैटर्न और अंग्रेज़ी के नियम); 40 अभ्यास प्रश्न; परीक्षा का दिन और आम गलतियाँ; आगे क्या। 30 A4 पृष्ठ, हिंदी और अंग्रेज़ी में।"
+   }
+  },
+  "targets": [
+   "/inspector-express/"
+  ]
+ },
+ {
+  "id": "tgpsc-group1-guide",
+  "exam": "tgpsc-group1",
+  "langs": [
+   "te",
+   "en"
+  ],
+  "title": {
+   "en": "TGPSC Group 1: a free study guide",
+   "te": "TGPSC Group 1: ఉచిత study guide"
+  },
+  "pages": {
+   "te": 53,
+   "en": 53
+  },
+  "practice": 49,
+  "pitch": {
+   "en": "A free guide to TGPSC Group 1 in Telugu and English: the exam on one page, 3- and 6-month plans with tick boxes, methods for Telangana GS, mental ability and Mains answers, and 49 original practice questions with answers.",
+   "te": "TGPSC Group 1 కి తెలుగు, English లో ఉచిత guide: ఒక్క పేజీలో exam, tick boxes తో 3, 6 నెలల plans, తెలంగాణ GS, mental ability, Mains జవాబుల పద్ధతులు, జవాబులతో 49 సొంత practice ప్రశ్నలు."
+  },
+  "alt": {
+   "en": "Cover of the free TGPSC Group 1 study guide from Aspiran: the words Group 1 in large brown letters on cream under the line TGPSC · Free study guide, a stack of three notebooks with a ticked box, and a yellow rising sun.",
+   "te": "Aspiran ఉచిత TGPSC Group 1 study guide cover: క్రీమ్ రంగుపై \"TGPSC · ఉచిత study guide\" కింద పెద్ద గోధుమ రంగు అక్షరాల్లో Group 1, tick పెట్టిన box ఉన్న మూడు notebooks, పసుపు రంగు ఉదయించే సూర్యుడు."
+  },
+  "landing": {
+   "te": {
+    "bullets": [
+     [
+      "తెలంగాణ ప్రతి paper లోనూ",
+      "చరిత్ర, భౌగోళికం, ఆర్థికం, ఉద్యమం. ఒక్క timeline, తికమక జతల పేజీతో తెలంగాణను అన్ని subjects లో ఎలా పెట్టుకోవాలో చూడండి."
+     ],
+     [
+      "Mains మొదటి నెల నుంచే",
+      "Prelims తలుపు తెరుస్తుంది, Mains నిర్ణయిస్తుంది. నమూనా జవాబు, essay plan, ప్రతి జవాబుకు checklist."
+     ],
+     [
+      "49 సొంత ప్రశ్నలపై సాధన",
+      "తెలంగాణ చరిత్ర, సంస్కృతి, భౌగోళికం, రాజ్యాంగం, mental ability, data, మూడు చిన్న Mains ప్రశ్నలు; జవాబులు, వివరణలతో."
+     ]
+    ],
+    "headline": "TGPSC Group 1, ఒక్క ప్రశాంతమైన పేజీలో. తర్వాత tick పెట్టుకునే plan.",
+    "inside": "ఒక్క పేజీలో exam; ఒక్కో stage దేనికి; tick boxes తో 3, 6 నెలల plans; paper వారీగా ఏం చదవాలి, ఉచిత అధికారిక ఆధారాలతో; మూడు పద్ధతుల అధ్యాయాలు (తెలంగాణ కేంద్రంగా GS; mental ability, data; Mains జవాబులు); 49 practice ప్రశ్నలు; exam రోజు, సాధారణ పొరపాట్లు; తర్వాత ఏంటి. సుమారు 53 A4 పేజీలు, తెలుగు, English లో.",
+    "small": "Independent practice; TGPSC తో ఎలాంటి సంబంధం లేదు. ఏ నియమాన్నైనా నమ్మే ముందు తాజా notification చూడండి."
+   },
+   "en": {
+    "bullets": [
+     [
+      "Telangana in every paper",
+      "history, geography, economy, the movement. See how one timeline and one page of confusable pairs put Telangana into every subject."
+     ],
+     [
+      "Mains from month one",
+      "Prelims opens the door; Mains decides. A worked answer, an essay plan and a checklist for every answer you write."
+     ],
+     [
+      "Practise on 49 original questions",
+      "Telangana history, culture and geography, polity, mental ability and data, and three short Mains questions, with answers and explanations."
+     ]
+    ],
+    "headline": "TGPSC Group 1, on one calm page. Then a plan you can tick.",
+    "inside": "the exam on one page; how each stage is used; 3-month and 6-month plans with tick boxes; what to study, paper by paper, with free official sources; three method chapters (General Studies with Telangana at the centre; mental ability and data; writing Mains answers); 49 practice questions; exam day and the common traps; what next. About 53 A4 pages, in Telugu and English.",
+    "small": "Independent practice; not affiliated with TGPSC. Check the latest notification before you rely on any rule."
+   }
+  },
+  "targets": [
+   "/tgpsc-group-1/",
+   "/mandal-rush/"
+  ]
+ }
+]

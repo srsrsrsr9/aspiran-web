@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>कौन-सा officer है तू?</title><meta name="description" content="8 मज़ेदार सवाल, एक service. IAS, IPS, IFS, IRS या IA&amp;AS?"><meta name="theme-color" content="#6B3A1F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700;800&family=Martel:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Ramabhadra&display=swap">
+<style>:root{--bg:#F7F2EA;--fg:#17100B;--c1:#6B3A1F;--c2:#B4502A;--acc:#E9B13A;--ok:#4F6B3E;--bad:#B4502A;--accb:#E9B13A;--panel:#fff;--muted:#5a4a3e}
+body{font-family:Mukta,'Noto Sans Telugu',system-ui,sans-serif}h1,h2,.disp{font-family:'Yatra One',Mukta,'Ramabhadra',serif;font-weight:400}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg)}body{font-size:18px;line-height:1.45}
+#wrap{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+#top{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:2px solid var(--acc)}.brand{font-weight:800;font-size:20px;color:var(--c1)}.sp{flex:1}
+.langs{display:flex;gap:6px}.lang,.x{min-width:48px;min-height:44px;border-radius:22px;border:2px solid var(--c1);background:transparent;color:var(--fg);font:inherit;font-size:16px;cursor:pointer}
+.lang.on{background:var(--c1);color:var(--bg)}.x{font-size:26px;line-height:1}
+main{flex:1;padding:16px 0}footer{font-size:16px;color:var(--muted);border-top:1px solid var(--acc);padding:10px 0 24px}footer p{margin:4px 0}.small{font-size:16px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 10px}h2{font-size:24px;margin:8px 0}p{margin:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--c1);font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;margin:8px 0;width:100%;text-align:center}
+.btn.main{background:var(--c1);color:var(--bg)}.btn.ghost{background:transparent;color:var(--fg)}.btn.acc{background:var(--accb);color:#0B0F14;border-color:var(--accb)}
+.btn:focus-visible,.lang:focus-visible,.x:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.opt{display:block;width:100%;min-height:52px;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:2px solid var(--c1);background:var(--panel);color:var(--fg);font:inherit;font-size:18px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--panel))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--panel))}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.bar{height:10px;background:color-mix(in srgb,var(--c1) 18%,transparent);border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--c2);transition:width .3s}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.muted{color:var(--muted)}.big{font-size:22px;font-weight:700}.score{font-size:64px;font-weight:800;color:var(--c2);line-height:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.mbox{background:var(--bg);border-radius:16px;padding:16px;max-width:420px;width:100%;max-height:92vh;overflow:auto}
+.cardimg{width:100%;border-radius:10px;display:block}
+.vs{background:var(--acc);color:#17100B;border-radius:12px;padding:10px 14px;font-weight:700}
+label{display:block;font-weight:700;margin-top:12px}input[type=range]{width:100%;min-height:44px;accent-color:var(--c2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.qtext{font-family:inherit;font-weight:700;font-size:22px}</style></head>
+<body><div id="wrap"><header id="top"></header><main id="app" aria-live="polite"></main><footer id="foot"></footer></div>
+<script>
+const CFG={"brand":"aspiran","id":"kaunsa-officer","exam":"upsc-cse","site":"https://aspiran.in","api":"https://app.aspiran.in","appPath":"/app/","claims":{"hi":["Aspiran सरकारी exams की तैयारी का study app है.","शुरुआत free है.","Independent practice; UPSC से कोई संबंध नहीं."],"en":["Aspiran is a study app for Indian government exams.","It's free to start.","Independent practice; not affiliated with UPSC."]}};
+const LANGS=["hi","en"],DEF_LANG="hi",ROLE="quiz",PLAY_PATH="/play/kaunsa-officer/",BRAND_NAME="Aspiran";
+const LANG_NAMES={"hi":"हिंदी","en":"EN"};
+const I18N={"hi":{"start":"शुरू करो","close":"बंद करो","copied":"Text copy हो गया. Image save करके share करो.","saveimg":"Image save करो","langlabel":"भाषा","again":"फिर से","share":"Share करो","title":"कौन-सा officer है तू?","desc":"8 मज़ेदार सवाल, एक service. IAS, IPS, IFS, IRS या IA&AS?","intro":"8 अजीब हालात. तुम क्या करोगे? आख़िर में पता चलेगा कौन-सी service तुम्हारे जैसी है.","qof":"सवाल {i}/{n}","youare":"तुम्हारे जवाब इस service जैसे हैं:","realjob":"असली काम:","lasttime":"पिछली बार: {s}","cardtitle":"कौन-सा officer है तू?","sharetext":"\"कौन-सा officer है तू?\" quiz में मैं निकला: {s}. तुम?","cta1":"Services को असल में compare करो","cta2":"Dispatch game खेलो","small":"ये मज़े का quiz है, career advice नहीं. Service के असली काम और शर्तें compare-services tool पर देखो."},"en":{"start":"Start","close":"Close","copied":"Text copied. Save the image and share it.","saveimg":"Save image","langlabel":"Language","again":"Again","share":"Share","title":"Kaunsa officer hai tu?","desc":"Eight funny questions, one service. IAS, IPS, IFS, IRS or IA&AS?","intro":"Eight odd situations. What would you do? At the end you find out which service sounds like you.","qof":"Question {i}/{n}","youare":"Your answers sound like:","realjob":"The real job:","lasttime":"Last time: {s}","cardtitle":"Kaunsa officer hai tu?","sharetext":"I got {s} on the “Kaunsa officer hai tu?” quiz. You?","cta1":"Compare the services for real","cta2":"Play the Dispatch game","small":"A fun quiz, not career advice. Check what each service really involves on the compare-services tool."}};
+const DATA={"qs":[{"q":{"hi":"Office की bakri ने ज़रूरी file खा ली. तुम...","en":"The office goat has eaten an important file. You..."},"o":[{"s":"ias","t":{"hi":"हर department की meeting बुलाकर शाम तक नया filing system बना देते हो","en":"call every department and set up a new filing system by evening"}},{"s":"ips","t":{"hi":"Bakri का बयान लेते हो, CCTV देखते हो, gate किसने खुला छोड़ा पता करते हो","en":"take the goat’s statement, check the CCTV and find who left the gate open"}},{"s":"ifs","t":{"hi":"Bakri के मालिक को तीन भाषाओं में बहुत विनम्र note लिखते हो","en":"write the goat’s owner a very polite note in three languages"}},{"s":"iaas","t":{"hi":"पूछते हो file में कितने पन्ने थे और copy किसके पास है","en":"ask how many pages the file had and who has the copy"}}]},{"q":{"hi":"Hostel mess ने रातों-रात thali ₹10 महँगी कर दी. तुम...","en":"The hostel mess has raised the thali price by ₹10 overnight. You..."},"o":[{"s":"iaas","t":{"hi":"पिछले साल का हिसाब माँगते हो और ₹3,000 का गड़बड़ पकड़ लेते हो","en":"ask for last year’s accounts and spot ₹3,000 missing"}},{"s":"ifs","t":{"hi":"Cook से बात करते हो; dinner तक दोनों खुश","en":"talk to the cook; by dinner both sides call it a win"}},{"s":"ias","t":{"hi":"सबके लिए एक साफ़ rule: दीवार पर price chart","en":"make one clear rule for everyone: a price chart on the wall"}},{"s":"irsit","t":{"hi":"सोचते हो canteen वाले की side income कहाँ दिखाई गई है","en":"wonder where the canteen owner shows his side income"}}]},{"q":{"hi":"Cousin की बारात ने पूरी सड़क रोक दी है. तुम...","en":"Your cousin’s wedding procession is blocking the whole road. You..."},"o":[{"s":"ips","t":{"hi":"दो सीटी और एक plastic chair से traffic मोड़ देते हो","en":"re-route traffic with two whistles and a plastic chair"}},{"s":"ias","t":{"hi":"Band, पंडित और caterer का timetable ठीक करते हो","en":"fix the timetable so the band, the priest and the caterer stop clashing"}},{"s":"ifs","t":{"hi":"दोनों तरफ़ के फूफाओं में सुलह करा देते हो","en":"make peace between the uncles on both sides"}},{"s":"irsc","t":{"hi":"पूछते हो 40 kilo imported dry fruits का bill कहाँ है","en":"ask where the bill is for 40 kilos of imported dry fruit"}}]},{"q":{"hi":"Group project है. किसी ने कुछ नहीं किया. Deadline कल है. तुम...","en":"Group project. Nobody has done anything. The deadline is tomorrow. You..."},"o":[{"s":"ias","t":{"hi":"काम बाँटते हो, रात 9 बजे check-in, 12 बजे तक काम ख़त्म","en":"split the work, set a 9 p.m. check-in and finish by midnight"}},{"s":"ips","t":{"hi":"पता करते हो किसने किससे copy किया","en":"find out exactly who copied from whom"}},{"s":"iaas","t":{"hi":"Expense sheet line-by-line पढ़ते हो","en":"read the expense sheet line by line"}},{"s":"ifs","t":{"hi":"एक ऐसा message लिखते हो जिस पर पूरा group राज़ी हो","en":"write one message the whole group can agree on"}}]},{"q":{"hi":"मकान मालिक कहता है इस महीने बिजली का bill ₹4,000 है. तुम...","en":"Your landlord says this month’s electricity bill is ₹4,000. You..."},"o":[{"s":"iaas","t":{"hi":"Meter reading और bill माँगकर खुद हिसाब लगाते हो","en":"ask for the meter reading and the bill and do the maths yourself"}},{"s":"irsit","t":{"hi":"सोचते हो किराये की आमदनी कहीं दिखाई जाती है या नहीं","en":"wonder whether the rent he collects shows up anywhere"}},{"s":"ifs","t":{"hi":"सब flatmates के साथ शांति से बराबर बँटवारा तय करते हो","en":"calmly agree a fair split with all the flatmates"}},{"s":"ips","t":{"hi":"तारीख़ें नोट करते हो, सबूत जुटाते हो, निष्पक्ष सुनवाई रखते हो","en":"note the dates, gather evidence and hold a fair hearing"}}]},{"q":{"hi":"विदेश से तुम्हारा parcel आया. डिब्बे पर \"toys\" लिखा है, पर अंदर से pressure cooker जैसी आवाज़. तुम...","en":"A parcel arrives from abroad. The box says “toys”, but it rattles like a pressure cooker. You..."},"o":[{"s":"irsc","t":{"hi":"Counter पर खोलते हो, invoice देखते हो, सही duty लगाते हो","en":"open it at the counter, check the invoice and apply the right duty"}},{"s":"ips","t":{"hi":"पता करते हो किसने भेजा और क्यों","en":"trace who sent it and why"}},{"s":"ifs","t":{"hi":"भेजने वाले देश को विनम्र email लिखते हो","en":"write a polite email to the sender’s country"}},{"s":"irsit","t":{"hi":"पूछते हो इसकी कीमत कितनी थी और tax कौन भरेगा","en":"ask what it cost and who pays the tax on it"}}]},{"q":{"hi":"आज रात तुम्हारे शहर में बाढ़ की चेतावनी है. तुम...","en":"There’s a flood warning for your town tonight. You..."},"o":[{"s":"ias","t":{"hi":"Shelters खुलवाते हो, नावें भेजते हो, control room बनाते हो","en":"open shelters, send boats and set up a control room"}},{"s":"ips","t":{"hi":"पुल बंद करते हो, checkposts सँभालते हो, लोगों को सुरक्षित रखते हो","en":"close the bridge, staff the checkposts and keep people safe"}},{"s":"iaas","t":{"hi":"देखते हो राहत का पैसा सही लोगों तक पहुँचे और हिसाब रहे","en":"make sure relief money reaches people and is accounted for"}},{"s":"ifs","t":{"hi":"पड़ोसी देश से नदी का data share करवाते हो","en":"get river data shared with the neighbouring country"}}]},{"q":{"hi":"दोस्त कहता है: \"Bhai, side hustle से ₹2 lakh कमाए, tax की ज़रूरत नहीं.\" तुम...","en":"Your friend says: “Bro, I made ₹2 lakh from a side hustle, no tax needed.” You..."},"o":[{"s":"irsit","t":{"hi":"प्यार से income tax के नियम समझाते हो","en":"gently explain how income tax works"}},{"s":"irsc","t":{"hi":"पूछते हो side hustle में क्या बिकता है और कहाँ भेजा जाता है","en":"ask what the side hustle sells and where it ships"}},{"s":"iaas","t":{"hi":"Receipts माँगते हो. सारी.","en":"ask for the receipts. All of them."}},{"s":"ips","t":{"hi":"उससे \"पैसा double\" वाला link forward करना बंद करवाते हो","en":"get him to stop forwarding that “double your money” link"}}]}],"svc":{"ias":{"name":{"hi":"IAS","en":"IAS"},"full":{"hi":"Indian Administrative Service","en":"Indian Administrative Service"},"job":{"hi":"District में Collector बनकर प्रशासन चलाते हैं, आगे चलकर राज्य और केंद्र के मंत्रालयों में policy पर काम करते हैं.","en":"Runs a district as Collector, then works on policy in state and central ministries."},"fun":{"hi":"तुम हर अफ़रा-तफ़री में एक meeting और एक plan ढूँढ लेते हो.","en":"You find a meeting and a plan in every mess."}},"ips":{"name":{"hi":"IPS","en":"IPS"},"full":{"hi":"Indian Police Service","en":"Indian Police Service"},"job":{"hi":"जिले या शहर की police का नेतृत्व: law and order, अपराध की जाँच, और आगे central police संगठन.","en":"Leads police in a district or city: law and order, crime investigation, later central police organisations."},"fun":{"hi":"Bakri ने file खाई? तुम्हें पहले से पता था कौन-सी bakri.","en":"A goat ate the file? You already know which goat."}},"ifs":{"name":{"hi":"IFS","en":"IFS"},"full":{"hi":"Indian Foreign Service","en":"Indian Foreign Service"},"job":{"hi":"दूसरे देशों में भारत के दूतावासों और consulates में देश का प्रतिनिधित्व, और विदेश नीति पर काम.","en":"Represents India in embassies and consulates abroad and works on foreign policy."},"fun":{"hi":"शादी में दोनों तरफ़ के फूफा तुम्हारी बात मान लेते हैं.","en":"At weddings, uncles from both sides agree with you."}},"irsit":{"name":{"hi":"IRS (Income Tax)","en":"IRS (Income Tax)"},"full":{"hi":"Indian Revenue Service (Income Tax)","en":"Indian Revenue Service (Income Tax)"},"job":{"hi":"Income tax जैसे direct taxes संभालते हैं: assessment, जाँच और taxpayers की सेवा.","en":"Handles direct taxes such as income tax: assessment, investigation and taxpayer services."},"fun":{"hi":"दोस्त की \"side income\" की कहानी तुम्हें पहली line में समझ आ जाती है.","en":"You understand your friend's 'side income' story by the first line."}},"irsc":{"name":{"hi":"IRS (Customs & GST)","en":"IRS (Customs & GST)"},"full":{"hi":"Indian Revenue Service (Customs and Indirect Taxes)","en":"Indian Revenue Service (Customs and Indirect Taxes)"},"job":{"hi":"Ports और airports पर customs, और GST जैसे indirect taxes संभालते हैं.","en":"Handles customs at ports and airports, and indirect taxes such as GST."},"fun":{"hi":"\"Toys\" लिखे डिब्बे में pressure cooker की आवाज़? तुम सुन लेते हो.","en":"A box marked 'toys' that rattles like a pressure cooker? You hear it."}},"iaas":{"name":{"hi":"IA&AS","en":"IA&AS"},"full":{"hi":"Indian Audit and Accounts Service","en":"Indian Audit and Accounts Service"},"job":{"hi":"Comptroller and Auditor General के अधीन सरकारी खातों और खर्च का audit करते हैं.","en":"Audits government accounts and spending under the Comptroller and Auditor General."},"fun":{"hi":"Hostel mess के ₹3,000 कहाँ गए, तुम ढूँढ लोगे.","en":"You will find where the mess's missing ₹3,000 went."}}},"order":["ias","ips","ifs","irsit","irsc","iaas"]};
+
+const QS=new URLSearchParams(location.search);
+let L=LANGS.includes(QS.get('lang'))?QS.get('lang'):DEF_LANG;
+const FROM_APP=QS.get('from')==='app', EMBED=QS.get('embed')==='1';
+const VS=/^\d{1,4}$/.test(QS.get('vs')||'')?+QS.get('vs'):null;
+const TEST=location.hash==='#test';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PFX=CFG.id+':';
+const ls={g(k,d){try{const v=localStorage.getItem(PFX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+let IID=ls.g('iid',null);
+if(!IID){IID=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);ls.s('iid',IID)}
+const HOST=CFG.site.replace(/^https?:\/\//,'');
+const OWN=location.hostname===HOST||location.hostname==='www.'+HOST;
+function post(path,body){if(!OWN)return;try{fetch(CFG.api+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}}
+function ev(name,props){post('/events',{installId:IID,platform:'web',events:[{name,props:Object.assign({g:CFG.id},props||{})}]})}
+const t=k=>{const v=(I18N[L]||{})[k];return v!==undefined?v:(I18N.en||{})[k]};
+const tr=o=>o==null?'':(typeof o==='string'?o:(o[L]!==undefined?o[L]:o.en));
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
+function siteUrl(path,where){return `${CFG.site}${path}?utm_source=viral&utm_medium=${where}&utm_campaign=${CFG.id}`}
+function appUrl(where){return `${CFG.api}${CFG.appPath}?utm_source=viral&utm_medium=${where}&utm_campaign=${CFG.id}&exam=${CFG.exam}`+(L!=='en'?'&lang='+L:'')}
+function playUrl(vs){const base=OWN?location.origin+location.pathname:CFG.site+PLAY_PATH;return base+(L!==DEF_LANG?'?lang='+L+(vs!=null?'&vs='+vs:''):(vs!=null?'?vs='+vs:''))}
+function h(tag,a,...kids){const e=document.createElement(tag);if(a)for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+function cta(where,href,label,cls){return h('a',{href,'data-cta':where,target:'_blank',rel:'noopener',class:'btn '+(cls||'ghost'),onclick:()=>ev('game_cta',{where})},label)}
+function siteBtn(where,path,label,cls){return cta(where,siteUrl(path,where),label,cls)}
+function appBtn(where,label,cls){return cta(where,appUrl(where),label,cls)}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function rng(seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let x=s;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();r=r||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let started=false;function startOnce(){if(!started){started=true;ev('game_start',{role:ROLE})}}
+function ended(o){ev('game_end',Object.assign({role:ROLE,won:1,grade:'',ms:0,gov:0,day:1},o))}
+// ---- share card ----
+function wrapText(ctx,txt,maxW){const words=String(txt).split(' ');const lines=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(ctx.measureText(n).width>maxW&&cur){lines.push(cur);cur=w}else cur=n}if(cur)lines.push(cur);return lines}
+function drawCard(o){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');CARD_DRAW(x,o);return cv}
+function modal(...kids){closeModal();const m=h('div',{class:'modal',role:'dialog','aria-modal':'true',id:'modal'},h('div',{class:'mbox'},...kids,h('button',{class:'btn ghost',onclick:closeModal},t('close'))));document.body.append(m);const b=m.querySelector('button');b&&b.focus();return m}
+function closeModal(){const m=$('#modal');if(m)m.remove()}
+function saveImage(cv){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=CFG.id+'.png';document.body.append(a);a.click();a.remove();ev('game_share',{how:'image',role:ROLE})}
+async function share(o){
+  const cv=drawCard(o);const url=playUrl(o.vs);const text=o.text+'\n'+url;let how='copy';
+  const fallback=async()=>{how='copy';try{await navigator.clipboard.writeText(text)}catch(e){}
+    modal(h('p',{class:'big'},t('copied')),h('img',{src:cv.toDataURL('image/png'),alt:o.alt||o.big||'',class:'cardimg'}),h('button',{class:'btn main',onclick:()=>saveImage(cv)},t('saveimg')))};
+  if(TEST){await fallback();ev('game_share',{how,role:ROLE});return cv}
+  try{if(navigator.share){how='native';const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const f=blob&&new File([blob],CFG.id+'.png',{type:'image/png'});
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else await navigator.share({text,url})}
+    else await fallback()}
+  catch(e){if(e&&e.name==='AbortError')return cv;await fallback()}
+  ev('game_share',{how,role:ROLE});return cv}
+// ---- chrome ----
+function chrome(){
+  document.documentElement.lang=L;document.title=t('title');
+  const top=$('#top');top.innerHTML='';
+  top.append(h('span',{class:'brand'},BRAND_NAME),h('span',{class:'sp'}));
+  if(LANGS.length>1){const g=h('div',{class:'langs',role:'group','aria-label':t('langlabel')});for(const l of LANGS)g.append(h('button',{class:'lang'+(l===L?' on':''),'aria-pressed':String(l===L),lang:l,onclick:()=>setLang(l)},LANG_NAMES[l]));top.append(g)}
+  if(FROM_APP)top.append(h('button',{class:'x','aria-label':t('close'),onclick:()=>{ev('game_exit',{where:'close',role:ROLE,day:1});history.back()}},'×'));
+  const f=$('#foot');f.innerHTML='';
+  for(const c of (CFG.claims[L]||CFG.claims.en||[]))f.append(h('p',null,c));
+  if(t('small'))f.append(h('p',{class:'small'},t('small')));
+}
+function setLang(l){L=l;const u=new URL(location.href);if(l===DEF_LANG)u.searchParams.delete('lang');else u.searchParams.set('lang',l);try{history.replaceState(null,'',u)}catch(e){}chrome();GAME.render()}
+async function boot(){
+  window.addEventListener('error',e=>{if(TEST)console.log('TEST FAIL '+(e.message||'error'))});
+  let src='direct';if(FROM_APP)src='app';else if(document.referrer){try{src=new URL(document.referrer).hostname.slice(0,30)}catch(e){}}
+  ev('game_open',{src,lang:L});post('/web/hit',{magnet:CFG.id});
+  chrome();GAME.init($('#app'));GAME.render();
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  if(TEST){try{await GAME.test();console.log('TEST PASS')}catch(e){console.log('TEST FAIL '+(e&&e.message||e))}}
+}
+function must(c,m){if(!c)throw new Error(m)}
+function CARD_DRAW(x,o){
+  x.fillStyle='#F7F2EA';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#6B3A1F';x.fillRect(0,0,1080,190);x.fillStyle='#E9B13A';x.fillRect(0,190,1080,14);
+  x.fillStyle='#F7F2EA';x.font='64px "Yatra One", "Mukta", sans-serif';x.textAlign='left';x.fillText('Aspiran',72,122);
+  x.textAlign='center';x.fillStyle='#17100B';x.font='800 64px "Mukta", sans-serif';
+  let y=330;for(const ln of wrapText(x,o.title,920).slice(0,2)){x.fillText(ln,540,y);y+=80}
+  x.fillStyle='#B4502A';let fs=o.big&&o.big.length>9?120:200;x.font=`800 ${fs}px "Mukta", sans-serif`;
+  const bl=wrapText(x,o.big||'',960).slice(0,2);y=Math.max(y+fs*0.9,620);for(const ln of bl){x.fillText(ln,540,y);y+=fs*1.02}
+  x.fillStyle='#17100B';x.font='600 48px "Mukta", sans-serif';y+=20;for(const ln of wrapText(x,o.sub||'',900).slice(0,4)){x.fillText(ln,540,y);y+=64}
+  x.fillStyle='#4F6B3E';x.fillRect(0,1190,1080,160);x.fillStyle='#F7F2EA';x.font='700 54px "Mukta", sans-serif';x.fillText(o.path||'',540,1290);
+}
+
+const S={st:'intro',i:0,picks:[]};
+const GAME={
+ init(r){this.root=r;document.addEventListener('keydown',e=>{if(S.st==='q'&&/^[1-4]$/.test(e.key)){const b=$$('.opt')[+e.key-1];b&&b.click()}})},
+ result(){const sc={},ap={};for(const q of DATA.qs)for(const o of q.o)ap[o.s]=(ap[o.s]||0)+1;S.picks.forEach(s=>sc[s]=(sc[s]||0)+1);let best=null,bv=-1;for(const k of DATA.order){const v=(sc[k]||0)/(ap[k]||1);if(v>bv){bv=v;best=k}}return best},
+ pick(s){if(S.st!=='q')return;startOnce();S.picks[S.i]=s;S.i++;if(S.i>=DATA.qs.length){S.st='end';S.res=this.result();ls.s('last',S.res);ended({won:1,grade:S.res.slice(0,3),ms:DATA.qs.length,gov:0})}this.render()},
+ render(){const R=this.root;R.innerHTML='';
+  if(S.st==='intro'){R.append(h('h1',null,t('title')),h('p',{class:'big'},t('intro')));const last=ls.g('last',null);if(last&&DATA.svc[last])R.append(h('p',{class:'muted'},fmt(t('lasttime'),{s:tr(DATA.svc[last].name)})));R.append(h('button',{class:'btn main',id:'go',onclick:()=>{S.st='q';S.i=0;S.picks=[];startOnce();this.render()}},t('start')));return}
+  if(S.st==='q'){const q=DATA.qs[S.i];R.append(h('p',{class:'muted'},fmt(t('qof'),{i:S.i+1,n:DATA.qs.length})),h('div',{class:'bar'},h('i',{style:'width:'+(S.i/DATA.qs.length*100)+'%'})),h('h2',{class:'qtext'},tr(q.q)));
+    q.o.forEach((o,j)=>R.append(h('button',{class:'opt',onclick:()=>this.pick(o.s)},h('b',null,(j+1)+'. '),tr(o.t))));return}
+  const s=DATA.svc[S.res];
+  R.append(h('p',{class:'muted'},t('youare')),h('div',{class:'card',style:'text-align:center'},h('div',{class:'score',style:'font-size:48px'},tr(s.name)),h('p',{class:'big'},tr(s.full)),h('p',null,tr(s.fun))),
+   h('div',{class:'card'},h('p',null,h('b',null,t('realjob')+' '),tr(s.job))),
+   h('button',{class:'btn acc',id:'share',onclick:()=>share({title:t('cardtitle'),big:tr(s.name),sub:tr(s.fun),path:HOST+PLAY_PATH,text:fmt(t('sharetext'),{s:tr(s.name)})})},t('share')),
+   siteBtn('end-main','/tools/compare-services/',t('cta1'),'main'),siteBtn('end-game','/dispatch/',t('cta2'),'ghost'),
+   h('button',{class:'btn ghost',onclick:()=>{S.st='intro';this.render()}},t('again')))},
+ async test(){$('#go').click();for(let i=0;i<DATA.qs.length;i++){const b=$$('.opt');must(b.length===4,'options '+i);b[i%4].click();await sleep(1)}
+   must(S.st==='end'&&DATA.svc[S.res],'no result');for(const a of $$('a[data-cta]'))must(a.target==='_blank'&&/utm_campaign=kaunsa-officer/.test(a.href),'bad link');
+   const seen=new Set();for(let k=0;k<4;k++){S.picks=DATA.qs.map(q=>q.o[k].s);seen.add(this.result())}must(seen.size>=3,'results too narrow');
+   const cv=await share({title:'x',big:'IAS',sub:'y',path:'p',text:'z'});must(cv.width===1080,'card');closeModal();setLang('en');must($('h1,.score'),'lang')}
+};
+
+boot();
+</script>
+</body></html>

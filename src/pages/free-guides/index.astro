@@ -1,0 +1,38 @@
+---
+// /free-guides/: the five free exam guides (lib/freeGuides.ts). Each card opens the guide's own page.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { FREE_GUIDES, freeGuideUrl, coverUrl, examName, native, LANG_NAME } from '../../lib/freeGuides';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Free exam guides' }];
+const ld = { '@type': 'ItemList', name: 'Free exam study guides', itemListElement: FREE_GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(freeGuideUrl(g), 'https://aspiran.in').toString(), name: g.title.en })) };
+---
+<SiteLayout title="Free study guides for TGPSC, APPSC, SSC CGL, Bank PO and RRB NTPC | Aspiran" description="Five free exam guides, 30 to 53 A4 pages each: the exam on one page, how it's marked, 3- and 6-month plans, method chapters and 40 to 50 practice questions with answers. In English, Hindi and Telugu."
+  lang="en" alternates={{ en: '/free-guides/' }} crumbs={crumbs} jsonLd={[ld]} current="free" where="free-guides">
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">Free · {FREE_GUIDES.length} exam guides</p>
+      <h1>Free study guides</h1>
+      <p class="lede">One guide for each exam: the exam on one page, how it's marked and what that means for guessing, 3- and 6-month plans you can tick, method chapters, and original practice questions with answers. Read online for free, or ask for the PDF on WhatsApp.</p>
+      <p class="small">Preparing for UPSC? The <a href="/books/">eleven free UPSC workbooks</a> cover it.</p>
+    </header>
+    <div class="fg-grid">
+      {FREE_GUIDES.map((g) => (
+        <a class="card fg-card" href={freeGuideUrl(g)} data-cta="free-guide" data-where={`free-guides-${g.id}`}>
+          <img src={coverUrl(g, 'en')} width="160" height="256" loading="lazy" alt={g.alt.en ?? g.title.en} />
+          <div>
+            <p class="kick">{examName(g)}</p>
+            <h2>{g.title.en}</h2>
+            <p>{g.pitch.en}</p>
+            <p class="small mute">English · {LANG_NAME[native(g)]} · {g.pages.en ?? g.pages[native(g)]} A4 pages{g.practice ? ` · ${g.practice} practice questions` : ''}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
+<style>
+  .fg-grid { display: grid; gap: 18px; margin: 18px 0 40px; }
+  .fg-card { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start; color: inherit; text-decoration: none; padding: 16px; }
+  .fg-card img { width: 110px; height: auto; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .fg-card h2 { font-size: 22px; margin: 4px 0 8px; }
+</style>

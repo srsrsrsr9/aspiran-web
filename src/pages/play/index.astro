@@ -1,0 +1,34 @@
+---
+// /play/: six one-minute games from the marketing job (18 Dec 2026), made to be shared on WhatsApp and Instagram. Each is
+// one static page in public/play/<id>/ (like the exam games, it sends game_* events to the app server with g = its id).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import data from '../../data/play.json';
+const PLAY = data as { id: string; langs: string[]; title: Record<string, string>; hook: Record<string, string>; pitch: Record<string, string>; alt: Record<string, string>; poster: string }[];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'One-minute games' }];
+const pick = (r: Record<string, string>) => r.en ?? Object.values(r)[0] ?? '';
+---
+<SiteLayout title="One-minute games for exam aspirants | Aspiran" description="Six quick, free games to play and send to a friend: Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi. No sign-up."
+  lang="en" alternates={{ en: '/play/' }} crumbs={crumbs} current="free" where="play">
+  <div class="wrap">
+    <header class="sec-head" style="margin-top:8px">
+      <p class="kick">Free · no sign-up</p>
+      <h1>One-minute games</h1>
+      <p class="lede">Quick games to play between classes and send to your study group. Want a longer one? Try the <a href="/games/">exam games</a>.</p>
+    </header>
+    <div class="play-grid">
+      {PLAY.map((p) => (
+        <a class="card play-card" href={`/play/${p.id}/`} data-cta="play" data-where={`play-${p.id}`}>
+          <img src={p.poster} loading="lazy" alt={pick(p.alt) || pick(p.title)} />
+          <div><h2>{pick(p.title)}</h2><p>{pick(p.hook) || pick(p.pitch)}</p></div>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
+<style>
+  .play-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 18px 0 40px; }
+  .play-card { color: inherit; text-decoration: none; padding: 14px; display: grid; gap: 10px; }
+  .play-card img { width: 100%; height: auto; border-radius: 8px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+  .play-card h2 { font-size: 20px; margin: 0 0 4px; }
+</style>
