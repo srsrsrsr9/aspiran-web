@@ -6,7 +6,7 @@ import BiteDoor from './BiteDoor.astro';
 import Art from './Art.astro';
 import { pageArt, type Motif } from '../lib/visual';
 import { shortsIn, starters, cut } from '../lib/shorts';
-import { GUIDES } from '../lib/guides';
+import { GUIDES, PRIMARY } from '../lib/guides';
 import { type Lang, SECTIONS, pagesIn, pageUrl, sectionUrl, caDays, dayUrl, longDate, cardIn, pyqHome, pyqCount } from '../lib/content';
 
 interface Props { lang: Lang }
@@ -86,6 +86,27 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
         <p class="mute">{T('Read Polity and Ethics here. Get the other nine as PDFs on WhatsApp. English and Hindi.', 'Polity और Ethics यहीं पढ़ें। बाक़ी 9 की PDF WhatsApp पर। हिंदी और English में।')}</p>
         <span class="more">{T('See the books', 'किताबें देखें')} →</span>
       </a>
+      <a class="card hub-card" href="/free-guides/">
+        <img src="/free-guides/ssc-cgl-guide/cover/ebook-en.png" alt="" width="1600" height="2560" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
+        <p class="kick">{T('New · 5 free exam guides', 'नया · 5 फ़्री exam guides')}</p>
+        <h3>{T('Free guides: TGPSC, APPSC, SSC CGL, Bank PO, RRB NTPC', 'फ़्री guides: TGPSC, APPSC, SSC CGL, Bank PO, RRB NTPC')}</h3>
+        <p class="mute">{T('The exam on one page, 3- and 6-month plans, methods and 40 to 50 practice questions with answers. English, Hindi and Telugu.', 'एक पेज में exam, 3 और 6 महीने के plan, तरीक़े और उत्तर सहित 40 से 50 अभ्यास प्रश्न। हिंदी, English और తెలుగు में।')}</p>
+        <span class="more">{T('Read free', 'फ़्री पढ़ें')} →</span>
+      </a>
+      <a class="card hub-card" href="/guides/#exam-day">
+        <Art seed="hub-examday" motif="page" shape="thumb" class="card-art" />
+        <p class="kick">{T('New · exam day', 'नया · exam का दिन')}</p>
+        <h3>{T('Exam day, hour by hour', 'Exam का दिन, घंटे-घंटे')}</h3>
+        <p class="mute">{T('For UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC: the week before, what to carry, the common mistakes, and a checklist to save.', 'UPSC Prelims, TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के लिए: एक हफ़्ता पहले, क्या ले जाएँ, आम ग़लतियाँ, और save करने लायक checklist।')}</p>
+        <span class="more">{T('Read', 'पढ़ें')} →</span>
+      </a>
+      <a class="card hub-card" href="/play/">
+        <img src="/play/prelims-60/poster.svg" alt="" width="390" height="844" loading="lazy" style="width:calc(100% + 44px);max-width:none;margin:-22px -22px 14px;aspect-ratio:720/200;object-fit:cover;object-position:top;border-radius:var(--r) var(--r) 0 0" />
+        <p class="kick">{T('New · 6 one-minute games', 'नया · 6 एक-मिनट games')}</p>
+        <h3>{T('Quick games to send a friend', 'दोस्त को भेजने वाले छोटे games')}</h3>
+        <p class="mute">{T('Prelims 60, Group 1 Rapidfire, Fake ya asli, Kaunsa officer, the Excuse Machine and Kitni chai lagegi.', 'Prelims 60, Group 1 Rapidfire, Fake या असली, कौन-सा officer, बहाना Machine और कितनी चाय लगेगी।')}</p>
+        <span class="more">{T('Play free', 'फ़्री खेलें')} →</span>
+      </a>
       <a class="card hub-card" href="/guides/appsc-group-1-exam-pattern/">
         <Art seed="hub-appsc" motif="quill" shape="thumb" class="card-art" />
         <p class="kick">{T('New · state exam', 'नया · राज्य परीक्षा')}</p>
@@ -102,9 +123,9 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
       </a>
       <a class="card hub-card" href="/guides/">
         <Art seed="hub-guides" motif="quill" shape="thumb" class="card-art" />
-        <p class="kick">{T(`New · ${GUIDES.length} guides`, `नया · ${GUIDES.length} guides`)}</p>
+        <p class="kick">{T(`New · ${PRIMARY.length} guides`, `नया · ${PRIMARY.length} guides`)}</p>
         <h3>{T('Study guides', 'Study guides')}</h3>
-        <p class="mute">{T('Essay, GS4, world history, IR, CSAT, the language papers, and starters for Geography and PSIR.', 'Essay, GS4, world history, IR, CSAT, language papers, और Geography व PSIR की शुरुआत। (अभी English में)')}</p>
+        <p class="mute">{T('Essay, GS4, IR, CSAT and optionals for UPSC, plus plans and methods for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC.', 'UPSC के लिए Essay, GS4, IR, CSAT और optionals, साथ में TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC के plan और तरीक़े। कई हिंदी में भी।')}</p>
         <span class="more">{T('Read', 'पढ़ें')} →</span>
       </a>
       <a class="card hub-card" href={`${P}/optionals/`}>

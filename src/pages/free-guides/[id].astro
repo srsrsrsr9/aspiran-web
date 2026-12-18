@@ -1,0 +1,51 @@
+---
+// /free-guides/<id>/: one free exam guide. Copy from its landing.md in the guide's own language and English; the web
+// reader opens for everyone; the PDF is asked for on WhatsApp (as at /books/).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { FREE_GUIDES, type FreeGuide, freeGuideUrl, readerUrl, coverUrl, examName, native, pdfAsk, LANG_NAME } from '../../lib/freeGuides';
+export const getStaticPaths = () => FREE_GUIDES.map((g) => ({ params: { id: g.id }, props: { g } }));
+interface Props { g: FreeGuide }
+const { g } = Astro.props;
+const nat = native(g);
+const order = [nat, ...g.langs.filter((l) => l !== nat)];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free study material', href: '/free/' }, { name: 'Free exam guides', href: '/free-guides/' }, { name: g.title.en }];
+const ld = { '@type': 'Book', name: g.title.en, bookFormat: 'https://schema.org/EBook', inLanguage: g.langs.map((l) => `${l}-IN`), isAccessibleForFree: true,
+  numberOfPages: g.pages.en, author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, image: new URL(coverUrl(g, 'en'), 'https://aspiran.in').toString() };
+---
+<SiteLayout title={`${g.title.en} | Aspiran`} description={g.pitch.en} lang="en" alternates={{ en: freeGuideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`free-guide-${g.id}`}>
+  <article class="wrap narrow">
+    <header class="fg-head">
+      <img src={coverUrl(g, nat)} width="180" height="288" alt={g.alt[nat] ?? g.alt.en ?? g.title.en} />
+      <div>
+        <p class="kick">Free guide · {examName(g)}</p>
+        <h1>{g.title.en}</h1>
+        <p class="lede">{g.pitch.en}</p>
+        <p class="ctas">
+          {order.map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn ghost'} href={readerUrl(g, l)} lang={l} data-cta="free-guide-read" data-where={`free-guide-${g.id}-${l}`}>{l === 'en' ? 'Read in English' : l === 'hi' ? 'हिंदी में पढ़ें' : 'తెలుగులో చదవండి'}</a>)}
+        </p>
+        <p class="small">PDF to keep or print: {order.map((l, i) => <>{i > 0 && ' · '}<a href={pdfAsk(g, l)} target="_blank" rel="noopener" data-cta="free-guide-pdf" data-where={`free-guide-${g.id}-${l}`}>{LANG_NAME[l]} on WhatsApp</a></>)}</p>
+      </div>
+    </header>
+    {order.map((l) => {
+      const c = g.landing[l];
+      return c && (
+        <section class="fg-copy" lang={l === 'en' ? undefined : l}>
+          <h2>{c.headline}</h2>
+          <ul>{c.bullets.map(([b, t]) => <li><b>{b}:</b> {t}</li>)}</ul>
+          <p>{c.inside}</p>
+          {c.small && <p class="small mute">{c.small}</p>}
+        </section>
+      );
+    })}
+    <p class="small mute">First edition, December 2026. Spotted a mistake? Write to <a href="mailto:hello@aspiran.in">hello@aspiran.in</a> and we'll fix it.</p>
+    <p><a href="/free-guides/">All free exam guides →</a></p>
+  </article>
+</SiteLayout>
+<style>
+  .fg-head { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; margin: 12px 0 28px; }
+  .fg-head img { width: 150px; height: auto; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .fg-copy { margin: 26px 0; }
+  .fg-copy ul { padding-left: 20px; }
+  .fg-copy li { margin: 8px 0; }
+  @media (max-width: 560px) { .fg-head { grid-template-columns: 1fr; } .fg-head img { width: 140px; } }
+</style>

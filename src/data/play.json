@@ -1,0 +1,158 @@
+[
+ {
+  "id": "bahana-machine",
+  "exam": "upsc-cse",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "hi": "बहाना Machine",
+   "en": "The Excuse Machine"
+  },
+  "hook": {
+   "hi": "आज पढ़ाई क्यों नहीं हुई? Machine से बहाना लो.",
+   "en": "Why didn't you study today? Let the machine pick the excuse."
+  },
+  "pitch": {
+   "hi": "बहाने के बदले 10 मिनट का काम.",
+   "en": "Swap the excuse for a ten-minute task."
+  },
+  "alt": {
+   "hi": "Poster: Jeetu उँगली उठाकर, \"आज पढ़ाई क्यों नहीं हुई?\"",
+   "en": "Poster: Jeetu pointing, \"Why didn't you study today?\""
+  },
+  "poster": "/play/bahana-machine/poster.svg",
+  "seconds": 90
+ },
+ {
+  "id": "chai-counter",
+  "exam": "",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "hi": "कितनी चाय लगेगी?",
+   "en": "Kitni chai lagegi?"
+  },
+  "hook": {
+   "hi": "तुम्हारी तैयारी में कितनी chai लगेगी?",
+   "en": "How much chai will your prep take?"
+  },
+  "pitch": {
+   "hi": "फिर सच्चा हिसाब: क्या मैं कर पाऊँगा?",
+   "en": "Then the real maths: can I do this?"
+  },
+  "alt": {
+   "hi": "Poster: Chotu खुशी से हाथ उठाए, \"कितनी चाय लगेगी?\"",
+   "en": "Poster: a happy Chotu, \"Kitni chai lagegi?\""
+  },
+  "poster": "/play/chai-counter/poster.svg",
+  "seconds": 90
+ },
+ {
+  "id": "fake-ya-asli",
+  "exam": "",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "hi": "Fake या असली?",
+   "en": "Fake ya asli?"
+  },
+  "hook": {
+   "hi": "6 messages. 60 सेकंड. कितने fake पकड़ोगे?",
+   "en": "Six messages. 60 seconds. How many fakes can you catch?"
+  },
+  "pitch": {
+   "hi": "फिर Scam Busters game खेलो.",
+   "en": "Then play Scam Busters."
+  },
+  "alt": {
+   "hi": "Poster: Chotu हैरान, फ़ोन पर संदिग्ध message",
+   "en": "Poster: a shocked Chotu next to a suspicious message"
+  },
+  "poster": "/play/fake-ya-asli/poster.svg",
+  "seconds": 90
+ },
+ {
+  "id": "group1-rapidfire-quiz",
+  "exam": "tgpsc-group-1",
+  "langs": [
+   "te",
+   "en"
+  ],
+  "title": {
+   "te": "Group 1 Rapidfire",
+   "en": "Group 1 Rapidfire"
+  },
+  "hook": {
+   "te": "60 seconds. 10 questions. Telangana aa, Andhra aa?",
+   "en": "60 seconds. 10 questions. Telangana or Andhra?"
+  },
+  "pitch": {
+   "te": "Tarvata mee state hub lo free practice.",
+   "en": "Then free practice on your state’s hub."
+  },
+  "alt": {
+   "te": "Group 1 Rapidfire poster: Chotu tho timer",
+   "en": "Group 1 Rapidfire poster: Chotu with a timer"
+  },
+  "poster": "/play/group1-rapidfire-quiz/poster.png",
+  "seconds": 90
+ },
+ {
+  "id": "kaunsa-officer",
+  "exam": "upsc-cse",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "hi": "कौन-सा officer है तू?",
+   "en": "Kaunsa officer hai tu?"
+  },
+  "hook": {
+   "hi": "Bakri file खा गई. तुम क्या करोगे?",
+   "en": "A goat ate the file. What do you do?"
+  },
+  "pitch": {
+   "hi": "फिर services को असल में compare करो.",
+   "en": "Then compare the services for real."
+  },
+  "alt": {
+   "hi": "Poster: Chotu आँख मारते हुए, \"कौन-सा officer है तू?\"",
+   "en": "Poster: Chotu winking, \"Kaunsa officer hai tu?\""
+  },
+  "poster": "/play/kaunsa-officer/poster.svg",
+  "seconds": 90
+ },
+ {
+  "id": "prelims-60",
+  "exam": "upsc-cse",
+  "langs": [
+   "hi",
+   "en"
+  ],
+  "title": {
+   "hi": "Prelims 60: 60 सेकंड, 10 सवाल",
+   "en": "Prelims 60: 10 questions, 60 seconds"
+  },
+  "hook": {
+   "hi": "60 सेकंड. 10 सवाल. दोस्त का score beat करो.",
+   "en": "60 seconds. 10 questions. Beat your friend."
+  },
+  "pitch": {
+   "hi": "फिर PYQs से असली practice.",
+   "en": "Then real practice with PYQs."
+  },
+  "alt": {
+   "hi": "Prelims 60 का poster: Chotu घड़ी के साथ",
+   "en": "Prelims 60 poster: Chotu with a clock"
+  },
+  "poster": "/play/prelims-60/poster.svg",
+  "seconds": 90
+ }
+]
