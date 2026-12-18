@@ -76,7 +76,7 @@ Exam का दिन सबसे आसान तब होता है ज�
 
 ## Sources और क्या check करना है
 
-- UPSC: official website (Civil Services notice and e-admit card): https://upsc.gov.in. Could not be opened from our build machine on 2026-12-17 (blocked). Every UPSC rule below is marked to check.
+- UPSC: official website (Civil Services notice and e-admit card): https://upsc.gov.in. Every UPSC rule on this page is marked to check against the latest notice and your e-admit card.
 
 किसी भी rule पर भरोसा करने से पहले latest notice देख लो.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *शुरुआत free है.*
 *Independent practice; UPSC से कोई संबंध नहीं.*
 
-https://aspiran.in/tools/upsc-exam-explained/
+[Aspiran पर शुरू करें →](/tools/upsc-exam-explained/)

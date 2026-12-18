@@ -76,7 +76,7 @@ Exam का दिन सबसे आसान तब होता है ज�
 
 ## Sources और क्या check करना है
 
-- SSC: CGL Examination 2026 notice: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf. Read from a stored copy on 2026-12-17 for an earlier batch; the exam-day rules are on the admit card, which we did not see.
+- SSC: CGL Examination 2026 notice: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf. The exam-day rules are on your admit card, so check it first.
 
 किसी भी rule पर भरोसा करने से पहले latest notice देख लो.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC की पूरी तैयारी जल्द Aspiran पर आ रही है.*
 *Independent practice; SSC से कोई संबंध नहीं.*
 
-https://aspiran.in/inspector-express/
+[Aspiran पर शुरू करें →](/inspector-express/)

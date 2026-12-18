@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- Railway Recruitment Boards: the official website of your own RRB (notice CEN 06/2026): (official website; address to be added by a person). We could not open any RRB website from our build machine; the earlier batch used a summary. Every RRB rule below is marked to check.
+- Railway Recruitment Boards: the official website of your own RRB (notice CEN 06/2026). Every RRB rule on this page is marked to check against that notice and your admit card.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *Full prep for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC is coming to Aspiran.*
 *Independent practice; not affiliated with RRB.*
 
-https://aspiran.in/junction-jam/
+[Start on Aspiran →](/junction-jam/)

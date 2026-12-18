@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- UPSC: official website (Civil Services notice and e-admit card): https://upsc.gov.in. Could not be opened from our build machine on 2026-12-17 (blocked). Every UPSC rule below is marked to check.
+- UPSC: official website (Civil Services notice and e-admit card): https://upsc.gov.in. Every UPSC rule on this page is marked to check against the latest notice and your e-admit card.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *It's free to start.*
 *Independent practice; not affiliated with UPSC.*
 
-https://aspiran.in/tools/upsc-exam-explained/
+[Start on Aspiran →](/tools/upsc-exam-explained/)

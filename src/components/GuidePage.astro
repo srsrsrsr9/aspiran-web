@@ -18,7 +18,7 @@ const ld = { '@type': 'Article', headline: g.title.slice(0, 110), inLanguage: `$
 <SiteLayout title={g.title.includes(g.exam ?? "UPSC") ? `${g.title} | Aspiran` : `${g.title} | ${g.exam} study guide | Aspiran`} description={g.description || `${g.title}. A free ${g.exam} study guide for ${g.paper || g.group}.`} lang="en" alternates={{ en: guideUrl(g) }} crumbs={crumbs} jsonLd={[ld]} current="free" where={`guide-${g.slug}`}>
   <article class="wrap narrow article">
     <header class="article-head">
-      <p class="kick">{kick} · {g.group}</p>
+      <p class="kick">{g.group === kick ? kick : `${kick} · ${g.group}`}</p>
       <h1 lang={langAttr(g)}>{g.title}</h1>
       <div class="meta"><span>{g.paper}</span><span>About {Math.max(1, Math.round(g.words / 200))} min read</span><span>First edition, {g.made}</span></div>
       {twins.length > 0 && <p class="small twins">{g.lang === 'hi' ? 'दूसरी भाषा में' : g.lang === 'te' ? 'ఇతర భాషలో' : 'Also in'}: {twins.map(([l, href], i) => <>{i > 0 && ' · '}<a href={href} lang={l} hreflang={l}>{LANG_LABEL[l] ?? l}</a></>)}</p>}

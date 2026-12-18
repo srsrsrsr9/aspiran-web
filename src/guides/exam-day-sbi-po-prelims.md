@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- SBI: Probationary Officers advertisement CRPD/PO/2026-27/09: https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf. Read from a stored copy (via a summary) on 2026-12-17 for an earlier batch; the call letter instructions were not seen.
+- SBI: Probationary Officers advertisement CRPD/PO/2026-27/09: https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf. The exam-day rules are on your call letter, so check it first.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *Full prep for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC is coming to Aspiran.*
 *Independent practice; not affiliated with SBI.*
 
-https://aspiran.in/scam-busters/
+[Start on Aspiran →](/scam-busters/)

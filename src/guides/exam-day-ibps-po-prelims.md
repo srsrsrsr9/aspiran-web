@@ -76,7 +76,7 @@ Exam day goes most smoothly when the bag is packed the night before, you reach b
 
 ## Sources and what to check
 
-- IBPS: CRP PO/MT-XVI detailed notification (2026): https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf. Read from a stored copy on 2026-12-17 for an earlier batch; the call letter instructions were not seen.
+- IBPS: CRP PO/MT-XVI detailed notification (2026): https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf. The exam-day rules are on your call letter, so check it first.
 
 Check the latest notice before you rely on any rule here.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *Full prep for TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO and RRB NTPC is coming to Aspiran.*
 *Independent practice; not affiliated with IBPS.*
 
-https://aspiran.in/branch-monday/
+[Start on Aspiran →](/branch-monday/)

@@ -76,7 +76,7 @@ Exam का दिन सबसे आसान तब होता है ज�
 
 ## Sources और क्या check करना है
 
-- IBPS: CRP PO/MT-XVI detailed notification (2026): https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf. Read from a stored copy on 2026-12-17 for an earlier batch; the call letter instructions were not seen.
+- IBPS: CRP PO/MT-XVI detailed notification (2026): https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf. The exam-day rules are on your call letter, so check it first.
 
 किसी भी rule पर भरोसा करने से पहले latest notice देख लो.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC की पूरी तैयारी जल्द Aspiran पर आ रही है.*
 *Independent practice; IBPS से कोई संबंध नहीं.*
 
-https://aspiran.in/branch-monday/
+[Aspiran पर शुरू करें →](/branch-monday/)

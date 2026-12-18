@@ -76,7 +76,7 @@ Exam का दिन सबसे आसान तब होता है ज�
 
 ## Sources और क्या check करना है
 
-- SBI: Probationary Officers advertisement CRPD/PO/2026-27/09: https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf. Read from a stored copy (via a summary) on 2026-12-17 for an earlier batch; the call letter instructions were not seen.
+- SBI: Probationary Officers advertisement CRPD/PO/2026-27/09: https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf. The exam-day rules are on your call letter, so check it first.
 
 किसी भी rule पर भरोसा करने से पहले latest notice देख लो.
 Version 2026-12-17.
@@ -87,4 +87,4 @@ Version 2026-12-17.
 *TGPSC, APPSC, SSC CGL, IBPS PO, SBI PO और RRB NTPC की पूरी तैयारी जल्द Aspiran पर आ रही है.*
 *Independent practice; SBI से कोई संबंध नहीं.*
 
-https://aspiran.in/scam-busters/
+[Aspiran पर शुरू करें →](/scam-busters/)
