@@ -76,7 +76,9 @@ export const GUIDE_PREFIX: Record<string, string> = { geography: 'geography-opti
 // Checked 13 Dec 2026: the big coaching apps do sell optionals, but each as its own course, for a handful of popular
 // subjects (one app lists 14, another 8), at about ₹7,500 to ₹21,000 per optional, and few literatures. So the claim we
 // make is the one that holds: all 48 here (the 23 literatures too), full written notes for the most-chosen ones in
-// Hindi and English, inside the free app, no separate optional course to buy. No "only one in India" claims.
+// Hindi and English, in the same app as GS. No "only one in India" claims.
+// 19 Dec 2026, owner: don't sell optionals as all free ("why should anyone pay?"). The notes open on a free account
+// (about a fifth of each subject's topics with no sign-up); say what Plus adds: every answer checked, no weekly limit.
 /** Topics in a subject's syllabus (only for subjects with written notes). */
 export const syllabusCount = (o: Optional) => outlineOf(o).reduce((n, p) => n + p.units.reduce((m, u) => m + u.nodes.length, 0), 0);
 /** Written topics that are on the syllabus (a few extras, like a map practice set, don't count). */
