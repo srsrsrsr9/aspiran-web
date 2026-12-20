@@ -58,6 +58,8 @@ const POSTHOG_HOST = 'https://us.i.posthog.com';
     {home && <link rel="alternate" hreflang="en" href={new URL(enPath!, Astro.site)} />}
     {home && <link rel="alternate" hreflang="hi" href={new URL(hiPath!, Astro.site)} />}
     {home && <link rel="alternate" hreflang="x-default" href={new URL(enPath!, Astro.site)} />}
+    {/* The current-affairs feeds (lib/news.ts), so feed readers and news apps find them from any page. */}
+    <link rel="alternate" type="application/rss+xml" title={lang === 'hi' ? 'Aspiran: UPSC करंट अफ़ेयर्स (हिंदी)' : 'Aspiran: UPSC current affairs'} href={lang === 'hi' ? '/hi/current-affairs/feed.xml' : '/current-affairs/feed.xml'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content={themeColor} />

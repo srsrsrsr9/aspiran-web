@@ -7,6 +7,7 @@ import CaTray from './viz/CaTray.astro';
 import NumPop from './viz/NumPop.astro';
 import { storyMotif, bigNumber } from '../lib/visual';
 import { type Lang, type CaDay, caDays, cardIn, dayUrl, longDate, sectionUrl, topicIn, examIn } from '../lib/content';
+import { DESK, PREFERRED_SOURCE, SITE, aboutUrl, coverUrl, deskLd, feedUrl, published, timeLabel } from '../lib/news';
 
 interface Props { day: CaDay & { english?: number }; lang: Lang }
 const { day, lang } = Astro.props;
@@ -23,16 +24,27 @@ const desc = T(`${date}: ${cards.map((x) => x.v.headline).join('; ')}. With why 
   `${date}: ${cards.map((x) => x.v.headline).join('; ')}। UPSC के लिए क्यों ज़रूरी, मुख्य facts और practice सवाल के साथ।`).slice(0, 300);
 const alternates = day.hindi ? { en: dayUrl(day.day, 'en'), hi: dayUrl(day.day, 'hi') } : undefined;
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('Current affairs', 'करंट अफ़ेयर्स'), href: sectionUrl('current-affairs', lang) }, { name: date }];
-const ld = { '@type': 'NewsArticle', headline: title, description: desc.slice(0, 200), datePublished: day.day, dateModified: day.day, inLanguage: hi ? 'hi-IN' : 'en-IN', author: { '@id': 'https://aspiran.in/#org' }, publisher: { '@id': 'https://aspiran.in/#org' }, isAccessibleForFree: true };
+// For Google News, Top Stories and Discover (lib/news.ts): the time it went live, the day's picture, a named author.
+const pageUrl = `${SITE}${dayUrl(day.day, lang)}`;
+const ld = { '@type': 'NewsArticle', '@id': `${pageUrl}#article`, mainEntityOfPage: pageUrl, url: pageUrl, headline: title, description: desc.slice(0, 200),
+  datePublished: published(day.day), dateModified: published(day.day), inLanguage: hi ? 'hi-IN' : 'en-IN', articleSection: 'UPSC current affairs',
+  image: [{ '@type': 'ImageObject', url: `${SITE}${coverUrl(day.day)}`, width: 1200, height: 675 }],
+  author: deskLd(lang), publisher: { '@id': 'https://aspiran.in/#org' }, isAccessibleForFree: true };
 const L = 'ABCD';
 const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
 ---
 
-<SiteLayout title={`${title} | Aspiran`} description={desc} lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="article" current="current-affairs">
+<SiteLayout title={`${title} | Aspiran`} description={desc} lang={lang} alternates={alternates} crumbs={crumbs} jsonLd={[ld]} ogType="article" ogImage={coverUrl(day.day)} current="current-affairs">
   <article class="wrap narrow article">
     <header class="article-head">
       <p class="kick">{T('Chai · current affairs for UPSC', 'चाय · UPSC के लिए करंट अफ़ेयर्स')}</p>
       <h1>{title}</h1>
+      {/* Byline and time (Google News asks for clear dates and bylines, and a page that says who is behind them). */}
+      <p class="small byline">
+        {T('By the ', '')}<a href={`${aboutUrl(lang)}#how-current-affairs-are-made`} rel="author">{DESK[lang]}</a>
+        {' · '}<time datetime={published(day.day)}>{T(`${date}, ${timeLabel('en')}`, `${date}, ${timeLabel('hi')}`)}</time>
+        {' · '}<a href={`${aboutUrl(lang)}#corrections`}>{T('Report a mistake', 'ग़लती बताइए')}</a>
+      </p>
       <p class="lede">{T(`${cards.length} ${cards.length === 1 ? 'story' : 'stories'} worth knowing today, each tied to the syllabus, with why it matters and a question to check yourself.`,
         cards.length === 1 ? 'आज की 1 ख़बर जो जानना ज़रूरी है, सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।' : `आज की ${cards.length} ख़बरें जो जानना ज़रूरी है, हर एक सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।`)}</p>
     </header>
@@ -73,6 +85,13 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
       {older ? <a class="btn ghost sm" href={dayUrl(older.day, lang)}>← {longDate(older.day, lang)}</a> : <span></span>}
       {newer ? <a class="btn ghost sm" href={dayUrl(newer.day, lang)}>{longDate(newer.day, lang)} →</a> : <span></span>}
     </nav>
+
+    {/* Readers who pick Aspiran here see it more often in Google's Top Stories (India and the US). */}
+    <p class="box follow-news">
+      <b>{T('See Aspiran more often in Google\'s Top Stories', 'Google की Top Stories में Aspiran ज़्यादा देखिए')}</b><br />
+      <a class="btn ghost sm" href={PREFERRED_SOURCE} target="_blank" rel="noopener">{T('Add Aspiran as a preferred source on Google', 'Google पर Aspiran को preferred source बनाइए')}</a>
+      {' '}<a class="btn ghost sm" href={feedUrl(lang)}>{T('RSS feed', 'RSS feed')}</a>
+    </p>
 
     <AppBox lang={lang} where="free-ca" feature="ca" />
   </article>

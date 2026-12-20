@@ -1,0 +1,75 @@
+---
+// /about/ and /hi/about/ (20 Dec 2026): who runs Aspiran, how the daily current affairs are made and checked, where the
+// facts come from, how to report a mistake, and how to reach us. Google News and other news apps look for these before
+// they show a site's stories ("clear dates and bylines, information about the authors, publication and publisher,
+// and contact information"). Every line here describes the system as it runs (server/src/pipeline.ts and desk.ts in
+// the app repo): change this page when that changes.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { type Lang, sectionUrl } from '../lib/content';
+import { DESK, PREFERRED_SOURCE, feedUrl } from '../lib/news';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const title = T('About Aspiran: who we are and how our current affairs are made', 'Aspiran के बारे में: हम कौन हैं और करंट अफ़ेयर्स कैसे बनते हैं');
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: T('About', 'हमारे बारे में') }];
+const ld = { '@type': 'AboutPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', about: { '@id': 'https://aspiran.in/#org' } };
+---
+
+<SiteLayout title={`${title} | Aspiran`} lang={lang} alternates={{ en: '/about/', hi: '/hi/about/' }} crumbs={crumbs} jsonLd={[ld]} current="about"
+  description={T('Who runs Aspiran, how the daily UPSC current affairs are written and checked, where the facts come from, how to report a mistake and how to contact us.',
+    'Aspiran कौन चलाता है, रोज़ के UPSC करंट अफ़ेयर्स कैसे लिखे और जाँचे जाते हैं, तथ्य कहाँ से आते हैं, ग़लती कैसे बताएँ और हमसे कैसे संपर्क करें।')}>
+  <article class="wrap narrow article">
+    <header class="article-head">
+      <p class="kick">{T('About', 'हमारे बारे में')}</p>
+      <h1>{title}</h1>
+    </header>
+    <div class="prose">
+      <h2 id="who-we-are">{T('Who we are', 'हम कौन हैं')}</h2>
+      <p>{T('Aspiran is a UPSC Civil Services preparation website and app, in English and Hindi. It is run by SnapSkill LLP, Mohali, Punjab, India. Aspiran is not affiliated with UPSC or any government body.',
+        'Aspiran UPSC सिविल सेवा की तैयारी की website और app है, हिंदी और English में। इसे SnapSkill LLP, मोहाली, पंजाब चलाती है। Aspiran का UPSC या किसी सरकारी संस्था से कोई संबंध नहीं है।')}</p>
+
+      <h2 id="how-current-affairs-are-made">{T('How our current affairs are made', 'हमारे करंट अफ़ेयर्स कैसे बनते हैं')}</h2>
+      <p>{T(`Every current-affairs page carries the byline "${DESK.en}". This is how each day's stories are made:`,
+        `हर करंट अफ़ेयर्स page पर "${DESK.hi}" लिखा होता है। हर दिन की ख़बरें ऐसे बनती हैं:`)}</p>
+      <ol>
+        <li>{T('Every morning our system reads a fixed list of official sources, such as the Reserve Bank of India, PRS Legislative Research, ISRO and UN News, and keeps the stories that matter for the UPSC syllabus.',
+          'हर सुबह हमारा system तय किए गए official sources पढ़ता है, जैसे भारतीय रिज़र्व बैंक, PRS Legislative Research, ISRO और UN News, और वही ख़बरें रखता है जो UPSC syllabus के काम की हैं।')}</li>
+        <li>{T('An AI model drafts a short card for each story from its source: what happened, why it matters for UPSC, the key facts and a practice question.',
+          'हर ख़बर के source से एक AI model छोटा card लिखता है: क्या हुआ, UPSC के लिए क्यों ज़रूरी है, मुख्य तथ्य और एक practice सवाल।')}</li>
+        <li>{T('An editor reads each card against its source and approves it before it goes out. English and Hindi are approved separately, each by its own editor.',
+          'एक editor हर card को उसके source से मिलाकर पढ़ता है और तभी उसे आगे भेजता है। English और हिंदी अलग-अलग approve होते हैं, हर भाषा का अपना editor।')}</li>
+        <li>{T('On a day when no editor has approved three cards by 7 am, up to three drafts can go out on their own, but only if they pass every automatic check, carry a link to their source, and a second AI model, from a different maker, has read each one against its source and found every fact, number and name in it. Stories about deaths, disasters, violence or crime always wait for an editor. In the Aspiran app, these cards are marked "Not yet checked by an editor".',
+          'जिस दिन सुबह 7 बजे तक editor ने तीन card approve नहीं किए हों, उस दिन ज़्यादा से ज़्यादा तीन draft अपने-आप जा सकते हैं, पर तभी जब वे हर automatic जाँच पास करें, उनमें source का link हो, और किसी दूसरी कंपनी का एक दूसरा AI model हर card को उसके source से मिलाकर पढ़े और हर तथ्य, संख्या और नाम source में पाए। मौत, आपदा, हिंसा या अपराध की ख़बरें हमेशा editor का इंतज़ार करती हैं। Aspiran app में ऐसे cards पर "Not yet checked by an editor" लिखा होता है।')}</li>
+        <li>{T('The day\'s page goes up on aspiran.in at about 7:15 am IST, with the date and time on it.',
+          'उस दिन का page aspiran.in पर सुबह लगभग 7:15 बजे (IST) आता है, तारीख़ और समय के साथ।')}</li>
+      </ol>
+
+      <h2 id="sources">{T('Where the facts come from', 'तथ्य कहाँ से आते हैं')}</h2>
+      <ul>
+        <li>{T('Every story names its source, with a link, under the card. A card says only what its source says: no opinion, and no praise or blame of any party, leader, religion, caste, community or region.',
+          'हर ख़बर के नीचे उसका source link के साथ लिखा होता है। card में वही होता है जो source में है: कोई राय नहीं, और किसी पार्टी, नेता, धर्म, जाति, समुदाय या क्षेत्र की तारीफ़ या बुराई नहीं।')}</li>
+        <li>{T('No story is paid for. The pages do point to the Aspiran app and its paid Plus plan, which are ours.',
+          'कोई भी ख़बर पैसे लेकर नहीं छापी जाती। Pages पर Aspiran app और उसके paid Plus plan के links होते हैं, जो हमारे अपने हैं।')}</li>
+      </ul>
+
+      <h2 id="corrections">{T('Report a mistake', 'ग़लती बताइए')}</h2>
+      <p>{T('If you find a mistake on any page, email hello@aspiran.in with the page link and what is wrong. We check it against the source and correct the page.',
+        'किसी page पर ग़लती दिखे तो page का link और क्या ग़लत है, hello@aspiran.in पर email कीजिए। हम उसे source से मिलाकर जाँचते हैं और page ठीक करते हैं।')}</p>
+
+      <h2 id="follow">{T('Get the current affairs every day', 'रोज़ करंट अफ़ेयर्स पाइए')}</h2>
+      <ul>
+        <li><a href={sectionUrl('current-affairs', lang)}>{T('Today\'s current affairs on aspiran.in', 'aspiran.in पर आज के करंट अफ़ेयर्स')}</a></li>
+        <li><a href={PREFERRED_SOURCE} target="_blank" rel="noopener">{T('Add Aspiran as a preferred source on Google', 'Google पर Aspiran को preferred source बनाइए')}</a></li>
+        <li><a href={feedUrl(lang)}>{T('RSS feed', 'RSS feed')}</a>{T(' (Hindi: ', ' (English: ')}<a href={feedUrl(hi ? 'en' : 'hi')}>{T('हिंदी feed', 'English feed')}</a>)</li>
+      </ul>
+
+      <h2 id="contact">{T('Contact', 'संपर्क')}</h2>
+      <p>{T('SnapSkill LLP, Mohali, Punjab, India. Email: ', 'SnapSkill LLP, मोहाली, पंजाब, भारत। Email: ')}<a href="mailto:hello@aspiran.in">hello@aspiran.in</a></p>
+      <p><a href="/privacy">{T('Privacy', 'Privacy')}</a> · <a href="/terms">{T('Terms', 'Terms')}</a></p>
+    </div>
+  </article>
+  <div style="height:48px"></div>
+</SiteLayout>

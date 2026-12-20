@@ -23,3 +23,6 @@ User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://aspiran.in/sitemap-index.xml
+
+# Google News: the current-affairs pages from the last 48 hours.
+Sitemap: https://aspiran.in/news-sitemap.xml
