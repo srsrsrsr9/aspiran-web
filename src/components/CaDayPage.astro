@@ -34,7 +34,7 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
       <p class="kick">{T('Chai · current affairs for UPSC', 'चाय · UPSC के लिए करंट अफ़ेयर्स')}</p>
       <h1>{title}</h1>
       <p class="lede">{T(`${cards.length} ${cards.length === 1 ? 'story' : 'stories'} worth knowing today, each tied to the syllabus, with why it matters and a question to check yourself.`,
-        `आज की ${cards.length} ख़बरें जो जानना ज़रूरी है, हर एक सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।`)}</p>
+        cards.length === 1 ? 'आज की 1 ख़बर जो जानना ज़रूरी है, सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।' : `आज की ${cards.length} ख़बरें जो जानना ज़रूरी है, हर एक सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।`)}</p>
     </header>
     <CaTray day={day} lang={lang} />
 
