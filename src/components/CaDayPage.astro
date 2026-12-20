@@ -39,14 +39,14 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
     <header class="article-head">
       <p class="kick">{T('Chai · current affairs for UPSC', 'चाय · UPSC के लिए करंट अफ़ेयर्स')}</p>
       <h1>{title}</h1>
-      <p class="lede">{T(`${cards.length} ${cards.length === 1 ? 'story' : 'stories'} worth knowing today, each tied to the syllabus, with why it matters and a question to check yourself.`,
-        `आज की ${cards.length} ख़बरें जो जानना ज़रूरी है, हर एक सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।`)}</p>
       {/* Byline and time (Google News asks for clear dates and bylines, and a page that says who is behind them). */}
       <p class="small byline">
         {T('By the ', '')}<a href={`${aboutUrl(lang)}#how-current-affairs-are-made`} rel="author">{DESK[lang]}</a>
         {' · '}<time datetime={published(day.day)}>{T(`${date}, ${timeLabel('en')}`, `${date}, ${timeLabel('hi')}`)}</time>
         {' · '}<a href={`${aboutUrl(lang)}#corrections`}>{T('Report a mistake', 'ग़लती बताइए')}</a>
       </p>
+      <p class="lede">{T(`${cards.length} ${cards.length === 1 ? 'story' : 'stories'} worth knowing today, each tied to the syllabus, with why it matters and a question to check yourself.`,
+        `आज की ${cards.length} ख़बरें जो जानना ज़रूरी है, हर एक सिलेबस से जुड़ी, महत्व और ख़ुद को परखने वाले सवाल के साथ।`)}</p>
     </header>
     <CaTray day={day} lang={lang} />
 
@@ -88,7 +88,7 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
 
     {/* Readers who pick Aspiran here see it more often in Google's Top Stories (India and the US). */}
     <p class="box follow-news">
-      <b>{T('Get these in Google every morning', 'हर सुबह ये Google में पाइए')}</b><br />
+      <b>{T('See Aspiran more often in Google\'s Top Stories', 'Google की Top Stories में Aspiran ज़्यादा देखिए')}</b><br />
       <a class="btn ghost sm" href={PREFERRED_SOURCE} target="_blank" rel="noopener">{T('Add Aspiran as a preferred source on Google', 'Google पर Aspiran को preferred source बनाइए')}</a>
       {' '}<a class="btn ghost sm" href={feedUrl(lang)}>{T('RSS feed', 'RSS feed')}</a>
     </p>
