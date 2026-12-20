@@ -1,10 +1,11 @@
 ---
 // /optionals/<slug>/<topic>/: one optional topic, from the app's optional-node item. Questions first (read what they ask
 // before what to know), then the note, the answer frame, thinkers, examples, the diagram, recall and a one-pager from memory.
-// Locked topics show "why it matters" and the questions, then the free sign-up.
+// Locked topics show "why it matters", the questions and the note's first lines, then Plus (owner, 20 Dec 2026: the
+// full optional notes are Plus, about a fifth of each subject stays open; the app server locks the same topics).
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
-import JoinGate from './JoinGate.astro';
+import PlusGate from './PlusGate.astro';
 import { type Optional, type Topic, type L, topicsOf, optionalUrl, topicUrl, bi, shortTitle } from '../lib/optionals';
 interface Props { o: Optional; t: Topic; lang: L }
 const { o, t, lang } = Astro.props;
@@ -73,7 +74,7 @@ const ld = { '@type': 'Article', headline: `${o.name} optional: ${shortTitle(t.t
         {blocks.slice(0, 1).map((b: any) => <>{b.head && <h3>{b.head}</h3>}<p>{b.body[0]}</p></>)}
       </div>
     )}
-    {!t.free && <JoinGate lang={lang} where={`optional-${t.id}`} />}
+    {!t.free && <PlusGate lang={lang} where={`optional-${t.id}`} />}
     <p class="small mute">{T('First edition. Spotted a mistake? Write to', 'पहला संस्करण। कोई ग़लती दिखे तो लिखें:')} <a href="mailto:hello@aspiran.in">hello@aspiran.in</a>.</p>
     <nav class="opt-pn">
       {prev ? <a href={topicUrl(o, prev, lang)}>← {shortTitle(prev.title, lang)}</a> : <span></span>}

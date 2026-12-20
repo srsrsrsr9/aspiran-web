@@ -1,6 +1,6 @@
 ---
 // /optionals/<slug>/: one optional subject. Both papers unit by unit; for subjects with written topics, each unit lists
-// its topics (open or 🔒 Join free) and the rest show as "coming". Then where to start, books and questions.
+// its topics (open, or 🔒 Plus since 20 Dec 2026) and the rest show as "coming". Then where to start, books and questions.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox from './AppBox.astro';
 import BiteDoor from './BiteDoor.astro';
@@ -35,7 +35,7 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
         ? T(`The whole ${o.short ?? o.name} syllabus, written: ${writtenCount(o)} of ${syllabusCount(o)} topics, in Hindi and English.`, `${o.short ?? o.hi} का पूरा syllabus, लिखा हुआ: ${syllabusCount(o)} में से ${writtenCount(o)} topics, हिंदी और English में।`)
         : topics.length ? T(`${writtenCount(o)} ${o.short ?? o.name} topics written so far, in Hindi and English. More every week.`, `${o.short ?? o.hi} के ${writtenCount(o)} topics अब तक लिखे हुए, हिंदी और English में। हर हफ़्ते और।`)
         : T(`${o.name} is one of all ${OPTIONALS.length} optionals in Aspiran.`, `${o.hi}, Aspiran के सारे ${OPTIONALS.length} optionals में से एक।`)}</strong>
-      <span>{topics.length ? T(`Coaching apps sell one optional for ${ELSEWHERE.en}. Here you read the notes on a free account, and Plus checks every answer you write on them.`, `Coaching apps एक optional ${ELSEWHERE.hi} में बेचते हैं। यहाँ notes फ़्री account पर पढ़िए, और Plus उन पर लिखा हर answer check करता है।`)
+      <span>{topics.length ? T(`Coaching apps sell one optional for ${ELSEWHERE.en}. Here about a fifth of the topics are open to everyone, and Plus opens every topic in full, with every answer you write checked.`, `Coaching apps एक optional ${ELSEWHERE.hi} में बेचते हैं। यहाँ लगभग पाँचवें हिस्से के topics सबके लिए खुले हैं, और Plus हर topic पूरा खोलता है, आपके लिखे हर answer की checking के साथ।`)
         : T(`Coaching apps sell one optional for ${ELSEWHERE.en}. Here the map, books and questions are open to read, and Plus checks every answer you write to them.`, `Coaching apps एक optional ${ELSEWHERE.hi} में बेचते हैं। यहाँ map, किताबें और सवाल पढ़ने के लिए खुले हैं, और Plus इन पर लिखा हर answer check करता है।`)} <a href={joinUrl(`optional-${o.slug}-shout`, lang)} data-cta="join" data-where={`optional-${o.slug}-shout`}>{T('Start free', 'फ़्री में शुरू करें')} →</a></span>
     </aside>
     <div class="prose">
@@ -52,7 +52,7 @@ const ld = { '@type': 'Course', name: `UPSC ${o.name} optional`, description: o.
               <ul class="opt-topics">{u.nodes.map((n) => {
                 const t = written.get(n.id);
                 return <li>{t ? <a href={topicUrl(o, t, lang)}>{shortTitle(n.title, lang)}</a> : <span class="mute">{shortTitle(n.title, lang)}</span>}
-                  {t && !t.free && <span class="lock-badge" style="margin-left:8px">🔒 {T('Join free', 'फ़्री में जुड़ें')}</span>}
+                  {t && !t.free && <span class="plus-badge" style="margin-left:8px">🔒 Plus</span>}
                   {!t && <span class="small mute"> · {T('coming', 'जल्द')}</span>}</li>;
               })}</ul>
             </details>

@@ -1,0 +1,21 @@
+---
+// The gate on a locked optional topic (owner, 20 Dec 2026: the full optional notes are Plus, about a fifth of each
+// subject stays open). The page shows why it matters, the questions and the note's first lines; the rest is in the app
+// with Plus. The same split as the app server's optional-gate.ts.
+import { joinUrl } from '../lib/links';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; where: string }
+const { lang, where } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+---
+<aside class="plus-gate" data-where={where} data-no-dock>
+  <p class="kick">🔒 {T('Part of Aspiran Plus', 'Aspiran Plus का हिस्सा')}</p>
+  <h2>{T('The full note for this topic is in Plus.', 'इस topic का पूरा note Plus में है।')}</h2>
+  <p>{T('Plus opens every optional topic in full: the note, examples, thinkers, recall cards and an answer frame, in Hindi and English. It also checks every answer you write, with no weekly limit. About a fifth of each optional\'s topics stay open to everyone.',
+    'Plus हर optional topic पूरा खोलता है: note, examples, thinkers, recall cards और answer का ढाँचा, हिंदी और English में। साथ में आपका लिखा हर answer check करता है, हफ़्ते की कोई सीमा नहीं। हर optional के लगभग पाँचवें हिस्से के topics सबके लिए खुले हैं।')}</p>
+  <div class="ctas">
+    <a class="btn primary" href={`${joinUrl(`plus-${where}`, lang)}#plus`} data-cta="plus" data-where={where}>{T('See Plus', 'Plus देखें')}</a>
+  </div>
+  <p class="small mute">{T('₹3,999 a year, about ₹11 a day. One payment, no auto-renewal, refund within 7 days.', '₹3,999 साल का, लगभग ₹11 रोज़। एक बार payment, अपने-आप renew नहीं, 7 दिन में refund।')}</p>
+</aside>
