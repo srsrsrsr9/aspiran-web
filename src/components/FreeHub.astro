@@ -8,7 +8,7 @@ import { pageArt, type Motif } from '../lib/visual';
 import { shortsIn, starters, cut } from '../lib/shorts';
 import { GUIDES, PRIMARY } from '../lib/guides';
 import { UPSC_ONLY } from '../lib/scope';
-import { type Lang, SECTIONS, pagesIn, pageUrl, sectionUrl, caDays, dayUrl, longDate, cardIn, pyqHome, pyqCount } from '../lib/content';
+import { type Lang, SECTIONS, pagesIn, pageUrl, sectionUrl, caDays, dayUrl, longDate, cardIn, pyqHome, pyqCount, pyqSpan } from '../lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -161,7 +161,7 @@ const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: title }
       <a class="card hub-card" href={pyqHome(lang)}>
         <Art seed="hub-pyq" motif="bars" shape="thumb" class="card-art" />
         <p class="kick">{T(`${pyqCount.toLocaleString('en-IN')} questions · UPSC's keys`, `${pyqCount.toLocaleString('en-IN')} सवाल · UPSC की answer key`)}</p>
-        <h3>{T('UPSC PYQs, 2016 to 2026', 'UPSC PYQ, 2016 से 2026')}</h3>
+        <h3>{T(`UPSC PYQs, ${pyqSpan('en', true)}`, `UPSC PYQ, ${pyqSpan('hi', true)}`)}</h3>
         <p class="mute">{T("Prelims and Mains, word for word. Answer, say how sure you are, then see UPSC's key and why.",
           'Prelims और Mains, शब्दशः। जवाब दें, बताएँ कितने sure हैं, फिर देखें UPSC की key और क्यों।')}</p>
         <span class="more">{T('Open', 'खोलें')} →</span>

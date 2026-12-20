@@ -26,7 +26,7 @@ import '../styles/labs.css';
 import { starters, shortsIn } from '../lib/shorts';
 import { waUrl } from '../i18n';
 import { joinUrl, tourUrl, shot, type Shot } from '../lib/links';
-import { type Lang, caDays, cardIn, dayUrl, pagesIn, sectionUrl, totals, PAPERS, pyqCount, pyqHome, paperUrl } from '../lib/content';
+import { type Lang, caDays, cardIn, dayUrl, pagesIn, sectionUrl, totals, PAPERS, pyqCount, pyqHome, paperUrl, pyqSpan } from '../lib/content';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -36,12 +36,15 @@ const P = hi ? '/hi' : '';
 const join = (w: string) => joinUrl(w, lang);
 const WA_PAY = waUrl(T("Hi Aspiran! I'd like to pay for Plus by UPI.", 'Hi Aspiran! मुझे UPI से Plus लेना है।'));
 const today = caDays(lang)[0];
-const todayCard = today ? cardIn(today.cards[0], lang) : null;
+// The first card that isn't sad news: this sits in a sales block (live 20 Dec 2026, the Hindi home led with children
+// dying in Afghanistan). Serious and tragic stories stay on the day's own page.
+const todayPick = today ? today.cards.find((c) => !/serious|tragic/i.test(c.tone ?? '') && (!hi || c.hiOk)) : null;
+const todayCard = todayPick ? cardIn(todayPick, lang) : null;
 const fmt = (n: number) => n.toLocaleString('en-IN');
 
 // In the app today. Counted on production 15–22 Nov 2026, rounded down.
 const NUMS: [string, string][] = [
-  [fmt(pyqCount), T('PYQs, 2016–2026', 'PYQ, 2016–2026')],
+  [fmt(pyqCount), T(`PYQs, ${pyqSpan('en')}`, `PYQ, ${pyqSpan('hi')}`)],
   [String(Math.floor(totals.notes / 10) * 10) + '+', T('notes', 'notes')],
   [String(LABS.length), T('labs you can play', 'labs जो आप खेल सकते हैं')],
   ['400+', T('short videos', 'छोटे videos')],
@@ -75,7 +78,7 @@ const rows: Row[] = [
     link: ['/marks-back/', T('Check one answer free, from a photo', 'एक answer फ़्री check कराएँ, photo से')] },
   { shot: 'pyq', pain: T('"Negative marking ate half my Prelims score."', '"Negative marking आधा Prelims score खा गई।"'),
     h: T('Catch your guesses before UPSC does', 'तुक्के पकड़ें, UPSC से पहले'),
-    pts: [T(`All ${fmt(pyqCount)} PYQs from 2016 to 2026, with UPSC's own answer keys.`, `2016 से 2026 तक के सारे ${fmt(pyqCount)} PYQ, UPSC की अपनी answer key के साथ।`),
+    pts: [T(`All ${fmt(pyqCount)} PYQs from ${pyqSpan('en', true)}, with UPSC's own answer keys.`, `${pyqSpan('hi', true)} तक के सारे ${fmt(pyqCount)} PYQ, UPSC की अपनी answer key के साथ।`),
       T('Before each answer, tap how sure you are.', 'हर जवाब से पहले बताएँ: कितने sure हैं?'),
       T('Sure but wrong? Those come back first. Plus 35 full mocks with −⅓.', 'Sure थे पर ग़लत निकले? वो सबसे पहले लौटेंगे। साथ में −⅓ वाले 35 full mock।')],
     sci: [T('Mistakes you were sure about are the ones people fix best, once they see the right answer.', 'जिन ग़लतियों पर आप पक्के थे, सही जवाब दिखने के बाद वही सबसे अच्छे से सुधरती हैं।'),
@@ -141,7 +144,7 @@ const fit = {
 const free: [string, string, string][] = [
   [sectionUrl('current-affairs', lang), T('Daily current affairs', 'रोज़ के current affairs'), T(`${totals.caCards}+ cards`, `${totals.caCards}+ cards`)],
   ['/labs/', T('Interactive labs', 'Interactive labs'), T(`${LABS.length} to play`, `${LABS.length} labs`)],
-  [pyqHome(lang), 'PYQs 2016–2026', T(`${fmt(pyqCount)} questions`, `${fmt(pyqCount)} सवाल`)],
+  [pyqHome(lang), `PYQs ${pyqSpan(lang)}`, T(`${fmt(pyqCount)} questions`, `${fmt(pyqCount)} सवाल`)],
   [`${P}/books/`, T('Workbooks', 'Workbooks'), T('11 free books', '11 फ़्री किताबें')],
   ['/guides/', T('Study guides', 'Study guides'), T('22 guides', '22 guides')],
   [`${P}/optionals/`, T('Optional subjects', 'Optional subjects'), T('All 48', 'सभी 48')],
@@ -247,7 +250,7 @@ const description = T(
             <ul class="ticks-list">{r.pts.map((x) => <li>{x}</li>)}</ul>
             <p class="sci"><b>{T('Proof', 'सबूत')}:</b> {r.sci[0]} <a href={r.sci[2]} target="_blank" rel="noopener">{r.sci[1]}</a></p>
             {i === 4 && todayCard && (
-              <a class="today" href={dayUrl(today!.day, lang)}><span class="small">{T("Today's first card", 'आज का पहला card')}</span><b>{todayCard.headline}</b></a>
+              <a class="today" href={dayUrl(today!.day, lang)}><span class="small">{T("From today's cards", 'आज के cards से')}</span><b>{todayCard.headline}</b></a>
             )}
             <div class="ctas sm">
               <a class="btn primary" href={join(`feat-${r.shot}`)} data-cta="join" data-where={`feat-${r.shot}`}>{T('Start free', 'फ़्री में शुरू करें')}</a>

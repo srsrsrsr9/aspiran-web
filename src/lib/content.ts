@@ -263,4 +263,9 @@ export const qUrl = (p: Paper, q: PyqQ, lang: Lang) => `${prefix(lang)}/pyq/${pa
 export const qIn = (q: PyqQ, lang: Lang) => (lang === 'hi' && q.hi?.q ? { q: q.hi.q, options: q.hi.options?.length ? q.hi.options : q.en.options } : q.en);
 export const pyqCount = PAPERS.reduce((n, p) => n + p.questions.length, 0);
 export const pyqYears = [...new Set(PAPERS.map((p) => p.year))].sort((a, b) => b - a);
+/** The PYQ years the site holds, from the data (it went back to 2013 in Dec 2026; the copy said 2016–2026 by hand). */
+export const PYQ_FROM = pyqYears[pyqYears.length - 1] ?? 2016;
+export const PYQ_TO = pyqYears[0] ?? 2026;
+/** "2013–2026" (dash) or "2013 to 2026" / "2013 से 2026" (words). */
+export const pyqSpan = (lang: Lang, words = false) => (words ? (lang === 'hi' ? `${PYQ_FROM} से ${PYQ_TO}` : `${PYQ_FROM} to ${PYQ_TO}`) : `${PYQ_FROM}–${PYQ_TO}`);
 export const nodeName = (id: string) => NODES.get(id);

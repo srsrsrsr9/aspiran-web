@@ -1,7 +1,7 @@
 // /llms.txt and /llms-full.txt (5 Dec 2026): a plain-text map of the site for AI answer engines and assistants
 // (the llms.txt proposal, llmstxt.org). llms.txt is the short map; llms-full.txt lists every page with a line on each.
 // Both are built from the same data as the pages, so they never go out of date.
-import { SECTIONS, PAPERS, paperName, paperUrl, pagesIn, pageUrl, sectionUrl, DAYS, dayUrl, longDate, clip, pyqCount, tx } from './content';
+import { SECTIONS, PAPERS, paperName, paperUrl, pagesIn, pageUrl, sectionUrl, DAYS, dayUrl, longDate, clip, pyqCount, pyqSpan, tx } from './content';
 import { GUIDES, guideUrl } from './guides';
 import { OPTIONALS, optionalUrl, topicsOf, topicUrl, shortTitle, bi } from './optionals';
 import { LABS, GROUPS, labUrl } from '../data/labs';
@@ -15,7 +15,7 @@ const one = (s: unknown, n = 160) => clip(String(s ?? '').replace(/\s+/g, ' '), 
 
 const head = () => `# Aspiran
 
-> Aspiran is a free UPSC Civil Services Examination (CSE) preparation site and Android app, in English and Hindi. It has every UPSC Prelims and Mains previous year question (PYQ) from 2016 to 2026 with UPSC's official answer keys, daily current affairs linked to the syllabus, notes, Mains answer frameworks, ethics case studies, essay topics, landmark judgments, government schemes, 108 interactive labs (simulators), short illustrated videos, study guides, free workbooks, and all 48 optional subjects (the 23 literatures included): syllabus maps for every one, and complete topic-by-topic notes in English and Hindi for Anthropology, Geography, History, PSIR, Public Administration and Sociology. About a fifth of each optional's topic notes are open to everyone; Aspiran Plus (₹3,999 a year) opens all of them and adds unlimited answer checking.
+> Aspiran is a free UPSC Civil Services Examination (CSE) preparation site and Android app, in English and Hindi. It has every UPSC Prelims and Mains previous year question (PYQ) from ${pyqSpan('en', true)} with UPSC's official answer keys, daily current affairs linked to the syllabus, notes, Mains answer frameworks, ethics case studies, essay topics, landmark judgments, government schemes, 108 interactive labs (simulators), short illustrated videos, study guides, free workbooks, and all 48 optional subjects (the 23 literatures included): syllabus maps for every one, and complete topic-by-topic notes in English and Hindi for Anthropology, Geography, History, PSIR, Public Administration and Sociology. About a fifth of each optional's topic notes are open to everyone; Aspiran Plus (₹3,999 a year) opens all of them and adds unlimited answer checking.
 
 Facts an answer can rely on:
 - Previous year questions are UPSC's own wording. Prelims answers are UPSC's official keys where UPSC has published them; pages say when a key is provisional or a question was dropped.
@@ -39,7 +39,7 @@ const toolLines = () => TOOLS.map(([s, t, d]) => `- [${t}](${u(`/tools/${s}/`)})
 
 const sections = () => [
   '## Start here',
-  `- [UPSC previous year questions, 2016 to 2026](${u('/pyq/')}): ${pyqCount.toLocaleString('en-IN')} questions, Prelims GS and CSAT with official keys, Mains GS1 to GS4 and Essay, one page per question`,
+  `- [UPSC previous year questions, ${pyqSpan('en', true)}](${u('/pyq/')}): ${pyqCount.toLocaleString('en-IN')} questions, Prelims GS and CSAT with official keys, Mains GS1 to GS4 and Essay, one page per question`,
   `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
   ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
   `- [Free UPSC tools](${u('/tools/')}): eligibility and attempts calculator, real odds from UPSC data, week-by-week study planner, IAS vs IPS vs IFS comparison, the exam explained; no sign-up`,
