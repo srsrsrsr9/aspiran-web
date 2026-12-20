@@ -1,7 +1,7 @@
 ---
-import '../styles/global.css';
-import BaseLayout from './BaseLayout.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+// Privacy and Terms (theme pass, 20 Dec 2026): these used the old 2025 look (global.css, a hand-drawn heading font and
+// no site header), so they read as another site. They now sit in the site's own frame, like every reading page.
+import SiteLayout from './SiteLayout.astro';
 
 interface Props {
   title: string;
@@ -9,19 +9,16 @@ interface Props {
   updated: string;
 }
 const { title, description, updated } = Astro.props;
+const path = `/${title.toLowerCase()}/`;
 ---
 
-<BaseLayout title={`${title} | Aspiran`} description={description}>
-  <div class="wrap legal">
-    <nav class="nav" aria-label="Site">
-      <a class="brand" href="/" aria-label="Aspiran home"><b>Aspiran</b></a>
-      <a class="join" href="/">Back to home</a>
-    </nav>
-    <article class="legal-body">
-      <h1 class="h2">{title}</h1>
-      <p class="note">Last updated: {updated}</p>
-      <slot />
-    </article>
-    <SiteFooter />
-  </div>
-</BaseLayout>
+<SiteLayout title={`${title} | Aspiran`} description={description} lang="en" alternates={{ en: path }}
+  crumbs={[{ name: 'Home', href: '/' }, { name: title }]} current="legal" where={`legal-${title.toLowerCase()}`}>
+  <article class="wrap narrow article">
+    <header class="article-head">
+      <h1>{title}</h1>
+      <p class="meta">Last updated: {updated}</p>
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</SiteLayout>

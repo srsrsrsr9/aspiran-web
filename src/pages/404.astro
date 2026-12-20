@@ -1,15 +1,16 @@
 ---
-import '../styles/global.css';
-import BaseLayout from '../layouts/BaseLayout.astro';
+// Page not found (theme pass, 20 Dec 2026): now in the site's own frame, so a lost visitor still has the header,
+// the sections and the footer to find their way.
+import SiteLayout from '../layouts/SiteLayout.astro';
 import Chotu from '../components/Chotu.astro';
 import { en as T } from '../i18n';
 ---
 
-<BaseLayout title="Page not found | Aspiran" description={T.nf_p}>
-  <main class="nf">
-    <Chotu group="nf" size={160} label="Chotu, confused" />
-    <h1 class="h2">{T.nf_h}</h1>
-    <p class="lede muted">{T.nf_p}</p>
-    <a class="btn p" href="/">{T.nf_cta}</a>
-  </main>
-</BaseLayout>
+<SiteLayout title="Page not found | Aspiran" description={T.nf_p} lang="en" where="404">
+  <section class="wrap narrow nf-site">
+    <Chotu group="nf" size={150} label="Chotu, confused" />
+    <h1>{T.nf_h}</h1>
+    <p class="lede">{T.nf_p}</p>
+    <p class="nf-go"><a class="btn primary" href="/">{T.nf_cta}</a> <a class="btn ghost" href="/free/">All free material</a></p>
+  </section>
+</SiteLayout>
