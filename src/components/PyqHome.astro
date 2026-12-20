@@ -7,7 +7,7 @@ import PyqCard from './PyqCard.astro';
 import TopicBars from './viz/TopicBars.astro';
 import { PAPER_MOTIF, mostAsked } from '../lib/visual';
 import { PAPERS } from '../lib/content';
-import { type Lang, papersIn, paperUrl, paperName, pyqCount, pyqYears, examName } from '../lib/content';
+import { type Lang, papersIn, paperUrl, paperName, pyqCount, pyqYears, examName, pyqSpan } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hi = lang === 'hi';
@@ -18,12 +18,12 @@ const years = pyqYears.filter((y) => papers.some((p) => p.year === y));
 // One real question to try right here: the newest keyed Prelims question that has a full explanation and a trap.
 const featP = PAPERS.filter((p) => p.exam === 'prelims' && p.key.status === 'official').sort((a, b) => b.year - a.year).find((p) => p.questions.some((q) => q.explain?.trap && (!hi || q.hi?.q)));
 const featQ = featP?.questions.find((q) => q.explain?.trap && (!hi || q.hi?.q));
-const title = T(`UPSC PYQs 2016–2026: every question, with UPSC's answer key`, 'UPSC PYQ 2016–2026: हर सवाल, UPSC की answer key के साथ');
+const title = T(`UPSC PYQs ${pyqSpan('en')}: every question, with UPSC's answer key`, `UPSC PYQ ${pyqSpan('hi')}: हर सवाल, UPSC की answer key के साथ`);
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ' }];
 const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true };
 ---
-<SiteLayout title={`${title} | Aspiran`} description={T(`${pyqCount} UPSC Prelims and Mains PYQs from 2016 to 2026, word for word, with UPSC's official answer key, explanations and the trap in each. Try them free.`,
-  `2016 से 2026 तक UPSC प्रीलिम्स और मेन्स के PYQ, जैसे UPSC ने पूछे, UPSC की आंसर-की, व्याख्या और हर सवाल के जाल के साथ। फ़्री में हल करें।`)}
+<SiteLayout title={`${title} | Aspiran`} description={T(`${pyqCount} UPSC Prelims and Mains PYQs from ${pyqSpan('en', true)}, word for word, with UPSC's official answer key, explanations and the trap in each. Try them free.`,
+  `${pyqSpan('hi', true)} तक UPSC प्रीलिम्स और मेन्स के PYQ, जैसे UPSC ने पूछे, UPSC की आंसर-की, व्याख्या और हर सवाल के जाल के साथ। फ़्री में हल करें।`)}
   lang={lang} alternates={{ en: '/pyq/', hi: '/hi/pyq/' }} crumbs={crumbs} jsonLd={[ld]} current="pyq">
   <div class="wrap">
     <header class="sec-head" style="margin-top:8px">
@@ -39,7 +39,7 @@ const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 
       </section>
     )}
     <div class="tbars-2">
-      <TopicBars lang={lang} rows={mostAsked('mains', 8)} title={T('What UPSC asks most in Mains, 2016–2026', 'Mains में UPSC सबसे ज़्यादा क्या पूछता है, 2016–2026')}
+      <TopicBars lang={lang} rows={mostAsked('mains', 8)} title={T(`What UPSC asks most in Mains, ${pyqSpan('en')}`, `Mains में UPSC सबसे ज़्यादा क्या पूछता है, ${pyqSpan('hi')}`)}
         say={T("This is where Mains marks come from. In the app, these topics get more of your time.", 'Mains के marks यहीं से आते हैं। ऐप में इन topics पर आपका ज़्यादा time लगता है।')} />
       <TopicBars lang={lang} rows={mostAsked('prelims', 7)} title={T('Prelims, by subject', 'Prelims, subject के हिसाब से')} />
     </div>

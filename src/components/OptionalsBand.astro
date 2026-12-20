@@ -3,7 +3,7 @@
 // own trumpet, don't be shy"). Used on the home page and the free hub. Every number is counted from the data at build
 // time; the price elsewhere is from the big coaching apps' own optional pages (see ELSEWHERE in lib/optionals.ts).
 // Claims kept true: the others do sell optionals, one course at a time; we say what we give, not "only one in India".
-import { OPTIONALS, COMPLETE, COMPLETE_TOPICS, LIT_COUNT, ELSEWHERE, topicCount, writtenCount, syllabusCount, optionalUrl } from '../lib/optionals';
+import { OPTIONALS, COMPLETE, COMPLETE_TOPICS, LIT_COUNT, ELSEWHERE, WRITTEN_TOPICS, writtenCount, syllabusCount, optionalUrl } from '../lib/optionals';
 import { joinUrl } from '../lib/links';
 import type { Lang } from '../lib/content';
 interface Props { lang: Lang; where?: string }
@@ -50,7 +50,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
         <span class="nm">{T(`+ ${OPTIONALS.length - 6} more, ${LIT_COUNT} literatures included`, `+ ${OPTIONALS.length - 6} और, ${LIT_COUNT} literature समेत`)}</span>
         <span class="ct">{T('syllabus maps', 'syllabus map')}</span>
       </a>
-      <p class="small mute tot">{T(`${topicCount} optional topics written so far.`, `अब तक ${topicCount} optional topics लिखे जा चुके हैं।`)}</p>
+      <p class="small mute tot">{T(`${WRITTEN_TOPICS} optional topics written so far.`, `अब तक ${WRITTEN_TOPICS} optional topics लिखे जा चुके हैं।`)}</p>
     </div>
   </div>
 </section>

@@ -130,6 +130,7 @@ a.card:hover { border-color: var(--chai); transform: translateY(-2px); color: va
 .foot h3 { color: var(--night-ink); font: 700 15px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
 html[lang="hi"] .foot h3 { letter-spacing: 0; }
 .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.foot h3.foot-sub { margin-top: 24px; }
 .foot-base { border-top: 1px solid #2B2D38; margin-top: 40px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 14px; }
 .theme-switch { background: none; border: 1px solid #3A3C48; color: var(--night-ink); border-radius: 8px; padding: 6px 10px; font: 500 14px var(--sans); cursor: pointer; }
 

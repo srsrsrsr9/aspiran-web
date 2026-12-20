@@ -87,6 +87,8 @@ export const writtenCount = (o: Optional) => { const ids = new Set(outlineOf(o).
 /** Subjects whose whole syllabus is written, topic by topic, in English and Hindi. */
 export const COMPLETE: Optional[] = OPTIONALS.filter((o) => topicsOf(o).length && writtenCount(o) >= syllabusCount(o));
 export const COMPLETE_TOPICS = COMPLETE.reduce((n, o) => n + writtenCount(o), 0);
+/** Syllabus topics written across every subject (extras like a map practice set left out, so it matches the rows). */
+export const WRITTEN_TOPICS = OPTIONALS.reduce((n, o) => n + writtenCount(o), 0);
 export const LIT_COUNT = OPTIONALS.filter((o) => o.literature).length;
 /** What one optional course costs elsewhere (big coaching apps' optional pages, read 13 Dec 2026). */
 export const ELSEWHERE = { en: '₹7,500 to ₹21,000', hi: '₹7,500 से ₹21,000' };
