@@ -218,7 +218,22 @@ export const DAYS: CaDay[] = DATA.briefs
   .filter((b) => b.cards.length)
   .map((b) => ({ ...b, hindi: b.cards.some((c) => c.hiOk) }))
   .sort((a, b) => b.day.localeCompare(a.day));
-export const caDays = (lang: Lang) => DAYS.filter((d) => lang === 'en' || d.hindi);
+// Hindi pages show only the cards that are in Hindi (owner, 20 Dec 2026: an English card on a Hindi page read as a bug).
+// `english` counts the day's other cards, which the Hindi page points to on the English page.
+export const caDays = (lang: Lang): (CaDay & { english?: number })[] => lang === 'en' ? DAYS
+  : DAYS.filter((d) => d.hindi).map((d) => { const cards = d.cards.filter((c) => c.hiOk); return { ...d, cards, english: d.cards.length - cards.length }; });
+/** A card's subject and exam tags in the page's language. A subject with no Hindi name is left off a Hindi page. */
+const TOPIC_HI: Record<string, string> = {
+  economy: 'अर्थव्यवस्था', polity: 'राजव्यवस्था', 'polity and governance': 'राजव्यवस्था और शासन', governance: 'शासन', geography: 'भूगोल',
+  environment: 'पर्यावरण', ecology: 'पारिस्थितिकी', 'environment and ecology': 'पर्यावरण और पारिस्थितिकी', 'science and technology': 'विज्ञान और प्रौद्योगिकी',
+  'art and culture': 'कला और संस्कृति', culture: 'संस्कृति', history: 'इतिहास', 'modern history': 'आधुनिक इतिहास', 'international relations': 'अंतरराष्ट्रीय संबंध',
+  'social justice': 'सामाजिक न्याय', society: 'समाज', security: 'आंतरिक सुरक्षा', 'internal security': 'आंतरिक सुरक्षा', ethics: 'नीतिशास्त्र',
+  agriculture: 'कृषि', 'disaster management': 'आपदा प्रबंधन', health: 'स्वास्थ्य', education: 'शिक्षा', 'government schemes': 'सरकारी योजनाएँ',
+  'current events': 'समसामयिकी', infrastructure: 'इन्फ्रास्ट्रक्चर', energy: 'ऊर्जा', defence: 'रक्षा', space: 'अंतरिक्ष',
+};
+export const topicIn = (t: string | undefined, lang: Lang) => !t ? '' : lang === 'hi' ? TOPIC_HI[t.trim().toLowerCase()] ?? '' : t;
+export const examIn = (x: string | undefined, lang: Lang) => !x ? '' : x === 'both' ? (lang === 'hi' ? 'प्रीलिम्स + मेन्स' : 'Prelims + Mains')
+  : x === 'prelims' ? (lang === 'hi' ? 'प्रीलिम्स' : 'Prelims') : x === 'mains' ? (lang === 'hi' ? 'मेन्स' : 'Mains') : lang === 'hi' ? '' : x;
 export const dayUrl = (day: string, lang: Lang) => `${prefix(lang)}/current-affairs/${day}/`;
 const MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'] };
 export const longDate = (day: string, lang: Lang) => { const [y, m, d] = day.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; };
