@@ -56,7 +56,10 @@ const nav = [
 const site = 'https://aspiran.in';
 const org = { '@type': 'EducationalOrganization', '@id': `${site}/#org`, name: 'Aspiran', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/logo-512.png`, width: 512, height: 512 }, email: 'hello@aspiran.in',
   description: 'Free UPSC Civil Services preparation in English and Hindi: previous year questions with official keys, daily current affairs, notes, answer writing, 108 interactive labs, short videos and all 48 optionals.',
-  sameAs: ['https://play.google.com/store/apps/details?id=in.aspiran.app'], parentOrganization: { '@type': 'Organization', name: 'SnapSkill LLP' } };
+  sameAs: ['https://play.google.com/store/apps/details?id=in.aspiran.app'], parentOrganization: { '@type': 'Organization', name: 'SnapSkill LLP' },
+  // How the current affairs are made and corrected (the About page), for news apps and search engines (20 Dec 2026).
+  publishingPrinciples: `${site}/about/#how-current-affairs-are-made`, correctionsPolicy: `${site}/about/#corrections`,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: 'hello@aspiran.in' } };
 // Named once per page so search engines and AI answer engines tie every page to one site, in two languages.
 const website = { '@type': 'WebSite', '@id': `${site}/#website`, name: 'Aspiran', alternateName: 'Aspiran UPSC', url: `${site}/`, inLanguage: ['en-IN', 'hi-IN'], publisher: { '@id': `${site}/#org` } };
 const crumbLd = crumbs?.length ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.href ? { item: new URL(c.href, site).toString() } : {}) })) }] : [];
@@ -149,6 +152,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
           <h3>Aspiran</h3>
           <ul>
             <li><a href={`${P}/how-it-works/`}>{T('How it works', 'कैसे काम करता है')}</a></li>
+            <li><a href={`${P}/about/`}>{T('About, editorial policy and contact', 'हमारे बारे में, editorial नीति और संपर्क')}</a></li>
             <li><a href={`${P}/#price`}>{T('Free and Plus', 'फ़्री और Plus')}</a></li>
             <li><a href={`${P}/for-coaching/`}>{T('For coaching centres', 'Coaching centres के लिए')}</a></li>
             <li><a href={app('footer-login')}>{T('Log in', 'Log in')}</a></li>
