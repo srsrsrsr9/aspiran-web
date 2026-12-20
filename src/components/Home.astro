@@ -36,9 +36,11 @@ const P = hi ? '/hi' : '';
 const join = (w: string) => joinUrl(w, lang);
 const WA_PAY = waUrl(T("Hi Aspiran! I'd like to pay for Plus by UPI.", 'Hi Aspiran! मुझे UPI से Plus लेना है।'));
 const today = caDays(lang)[0];
-// The first card that isn't sad news: this sits in a sales block (live 20 Dec 2026, the Hindi home led with children
-// dying in Afghanistan). Serious and tragic stories stay on the day's own page.
-const todayPick = today ? today.cards.find((c) => !/serious|tragic/i.test(c.tone ?? '') && (!hi || c.hiOk)) : null;
+// This sits in a sales block (20 Dec 2026: the Hindi home led with children dying in Afghanistan). Prefer a light or
+// neutral card, then a serious one (most policy news is tagged serious); a tragic story is never the teaser.
+const fits = (c: any) => !hi || c.hiOk;
+const todayPick = today ? (today.cards.find((c) => fits(c) && !/serious|tragic/i.test(c.tone ?? ''))
+  ?? today.cards.find((c) => fits(c) && !/tragic/i.test(c.tone ?? ''))) ?? null : null;
 const todayCard = todayPick ? cardIn(todayPick, lang) : null;
 const fmt = (n: number) => n.toLocaleString('en-IN');
 
