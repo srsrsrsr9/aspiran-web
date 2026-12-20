@@ -20,16 +20,16 @@ const crumbs = [{ name: T('Home', 'होम'), href: hi ? '/hi/' : '/' }, { nam
     <header class="sec-head opt-hero" style="margin-top:8px">
       <p class="kick">{T(`All ${OPTIONALS.length} optionals · ${LIT_COUNT} literatures included`, `सारे ${OPTIONALS.length} optionals · ${LIT_COUNT} literature समेत`)}</p>
       <h1>{T(`Every UPSC optional. All ${OPTIONALS.length}. One app.`, `UPSC का हर optional। सारे ${OPTIONALS.length}। एक ऐप में।`)}</h1>
-      <p class="lede">{T(`Your optional is two papers and 500 marks, more than any single GS paper. Coaching apps sell it as a separate course, ${ELSEWHERE.en} for one subject. Here it sits in the same app as your GS. Read the notes on a free account; with Plus, every answer you write on them gets checked. Pick yours below.`,
-        `आपका optional दो papers और 500 marks का है, किसी भी एक GS paper से ज़्यादा। Coaching apps इसे अलग course बनाकर बेचते हैं, एक subject के ${ELSEWHERE.hi}। यहाँ ये आपके GS वाले ऐप में ही है। Notes फ़्री account पर पढ़िए; Plus के साथ उन पर लिखा हर answer check होता है। नीचे अपना चुनें।`)}</p>
+      <p class="lede">{T(`Your optional is two papers and 500 marks, more than any single GS paper. Coaching apps sell it as a separate course, ${ELSEWHERE.en} for one subject. Here it sits in the same app as your GS. About a fifth of each optional's topics are open to everyone. Plus opens every topic in full and checks every answer you write on them. Pick yours below.`,
+        `आपका optional दो papers और 500 marks का है, किसी भी एक GS paper से ज़्यादा। Coaching apps इसे अलग course बनाकर बेचते हैं, एक subject के ${ELSEWHERE.hi}। यहाँ ये आपके GS वाले ऐप में ही है। हर optional के लगभग पाँचवें हिस्से के topics सबके लिए खुले हैं। Plus हर topic पूरा खोलता है और उन पर लिखा हर answer check करता है। नीचे अपना चुनें।`)}</p>
       <ul class="opt-facts">
         <li><b>{COMPLETE_TOPICS}</b><span>{T(`topics written in full: ${COMPLETE.map((o) => o.short ?? o.name).join(', ')}. Every syllabus line.`, `topics पूरे लिखे हुए: ${COMPLETE.map((o) => o.short ?? o.hi).join(', ')}। Syllabus की हर line।`)}</span></li>
         <li><b>{topicCount}</b><span>{T('optional topic notes in all, each in Hindi and English', 'कुल optional topic notes, हर एक हिंदी और English में')}</span></li>
         <li><b>{OPTIONALS.length}</b><span>{T('optionals with both papers mapped, books and questions', 'optionals: दोनों papers का map, किताबें और सवाल')}</span></li>
-        <li><b>Plus</b><span>{T('checks every optional answer you write, with no weekly limit. A free account gets 3 checks a week.', 'आपका लिखा हर optional answer check करता है, हफ़्ते की कोई सीमा नहीं। फ़्री account पर हफ़्ते में 3 checking।')}</span></li>
+        <li><b>Plus</b><span>{T('opens every optional topic in full and checks every answer you write, with no weekly limit. About a fifth of each optional stays open to everyone.', 'हर optional topic पूरा खोलता है और आपका लिखा हर answer check करता है, हफ़्ते की कोई सीमा नहीं। हर optional का लगभग पाँचवाँ हिस्सा सबके लिए खुला है।')}</span></li>
       </ul>
-      <div class="ctas"><a class="btn primary big" href={joinUrl('optionals-hub', lang)} data-cta="join" data-where="optionals-hub">{T('Open the notes', 'Notes खोलें')}</a>
-        <a class="btn ghost big" href={`${joinUrl('plus', lang)}#plus`} data-cta="plus" data-where="optionals-hub">{T('What Plus adds', 'Plus में क्या है')}</a></div>
+      <div class="ctas"><a class="btn primary big" href={`${joinUrl('plus', lang)}#plus`} data-cta="plus" data-where="optionals-hub">{T('Every topic with Plus', 'Plus के साथ हर topic')}</a>
+        <a class="btn ghost big" href={joinUrl('optionals-hub', lang)} data-cta="join" data-where="optionals-hub">{T('Start free', 'फ़्री में शुरू करें')}</a></div>
     </header>
     <section class="index-group">
       <h2>{T('Most chosen, with topic notes', 'सबसे ज़्यादा चुने जाने वाले, topic notes के साथ')}</h2>

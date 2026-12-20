@@ -2,8 +2,8 @@
 // standard books and practice questions (src/data/optionals/catalog-*.json). Subjects with written topic notes (the app's
 // optional-node items, copied from the app repo's content/brief/aspiran-content/optionals into src/data/optionals/<subject>.json)
 // also get one page per topic, in English and Hindi. Published on the owner's word ("complete all optionals and publish them",
-// 5 Dec 2026) without a separate fact check, like the study guides. Same free/sign-up split as the rest of the site: about a fifth
-// of each subject's topics stay open.
+// 5 Dec 2026) without a separate fact check, like the study guides. About a fifth of each subject's topics stay open; since
+// 20 Dec 2026 the rest are Plus (owner), the same topics the app server locks (aspiran repo, server/src/optional-gate.ts).
 import subjects from '../data/optionals/catalog-subjects.json';
 import literature from '../data/optionals/catalog-literature.json';
 
@@ -79,6 +79,7 @@ export const GUIDE_PREFIX: Record<string, string> = { geography: 'geography-opti
 // Hindi and English, in the same app as GS. No "only one in India" claims.
 // 19 Dec 2026, owner: don't sell optionals as all free ("why should anyone pay?"). The notes open on a free account
 // (about a fifth of each subject's topics with no sign-up); say what Plus adds: every answer checked, no weekly limit.
+// 20 Dec 2026, owner: yes to the full optional notes needing Plus, with about a fifth of each subject left open.
 /** Topics in a subject's syllabus (only for subjects with written notes). */
 export const syllabusCount = (o: Optional) => outlineOf(o).reduce((n, p) => n + p.units.reduce((m, u) => m + u.nodes.length, 0), 0);
 /** Written topics that are on the syllabus (a few extras, like a map practice set, don't count). */

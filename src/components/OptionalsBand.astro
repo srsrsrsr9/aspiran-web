@@ -29,7 +29,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
         <a class="btn primary big" href={`${P}/optionals/`} data-cta="optionals" data-where={where}>{T('Find your optional', 'अपना optional देखें')} →</a>
         <a class="btn ghost big" href={joinUrl(where, lang)} data-cta="join" data-where={where}>{T('Start free', 'फ़्री में शुरू करें')}</a>
       </div>
-      <p class="small mute" style="margin-top:10px">{T('Read the notes on a free account. Plus checks every answer you write on them, with no weekly limit.', 'Notes फ़्री account पर पढ़िए। Plus उन पर लिखा हर answer check करता है, हफ़्ते की कोई सीमा नहीं।')}</p>
+      <p class="small mute" style="margin-top:10px">{T('About a fifth of each optional is open to everyone. Plus opens every topic in full and checks every answer you write.', 'हर optional का लगभग पाँचवाँ हिस्सा सबके लिए खुला है। Plus हर topic पूरा खोलता है और आपका लिखा हर answer check करता है।')}</p>
     </div>
     <div class="opt-board" aria-label={T('Topics written so far', 'अब तक लिखे गए topics')}>
       {COMPLETE.map((o) => (
