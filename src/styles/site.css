@@ -520,3 +520,10 @@ html:not(.member) .locked-body.short-text { max-height: 7.5em; }
 /* "Why it works" line with its source (7 Dec 2026 copy rules: benefits backed by research, with the source named). */
 .sci { font-size: 15px; line-height: 1.5; color: var(--ink-2); border-left: 3px solid var(--haldi); padding: 4px 0 4px 12px; margin: 0 0 18px; max-width: 46em; }
 .sci a { color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+
+/* Page not found (20 Dec 2026) */
+.nf-site { text-align: center; padding: 48px 20px 72px; }
+.nf-site .chotu { margin: 0 auto 12px; display: block; }
+.nf-site h1 { font-size: clamp(28px, 5vw, 40px); }
+.nf-site .lede { margin: 12px auto 26px; }
+.nf-go { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }

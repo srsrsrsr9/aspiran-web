@@ -93,7 +93,8 @@ export const QUIET = { a: '#ECE8E2', b: '#D9D3CA', ink: '#5E574F', acc: '#B9B1A6
 export const paletteFor = (seed: string, tone?: string) => (/tragic/i.test(tone ?? '') ? QUIET : PALETTES[hash(seed) % PALETTES.length]);
 
 // The number worth remembering in a piece of text: a percentage first (drawn as a ring), then money, then any count
-// with a unit. Returns the sentence it came from as the caption.
+// with a unit. Returns the sentence it came from as the caption. Money needs a digit and a currency sign that is not
+// the end of a word (20 Dec 2026: "Mars." was read as Rs. and showed a lone ₹ on a NASA card).
 export interface BigNum { big: string; pct?: number; line: string }
 export function bigNumber(lines: string[]): BigNum | null {
   const L = lines.filter(Boolean).map(String);
@@ -102,7 +103,7 @@ export function bigNumber(lines: string[]): BigNum | null {
     if (m) { const v = Number(m[1]); if (v > 0 && v <= 100) return { big: `${m[1]}%`, pct: v, line }; }
   }
   for (const line of L) {
-    const m = /((?:₹|Rs\.?|INR|\$|US\$)\s?[\d,.]+(?:\s?(?:lakh crore|crore|lakh|billion|million|trillion|bn|करोड़|लाख))?)/i.exec(line);
+    const m = /(?<![A-Za-z])((?:₹|Rs\.?|INR|US\$|\$)\s?\d[\d,.]*(?:\s?(?:lakh crore|crore|lakh|billion|million|trillion|bn|करोड़|लाख))?)/i.exec(line);
     if (m) return { big: m[1].replace(/^Rs\.?\s?|^INR\s?/i, '₹').replace(/\s+/g, ' '), line };
   }
   for (const line of L) {

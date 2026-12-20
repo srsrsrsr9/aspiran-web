@@ -6,9 +6,9 @@ import Art from './Art.astro';
 import CaTray from './viz/CaTray.astro';
 import NumPop from './viz/NumPop.astro';
 import { storyMotif, bigNumber } from '../lib/visual';
-import { type Lang, type CaDay, caDays, cardIn, dayUrl, longDate, sectionUrl } from '../lib/content';
+import { type Lang, type CaDay, caDays, cardIn, dayUrl, longDate, sectionUrl, topicIn, examIn } from '../lib/content';
 
-interface Props { day: CaDay; lang: Lang }
+interface Props { day: CaDay & { english?: number }; lang: Lang }
 const { day, lang } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
@@ -41,7 +41,7 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
     {cards.map(({ c, v, english }, n) => (
       <section class="card ca-card" id={`c${n + 1}`} lang={english ? 'en' : undefined}>
         <Art seed={c.id ?? v.headline} motif={storyMotif(c)} tone={c.tone} class="card-art" />
-        <p>{c.gsPaper && <span class="tag">{paper(c.gsPaper)}</span>}{c.topic && <span class="tag green">{c.topic}</span>}{c.examType && <span class="tag">{c.examType === 'both' ? T('Prelims + Mains', 'प्रीलिम्स + मेन्स') : c.examType}</span>}</p>
+        <p>{c.gsPaper && <span class="tag">{paper(c.gsPaper)}</span>}{topicIn(c.topic, lang) && <span class="tag green">{topicIn(c.topic, lang)}</span>}{examIn(c.examType, lang) && <span class="tag">{examIn(c.examType, lang)}</span>}</p>
         <h2 style="font-size:26px">{n + 1}. {v.headline}</h2>
         {english && <p class="small">यह card अभी हिंदी में नहीं है, English में पढ़ें।</p>}
         <div class="prose">{String(v.summary).split(/\n+/).map((x) => <p>{x}</p>)}</div>
@@ -66,6 +66,8 @@ const paper = (g: any) => (/^\d$/.test(String(g)) ? `GS${g}` : String(g || ''));
         {c.sources?.length > 0 && <p class="small"><b>{T('Source: ', 'स्रोत: ')}</b>{c.sources.map((s: any, k: number) => <>{k > 0 && ', '}{s.url ? <a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a> : s.name}</>)}</p>}
       </section>
     ))}
+
+    {hi && day.english ? <p class="box">इस दिन की {day.english} और {day.english === 1 ? 'ख़बर' : 'ख़बरें'} अभी सिर्फ़ English में {day.english === 1 ? 'है' : 'हैं'}। <a href={dayUrl(day.day, 'en')} lang="en">English में पढ़िए →</a></p> : null}
 
     <nav class="field-row" style="justify-content:space-between;margin:28px 0" aria-label={T('Other days', 'दूसरे दिन')}>
       {older ? <a class="btn ghost sm" href={dayUrl(older.day, lang)}>← {longDate(older.day, lang)}</a> : <span></span>}
