@@ -29,16 +29,19 @@ const notes = allPages(lang).filter((x) => x.section === 'notes' && (x.data.node
 const frames = new Map(allPages(lang).filter((x) => x.kind === 'mains-skeleton' && x.data.pyqId).map((x) => [x.data.pyqId, x]));
 const frameOf = (h: (typeof hits)[number]) => (mains ? frames.get(`${h.p.id}-q${String(h.q.n).padStart(2, '0')}`) : undefined);
 const siblings = topicsIn(lang).filter((x) => x.paper === t.paper && x !== t);
-const title = T(`${name}: ${n} ${short} PYQs, ${span}`, `${name}: ${short} के ${n} PYQ, ${span}`);
+// One essay topic holds every Essay paper, so a year with none is a paper we do not have yet. Say so.
+const essay = t.paper === 'Essay';
+const gaps = essay ? Array.from({ length: years[0] - years[years.length - 1] }, (_, i) => years[0] - i).filter((y) => !perYear.has(y)).reverse() : [];
+const title = T(essay ? `UPSC Essay topics, ${span}: ${n} topics, year by year` : `${name}: ${n} ${short} PYQs, ${span}`, `${name}: ${short} के ${n} PYQ, ${span}`);
 const sum = T(
-  `In the UPSC papers here, ${pyqSpan('en', true)}, this topic has ${n} ${mains ? (t.paper === 'Essay' ? 'essay topics' : 'Mains questions') : t.paper === 'CSAT' ? 'CSAT questions' : 'Prelims questions'}.${top[1] > 2 ? ` The most in one year was ${top[1]}, in ${top[0]}.` : ''}`,
+  `In the UPSC papers here, ${pyqSpan('en', true)}, this topic has ${n} ${mains ? (essay ? 'essay topics' : 'Mains questions') : t.paper === 'CSAT' ? 'CSAT questions' : 'Prelims questions'}.${top[1] > 2 ? ` The most in one year was ${top[1]}, in ${top[0]}.` : ''}`,
   n < t.hits.length ? `${pyqSpan('hi', true)} तक UPSC ने इस topic से ${t.hits.length} सवाल पूछे हैं। उनमें से ${n} यहाँ हिंदी में हैं।` : `${pyqSpan('hi', true)} तक UPSC ने इस topic से ${n} सवाल पूछे हैं। सारे यहाँ हिंदी में हैं।`);
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ', href: pyqHome(lang) }, { name: T('By topic', 'Topic के हिसाब से'), href: topicsHome(lang) }, { name }];
 const abs = (u: string) => new URL(u, 'https://aspiran.in').toString();
 const ld = { '@type': 'CollectionPage', name: title, description: sum, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true, educationalLevel: 'UPSC Civil Services Examination', about: { '@type': 'Thing', name },
   mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: hits.slice(0, 100).map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(qUrl(h.p, h.q, lang)), name: clip(qIn(h.q, lang).q, 110) })) } };
 ---
-<SiteLayout title={`${title} | Aspiran`} description={T(`Every ${short} previous year question on ${name}, ${span}: ${n} questions, word for word, year by year${keyed.length ? ", with UPSC's official answers" : ''}. Free.`,
+<SiteLayout title={`${title} | Aspiran`} description={T(essay ? `${n} topics from the UPSC Mains Essay papers, ${span}, word for word and year by year. Free.` : `${short} previous year questions on ${name}, ${span}: ${n} questions, word for word, year by year${keyed.length ? ", with UPSC's official answers" : ''}. Free.`,
   `${name} पर ${short} के ${n} PYQ, ${span}: जैसे UPSC ने पूछे, साल दर साल${keyed.length ? ', UPSC की answer key के साथ' : ''}। फ़्री।`)}
   lang={lang} alternates={t.hindi ? { en: topicUrl(t, 'en'), hi: topicUrl(t, 'hi') } : undefined} crumbs={crumbs} jsonLd={[ld]} current="pyq">
   <div class="wrap narrow">
@@ -48,6 +51,7 @@ const ld = { '@type': 'CollectionPage', name: title, description: sum, inLanguag
       <p class="lede">{sum}{hi && n < t.hits.length && <> <a href={topicUrl(t, 'en')} hreflang="en">सारे {t.hits.length} सवाल English में देखें</a></>}</p>
       {words.length > 0 && <p>{T('What UPSC asks you to do here, most often: ', 'यहाँ UPSC सबसे ज़्यादा क्या करने को कहता है: ')}{words.map(([w, c], i) => <>{i > 0 && ', '}<b>{w}</b> ({c})</>)}.</p>}
     </header>
+    {gaps.length > 0 && <p>{T(`The ${gaps.join(', ')} Essay paper is not here yet.`, `${gaps.join(', ')} का Essay paper अभी यहाँ नहीं है।`)}</p>}
     <figure class="tbars topic-years">
       <p class="kick">{T('Questions each year', 'हर साल कितने सवाल')}</p>
       <ol>{years.map((y) => <li><a href={`#y${y}`}>{y}</a><span class="tbar"><i style={`--w:${Math.round((perYear.get(y)! / max) * 100)}%;--c:var(--chai)`}></i><b>{perYear.get(y)}</b></span></li>)}</ol>
