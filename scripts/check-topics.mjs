@@ -1,5 +1,5 @@
 // Checks the topic-wise PYQ pages in a built site (dist/), added 23 Dec 2026 (src/lib/topics.ts):
-//   node scripts/check-topics.mjs
+//   node scripts/check-topics.mjs          add --show to print a few pages as text, to read them without a browser
 // Every topic page is in the sitemap, lists as many questions as its heading says, links only to pages that exist, and
 // has one h1, a canonical address and valid structured data; Hindi and English twins name each other; every question
 // page links to the topic pages it is on.
@@ -46,3 +46,12 @@ for (const u of [...linked].filter((_, i) => i % 25 === 0)) {
 const uniq = [...new Set(fails)];
 if (uniq.length) { console.error(uniq.slice(0, 40).map((f) => `✗ ${f}`).join('\n')); console.error(`${uniq.length} problems`); process.exit(1); }
 console.log(`topic pages: ok (${pages} pages, ${linked.size} questions linked, ${links} links checked)`);
+
+if (process.argv.includes('--show')) {
+  const text = (p) => read(p).match(/<main[\s\S]*?<\/main>/)[0].replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<\/(p|li|h\d|section|figure)>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ').replace(/\n\s+/g, '\n');
+  for (const p of ['pyq/topics/', 'pyq/topics/gs2-federalism-and-centre-state-relations/', 'hi/pyq/topics/', 'hi/pyq/topics/gs2-federalism-and-centre-state-relations/', 'pyq/topics/prelims-indian-polity-and-governance/', 'pyq/topics/essay-essays-on-varied-topics/', 'pyq/']) {
+    if (!existsSync(new URL(`${p}index.html`, DIST))) { console.log(`--- ${p}: not built`); continue; }
+    const h = read(`${p}index.html`);
+    console.log(`\n--- /${p} (${Math.round(h.length / 1024)} KB)\n${h.match(/<title>(.*?)<\/title>/)[1]}\n${h.match(/name="description" content="(.*?)"/)[1]}\n${text(`${p}index.html`).slice(0, 3000)}`);
+  }
+}
