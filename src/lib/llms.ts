@@ -8,6 +8,7 @@ import { LABS, GROUPS, labUrl } from '../data/labs';
 import { GAMES } from './games';
 import { SHORTS, MINUTE, shortUrl } from './shorts';
 import { UPSC_ONLY } from './scope';
+import { TOPICS, topicUrl as pyqTopicUrl } from './topics';
 
 const S = 'https://aspiran.in';
 const u = (p: string) => new URL(p, S).toString();
@@ -40,6 +41,7 @@ const toolLines = () => TOOLS.map(([s, t, d]) => `- [${t}](${u(`/tools/${s}/`)})
 const sections = () => [
   '## Start here',
   `- [UPSC previous year questions, ${pyqSpan('en', true)}](${u('/pyq/')}): ${pyqCount.toLocaleString('en-IN')} questions, Prelims GS and CSAT with official keys, Mains GS1 to GS4 and Essay, one page per question`,
+  `- [UPSC PYQs by topic](${u('/pyq/topics/')}): the same questions sorted by syllabus topic, ${TOPICS.length} topics across Prelims, CSAT, GS1 to GS4 and Essay, with how many UPSC asked each year`,
   `- [Daily current affairs](${u(sectionUrl('current-affairs', 'en'))}): each day's UPSC-relevant news with why it matters for the syllabus, facts and a practice question`,
   ...SECTIONS.map((s) => `- [${s.name.en}](${u(sectionUrl(s.id, 'en'))}): ${one(s.blurb.en)}`),
   `- [Free UPSC tools](${u('/tools/')}): eligibility and attempts calculator, real odds from UPSC data, week-by-week study planner, IAS vs IPS vs IFS comparison, the exam explained; no sign-up`,
@@ -98,6 +100,7 @@ export function llmsFullTxt(): string {
   out.push('## Free UPSC tools', '', ...toolLines(), '');
   if (!UPSC_ONLY) out.push('## State PSC Group 1 (Telangana and Andhra Pradesh)', '', `- [TGPSC Group 1 hub](${u('/tgpsc-group-1/')})`, `- [APPSC Group 1 hub](${u('/appsc-group-1/')})`, '');
   out.push('## PYQ papers', '', ...PAPERS.map((p) => `- [UPSC ${paperName(p, 'en')}](${u(paperUrl(p, 'en'))}): ${p.questions.length} questions, one page each at ${u(paperUrl(p, 'en'))}q<number>/`), '');
+  out.push('## PYQs by topic', '', ...TOPICS.map((t) => `- [${t.name.en} (${t.paper})](${u(pyqTopicUrl(t, 'en'))}): ${t.hits.length} questions`), '');
   out.push('## Study guides', '', ...GUIDES.map((g) => `- [${g.title}](${u(guideUrl(g))}): ${g.paper}, about ${g.words.toLocaleString('en-IN')} words`), '');
   out.push('## Optional subjects', '', ...OPTIONALS.map((o) => `- [${bi(o.name, 'en')} optional](${u(optionalUrl(o))})`), '');
   out.push('## Optional topic notes', '', ...OPTIONALS.flatMap((o) => topicsOf(o).map((t) => `- [${bi(o.name, 'en')}: ${shortTitle(t.title, 'en')}](${u(topicUrl(o, t))})`)), '');

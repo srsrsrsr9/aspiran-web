@@ -1,0 +1,38 @@
+name: Check a pull request
+
+# Builds the site from the pull request with today's content and checks the pages, so a mistake shows before the merge
+# (a merge to main goes live by itself). Nothing here deploys. The built pages can be downloaded from the run.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-news.mjs
+      - run: node scripts/check-topics.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: topic-pages
+          retention-days: 3
+          path: |
+            dist/pyq/index.html
+            dist/pyq/topics
+            dist/hi/pyq/index.html
+            dist/hi/pyq/topics
+            dist/pyq/mains-2025-gs2/q1/index.html
+            dist/llms.txt

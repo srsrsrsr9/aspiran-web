@@ -7,6 +7,7 @@ import PyqCard from './PyqCard.astro';
 import TopicBars from './viz/TopicBars.astro';
 import { PAPER_MOTIF, mostAsked } from '../lib/visual';
 import { PAPERS } from '../lib/content';
+import { topicsIn, topicsHome, topicUrl } from '../lib/topics';
 import { type Lang, papersIn, paperUrl, paperName, pyqCount, pyqYears, examName, pyqSpan } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +19,7 @@ const years = pyqYears.filter((y) => papers.some((p) => p.year === y));
 // One real question to try right here: the newest keyed Prelims question that has a full explanation and a trap.
 const featP = PAPERS.filter((p) => p.exam === 'prelims' && p.key.status === 'official').sort((a, b) => b.year - a.year).find((p) => p.questions.some((q) => q.explain?.trap && (!hi || q.hi?.q)));
 const featQ = featP?.questions.find((q) => q.explain?.trap && (!hi || q.hi?.q));
-const title = T(`UPSC PYQs ${pyqSpan('en')}: every question, with UPSC's answer key`, `UPSC PYQ ${pyqSpan('hi')}: हर सवाल, UPSC की answer key के साथ`);
+const title = T(`UPSC PYQs ${pyqSpan('en')}: topic-wise and year-wise, with UPSC's answer key`, `UPSC PYQ ${pyqSpan('hi')}: topic-wise और year-wise, UPSC की answer key के साथ`);
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ' }];
 const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true };
 ---
@@ -38,6 +39,12 @@ const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 
         <PyqCard p={featP} q={featQ} lang={lang} link heading="h3" />
       </section>
     )}
+    {/* The other way in (23 Dec 2026): by syllabus topic. The short row is the Prelims subjects; the rest are one tap away. */}
+    <section class="pyq-topics">
+      <h2>{T('Go by topic', 'Topic के हिसाब से')}</h2>
+      <p>{topicsIn(lang).filter((t) => t.paper === 'Prelims').map((t) => <a class="btn ghost sm" style="margin:0 8px 8px 0" href={topicUrl(t, lang)}>{t.name[lang]}</a>)}
+        <a class="btn primary sm" style="margin:0 8px 8px 0" href={topicsHome(lang)}>{T(`All ${topicsIn(lang).length} topics, Prelims and Mains`, `सारे ${topicsIn(lang).length} topics, Prelims और Mains`)}</a></p>
+    </section>
     <div class="tbars-2">
       <TopicBars lang={lang} rows={mostAsked('mains', 8)} title={T(`What UPSC asks most in Mains, ${pyqSpan('en')}`, `Mains में UPSC सबसे ज़्यादा क्या पूछता है, ${pyqSpan('hi')}`)}
         say={T("This is where Mains marks come from. In the app, these topics get more of your time.", 'Mains के marks यहीं से आते हैं। ऐप में इन topics पर आपका ज़्यादा time लगता है।')} />

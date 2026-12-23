@@ -3,6 +3,7 @@
 // small SVG built from a motif (picked from the words on the page) and a palette (picked from the page's id), so two
 // pages side by side rarely look the same. Tragic pieces get a plain, quiet cover (content rules).
 import { PAPERS, type Page, type Lang, tx, nodeName } from './content';
+import { topicHref } from './topics';
 
 export const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
@@ -152,7 +153,8 @@ const PRE_HI: Record<string, string> = { 'pre-1': 'राष्ट्रीय �
   'pre-4': 'भारतीय राजव्यवस्था और शासन', 'pre-5': 'आर्थिक और सामाजिक विकास', 'pre-6': 'पर्यावरण, जैव विविधता और जलवायु परिवर्तन', 'pre-7': 'सामान्य विज्ञान' };
 export const nodeLabel = (id: string, lang: Lang) => (lang === 'hi' && PRE_HI[id]) || NODE_NAMES.get(id) || id;
 const NODE_NAMES = new Map<string, string>();
-export const nodeHref = (id: string) => { const n = nodeName(id); return n ? `https://app.aspiran.in${n.learn}` : undefined; };
+// A syllabus line's own PYQ page on this site (lib/topics.ts, 23 Dec 2026), or the app's topic page where there is none.
+export const nodeHref = (id: string, lang: Lang = 'en') => topicHref(id, lang);
 for (const p of PAPERS) for (const q of p.questions) for (const id of q.nodes ?? []) if (!NODE_NAMES.has(id)) { const n = nodeName(id); if (n) NODE_NAMES.set(id, n.name); }
 
 /** Which syllabus lines one paper asked on, most first. */

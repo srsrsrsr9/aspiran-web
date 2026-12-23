@@ -14,6 +14,7 @@ import BaseLayout from './BaseLayout.astro';
 import Dock from '../components/Dock.astro';
 import { joinUrl } from '../lib/links';
 import { SECTIONS, sectionUrl, pyqHome, pyqYears, pyqCount, pyqSpan, type Lang } from '../lib/content';
+import { topicsHome } from '../lib/topics';
 import { UPSC_ONLY } from '../lib/scope';
 
 interface Crumb { name: string; href?: string }
@@ -132,6 +133,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [org, website, ...crumb
           <h3>{T(`UPSC PYQs (${pyqCount.toLocaleString('en-IN')})`, `UPSC PYQ (${pyqCount.toLocaleString('en-IN')})`)}</h3>
           <ul>
             {pyqYears.slice(0, 6).map((y) => <li><a href={`${pyqHome(lang)}#y${y}`}>{T(`PYQs ${y}`, `PYQ ${y}`)}</a></li>)}
+            <li><a href={topicsHome(lang)}>{T('PYQs topic-wise', 'PYQ topic-wise')}</a></li>
             <li><a href={pyqHome(lang)}>{T(`All years, ${pyqSpan('en')}`, `सारे साल, ${pyqSpan('hi')}`)}</a></li>
           </ul>
           {/* Its own heading (20 Dec 2026): these sat under "UPSC PYQs" though none of them is a PYQ. */}
