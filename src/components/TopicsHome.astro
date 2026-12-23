@@ -11,10 +11,12 @@ const T = (en: string, h: string) => (hi ? h : en);
 const P = hi ? '/hi' : '';
 const topics = topicsIn(lang);
 const cnt = (t: (typeof topics)[number]) => (hi ? t.hiHits : t.hits).length;
+// What UPSC asks most is counted over every question, not only the ones we hold in Hindi.
+const all = (t: (typeof topics)[number]) => t.hits.length;
 const groups = TOPIC_PAPERS.map((g) => ({ g, list: topics.filter((t) => t.paper === g.id) })).filter((x) => x.list.length);
-const most = (id: string) => groups.find((x) => x.g.id === id)?.list.slice().sort((a, b) => cnt(b) - cnt(a))[0];
+const most = (id: string) => groups.find((x) => x.g.id === id)?.list.slice().sort((a, b) => all(b) - all(a))[0];
 const pre = most('Prelims');
-const mainsMost = topics.filter((t) => /^GS[123]$/.test(t.paper)).sort((a, b) => cnt(b) - cnt(a))[0];
+const mainsMost = topics.filter((t) => /^GS[123]$/.test(t.paper)).sort((a, b) => all(b) - all(a))[0];
 const title = T(`UPSC PYQs topic-wise, ${pyqSpan('en')}: Prelims and Mains`, `UPSC PYQ topic-wise, ${pyqSpan('hi')}: Prelims और Mains`);
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ', href: pyqHome(lang) }, { name: T('By topic', 'Topic के हिसाब से') }];
 const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true,
@@ -27,9 +29,9 @@ const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 
     <header class="article-head">
       <p class="kick">{T(`Free · ${topics.length} topics`, `फ़्री · ${topics.length} topics`)}</p>
       <h1>{title}</h1>
-      <p class="lede">{T('Pick a topic and see every question UPSC has asked on it, year by year. Then read your notes again: you will know which lines matter.', 'कोई topic चुनें और देखें UPSC ने उस पर अब तक क्या-क्या पूछा, साल दर साल। फिर अपने notes दोबारा पढ़ें: पता चल जाएगा कौन-सी line काम की है।')}</p>
-      {pre && mainsMost && <p>{T(`UPSC's most asked Prelims subject here is "${pre.name.en}" (${cnt(pre)} questions). In Mains GS1 to GS3 it is "${mainsMost.name.en}" (${cnt(mainsMost)}).`,
-        `यहाँ Prelims में सबसे ज़्यादा पूछा गया subject है ${pre.name.hi} (${cnt(pre)} सवाल)। Mains GS1 से GS3 में ${mainsMost.name.hi} (${cnt(mainsMost)})।`)}</p>}
+      <p class="lede">{T('Pick a topic and see every question UPSC has asked on it, year by year. Then read your notes again: you will know which lines matter.', 'कोई topic चुनें और देखें UPSC ने उस पर अब तक क्या-क्या पूछा, साल दर साल। फिर अपने notes दोबारा पढ़ें: पता चल जाएगा कौन-सी line काम की है।')}{hi && <> हर topic के आगे उसके हिंदी वाले सवालों की गिनती है। <a href={topicsHome('en')} hreflang="en">सारे सवाल English में</a></>}</p>
+      {pre && mainsMost && <p>{T(`UPSC's most asked Prelims subject here is "${pre.name.en}" (${all(pre)} questions). In Mains GS1 to GS3 it is "${mainsMost.name.en}" (${all(mainsMost)}).`,
+        `UPSC ने Prelims में सबसे ज़्यादा पूछा है: ${pre.name.hi} (${all(pre)} सवाल)। Mains GS1 से GS3 में ${mainsMost.name.hi} (${all(mainsMost)})।`)}</p>}
     </header>
     {groups.map(({ g, list }) => (
       <section class="index-group" id={g.id.toLowerCase()}>
