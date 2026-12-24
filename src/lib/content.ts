@@ -201,13 +201,22 @@ export function related(p: Page, lang: Lang, n = 4): Page[] {
 
 // --- Current affairs ---------------------------------------------------------------------------------------------
 
-/** Automatic Hindi can come out garbled (20 Nov 2026): a two-word phrase repeated four or more times means skip it. */
-function hindiLooksRight(c: Card): boolean {
+/**
+ * Automatic Hindi can come out garbled (20 Nov 2026), as one phrase over and over: skip it when a two-word phrase comes
+ * twice in a row, or makes up more than about an eighth of the text. Four times alone isn't enough: every longer text
+ * says "के लिए" four times, and that kept 66 of 107 good Hindi stories off the site, with none newer than 19 Dec 2026.
+ */
+export function hindiLooksRight(c: Card): boolean {
   const h = c.hi;
   if (!h?.headline || !h?.summary || !/[ऀ-ॿ]/.test(h.headline)) return false;
   const words = [h.summary, ...(h.keyFacts ?? []), ...(h.whyForUpsc ?? [])].join(' ').split(/\s+/).filter(Boolean);
   const seen = new Map<string, number>();
-  for (let i = 0; i + 1 < words.length; i++) { const k = words[i] + ' ' + words[i + 1]; seen.set(k, (seen.get(k) ?? 0) + 1); if (seen.get(k)! >= 4) return false; }
+  for (let i = 0; i + 1 < words.length; i++) {
+    const k = words[i] + ' ' + words[i + 1], n = (seen.get(k) ?? 0) + 1;
+    if (words[i + 2] === words[i] && words[i + 3] === words[i + 1]) return false;
+    seen.set(k, n);
+    if (n >= 4 && (n * 2) / words.length >= 0.12) return false;
+  }
   return true;
 }
 export interface CaDay { day: string; cards: Card[]; hindi: boolean }
