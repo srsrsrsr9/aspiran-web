@@ -1,0 +1,7 @@
+---
+import TopicPage from '../../../../components/TopicPage.astro';
+import { topicsIn } from '../../../../lib/topics';
+export function getStaticPaths() { return topicsIn('hi').map((t) => ({ params: { topic: t.slug }, props: { t } })); }
+const { t } = Astro.props;
+---
+<TopicPage t={t} lang="hi" />

@@ -1,0 +1,46 @@
+---
+// /pyq/topics/: UPSC PYQs by syllabus topic, Prelims subjects first, then Mains paper by paper (lib/topics.ts).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import { type Lang, pyqHome, pyqSpan } from '../lib/content';
+import { TOPIC_PAPERS, topicsIn, topicsHome, topicUrl } from '../lib/topics';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const topics = topicsIn(lang);
+const cnt = (t: (typeof topics)[number]) => (hi ? t.hiHits : t.hits).length;
+// What UPSC asks most is counted over every question, not only the ones we hold in Hindi.
+const all = (t: (typeof topics)[number]) => t.hits.length;
+const groups = TOPIC_PAPERS.map((g) => ({ g, list: topics.filter((t) => t.paper === g.id) })).filter((x) => x.list.length);
+const most = (id: string) => groups.find((x) => x.g.id === id)?.list.slice().sort((a, b) => all(b) - all(a))[0];
+const pre = most('Prelims');
+const mainsMost = topics.filter((t) => /^GS[123]$/.test(t.paper)).sort((a, b) => all(b) - all(a))[0];
+const title = T(`UPSC PYQs topic-wise, ${pyqSpan('en')}: Prelims and Mains`, `UPSC PYQ topic-wise, ${pyqSpan('hi')}: Prelims और Mains`);
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ', href: pyqHome(lang) }, { name: T('By topic', 'Topic के हिसाब से') }];
+const ld = { '@type': 'CollectionPage', name: title, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true,
+  mainEntity: { '@type': 'ItemList', numberOfItems: topics.length, itemListElement: topics.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(topicUrl(t, lang), 'https://aspiran.in').toString(), name: t.name[lang] })) } };
+---
+<SiteLayout title={`${title} | Aspiran`} description={T(`UPSC previous year questions sorted by syllabus topic, ${pyqSpan('en', true)}: ${topics.length} topics across Prelims, CSAT, GS1 to GS4 and Essay, with UPSC's official Prelims answers. Free.`,
+  `UPSC के PYQ, syllabus के topic के हिसाब से, ${pyqSpan('hi', true)}: Prelims, CSAT, GS1 से GS4 और Essay के ${topics.length} topics, UPSC की Prelims answer key के साथ। फ़्री।`)}
+  lang={lang} alternates={{ en: topicsHome('en'), hi: topicsHome('hi') }} crumbs={crumbs} jsonLd={[ld]} current="pyq">
+  <div class="wrap narrow">
+    <header class="article-head">
+      <p class="kick">{T(`Free · ${topics.length} topics`, `फ़्री · ${topics.length} topics`)}</p>
+      <h1>{title}</h1>
+      <p class="lede">{T('Pick a topic and see every question UPSC has asked on it, year by year. Then read your notes again: you will know which lines matter.', 'कोई topic चुनें और देखें UPSC ने उस पर अब तक क्या-क्या पूछा, साल दर साल। फिर अपने notes दोबारा पढ़ें: पता चल जाएगा कौन-सी line काम की है।')}{hi && <> हर topic के आगे उसके हिंदी वाले सवालों की गिनती है। <a href={topicsHome('en')} hreflang="en">सारे सवाल English में</a></>}</p>
+      {pre && mainsMost && <p>{T(`UPSC's most asked Prelims subject here is "${pre.name.en}" (${all(pre)} questions). In Mains GS1 to GS3 it is "${mainsMost.name.en}" (${all(mainsMost)}).`,
+        `UPSC ने Prelims में सबसे ज़्यादा पूछा है: ${pre.name.hi} (${all(pre)} सवाल)। Mains GS1 से GS3 में ${mainsMost.name.hi} (${all(mainsMost)})।`)}</p>}
+    </header>
+    {groups.map(({ g, list }) => (
+      <section class="index-group" id={g.id.toLowerCase()}>
+        <h2>{g.name[lang]}</h2>
+        <ul class="pulse-list">{list.map((t) => <li><a href={topicUrl(t, lang)}><span class="tag">{T(`${cnt(t)} questions`, `${cnt(t)} सवाल`)}</span>{t.name[lang]}</a></li>)}</ul>
+      </section>
+    ))}
+    <p class="small"><a href={pyqHome(lang)}>{T('Prefer whole papers? All PYQs, by year', 'पूरा paper चाहिए? सारे PYQ, साल के हिसाब से')}</a></p>
+    <AppBox lang={lang} where="pyq-topics" feature="pyq" />
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>

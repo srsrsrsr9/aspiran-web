@@ -10,7 +10,7 @@ const max = Math.max(1, ...rows.map((r) => r.count));
 <figure class="tbars" data-say={say}>
   <p class="kick">{title}</p>
   <ol>
-    {rows.map((r, i) => { const h = nodeHref(r.id); const label = nodeLabel(r.id, lang); return (
+    {rows.map((r, i) => { const h = nodeHref(r.id, lang); const label = nodeLabel(r.id, lang); return (
       <li>
         {h ? <a href={h} lang={hi && /^[\x00-\x7F]+$/.test(label) ? 'en' : undefined}>{label}</a> : <span>{label}</span>}
         <span class="tbar"><i style={`--w:${Math.round((r.count / max) * 100)}%;--c:${['var(--chai)', 'var(--haldi)', 'var(--leaf)', '#4F6BD8'][i % 4]}`}></i><b>{r.count}<small> {hi ? unit[1] : unit[0]}</small></b></span>

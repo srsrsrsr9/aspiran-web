@@ -8,7 +8,7 @@ import json, os, re, sys, urllib.request
 KEY = '60dc7293777a193faba55bc28a36b90f'
 SITE = 'https://aspiran.in'
 SEEN = sys.argv[1] if len(sys.argv) > 1 else 'indexnow-seen.txt'
-DAILY = ['/', '/hi/', '/current-affairs/', '/hi/current-affairs/', '/pyq/', '/binge/', '/labs/', '/guides/', '/optionals/', '/free/', '/llms.txt']
+DAILY = ['/', '/hi/', '/current-affairs/', '/hi/current-affairs/', '/pyq/', '/pyq/topics/', '/binge/', '/labs/', '/guides/', '/optionals/', '/free/', '/llms.txt']
 
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'aspiran-indexnow'}), timeout=60) as r:

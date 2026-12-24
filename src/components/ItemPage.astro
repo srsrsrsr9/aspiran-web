@@ -4,6 +4,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AppBox, { type Feature } from './AppBox.astro';
 import { PAPERS, qUrl, pagesIn } from '../lib/content';
+import { topicHref, topicById } from '../lib/topics';
 import Art from './Art.astro';
 import NumPop from './viz/NumPop.astro';
 import PyqPulse from './viz/PyqPulse.astro';
@@ -109,7 +110,7 @@ const schemeNum = p.kind === 'scheme-snapshot' && L(d).keyNumber ? (bigNumber([L
             </div>
           )}
           {srcList(d.sources).length > 0 && <p class="small"><b>{T('Sources: ', 'स्रोत: ')}</b>{srcList(d.sources).map((s) => s.name).join('; ')}</p>}
-          {p.node && <p class="small">{T('Syllabus topic: ', 'सिलेबस टॉपिक: ')}<a href={`https://app.aspiran.in${p.node.learn}`}>{p.node.name}</a>{T(' (with the PYQs on it)', ' (इस पर आए PYQ के साथ)')}</p>}
+          {p.node && <p class="small">{T('Syllabus topic: ', 'सिलेबस टॉपिक: ')}<a href={topicHref(p.node.id, lang)}>{topicById(p.node.id)?.name[lang] ?? p.node.name}</a>{T(' (with the PYQs on it)', ' (इस पर आए PYQ के साथ)')}</p>}
         </>
       )}
 

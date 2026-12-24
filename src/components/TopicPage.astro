@@ -1,0 +1,87 @@
+---
+// Every PYQ UPSC has asked on one syllabus topic, newest first, each linked to its own page (lib/topics.ts).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppBox from './AppBox.astro';
+import PyqCard from './PyqCard.astro';
+import { type Lang, qUrl, qIn, clip, paperName, pyqHome, pyqSpan, allPages, pageUrl } from '../lib/content';
+import { type Topic, TOPIC_PAPERS, topicsIn, topicsHome, topicUrl, directives } from '../lib/topics';
+interface Props { t: Topic; lang: Lang }
+const { t, lang } = Astro.props;
+const hi = lang === 'hi';
+const T = (en: string, h: string) => (hi ? h : en);
+const P = hi ? '/hi' : '';
+const hits = hi ? t.hiHits : t.hits;
+const n = hits.length;
+const short = TOPIC_PAPERS.find((x) => x.id === t.paper)!.short[lang];
+const name = t.name[lang];
+const years = [...new Set(hits.map((h) => h.p.year))].sort((a, b) => b - a);
+const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]}` : `${years[0]}`;
+const perYear = new Map(years.map((y) => [y, hits.filter((h) => h.p.year === y).length]));
+const top = [...perYear.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+const max = Math.max(...perYear.values());
+const mains = hits[0].p.exam === 'mains';
+const words = !hi && mains && t.paper !== 'Essay' ? directives(t.hits).slice(0, 4) : [];
+const keyed = hits.filter((h) => h.p.exam === 'prelims' && h.p.key.status === 'official' && typeof h.q.answer === 'number' && !h.p.key.dropped?.includes(h.q.n));
+// Prelims: the newest questions that have an explanation can be solved right here.
+const solve = keyed.filter((h) => h.q.explain).slice(0, 5);
+const inSolve = new Set(solve.map((h) => `${h.p.id}-${h.q.n}`));
+const notes = allPages(lang).filter((x) => x.section === 'notes' && (x.data.node === t.id || (x.data.nodes ?? []).includes(t.id))).slice(0, 6);
+const frames = new Map(allPages(lang).filter((x) => x.kind === 'mains-skeleton' && x.data.pyqId).map((x) => [x.data.pyqId, x]));
+const frameOf = (h: (typeof hits)[number]) => (mains ? frames.get(`${h.p.id}-q${String(h.q.n).padStart(2, '0')}`) : undefined);
+const siblings = topicsIn(lang).filter((x) => x.paper === t.paper && x !== t);
+// One essay topic holds every Essay paper, so a year with none is a paper we do not have yet. Say so.
+const essay = t.paper === 'Essay';
+const gaps = essay ? Array.from({ length: years[0] - years[years.length - 1] }, (_, i) => years[0] - i).filter((y) => !perYear.has(y)).reverse() : [];
+const title = T(essay ? `UPSC Essay topics, ${span}: ${n} topics, year by year` : `${name}: ${n} ${short} PYQs, ${span}`, `${name}: ${short} के ${n} PYQ, ${span}`);
+const sum = T(
+  `In the UPSC papers here, ${pyqSpan('en', true)}, this topic has ${n} ${mains ? (essay ? 'essay topics' : 'Mains questions') : t.paper === 'CSAT' ? 'CSAT questions' : 'Prelims questions'}.${top[1] > 2 ? ` The most in one year was ${top[1]}, in ${top[0]}.` : ''}`,
+  n < t.hits.length ? `${pyqSpan('hi', true)} तक UPSC ने इस topic से ${t.hits.length} सवाल पूछे हैं। उनमें से ${n} यहाँ हिंदी में हैं।` : `${pyqSpan('hi', true)} तक UPSC ने इस topic से ${n} सवाल पूछे हैं। सारे यहाँ हिंदी में हैं।`);
+const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ', href: pyqHome(lang) }, { name: T('By topic', 'Topic के हिसाब से'), href: topicsHome(lang) }, { name }];
+const abs = (u: string) => new URL(u, 'https://aspiran.in').toString();
+const ld = { '@type': 'CollectionPage', name: title, description: sum, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true, educationalLevel: 'UPSC Civil Services Examination', about: { '@type': 'Thing', name },
+  mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: hits.slice(0, 100).map((h, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(qUrl(h.p, h.q, lang)), name: clip(qIn(h.q, lang).q, 110) })) } };
+---
+<SiteLayout title={`${title} | Aspiran`} description={T(essay ? `${n} topics from the UPSC Mains Essay papers, ${span}, word for word and year by year. Free.` : `${short} previous year questions on ${name}, ${span}: ${n} questions, word for word, year by year${keyed.length ? ", with UPSC's official answers" : ''}. Free.`,
+  `${name} पर ${short} के ${n} PYQ, ${span}: जैसे UPSC ने पूछे, साल दर साल${keyed.length ? ', UPSC की answer key के साथ' : ''}। फ़्री।`)}
+  lang={lang} alternates={t.hindi ? { en: topicUrl(t, 'en'), hi: topicUrl(t, 'hi') } : undefined} crumbs={crumbs} jsonLd={[ld]} current="pyq">
+  <div class="wrap narrow">
+    <header class="article-head">
+      <p class="kick">{T(`${short} · PYQs by topic`, `${short} · topic के हिसाब से PYQ`)}</p>
+      <h1>{title}</h1>
+      <p class="lede">{sum}{hi && n < t.hits.length && <> <a href={topicUrl(t, 'en')} hreflang="en">सारे {t.hits.length} सवाल English में देखें</a></>}</p>
+      {words.length > 0 && <p>{T('What UPSC asks you to do here, most often: ', 'यहाँ UPSC सबसे ज़्यादा क्या करने को कहता है: ')}{words.map(([w, c], i) => <>{i > 0 && ', '}<b>{w}</b> ({c})</>)}.</p>}
+    </header>
+    {gaps.length > 0 && <p>{T(`The ${gaps.join(', ')} Essay paper is not here yet.`, `${gaps.join(', ')} का Essay paper अभी यहाँ नहीं है।`)}</p>}
+    <figure class="tbars topic-years">
+      <p class="kick">{T('Questions each year', 'हर साल कितने सवाल')}</p>
+      <ol>{years.map((y) => <li><a href={`#y${y}`}>{y}</a><span class="tbar"><i style={`--w:${Math.round((perYear.get(y)! / max) * 100)}%;--c:var(--chai)`}></i><b>{perYear.get(y)}</b></span></li>)}</ol>
+    </figure>
+    {solve.length > 0 && <section id="solve">
+      <h2>{T(`Solve the newest ${solve.length} here`, `सबसे नए ${solve.length} सवाल यहीं solve करें`)}</h2>
+      {solve.map((h) => <PyqCard p={h.p} q={h.q} lang={lang} link heading="h3" />)}
+    </section>}
+    {solve.length > 0 && <h2>{T(`All ${n}, year by year`, `सारे ${n}, साल दर साल`)}</h2>}
+    {years.map((y) => (
+      <section class="index-group" id={`y${y}`}>
+        <h2>{y}</h2>
+        <ul class="pulse-list">
+          {hits.filter((h) => h.p.year === y).map((h) => { const f = frameOf(h); return (
+            <li><a href={qUrl(h.p, h.q, lang)}><span class="tag">{paperName(h.p, lang)} · {T(`Q${h.q.n}`, `प्रश्न ${h.q.n}`)}</span>{h.q.marks && mains ? <span class="tag">{T(`${h.q.marks} marks`, `${h.q.marks} अंक`)}</span> : null}{clip(qIn(h.q, lang).q, mains ? 600 : 220)}</a>
+              {f && <a class="small" href={pageUrl(f, lang)}>{T('How to frame this answer', 'यह answer कैसे लिखें')}</a>}</li>
+          ); })}
+        </ul>
+      </section>
+    ))}
+    {notes.length > 0 && <section>
+      <h2>{T('Read before you answer', 'जवाब से पहले पढ़ें')}</h2>
+      <ul>{notes.map((x) => <li><a href={pageUrl(x, lang)}>{x.title[lang]}</a></li>)}</ul>
+    </section>}
+    <AppBox lang={lang} where="pyq-topic" feature={mains ? 'mark' : 'pyq'} />
+    {siblings.length > 0 && <section>
+      <h2>{T(`Other ${short} topics`, `${short} के दूसरे topics`)}</h2>
+      <ul>{siblings.map((x) => <li><a href={topicUrl(x, lang)}>{x.name[lang]}</a> <span class="small">({(hi ? x.hiHits : x.hits).length})</span></li>)}</ul>
+    </section>}
+    <p class="small">{T('Questions are word for word from UPSC\'s papers. The topic of each one is our own reading of the syllabus; a question that touches two topics is on both pages. ', 'सवाल UPSC के papers से, शब्दशः। किस सवाल का topic क्या है, यह syllabus देखकर हमने तय किया है। दो topics छूने वाला सवाल दोनों pages पर है। ')}<a href={topicsHome(lang)}>{T('All topics', 'सारे topics')}</a> · <a href={pyqHome(lang)}>{T('All papers, by year', 'सारे papers, साल के हिसाब से')}</a></p>
+  </div>
+  <div style="height:48px"></div>
+</SiteLayout>
