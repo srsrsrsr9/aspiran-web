@@ -201,14 +201,20 @@ export function related(p: Page, lang: Lang, n = 4): Page[] {
 
 // --- Current affairs ---------------------------------------------------------------------------------------------
 
+/** Letters no Hindi text has: a Kashmiri vowel sign, and Chinese or Japanese. */
+const NOT_HINDI = /[\u093A\u3040-\u30FF\u3400-\u9FFF]/;
+
 /**
  * Automatic Hindi can come out garbled (20 Nov 2026), as one phrase over and over: skip it when a two-word phrase comes
  * twice in a row, or makes up more than about an eighth of the text. Four times alone isn't enough: every longer text
  * says "के लिए" four times, and that kept 66 of 107 good Hindi stories off the site, with none newer than 19 Dec 2026.
+ * A letter that Hindi never uses gives it away too: U+093A is in most garbled stories (20 Oct, 16 Nov, 20 Nov, 8 Dec
+ * 2026), and a few have a Chinese word left in the middle of a sentence.
  */
 export function hindiLooksRight(c: Card): boolean {
   const h = c.hi;
   if (!h?.headline || !h?.summary || !/[ऀ-ॿ]/.test(h.headline)) return false;
+  if (NOT_HINDI.test(JSON.stringify(h))) return false;
   const words = [h.summary, ...(h.keyFacts ?? []), ...(h.whyForUpsc ?? [])].join(' ').split(/\s+/).filter(Boolean);
   const seen = new Map<string, number>();
   for (let i = 0; i + 1 < words.length; i++) {
