@@ -1,12 +1,16 @@
 name: Deploy Aspiran to GitHub Pages
 
-# Builds on every push to main, and every morning at 07:15 IST (01:45 UTC) so the free current-affairs pages pick up
-# the day's cards from the app server (scripts/pull-content.mjs).
+# Builds on every push to main, and once an hour overnight and through the morning, so the free current-affairs pages
+# pick up the day's cards from the app server (scripts/pull-content.mjs) soon after the Chai goes out at 06:00 IST.
+# Why hourly: GitHub starts timed runs late. The single 07:15 IST run started about six hours late every day from
+# 17 to 24 December 2026, and up to 19 hours late before that. With a run due every hour from 00:47 to 13:47 IST, one that
+# is six hours late still lands in the morning. An extra run is harmless: it builds the same pages again.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '45 1 * * *'
+    - cron: '17 19-23 * * *'
+    - cron: '17 0-8 * * *'
   workflow_dispatch:
 
 permissions:
