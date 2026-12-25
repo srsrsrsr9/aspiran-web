@@ -66,6 +66,19 @@ for (const f of ['current-affairs/feed.xml', 'hi/current-affairs/feed.xml']) {
   check(!/&(?!(amp|lt|gt|quot|apos|#\d+);)/.test(outside), `${f}: unescaped &`);
 }
 
+// Day pages: no typed bullet left in a list, and a practice question is promised only when the page has one (25 Dec 2026).
+let dayPages = 0;
+for (const [dir, promise] of [['current-affairs', 'a question to check yourself'], ['hi/current-affairs', 'ख़ुद को परखने वाले सवाल']]) {
+  for (const d of readdirSync(new URL(`${dir}/`, DIST)).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x))) {
+    const x = read(`${dir}/${d}/index.html`), lede = x.match(/<p class="lede"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+    dayPages++;
+    check(!/<li[^>]*>\s*[*•·▪‣–—-]\s/.test(x), `${dir}/${d}: a list line starts with a typed bullet`);
+    check(lede.includes(promise) === /class="mcq"/.test(x), `${dir}/${d}: the opening line ${lede.includes(promise) ? 'promises a question the page does not have' : 'does not mention its question'}`);
+  }
+}
+check(dayPages > 0, 'no day pages');
+console.log(`day pages: ${dayPages} checked`);
+
 // News sitemap
 const ns = existsSync(new URL('news-sitemap.xml', DIST)) ? read('news-sitemap.xml') : '';
 check(ns.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'), 'news-sitemap.xml: missing or no news namespace');

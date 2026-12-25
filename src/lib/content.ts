@@ -253,14 +253,16 @@ export const dayUrl = (day: string, lang: Lang) => `${prefix(lang)}/current-affa
 const MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'] };
 export const longDate = (day: string, lang: Lang) => { const [y, m, d] = day.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; };
 export const monthOf = (day: string, lang: Lang) => { const [y, m] = day.split('-').map(Number); return `${MONTHS[lang][m - 1]} ${y}`; };
+/** A list's lines without a typed bullet ("* The RBI Bulletin…"): the page draws its own, so the typed one showed as a stray star. */
+const lines = (v: unknown): string[] => (Array.isArray(v) ? v : []).map((x) => String(x ?? '').replace(/^\s*(?:[*•·▪‣–—-](?:\s+|$))+/, '').trim()).filter(Boolean);
 /** A card in one language: Hindi falls back to nothing (the page shows the English card only when Hindi is not right). */
 export function cardIn(c: Card, lang: Lang) {
   if (lang === 'hi' && c.hiOk) {
     const h = c.hi;
-    return { headline: h.headline, summary: h.summary, why: h.whyForUpsc ?? [], facts: h.keyFacts ?? [], mcq: h.mcq ?? null, mains: h.mainsPrompt ?? null, glossary: h.glossary ?? [] };
+    return { headline: h.headline, summary: h.summary, why: lines(h.whyForUpsc), facts: lines(h.keyFacts), mcq: h.mcq ?? null, mains: h.mainsPrompt ?? null, glossary: h.glossary ?? [] };
   }
   const e = c.examCorner ?? {};
-  return { headline: c.headline, summary: c.summary, why: c.whyForUpsc ?? [], facts: e.keyFacts ?? [], mcq: e.mcq ?? null, mains: e.mainsPrompt ?? null, glossary: c.glossary ?? [] };
+  return { headline: c.headline, summary: c.summary, why: lines(c.whyForUpsc), facts: lines(e.keyFacts), mcq: e.mcq ?? null, mains: e.mainsPrompt ?? null, glossary: c.glossary ?? [] };
 }
 
 // --- Numbers for the home page -----------------------------------------------------------------------------------
