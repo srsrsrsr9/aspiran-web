@@ -1,8 +1,10 @@
 ---
 // One PYQ: UPSC's words; for Prelims, options you can tap, then "How sure?", then UPSC's answer and why.
-import { type Lang, type Paper, type PyqQ, qIn, qUrl, tx } from '../lib/content';
-interface Props { p: Paper; q: PyqQ; lang: Lang; link?: boolean; heading?: 'h1' | 'h2' | 'h3' }
-const { p, q, lang, link = false, heading = 'h2' } = Astro.props;
+// A question on a passage, a set of clues or a table carries it above the question; `again` folds it when the card before showed it.
+import PyqPassage from './PyqPassage.astro';
+import { type Lang, type Paper, type PyqQ, passageOf, qIn, qUrl, tx } from '../lib/content';
+interface Props { p: Paper; q: PyqQ; lang: Lang; link?: boolean; heading?: 'h1' | 'h2' | 'h3'; again?: boolean }
+const { p, q, lang, link = false, heading = 'h2', again = false } = Astro.props;
 const hi = lang === 'hi';
 const T = (en: string, h: string) => (hi ? h : en);
 const v = qIn(q, lang);
@@ -11,12 +13,14 @@ const dropped = p.key.dropped?.includes(q.n);
 const keyed = p.exam === 'prelims' && p.key.status === 'official' && typeof q.answer === 'number' && !dropped && (v.options?.length ?? 0) > 1;
 const lines = String(v.q).split('\n').map((x) => x.trim()).filter(Boolean);
 const H = heading;
+const passage = passageOf(p, q, lang);
 ---
 <article class={`card pyq ${keyed ? 'mcq' : ''}`} id={`q${q.n}`} data-answer={keyed ? q.answer : undefined} data-kind="pyq" lang={hi && !q.hi?.q ? 'en' : undefined}>
   <p class="pyq-head"><span class="tag">{T(`Q${q.n}`, `प्रश्न ${q.n}`)}</span>
     {q.marks && <span class="tag">{T(`${q.marks} marks`, `${q.marks} अंक`)}</span>}
     {q.words && <span class="tag">{T(`${q.words} words`, `${q.words} शब्द`)}</span>}
     {dropped && <span class="tag" style="background:var(--wrong-soft)">{T('Dropped by UPSC', 'UPSC ने हटाया')}</span>}</p>
+  {passage && <PyqPassage text={passage} lang={lang} again={again} />}
   <H class="pyq-q">{link ? <a href={qUrl(p, q, lang)}>{lines[0]}</a> : lines[0]}</H>
   {lines.slice(1).map((l) => <p class="pyq-line">{l}</p>)}
   {(v.options?.length ?? 0) > 1 && (keyed

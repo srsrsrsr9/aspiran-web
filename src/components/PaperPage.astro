@@ -19,6 +19,8 @@ const keyed = p.exam === 'prelims' && p.key.status === 'official';
 const title = T(`UPSC ${name} PYQ: all ${qs.length} questions${keyed ? ' with answer key' : ''}`, `UPSC ${name} PYQ: सभी ${qs.length} सवाल${keyed ? ', आंसर-की के साथ' : ''}`);
 const crumbs = [{ name: T('Home', 'होम'), href: `${P}/` }, { name: 'PYQ', href: pyqHome(lang) }, { name }];
 const alternates = paperHasHindi(p) ? { en: paperUrl(p, 'en'), hi: paperUrl(p, 'hi') } : undefined;
+/** The question before this one is on the same passage, so its card has just shown it. */
+const again = (q: (typeof qs)[number]) => !!q.passage && qs[qs.indexOf(q) - 1]?.passage === q.passage;
 const mid = Math.min(10, Math.floor(qs.length / 2));
 ---
 <SiteLayout title={`${title} | Aspiran`} description={T(`UPSC ${name}, word for word: ${qs.length} questions${keyed ? " with UPSC's official answers" : ''}. Answer each one on the page and see why the right option is right.`,
@@ -36,9 +38,9 @@ const mid = Math.min(10, Math.floor(qs.length / 2));
     </header>
     {p.paper !== 'essay' && <TopicBars lang={lang} rows={paperMix(p).slice(0, 8)} title={T('What this paper asked, by syllabus line', 'इस पेपर ने क्या पूछा, सिलेबस के हिसाब से')} note={T('Tap a line to see every PYQ on it.', 'किसी लाइन पर टैप करके उस पर आए सारे PYQ देखें।')} />}
     {keyed && <Tally lang={lang} />}
-    {qs.slice(0, mid).map((q) => <PyqCard p={p} q={q} lang={lang} link heading="h2" />)}
+    {qs.slice(0, mid).map((q) => <PyqCard p={p} q={q} lang={lang} link heading="h2" again={again(q)} />)}
     {qs.length > mid && <AppBox lang={lang} where="pyq-paper-mid" feature={p.exam === 'mains' ? 'mark' : 'pyq'} compact />}
-    {qs.slice(mid).map((q) => <PyqCard p={p} q={q} lang={lang} link heading="h2" />)}
+    {qs.slice(mid).map((q) => <PyqCard p={p} q={q} lang={lang} link heading="h2" again={again(q)} />)}
     <AppBox lang={lang} where="pyq-paper" feature={p.exam === 'mains' ? 'mark' : 'pyq'} />
   </div>
   <div style="height:48px"></div>
