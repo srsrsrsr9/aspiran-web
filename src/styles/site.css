@@ -211,6 +211,12 @@ html[lang="hi"] .prose { font-size: 19px; line-height: 1.9; }
 .pyq-q a { color: var(--ink); text-decoration: none; }
 .pyq-q a:hover { color: var(--chai-2); text-decoration: underline; }
 .pyq-line { margin: 4px 0; }
+.pyq-passage { border-left: 3px solid var(--haldi); margin: 10px 0 16px; padding: 2px 0 2px 14px; }
+.pyq-passage summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.pyq-passage p { margin: 6px 0; overflow-wrap: anywhere; }
+.pyq-table { overflow-x: auto; margin: 8px 0; }
+.pyq-table table { border-collapse: collapse; font-size: .92em; }
+.pyq-table th, .pyq-table td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
 
 /* Lists of pages */
 .index-group { margin: 0 0 36px; }

@@ -25,3 +25,4 @@ jobs:
       - run: npm run build
       - run: node scripts/check-news.mjs
       - run: node scripts/check-topics.mjs --show
+      - run: node scripts/check-passages.mjs --show

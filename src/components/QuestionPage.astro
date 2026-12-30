@@ -5,7 +5,7 @@ import AppBox from './AppBox.astro';
 import PyqCard from './PyqCard.astro';
 import PyqPulse from './viz/PyqPulse.astro';
 import WatchStrip from './WatchStrip.astro';
-import { type Lang, type Paper, type PyqQ, paperName, paperUrl, qUrl, qIn, pyqHome, clip, nodeName, allPages, pageUrl, tx } from '../lib/content';
+import { type Lang, type Paper, type PyqQ, paperName, paperUrl, qUrl, qIn, passageOf, pyqHome, clip, nodeName, allPages, pageUrl, tx } from '../lib/content';
 import { topicHref, topicById } from '../lib/topics';
 interface Props { p: Paper; q: PyqQ; lang: Lang }
 const { p, q, lang } = Astro.props;
@@ -28,7 +28,7 @@ const keyed = p.exam === 'prelims' && p.key.status === 'official' && typeof q.an
 const opts = (v.options?.length ?? 0) > 1 ? v.options! : [];
 const answered = keyed && opts.length > 1 && !p.key.dropped?.includes(q.n);
 const why = answered && q.explain ? tx(q.explain.why, lang) || tx(q.explain.why, 'en') : undefined;
-const question = { '@type': 'Question', eduQuestionType: opts.length ? 'Multiple choice' : 'Essay', text: String(v.q), name: lead, inLanguage: hi ? 'hi-IN' : 'en-IN',
+const question = { '@type': 'Question', eduQuestionType: opts.length ? 'Multiple choice' : 'Essay', text: [passageOf(p, q, lang), v.q].filter(Boolean).join('\n\n'), name: lead, inLanguage: hi ? 'hi-IN' : 'en-IN',
   ...(opts.length ? { suggestedAnswer: opts.map((o, k) => ({ '@type': 'Answer', position: k, text: o })) } : {}),
   ...(answered ? { acceptedAnswer: { '@type': 'Answer', position: q.answer, text: opts[q.answer!], ...(why ? { answerExplanation: { '@type': 'Comment', text: String(why) } } : {}) } } : {}) };
 const ld = { '@type': 'Quiz', name: `UPSC ${name} Q${q.n}`, inLanguage: hi ? 'hi-IN' : 'en-IN', isAccessibleForFree: true, educationalLevel: 'UPSC Civil Services Examination',

@@ -276,9 +276,12 @@ export const totals = {
 
 // ---------------------------------------------------------------- PYQs (owner, 22 Nov 2026: call them PYQs, keep them here)
 export interface PyqQ { n: string; nodes: string[]; marks?: number; words?: number; answer: number | null; en: { q: string; options?: string[] }; hi?: { q: string; options?: string[] };
-  explain?: { why: any; wrong: { option: number; en: string; hi?: string }[]; trap?: any } }
+  explain?: { why: any; wrong: { option: number; en: string; hi?: string }[]; trap?: any };
+  /** The id of the text this question is asked about (CSAT), in its paper's `passages`. */
+  passage?: string }
+export interface Passage { id: string; en: { text: string }; hi?: { text: string } }
 export interface Paper { id: string; exam: 'prelims' | 'mains'; year: number; paper: string; title: any; sourceUrl: string;
-  key: { status: string; url?: string; dropped?: string[]; provisional?: boolean }; questions: PyqQ[] }
+  key: { status: string; url?: string; dropped?: string[]; provisional?: boolean }; passages?: Passage[]; questions: PyqQ[] }
 const P_ORDER = ['prelims', 'csat', 'gs1', 'gs2', 'gs3', 'gs4', 'essay'];
 export const PAPERS: Paper[] = (DATA.papers ?? []).slice().sort((a, b) => b.year - a.year || (a.exam === b.exam ? 0 : a.exam === 'prelims' ? -1 : 1) || P_ORDER.indexOf(a.paper) - P_ORDER.indexOf(b.paper));
 const P_NAME: Record<string, Record<Lang, string>> = {
@@ -293,6 +296,11 @@ export const pyqHome = (lang: Lang) => `${prefix(lang)}/pyq/`;
 export const paperUrl = (p: Paper, lang: Lang) => `${prefix(lang)}/pyq/${paperSlug(p)}/`;
 export const qUrl = (p: Paper, q: PyqQ, lang: Lang) => `${prefix(lang)}/pyq/${paperSlug(p)}/q${q.n}/`;
 export const qIn = (q: PyqQ, lang: Lang) => (lang === 'hi' && q.hi?.q ? { q: q.hi.q, options: q.hi.options?.length ? q.hi.options : q.en.options } : q.en);
+/** The passage, clues or table a CSAT question can't be answered without, in the reader's language where it has it. */
+export const passageOf = (p: Paper, q: PyqQ, lang: Lang) => {
+  const x = q.passage ? p.passages?.find((y) => y.id === q.passage) : undefined;
+  return (lang === 'hi' && x?.hi?.text) || x?.en.text;
+};
 export const pyqCount = PAPERS.reduce((n, p) => n + p.questions.length, 0);
 export const pyqYears = [...new Set(PAPERS.map((p) => p.year))].sort((a, b) => b - a);
 /** The PYQ years the site holds, from the data (it went back to 2013 in Dec 2026; the copy said 2016–2026 by hand). */

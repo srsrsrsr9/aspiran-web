@@ -1,0 +1,25 @@
+---
+// What a CSAT question is asked about: a passage, a set of clues or a table, word for word from UPSC (31 Dec 2026).
+// Lines with " | " between their cells, two or more in a row, are a table; its first line is the head.
+import { type Lang } from '../lib/content';
+interface Props { text: string; lang: Lang; again?: boolean }
+const { text, lang, again = false } = Astro.props;
+const T = (en: string, h: string) => (lang === 'hi' ? h : en);
+const blocks: (string | string[][])[] = [];
+for (const l of text.split('\n').map((x) => x.trim()).filter(Boolean)) {
+  const cells = l.split(' | ').map((c) => c.trim()), last = blocks[blocks.length - 1];
+  if (cells.length < 2) blocks.push(l);
+  else if (Array.isArray(last)) last.push(cells);
+  else blocks.push([cells]);
+}
+const first = blocks[0];
+const directions = typeof first === 'string' && /^Directions? for the following/.test(first) ? first : undefined;
+const body = directions ? blocks.slice(1) : blocks;
+---
+<details class="pyq-passage" open={!again}>
+  <summary>{again ? T('Read the same text again', 'वही पाठ फिर पढ़ें') : T('Read this first', 'पहले यह पढ़ें')}</summary>
+  {directions && <p class="small">{directions}</p>}
+  {body.map((b) => (typeof b === 'string' ? <p>{b}</p>
+    : <div class="pyq-table"><table><thead><tr>{b[0].map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>{b.slice(1).map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>))}
+</details>
