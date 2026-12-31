@@ -287,7 +287,9 @@ export const PAPERS: Paper[] = (DATA.papers ?? []).slice().sort((a, b) => b.year
 /** UPSC rebuilt its site on 19 Nov 2026 and its old file addresses stopped opening. It still offers the Prelims papers of 2016 and 2017
  *  (all four opened and read on 31 Dec 2026), but only through a list that shows no address of their own, so those papers link to the list. */
 export const UPSC_LIST = 'https://www.upsc.gov.in/previous-exam-details/';
-export const onUpscList = (p: Paper) => p.exam === 'prelims' && (p.year === 2016 || p.year === 2017) && p.sourceUrl.includes('/sites/default/files/');
+export const onUpscList = (p: Paper) => p.exam === 'prelims' && (p.year === 2016 || p.year === 2017) && !upscHas(p.sourceUrl);
+/** False for UPSC's old file addresses: it took those papers and answer keys down, so the page names them without a link (owner, 31 Dec 2026). */
+export const upscHas = (url?: string) => !!url && !/upsc\.gov\.in\/(sites\/default\/files|questionpaper)\//.test(url);
 const P_NAME: Record<string, Record<Lang, string>> = {
   prelims: { en: 'GS Paper I', hi: 'GS पेपर I' }, csat: { en: 'CSAT', hi: 'CSAT' }, gs1: { en: 'GS1', hi: 'GS1' }, gs2: { en: 'GS2', hi: 'GS2' },
   gs3: { en: 'GS3', hi: 'GS3' }, gs4: { en: 'GS4 (Ethics)', hi: 'GS4 (एथिक्स)' }, essay: { en: 'Essay', hi: 'एसे' } };
